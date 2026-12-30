@@ -119,6 +119,23 @@ class UnitTests(unittest.TestCase):
         for word in far["words"]:
             self.assertEqual(far["transcription"][word["source_char_start"]:word["source_char_end"]], word["text"])
 
+    def test_a_failed_page_is_read_again_by_the_next_run(self):
+        document = SimpleNamespace(language="en", input_hash="a" * 64, document_id="d", pages=[
+            SimpleNamespace(page_id="p1", page_number=1, source_text="")])
+        failed = dict(self.entry(), error={"code": "timeout", "message": "timed out"})
+        ocr = scanned_ocr.ocr_module
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(scanned_ocr, "find_tesseract", return_value="tesseract"), \
+                mock.patch.object(scanned_ocr, "tessdata_for", return_value=None), \
+                mock.patch.object(ocr, "_engine_version", return_value="5"), \
+                mock.patch.object(ocr, "_model_file_hash", return_value=None), \
+                mock.patch.object(ocr, "_canonical_document_hash", return_value="b" * 64), \
+                mock.patch.object(ocr, "_ocr_page", side_effect=[failed, self.entry()]) as engine:
+            runs = [scanned_ocr.run_local_ocr(Path(tmp) / "a.pdf", document, tmp)["pages"][0]["error"]
+                    for _ in range(3)]
+        self.assertEqual(runs, [failed["error"], None, None])
+        self.assertEqual(engine.call_count, 2)      # the good page comes from the cache
+
     def test_vision_text_validator(self):
         self.assertEqual(scanned_ocr.parse_vision_text("```\nPage text\n```")["text"], "Page text")
         for bad in ("", "   ", None, "זה תרגום לעברית של העמוד כולו"):

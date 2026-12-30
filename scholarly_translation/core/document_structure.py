@@ -16,10 +16,11 @@ import copy
 import re
 import statistics
 
-from .segmentation import _build_units_for_reading, _intersecting_anchors, _UNIT_FIELDS
+from .segmentation import (
+    _build_units_for_reading, _intersecting_anchors, _selected, _UNIT_FIELDS, _validate_reading,
+)
 from .source_reading import (
-    StructureError, build_readings, fingerprint, integer, nonempty, require, sha,
-    strings, validate_candidate, validate_decision,
+    StructureError, build_readings, fingerprint, integer, nonempty, require, sha, strings,
 )
 from . import article_layout
 from .formal_checks import has_translatable_words
@@ -44,11 +45,6 @@ _NODE_FIELDS = {
 }
 
 _UNIT_NODE_LINK_FIELDS = {"unit_id", "node_ids"}
-
-_READING_FIELDS = {
-    "reading_id", "version", "prior_version", "document_id", "page_id", "page_number",
-    "status", "reasons", "text", "text_hash", "selected", "decision", "alternatives",
-}
 
 _HEADING_WORD_RE = re.compile(
     r"^(part|partie|chapter|chapitre|section|subsection|sous-section|heading|subheading)\s+\S",
@@ -341,8 +337,10 @@ def _mark_indented_quotations(text: str, groups: list, layout) -> list:
 
 def _overlaps_previous(prev, row) -> bool:
     """Whether ``row`` overlaps ``prev`` vertically: a fragment of the same visual line
-    (emphasis dots above characters, a subscript), not a line of its own."""
-    return prev is not None and row is not None and row["top"] < prev["bottom"] - 1.0
+    (emphasis dots above characters, a subscript), not a line of its own. A row wholly above
+    ``prev`` starts the page's next column."""
+    return (prev is not None and row is not None and row["top"] < prev["bottom"] - 1.0
+            and row["bottom"] > prev["top"])
 
 
 def _continues_paragraph(segment: str, cur, nxt, layout, prev=None) -> bool:
@@ -790,55 +788,6 @@ def build_structure_v2(document, ocr_bundle=None, decisions=None, boundaries=Non
     return copy.deepcopy(result)
 
 
-def _selected(reading):
-    if reading["selected"] is None:
-        return None
-    return next((c for c in reading["alternatives"] if
-                 {k: c[k] for k in ("origin", "candidate_hash")} == reading["selected"]), None)
-
-
-def _validate_reading(r, document_id, pdf_hash):
-    require(isinstance(r, dict) and set(r) == _READING_FIELDS, "invalid persisted reading shape")
-    require(r["document_id"] == document_id and nonempty(r["page_id"]) and integer(r["page_number"])
-            and integer(r["version"]) and (r["prior_version"] is None or
-                 integer(r["prior_version"]) and r["prior_version"] < r["version"]), "invalid reading identity/version")
-    require(r["reading_id"] == deterministic_id("structure-reading", document_id, r["page_id"]),
-            "reading identity mismatch")
-    require(isinstance(r["alternatives"], list) and r["alternatives"], "missing reading evidence")
-    origins = set()
-    geometry = None
-    for c in r["alternatives"]:
-        validate_candidate(c)
-        require(c["document_id"] == document_id and c["page_id"] == r["page_id"]
-                and c["page_number"] == r["page_number"] and c["pdf_hash"] == pdf_hash,
-                "reading evidence lineage mismatch")
-        require(c["origin"] not in origins, "duplicate source alternative")
-        origins.add(c["origin"])
-        box = (c["pdf_width"], c["pdf_height"])
-        require(geometry is None or geometry == box, "source alternatives geometry mismatch")
-        geometry = box
-    # PDF/OCR readings always carry a "digital" alternative (build_readings
-    # always adds one); EPUB readings carry only "digital-text" instead
-    # (there is no PDF digital-extraction stage for EPUB). Either is
-    # acceptable primary digital evidence; this is additive, not a
-    # relaxation of the PDF/OCR requirement, which is unaffected.
-    require("digital" in origins or "digital-text" in origins, "digital extraction evidence missing")
-    if r["status"] == "resolved":
-        validate_decision(r["decision"])
-        require(isinstance(r["selected"], dict) and set(r["selected"]) == {"origin", "candidate_hash"},
-                "invalid selected evidence reference")
-        c = _selected(r)
-        require(c is not None and c["usable"] and r["selected"] ==
-                {k: r["decision"][k] for k in ("origin", "candidate_hash")}, "source decision binding mismatch")
-        require(r["text"] == c["text"] and r["text_hash"] == c["text_hash"] and r["reasons"] == [],
-                "resolved reading text/hash mismatch")
-    else:
-        require(r["status"] == "unresolved" and r["decision"] is None and r["selected"] is None
-                and r["text"] is None and r["text_hash"] is None, "invalid unresolved reading")
-        expected = "unreviewed_source" if any(c["usable"] for c in r["alternatives"]) else "missing_source"
-        require(r["reasons"] == [expected], "unresolved reason mismatch")
-
-
 def _validate_node(n, index_readings, data):
     require(isinstance(n, dict) and set(n) == _NODE_FIELDS, "invalid persisted node shape")
     require(nonempty(n["node_id"]) and integer(n["node_version"]) and n["kind"] in NODE_KINDS
@@ -882,6 +831,8 @@ def _validate_unit(u, index_readings, data):
             and set(c["warnings"]) <= set(u["warnings"]), "unit review/warnings mismatch")
     require(strings(u["predecessor_unit_ids"]) and len(set(u["predecessor_unit_ids"])) == len(u["predecessor_unit_ids"]),
             "invalid predecessor identities")
+
+
 def _validate_snapshot(readings, nodes, units, unit_node_links, continuity, data, continuity_check):
     require(isinstance(readings, list) and isinstance(nodes, list) and isinstance(units, list)
             and isinstance(unit_node_links, list) and isinstance(continuity, list),
@@ -937,7 +888,7 @@ def _validate_snapshot(readings, nodes, units, unit_node_links, continuity, data
     return index, by_node, {u["unit_id"]: u for u in units}
 
 
-def validate_structure_v2(data, validate_legacy=None):
+def validate_structure_v2(data):
     """Validate a current or historical schema-2 logical-structure snapshot.
 
     Detects inconsistent/tampered records, not coordinated rewriting of all

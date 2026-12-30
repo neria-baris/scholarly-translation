@@ -69,11 +69,11 @@ class PackTests(unittest.TestCase):
         self.assertTrue(en.has_script("hello") and not en.has_script("שלום"))
 
     def test_default_and_context(self):
-        self.assertEqual(tl.current_code(), "he")
+        self.assertEqual(tl.current().code, "he")
         with tl.use("en") as pack:
             self.assertEqual(pack.code, "en")
             self.assertEqual(tl.current().name, "English")
-        self.assertEqual(tl.current_code(), "he")
+        self.assertEqual(tl.current().code, "he")
         self.assertEqual(tl.settings_code({}), "he")
         self.assertEqual(tl.settings_code({"target_language": "en"}), "en")
 

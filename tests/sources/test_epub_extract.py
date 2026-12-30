@@ -91,7 +91,7 @@ class EpubExtractTests(unittest.TestCase):
         self.assertEqual(document.schema_version, 3)
         self.assertEqual(document.source_kind, "epub")
         self.assertEqual(document.stage_id, "digital-text-epub")
-        self.assertEqual(document.stage_version, 1)
+        self.assertEqual(document.stage_version, 2)
         self.assertEqual(len(document.pages), 2)  # two spine chapters
         for page in document.pages:
             self.assertIsNone(page.width)
@@ -112,6 +112,65 @@ class EpubExtractTests(unittest.TestCase):
             extract_epub(b"", language="en")
 
 
+class EpubTextBlockTests(unittest.TestCase):
+    """Every piece of a chapter's text is extracted once, with its own kind."""
+
+    def _blocks(self, body, head="", **options):
+        from tests.sources.test_long_docs_input import XHTML, build_epub
+        chapter = XHTML % body
+        if head:
+            chapter = chapter.replace("<html", head + "<html", 1)
+        document = extract_epub(build_epub([("a.xhtml", chapter)]), "en", **options)
+        return [(s.node_kind, s.text) for s in document.pages[0].segments]
+
+    def test_line_breaks_and_ruby(self):
+        self.assertEqual(self._blocks("<h1>Chapter One<br/>\n  The Beginning</h1>"
+                                      "<p><ruby>漢字<rp>(</rp><rt>かんじ</rt><rp>)</rp></ruby>です</p>"),
+                         [("heading", "Chapter One\nThe Beginning"), ("paragraph", "漢字です")])
+
+    def test_text_outside_paragraph_tags(self):
+        self.assertEqual(
+            self._blocks("<div>First.</div><div><div>Second <b>one</b>.</div></div>"
+                         "<table><tr><th>Year</th><td><p>1931</p></td></tr></table>"
+                         "<dl><dt>Term</dt><dd>Meaning</dd></dl><pre>code</pre><script>var x;</script>Loose."),
+            [("paragraph", t) for t in ("First.", "Second one.", "Year", "1931", "Term", "Meaning", "code", "Loose.")])
+
+    def test_nested_blocks_are_taken_once(self):
+        self.assertEqual(
+            self._blocks("<blockquote><p>A</p><p>B</p></blockquote>"
+                         "<ul><li><p>one</p></li><li>two <i>x</i><ul><li>three</li></ul> after</li></ul>"),
+            [("quotation", "A"), ("quotation", "B"), ("list", "one"), ("list", "two x"), ("list", "three"),
+             ("list", "after")])
+
+    def test_the_old_walk_is_still_available(self):
+        body = "<blockquote><p>A<br/>a</p></blockquote><div>D</div>"
+        self.assertEqual(self._blocks(body, walk=1), [("quotation", "Aa"), ("paragraph", "Aa")])
+        self.assertEqual(self._blocks(body), [("quotation", "A\na"), ("paragraph", "D")])
+
+    def test_a_plain_doctype_and_html_entities_are_read(self):
+        public = '"-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"'
+        for head in ("<!DOCTYPE html>", f"<!DOCTYPE html PUBLIC {public}>"):
+            with self.subTest(head):
+                self.assertEqual(self._blocks("<p>caf&eacute;&nbsp;&amp; &lt;b&gt;</p>", head),
+                                 [("paragraph", "café\u00a0& <b>")])
+
+    def test_declared_entities_are_rejected_in_every_encoding(self):
+        from scholarly_translation.sources.epub_archive import EpubArchiveError, parse_xml
+        declaration = '<?xml version="1.0" encoding="%s"?>'
+        bodies = ('<!DOCTYPE p [<!ENTITY a "aaaa"><!ENTITY b "&a;&a;">]><p>&b;</p>', "<!DOCTYPE p []><p/>",
+                  '<!DOCTYPE p SYSTEM "x.dtd" [<!ENTITY % e SYSTEM "file:///x">]><p/>')
+        for body in bodies:
+            for encoding, name in (("utf-8", "utf-8"), ("utf-16", "utf-16"), ("utf-16-le", "utf-16"),
+                                   ("utf-16-be", "utf-16"), ("utf-8-sig", "utf-8")):
+                with self.subTest(body=body, encoding=encoding), self.assertRaisesRegex(EpubArchiveError, "DOCTYPE"):
+                    parse_xml((declaration % name + body).encode(encoding))
+        for bad in ("<p>&unknown;</p>", "<!DOCTYPE p><p>&unknown;</p>"):
+            with self.assertRaises(EpubArchiveError):
+                parse_xml(bad.encode())
+        self.assertEqual(parse_xml((declaration % "utf-16" + "<!DOCTYPE p><p>é&nbsp;</p>").encode("utf-16")).text,
+                         "é\u00a0")
+
+
 class DigitalTextCandidateShapeTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -127,7 +186,7 @@ class DigitalTextCandidateShapeTests(unittest.TestCase):
         self.assertEqual(candidate["origin"], "digital-text")
         self.assertIsNone(candidate["pdf_width"])
         self.assertIsNone(candidate["pdf_height"])
-        self.assertEqual(candidate["provenance"]["stage"], "digital-text-epub@1")
+        self.assertEqual(candidate["provenance"]["stage"], "digital-text-epub@2")
         self.assertTrue(candidate["usable"])
 
     def test_anchor_shape_has_no_bbox_and_carries_node_kind_level(self):

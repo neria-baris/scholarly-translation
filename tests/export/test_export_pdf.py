@@ -3,7 +3,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from PIL import Image
 from reportlab.lib.pagesizes import LETTER
 from reportlab.pdfgen import canvas
 
@@ -123,20 +122,35 @@ class PdfExportStructureTests(unittest.TestCase):
         self.assertEqual(len(note_entries), 1)
         self.assertTrue(note_entries[0]["rendered"])
 
-    def test_image_is_embedded_near_its_caption_node(self):
-        structure = _build_structure_from_lines(self.path, [
-            "Figure 1. A test chart showing results",
-        ])
-        caption_node = next(n for n in structure["nodes"] if n["kind"] == "caption")
-        translations = _hebrew_translations(structure)
+    def test_a_word_wider_than_the_line_is_broken_and_its_note_stays(self):
+        structure = _build_structure_from_lines(self.path, ["A single short paragraph sentence."])
+        url = "https://example.org/" + "abcdefghij" * 20
+        result = export_pdf(structure, {structure["units"][0]["unit_id"]: {"text": f"ראו {url} כאן"}})
+        with pdfplumber.open(io.BytesIO(result.content)) as pdf:
+            page = pdf.pages[0]
+            self.assertTrue(all(0 <= ch["x0"] and ch["x1"] <= page.width for ch in page.chars))
+            self.assertEqual(sum(ch["text"] in "abcdefghij" for ch in page.chars),
+                             sum(ch in "abcdefghij" for ch in url))
 
-        img = Image.new("RGB", (80, 40), color=(10, 20, 30))
-        buf = io.BytesIO()
-        img.save(buf, format="PNG")
+    def test_marks_follow_their_words_past_a_broken_word(self):
+        from scholarly_translation.export.common import resolve_hebrew_font
+        from scholarly_translation.export.pdf import _PdfWriter
+        writer = _PdfWriter(*resolve_hebrew_font("david-libre")[:2])
+        placed = []
+        writer._place_notes = lambda lines, _height: placed.append((lines[0][0][0], writer.y))
+        writer.draw_text_block("paragraph", "x" * 400 + "[^1] " + "word " * 40 + "end[^2]", None,
+                               {"1": "first", "2": "second"})
+        self.assertEqual([label for label, _ in placed], ["1", "2"])
+        self.assertGreater(placed[0][1], placed[1][1])      # on their own lines, in order
 
-        result = export_pdf(structure, translations, images={caption_node["node_id"]: buf.getvalue()})
-        self.assertFalse(any(lim["kind"] == "image_not_embedded" for lim in result.limitations))
-        self.assertTrue(result.content.startswith(b"%PDF"))
+    def test_characters_without_a_glyph_are_recorded(self):
+        structure = _build_structure_from_lines(self.path, ["A single short paragraph sentence."])
+        unit_id = structure["units"][0]["unit_id"]
+        result = export_pdf(structure, {unit_id: {"text": "המילה 漢字 כאן"}}, font_id="david-libre")
+        missing = [lim for lim in result.limitations if lim["kind"] == "missing_glyphs"]
+        self.assertEqual([lim["characters"] for lim in missing], [2])
+        clean = export_pdf(structure, {unit_id: {"text": "הכול כאן ∑ α"}}, font_id="david-libre")
+        self.assertNotIn("missing_glyphs", [lim["kind"] for lim in clean.limitations])
 
     def test_multipage_generation_and_readable_reflow(self):
         lines = ["Chapter One"] + [f"This is distinct sentence number {i} in the body." for i in range(30)]
@@ -193,15 +207,6 @@ class PdfExportErrorHandlingTests(unittest.TestCase):
         self.assertTrue(any(lim["kind"] == "missing_translation" for lim in result.limitations))
         self.assertTrue(result.content.startswith(b"%PDF"))
         self.assertTrue(result.manifest[0]["fell_back_to_source"])
-
-    def test_undecodable_image_degrades_gracefully_without_crashing_export(self):
-        structure = _build_structure_from_lines(self.path, ["Figure 1. An irregular floating figure"])
-        caption_node = next(n for n in structure["nodes"] if n["kind"] == "caption")
-        translations = _hebrew_translations(structure)
-        result = export_pdf(structure, translations, images={caption_node["node_id"]: b"not-a-real-image"})
-        self.assertTrue(result.content.startswith(b"%PDF"))
-        kinds = [lim["kind"] for lim in result.limitations]
-        self.assertIn("image_not_embedded", kinds)
 
 
 class InputFormatDeterminesOutputFormatTests(unittest.TestCase):

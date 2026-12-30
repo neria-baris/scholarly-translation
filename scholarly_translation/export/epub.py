@@ -13,7 +13,7 @@ So this module treats the EPUB's own existing HTML block structure as the
 (only) source of truth for EPUB "nodes": :func:`extract_epub_structure`
 discovers it directly from the archive's spine chapters -- reusing the
 same defensive zipfile/XML parsing posture as
-``document_draft.py``'s existing EPUB spine reader (reject DOCTYPE/ENTITY,
+``document_draft.py``'s existing EPUB spine reader (reject entity declarations,
 reject encrypted content, reject out-of-archive/out-of-bounds references,
 require real XHTML chapter media types) -- and produces a small,
 EPUB-specific structure (schema ``epub-structure@1``, *not* claiming to be
@@ -28,28 +28,28 @@ from __future__ import annotations
 
 import copy
 import io
+import itertools
 import re
 import zipfile
 from dataclasses import dataclass, field
 from xml.etree import ElementTree as ET
 
 from ..sources.epub_archive import (
-    BLOCK_TAGS as _BLOCK_TAGS,
     EpubArchiveError,
     HEADING_TAGS as _HEADING_TAGS,
     INLINE_LINK_TAG as _INLINE_LINK_TAG,
     MATH_CLOSE,
     MATH_OPEN,
     MEDIA_TAGS as _MEDIA_TAGS,
-    XHTML_MEDIA_TYPES as _XHTML_MEDIA_TYPES,
-    archive_path as _archive_path,
+    WALK_VERSION,
     block_text as _block_text,
-    encrypted_paths as _encrypted_paths,
+    chapter_body as _chapter_body,
     local_tag as _local,
     open_validated_archive as _open_validated_archive,
     parse_xml as _xml,
     resolve_package as _resolve_package,
-    resolve_spine as _resolve_spine,
+    resolve_reading_order as _resolve_reading_order,
+    text_blocks as _text_blocks,
 )
 from .common import ExportError, validate_translations_mapping
 from ..core.store import deterministic_id
@@ -58,7 +58,7 @@ from ..core import target_languages
 SCHEMA = "epub-structure@1"
 
 
-def extract_epub_structure(path_or_bytes) -> dict:
+def extract_epub_structure(path_or_bytes, walk: int = WALK_VERSION) -> dict:
     """Discover translatable blocks directly from an EPUB's own spine
     XHTML structure. Returns a dict shaped like (but not claiming to be)
     the canonical ``document_structure``: ``nodes`` (one per translatable
@@ -67,7 +67,8 @@ def extract_epub_structure(path_or_bytes) -> dict:
     EPUB HTML blocks are already natural translation-unit boundaries, so
     no further word-count grouping is applied), and ``unit_node_links``.
     Also returns ``spine`` (ordered chapter paths) and ``package_path`` for
-    :func:`export_epub` to reuse without re-parsing the archive.
+    :func:`export_epub` to reuse without re-parsing the archive, and the
+    ``walk`` (epub_archive.WALK_VERSION) that found the blocks.
 
     Raises :class:`ExportError` (never a raw internal traceback) for an
     invalid, encrypted, oversized or otherwise unreadable EPUB archive.
@@ -76,22 +77,13 @@ def extract_epub_structure(path_or_bytes) -> dict:
         archive = _open_validated_archive(path_or_bytes)
         with archive:
             package_path, package, base = _resolve_package(archive)
-            spine_paths = _resolve_spine(archive, package, base)
+            spine_paths, _ = _resolve_reading_order(archive, package, base)
 
             nodes, units, links = [], [], []
             order = 0
             for chapter_index, chapter_path in enumerate(spine_paths):
-                root = _xml(archive.read(chapter_path))
-                body = next((e for e in root.iter() if _local(e.tag) == "body"), root)
-                element_index = 0
-                for el in body.iter():
-                    tag = _local(el.tag)
-                    if tag not in _BLOCK_TAGS:
-                        continue
-                    text = _block_text(el)
-                    if not text:
-                        element_index += 1
-                        continue
+                _, body = _chapter_body(archive.read(chapter_path))
+                for element_index, (el, tag, text) in enumerate(_text_blocks(body, walk)):
                     kind = "heading" if tag in _HEADING_TAGS else (
                         "quotation" if tag == "blockquote" else ("list" if tag == "li" else "paragraph"))
                     level = _HEADING_TAGS.get(tag)
@@ -107,10 +99,10 @@ def extract_epub_structure(path_or_bytes) -> dict:
                     })
                     units.append({"unit_id": unit_id, "text": text, "order": order})
                     links.append({"unit_id": unit_id, "node_ids": [node_id]})
-                    element_index += 1
 
             return {
                 "schema": SCHEMA,
+                "walk": walk,
                 "package_path": package_path,
                 "spine": spine_paths,
                 "nodes": nodes,
@@ -146,29 +138,48 @@ def _set_rtl_attributes(root) -> None:
 
 
 _MATH_TOKEN_RE = re.compile(MATH_OPEN + "[^" + MATH_OPEN + MATH_CLOSE + "]*" + MATH_CLOSE)
+_MOVED_LINK_TEXT = "\u2197"      # what a link shows at the end of its block: an arrow
 
 
-def _reinsert_math(el, translated_text, maths, node, unit_id, limitations):
-    """Replace each ⟦formula⟧ token of the translation, in order, with the
-    block's original MathML element; never silently lose a formula."""
-    pieces = _MATH_TOKEN_RE.split(translated_text)
-    tokens = _MATH_TOKEN_RE.findall(translated_text)
-    el.text = pieces[0]
-    last = None
-    for index, original in enumerate(maths):
-        clone = copy.deepcopy(original)
-        clone.tail = pieces[index + 1] if index < len(tokens) else None
-        el.append(clone)
-        last = clone
-    if len(tokens) > len(maths):
-        last.tail = (last.tail or "") + "".join(tokens[len(maths) + i] + pieces[len(maths) + i + 1]
-                                                for i in range(len(tokens) - len(maths)))
-    if len(tokens) != len(maths):
-        limitations.append({
-            "kind": "math_placement_uncertain", "unit_id": unit_id, "node_id": node["node_id"],
-            "detail": "the translation has %d formula tokens for %d MathML formulas; formulas were kept "
-                      "in source order and any extras appended" % (len(tokens), len(maths)),
-        })
+def _fill(el, text, inserts) -> None:
+    """Make ``el`` hold ``text`` with each ``(start, end, child)`` standing for ``text[start:end]``."""
+    el[:] = []
+    el.text, last, done = "", None, 0
+    for start, end, child in sorted(inserts, key=lambda insert: insert[:2]) + [(len(text), len(text), None)]:
+        if last is None:
+            el.text = text[done:start]
+        else:
+            last.tail = text[done:start]
+        if child is not None:
+            el.append(child)
+        last, done = child, end
+
+
+def _targets(link) -> list:
+    """The elements inside ``link`` that other links may point to, emptied, as inserts for :func:`_fill`."""
+    kept = [e for e in link.iter() if e is not link and e.get("id") and _local(e.tag) != "math"]
+    for e in kept:
+        e[:], e.text = [], None
+    return [(0, 0, e) for e in kept]
+
+
+def _link_span(el, link, translated_text):
+    """Where ``link``'s own words stand in the translation (a note number, an unchanged name), or
+    None. They must occur as often as in the source; the link takes the same occurrence.
+    An empty link is only a target and opens the block."""
+    label = _block_text(link)
+    if not label:
+        return 0, 0
+    if MATH_OPEN in label:
+        return None
+    before = r"(?<!\d)(?<!\d[.,:])" if label[0].isdigit() else r"(?<!\w)" if label[0].isalnum() else ""
+    after = r"(?!\d|[.,:]\d)" if label[-1].isdigit() else r"(?!\w)" if label[-1].isalnum() else ""
+    pattern = re.compile(before + re.escape(label) + after)
+    lead = ET.Element("lead")
+    lead.text = el.text
+    lead.extend(list(el)[:list(el).index(link)])
+    hits, index = list(pattern.finditer(translated_text)), len(pattern.findall(_block_text(lead)))
+    return hits[index].span() if index < len(hits) == len(pattern.findall(_block_text(el))) else None
 
 
 def _apply_translation_to_element(el, translated_text: str, node: dict, unit_id: str, limitations: list) -> None:
@@ -179,10 +190,12 @@ def _apply_translation_to_element(el, translated_text: str, node: dict, unit_id:
       and media both kept) rather than risk losing the embedded media --
       recorded as ``media_block_not_translated``.
     - A block with only inline formatting/link children is flattened to
-      plain translated text; any *direct-child* ``<a>`` elements are
-      re-appended after the translated text so their ``href`` target keeps
-      working (its exact inline position relative to the translation is
-      lost) -- recorded as ``inline_markup_flattened``. A link nested more
+      plain translated text; any *direct-child* ``<a>`` elements are kept so
+      their ``href`` target keeps working: around the whole translation when
+      the link was the whole block, around the link's own words when they
+      stand in the translation too (a note number), else after the translated
+      text as an arrow, never as a repetition of its source words. Whatever is
+      moved or dropped is recorded as ``inline_markup_flattened``. A link nested more
       deeply (e.g. inside ``<em><a>...</a></em>``) is not specially
       preserved and is flattened away with the rest of that inline markup;
       this is a documented limitation of the smallest-robust-exporter scope.
@@ -196,24 +209,40 @@ def _apply_translation_to_element(el, translated_text: str, node: dict, unit_id:
         return
     children = list(el)
     links = [child for child in children if _local(child.tag) == _INLINE_LINK_TAG]
-    maths = [m for m in el.iter() if m is not el and _local(m.tag) == "math"]
-    for child in children:
-        el.remove(child)
-    el.text = translated_text
-    if maths:
-        _reinsert_math(el, translated_text, maths, node, unit_id, limitations)
-    if links:
-        el.text += " "
-        for link in links:
-            link.tail = " "
-            el.append(link)
-        links[-1].tail = None
+    maths = [copy.deepcopy(m) for m in el.iter() if m is not el and _local(m.tag) == "math"]
+    dropped = any(_local(child.tag) not in (_INLINE_LINK_TAG, "math") for child in children)
+    text, inserts, moved = translated_text, [], False
+    tokens = list(_MATH_TOKEN_RE.finditer(translated_text))
+    for index, math in enumerate(maths):
+        inserts.append((*(tokens[index].span() if index < len(tokens) else [len(text)] * 2), math))
+    whole = next((link for link in links if _block_text(link) == _block_text(el)), None)
+    if whole is not None:
+        dropped = dropped or any(_local(child.tag) != "math" for child in whole)
+        _fill(el, "", [(0, 0, link) for link in links])
+        el = whole
+        inserts += _targets(whole)
+    else:
+        for link, span in [(link, _link_span(el, link, translated_text)) for link in links]:
+            if span is None or any(span[0] < end and start < span[1] for start, end, _ in inserts):
+                moved = True
+                _fill(link, _MOVED_LINK_TEXT, _targets(link))
+                text += " "
+                span = (len(text), len(text))
+            inserts.append((*span, link))
+    _fill(el, text, inserts)
+    if len(tokens) != len(maths) and maths:
+        limitations.append({
+            "kind": "math_placement_uncertain", "unit_id": unit_id, "node_id": node["node_id"],
+            "detail": "the translation has %d formula tokens for %d MathML formulas; formulas were kept "
+                      "in source order and any extras appended" % (len(tokens), len(maths)),
+        })
+    if moved:
         limitations.append({
             "kind": "inline_markup_flattened", "unit_id": unit_id, "node_id": node["node_id"],
             "detail": "nested inline formatting/links inside this block were flattened to plain "
                       "translated text; link targets are preserved but relocated to the end of the block",
         })
-    elif children:
+    elif dropped:
         limitations.append({
             "kind": "inline_markup_flattened", "unit_id": unit_id, "node_id": node["node_id"],
             "detail": "nested inline formatting inside this block was dropped on substitution",
@@ -257,7 +286,7 @@ def export_epub(path_or_bytes, epub_structure, translations, emptied=()) -> Epub
                     if item.filename in nodes_by_chapter:
                         raw, chapter_manifest = _rewrite_chapter(
                             raw, nodes_by_chapter[item.filename], units_by_node_id,
-                            translations, limitations, frozenset(emptied),
+                            translations, limitations, epub_structure["walk"], frozenset(emptied),
                         )
                         manifest.extend(chapter_manifest)
                     elif item.filename == package_path:
@@ -284,11 +313,10 @@ def _map_canonical_units_to_epub_units(structure: dict, epub_structure: dict):
 
     Both epub_extract.py (which produces the canonical nodes) and this
     module's own :func:`extract_epub_structure` walk the *same* spine
-    chapters, filtering the *same* ``BLOCK_TAGS`` with the *same*
-    ``block_text`` and skipping the same empty blocks -- so the Kth
-    non-empty block in one chapter is provably the Kth entry in the
-    other's per-chapter node list, even though neither module's element
-    indexing agrees. Matching therefore only needs page/chapter number
+    chapters with the *same* ``text_blocks``, in the walk version the
+    canonical structure records (:func:`_walk_of`) -- so the Kth
+    block in one chapter is provably the Kth entry in the
+    other's per-chapter node list. Matching therefore only needs page/chapter number
     and within-page document order (``source_char_start``), never a
     second independent interpretation of EPUB structure.
 
@@ -346,6 +374,13 @@ def _map_canonical_units_to_epub_units(structure: dict, epub_structure: dict):
     return unit_id_map, limitations
 
 
+def _walk_of(structure: dict) -> int:
+    """The block walk that produced ``structure``: a job saved before walk 2 keeps its own."""
+    stages = [c["provenance"]["stage"] for r in structure["readings"] for c in r["alternatives"]
+              if c["origin"] == "digital-text"]
+    return int(stages[0].rsplit("@", 1)[1]) if stages else WALK_VERSION
+
+
 def export_epub_from_document_structure(path_or_bytes, structure, translations) -> EpubExportResult:
     """Export a translated EPUB from the *canonical* schema-2
     ``document_structure`` (as produced by ``segmentation.build_structure``
@@ -364,7 +399,7 @@ def export_epub_from_document_structure(path_or_bytes, structure, translations) 
     if not isinstance(structure, dict) or structure.get("schema_version") != 2:
         raise ExportError("EPUB export requires a schema-2 document_structure with nodes")
     translations = validate_translations_mapping(translations)
-    epub_structure = extract_epub_structure(path_or_bytes)
+    epub_structure = extract_epub_structure(path_or_bytes, _walk_of(structure))
     unit_id_map, extra_limitations = _map_canonical_units_to_epub_units(structure, epub_structure)
 
     text_by_epub_unit = {u["unit_id"]: u["text"] for u in epub_structure["units"]}
@@ -417,10 +452,16 @@ def _split_across_blocks(text, block_texts):
     them, so normally line K belongs to block K (``exact``). Otherwise each line goes
     to the block whose share of the source text its position falls in; a block that
     gets no line is emptied, never left in the original language."""
-    lines = [line.strip() for line in str(text or "").splitlines() if line.strip()]
+    def nonblank(value):
+        return [line.strip() for line in str(value or "").splitlines() if line.strip()]
+    lines = nonblank(text)
     n = len(block_texts)
     if len(lines) == n:
         return lines, True
+    counts = [len(nonblank(t)) for t in block_texts]
+    if len(lines) == sum(counts):       # blocks with line breaks of their own (<br>)
+        rest = iter(lines)
+        return ["\n".join(itertools.islice(rest, count)) for count in counts], True
     weights = [max(len(t or ""), 1) for t in block_texts]
     total = float(sum(weights))
     bounds, acc = [], 0
@@ -456,22 +497,13 @@ def _rewrite_package_language(raw: bytes) -> bytes:
 
 
 def _rewrite_chapter(raw: bytes, nodes: list, units_by_node_id: dict, translations: dict, limitations: list,
-                     emptied=frozenset()):
-    root = _xml(raw)
-    body = next((e for e in root.iter() if _local(e.tag) == "body"), root)
-    by_index = {}
-    index = 0
-    for el in body.iter():
-        tag = _local(el.tag)
-        if tag in _BLOCK_TAGS:
-            by_index[index] = el
-            index += 1
+                     walk: int, emptied=frozenset()):
+    root, body = _chapter_body(raw)
+    blocks = _text_blocks(body, walk)
 
     manifest = []
     for node in nodes:
-        el = by_index.get(node["element_index"])
-        if el is None:
-            continue
+        el = blocks[node["element_index"]][0]
         unit_id = units_by_node_id[node["node_id"]]
         record = translations.get(unit_id)
         if record is None and unit_id in emptied and not node["has_media"]:

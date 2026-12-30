@@ -7,8 +7,8 @@ schema below and never silently reinterprets one as the other.
 
 ## Schema 1 (`structure@1`, legacy, read-only going forward)
 
-- Segmentation is one visual PDF/OCR line per translation unit
-  (`_default_line_spans`), unless manual `boundaries` are supplied.
+- Segmentation was one visual PDF/OCR line per translation unit,
+  unless manual `boundaries` are supplied.
 - Persisted fields: `schema_version` (1), `stage`, `document_id`,
   `document_version`, `pdf_hash`, `source_uri`, `language`, `input_hash`,
   `revision`, `readings`, `units`, `continuity`, `history`.
@@ -16,8 +16,6 @@ schema below and never silently reinterprets one as the other.
   artifacts remain fully loadable and validated (`validate_structure`
   dispatches on `schema_version`), and remain usable as a `previous=`
   argument to `build_structure` (see "Crossing the schema boundary" below).
-  `scholarly_translation.core.segmentation._build_structure_v1` still contains the
-  legacy builder, for tests and historical-artifact reconstruction only.
 
 ## Schema 2 (`structure@2`, current default)
 
@@ -48,7 +46,12 @@ side on top of the same resolved `readings`:
     the next line is textually adjacent (no intervening blank line) — this
     reconstructs PDF soft-wraps without ever rewriting or reflowing source
     characters (the merged `text` includes the original internal `\n`).
-    Every other kind stays exactly one visual line per node.
+    Every other kind stays one visual line per node, except where
+    `article_layout.py` finds multi-line notes and reference entries.
+  - EPUB nodes are the blocks `epub_archive.text_blocks` finds, with the kind
+    their markup gives. The reading's provenance stage records the version of
+    that walk: `digital-text-epub@1` (jobs saved before walk 2) or
+    `digital-text-epub@2`. Export repeats the recorded one.
 - **`units`** (translation units; the exact schema-1 field shape:
   `unit_id`, `unit_version`, `reading_id`, `reading_version`,
   `reading_text_hash`, `document_id`, `page_id`, `language`,
@@ -102,12 +105,11 @@ fabricating new provenance" requirement.
 
 ## Known limitations (conservative by design)
 
-- Classification is single-visual-line heuristics; multi-line headings,
-  multi-line notes/captions, and footnotes that themselves wrap across
-  lines are not reconstructed — each remaining line stays its own node.
-- Page-furniture detection only recognizes bare/`"page"`-prefixed numeric
-  lines; repeated running headers/footers are not detected or deduplicated
-  across pages.
+- Classification is single-visual-line heuristics; multi-line headings and
+  captions are not reconstructed — each remaining line stays its own node.
+- `article_layout.py` joins the lines of bottom-of-page notes, endnotes and
+  reference entries, and marks running headers/footers that repeat on at
+  least three pages, only where the page has line geometry (PDF/OCR).
 - The oversized-group splitter only cuts at `.?!。！？` sentence boundaries;
   a single run-on oversized sentence with no internal sentence boundary is
   kept whole rather than ever being cut mid-sentence.
