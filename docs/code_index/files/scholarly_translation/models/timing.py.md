@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/models/timing.py](../../../../../scholarly_translation/models/timing.py)
 - Kind: python
-- Lines: 38
+- Lines: 41
 
 ## Module docstring
 
@@ -20,7 +20,7 @@
 
 ### Standard library
 
-- `__future__` (lines 14)
+- `__future__` (lines 16)
 
 ### Unresolved internal-looking imports
 
@@ -48,11 +48,12 @@
 
 - `DEFAULT_PROFILE`
 - `OUTPUT_SHARE`
+- `PARALLEL_TIME_SHARE`
 - `PROFILES`
 - `TIMING_VERSION`
 
 ## Classes and functions
 
-- **function `call_seconds`** [L26-31]: `def call_seconds(provider_type, model, input_tokens, output_tokens)` - Expected wall seconds of one provider call; a mock call takes none.
-- **function `planned_seconds`** [L34-38]: `def planned_seconds(provider_type, model, input_tokens, output_cap)` - Low/expected/high wall seconds of a planned first pass, its share of
+- **function `call_seconds`** [L29-34]: `def call_seconds(provider_type, model, input_tokens, output_tokens)` - Expected wall seconds of one provider call; a mock call takes none.
+- **function `planned_seconds`** [L37-41]: `def planned_seconds(provider_type, model, input_tokens, output_cap)` - Low/expected/high wall seconds of a planned first pass, its share of
 

@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/term_correction.py](../../../../../scholarly_translation/translate/term_correction.py)
 - Kind: python
-- Lines: 217
+- Lines: 218
 
 ## Module docstring
 
@@ -65,10 +65,10 @@
 - **function `_names_replacer`** [L73-76]: `def _names_replacer(job, plan)`
 - **function `_shared_words`** [L79-87]: `def _shared_words(job, plan)` - ``{"words", "sources"}``: changed words that other names hold too (a family's surname), so
 - **function `_find`** [L90-103]: `def _find(job, source)` - ``(old rendering, other source forms, kind)`` of a name or term of this book.
-- **function `plan_correction`** [L106-142]: `def plan_correction(job, source, target)` - What correcting ``source`` to ``target`` would change; raises TermCorrectionError.
-- **function `correction_issue`** [L145-151]: `def correction_issue(plan)` - What the translator is asked to do in one unit (sent like a review issue).
-- **function `estimate`** [L154-161]: `def estimate(job, plan, configuration)` - ``{"expected_usd", "ceiling_usd"}`` of the model calls the plan needs.
-- **function `apply_correction`** [L164-191]: `def apply_correction(job, plan)` - Carry out ``plan`` (made from this very job). Sends nothing.
-- **function `_correct_notebook`** [L194-203]: `def _correct_notebook(notebook, forms, replace)`
-- **function `_refresh_pending_contexts`** [L206-217]: `def _refresh_pending_contexts(job)` - Prompts are saved when a chapter starts. A chapter with no unit yet, or not yet reviewed, gets
+- **function `plan_correction`** [L106-143]: `def plan_correction(job, source, target)` - What correcting ``source`` to ``target`` would change; raises TermCorrectionError.
+- **function `correction_issue`** [L146-152]: `def correction_issue(plan)` - What the translator is asked to do in one unit (sent like a review issue).
+- **function `estimate`** [L155-162]: `def estimate(job, plan, configuration)` - ``{"expected_usd", "ceiling_usd"}`` of the model calls the plan needs.
+- **function `apply_correction`** [L165-192]: `def apply_correction(job, plan)` - Carry out ``plan`` (made from this very job). Sends nothing.
+- **function `_correct_notebook`** [L195-204]: `def _correct_notebook(notebook, forms, replace)`
+- **function `_refresh_pending_contexts`** [L207-218]: `def _refresh_pending_contexts(job)` - Prompts are saved when a chapter starts. A chapter with no unit yet, or not yet reviewed, gets
 

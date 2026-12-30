@@ -50,6 +50,7 @@
 - [scholarly_translation/comics/review.py](../comics/review.py.md) (line 23, import)
 - [scholarly_translation/comics/typeset.py](../comics/typeset.py.md) (line 19, import)
 - [scholarly_translation/core/formal_checks.py](formal_checks.py.md) (line 13, import)
+- [scholarly_translation/core/typography.py](typography.py.md) (line 7, import)
 - [scholarly_translation/export/epub.py](../export/epub.py.md) (line 56, import)
 - [scholarly_translation/export/html.py](../export/html.py.md) (line 30, import)
 - [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 38, import)
@@ -68,6 +69,7 @@
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 28, import)
 - [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 544, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 17, import)
+- [tests/core/test_typography.py](../../tests/core/test_typography.py.md) (line 4, import)
 
 ## Top-level constants
 

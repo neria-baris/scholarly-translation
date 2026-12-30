@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_term_correction.py](../../../../../tests/translate/test_term_correction.py)
 - Kind: python
-- Lines: 121
+- Lines: 122
 
 ## Module docstring
 
@@ -54,15 +54,15 @@
 
 - **function `unit`** [L11-13]: `def unit(uid, source, target, **extra)`
 - **function `book`** [L16-22]: `def book(units, names=(), ops=())`
-- **class `NameTests(unittest.TestCase)`** [L29-100]
+- **class `NameTests(unittest.TestCase)`** [L29-101]
 - **method `NameTests.replace`** [L30-31]: `def replace(self, old, new, text, others=())`
-- **test `NameTests.test_whole_words_prefixes_and_niqqud`** [L33-39]: `def test_whole_words_prefixes_and_niqqud(self)`
-- **test `NameTests.test_surname_alone_is_corrected_too_unless_shared`** [L41-43]: `def test_surname_alone_is_corrected_too_unless_shared(self)`
-- **test `NameTests.test_surname_of_a_family_changes_once_the_other_names_are_corrected`** [L45-55]: `def test_surname_of_a_family_changes_once_the_other_names_are_corrected(self)`
-- **test `NameTests.test_preview_changes_nothing_and_apply_keeps_the_earlier_text`** [L57-79]: `def test_preview_changes_nothing_and_apply_keeps_the_earlier_text(self)`
-- **test `NameTests.test_review_of_a_unit_corrected_before_it_reads_the_new_text`** [L81-84]: `def test_review_of_a_unit_corrected_before_it_reads_the_new_text(self)`
-- **test `NameTests.test_chapters_not_started_get_the_corrected_form`** [L86-91]: `def test_chapters_not_started_get_the_corrected_form(self)`
-- **test `NameTests.test_refusals`** [L93-100]: `def test_refusals(self)`
-- **class `TermTests(unittest.TestCase)`** [L103-117]
-- **test `TermTests.test_term_is_queued_for_the_model_not_replaced`** [L104-117]: `def test_term_is_queued_for_the_model_not_replaced(self)`
+- **test `NameTests.test_whole_words_prefixes_and_niqqud`** [L33-40]: `def test_whole_words_prefixes_and_niqqud(self)`
+- **test `NameTests.test_surname_alone_is_corrected_too_unless_shared`** [L42-44]: `def test_surname_alone_is_corrected_too_unless_shared(self)`
+- **test `NameTests.test_surname_of_a_family_changes_once_the_other_names_are_corrected`** [L46-56]: `def test_surname_of_a_family_changes_once_the_other_names_are_corrected(self)`
+- **test `NameTests.test_preview_changes_nothing_and_apply_keeps_the_earlier_text`** [L58-80]: `def test_preview_changes_nothing_and_apply_keeps_the_earlier_text(self)`
+- **test `NameTests.test_review_of_a_unit_corrected_before_it_reads_the_new_text`** [L82-85]: `def test_review_of_a_unit_corrected_before_it_reads_the_new_text(self)`
+- **test `NameTests.test_chapters_not_started_get_the_corrected_form`** [L87-92]: `def test_chapters_not_started_get_the_corrected_form(self)`
+- **test `NameTests.test_refusals`** [L94-101]: `def test_refusals(self)`
+- **class `TermTests(unittest.TestCase)`** [L104-118]
+- **test `TermTests.test_term_is_queued_for_the_model_not_replaced`** [L105-118]: `def test_term_is_queued_for_the_model_not_replaced(self)`
 
