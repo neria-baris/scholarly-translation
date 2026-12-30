@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/learning/importer.py](../../../../../scholarly_translation/learning/importer.py)
 - Kind: python
-- Lines: 218
+- Lines: 219
 
 ## Module docstring
 
@@ -69,6 +69,6 @@
 - **function `_group_pages`** [L89-104]: `def _group_pages(pages)` - Merge consecutive spine pages until each group holds at least
 - **function `title_from_filename`** [L107-116]: `def title_from_filename(name)` - Book title as the user knows the file: the translation library's
 - **function `_finalize_source`** [L119-126]: `def _finalize_source(book_id, title, origin, chapters)`
-- **function `import_hebrew_epub`** [L129-178]: `def import_hebrew_epub(path_or_bytes, book_id=None, title=None)` - Import a Hebrew EPUB into an independent LearningSource. Raises
-- **function `import_translation_job`** [L181-218]: `def import_translation_job(snapshot, book_id=None)` - Import a server-resolved, completed Hebrew translation job snapshot
+- **function `import_hebrew_epub`** [L129-179]: `def import_hebrew_epub(path_or_bytes, book_id=None, title=None)` - Import a Hebrew EPUB into an independent LearningSource. Raises
+- **function `import_translation_job`** [L182-219]: `def import_translation_job(snapshot, book_id=None)` - Import a server-resolved, completed Hebrew translation job snapshot
 

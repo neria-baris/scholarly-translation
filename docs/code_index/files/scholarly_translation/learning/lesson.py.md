@@ -45,7 +45,7 @@
 ## Imported by
 
 - [scholarly_translation/learning/archive.py](archive.py.md) (line 160, import)
-- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 339, import)
+- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 338, import)
 - [scholarly_translation/learning/export.py](export.py.md) (line 151, import)
 - [scholarly_translation/learning/service.py](service.py.md) (line 24, import)
 - [tests/learning/test_learning_arabic.py](../../tests/learning/test_learning_arabic.py.md) (line 6, import)

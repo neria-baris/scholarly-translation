@@ -43,7 +43,7 @@
 ## Imported by
 
 - [scholarly_translation/learning/archive.py](archive.py.md) (line 77, import)
-- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 323, import)
+- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 322, import)
 - [scholarly_translation/learning/generation.py](generation.py.md) (line 43, import)
 - [scholarly_translation/learning/generation.py](generation.py.md) (line 150, import)
 - [scholarly_translation/learning/generation.py](generation.py.md) (line 585, import)

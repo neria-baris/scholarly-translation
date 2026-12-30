@@ -42,9 +42,9 @@
 
 ## Imported by
 
-- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 185, import)
-- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 224, import)
-- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 316, import)
+- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 184, import)
+- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 223, import)
+- [scholarly_translation/learning/contracts.py](contracts.py.md) (line 315, import)
 - [scholarly_translation/learning/generation.py](generation.py.md) (line 422, import)
 - [scholarly_translation/learning/service.py](service.py.md) (line 16, import)
 - [scholarly_translation/learning/state.py](state.py.md) (line 81, import)

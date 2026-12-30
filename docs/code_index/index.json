@@ -6,13 +6,13 @@
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 566,
-  "functions and methods (incl. tests)": 4267,
+  "functions and methods (incl. tests)": 4268,
   "import cycles (strongly connected components)": 4,
   "import statements, external": 147,
   "import statements, internal ambiguous": 40,
   "import statements, internal resolved": 994,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 1337,
+  "import statements, standard library": 1336,
   "internal edges (file to file, with kind and line)": 1005,
   "python files": 254
  },
@@ -957,31 +957,31 @@
    "scholarly_translation/learning/contracts.py",
    "scholarly_translation/learning/dictionary.py",
    "import",
-   323
+   322
   ],
   [
    "scholarly_translation/learning/contracts.py",
    "scholarly_translation/learning/lesson.py",
    "import",
-   339
+   338
   ],
   [
    "scholarly_translation/learning/contracts.py",
    "scholarly_translation/learning/vocabulary.py",
    "import",
-   185
+   184
   ],
   [
    "scholarly_translation/learning/contracts.py",
    "scholarly_translation/learning/vocabulary.py",
    "import",
-   224
+   223
   ],
   [
    "scholarly_translation/learning/contracts.py",
    "scholarly_translation/learning/vocabulary.py",
    "import",
-   316
+   315
   ],
   [
    "scholarly_translation/learning/controls.py",
@@ -3783,7 +3783,7 @@
    "tests/learning/test_learning_epub_preserve.py",
    "scholarly_translation/sources/epub_archive.py",
    "import",
-   297
+   305
   ],
   [
    "tests/learning/test_learning_export.py",
@@ -7840,9 +7840,9 @@
   },
   "scholarly_translation/learning/contracts.py": {
    "kind": "python",
-   "lines": 350,
+   "lines": 349,
    "purpose": "LEARN schema 1: pure contracts shared by independent learning components.",
-   "sha256": "54e48e8a68abe9706daa9b386eafd948f089c53037c30daf30e18165ed6b5baf"
+   "sha256": "efdbc93a262b230647f295ee9d0e0f7951f56477ce49645d9d597fc6f664e5f1"
   },
   "scholarly_translation/learning/controls.py": {
    "kind": "python",
@@ -7878,7 +7878,7 @@
    "kind": "python",
    "lines": 454,
    "purpose": "Apply accepted learning edits to a retained EPUB without flattening its DOM.",
-   "sha256": "fee5fd1ab6e363d37bd18cea77f65f8020947c81e2d20d7bb979aa8a0281309e"
+   "sha256": "3638f2d20f8c2a62c36d5b8c2566fb2e0d6960dcf6bb53b0353e357c21863f64"
   },
   "scholarly_translation/learning/export.py": {
    "kind": "python",
@@ -7900,9 +7900,9 @@
   },
   "scholarly_translation/learning/importer.py": {
    "kind": "python",
-   "lines": 218,
+   "lines": 219,
    "purpose": "Builder B: Hebrew EPUB and immutable translation-library import into an",
-   "sha256": "f448b35be432f9f0a3b6c05dc22a42cf8200caf638a0683d24db1d8f47a5894b"
+   "sha256": "f63af3d3711431260c7b7b3d4ea011d5bb39e7da5bbe34297694b0477e7a2c01"
   },
   "scholarly_translation/learning/install_check.py": {
    "kind": "python",
@@ -8436,7 +8436,7 @@
    "kind": "js",
    "lines": 1645,
    "purpose": "",
-   "sha256": "155b5ce6c71cfc3e6498c90e29dd911c56da22f255402aef9356b9cddd304778"
+   "sha256": "6ed8a3bd30780ed9a9c3d5d20d09e108bfc45bfad26e49a9b936aa4d5d482bf7"
   },
   "scholarly_translation/ui/web_ui.py": {
    "kind": "python",
@@ -8860,9 +8860,9 @@
   },
   "tests/learning/test_learning_epub_preserve.py": {
    "kind": "python",
-   "lines": 327,
+   "lines": 335,
    "purpose": "Asset/DOM fidelity and exact span checks for retained EPUB learning export.",
-   "sha256": "c65925fecfd568c6931bdb43bd6746076bb232bb9251ae2481c71ffba104f6ad"
+   "sha256": "7b5c8ecd7f4a2c5cf19a9c4c9160591b0a439ab462b397af58c36db5510f90ab"
   },
   "tests/learning/test_learning_export.py": {
    "kind": "python",
@@ -25030,21 +25030,6 @@
      "line": 4,
      "module": "",
      "names": [
-      "copy"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "copy"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 5,
-     "module": "",
-     "names": [
       "hashlib"
      ],
      "status": "stdlib",
@@ -25057,7 +25042,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 6,
+     "line": 5,
      "module": "",
      "names": [
       "json"
@@ -25072,7 +25057,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 7,
+     "line": 6,
      "module": "",
      "names": [
       "math"
@@ -25087,7 +25072,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 8,
+     "line": 7,
      "module": "",
      "names": [
       "re"
@@ -25102,7 +25087,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 185,
+     "line": 184,
      "module": "vocabulary",
      "names": [
       "validate_vocabulary"
@@ -25119,7 +25104,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 224,
+     "line": 223,
      "module": "vocabulary",
      "names": [
       "validate_vocabulary"
@@ -25136,7 +25121,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 316,
+     "line": 315,
      "module": "vocabulary",
      "names": [
       "validate_vocabulary"
@@ -25153,7 +25138,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 323,
+     "line": 322,
      "module": "dictionary",
      "names": [
       "validate_entries"
@@ -25170,7 +25155,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 339,
+     "line": 338,
      "module": "lesson",
      "names": [
       "validate_lesson"
@@ -25189,241 +25174,241 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 27,
+     "end": 26,
      "kind": "class",
      "name": "LearningError",
      "qual": "LearningError",
-     "start": 24
+     "start": 23
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 27,
+     "end": 26,
      "kind": "method",
      "name": "__init__",
      "qual": "LearningError.__init__",
      "sig": "def __init__(self, code, message=None)",
-     "start": 25
+     "start": 24
     },
     {
      "decorators": [],
      "doc": "A reply that is exactly one fenced JSON block (common for models without",
-     "end": 34,
+     "end": 33,
      "kind": "function",
      "name": "unwrap_json_fence",
      "qual": "unwrap_json_fence",
      "sig": "def unwrap_json_fence(raw)",
-     "start": 30
+     "start": 29
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 39,
+     "end": 38,
      "kind": "function",
      "name": "require",
      "qual": "require",
      "sig": "def require(condition, code='invalid_record', message=None)",
-     "start": 37
+     "start": 36
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 44,
+     "end": 43,
      "kind": "function",
      "name": "fingerprint",
      "qual": "fingerprint",
      "sig": "def fingerprint(value)",
-     "start": 42
+     "start": 41
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 48,
+     "end": 47,
      "kind": "function",
      "name": "text_hash",
      "qual": "text_hash",
      "sig": "def text_hash(text)",
-     "start": 47
+     "start": 46
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 54,
+     "end": 53,
      "kind": "function",
      "name": "check_id",
      "qual": "check_id",
      "sig": "def check_id(value)",
-     "start": 51
+     "start": 50
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 59,
+     "end": 58,
      "kind": "function",
      "name": "require_fields",
      "qual": "require_fields",
      "sig": "def require_fields(row, fields, optional=(), code='invalid_record')",
-     "start": 57
+     "start": 56
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 63,
+     "end": 62,
      "kind": "function",
      "name": "_version",
      "qual": "_version",
      "sig": "def _version(row)",
-     "start": 62
+     "start": 61
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 67,
+     "end": 66,
      "kind": "function",
      "name": "_integer",
      "qual": "_integer",
      "sig": "def _integer(value, minimum=0)",
-     "start": 66
+     "start": 65
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 71,
+     "end": 70,
      "kind": "function",
      "name": "_text",
      "qual": "_text",
      "sig": "def _text(value, limit=2000000, empty=False)",
-     "start": 70
+     "start": 69
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 77,
+     "end": 76,
      "kind": "function",
      "name": "_ids",
      "qual": "_ids",
      "sig": "def _ids(rows, key)",
-     "start": 74
+     "start": 73
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 81,
+     "end": 80,
      "kind": "function",
      "name": "source_hash",
      "qual": "source_hash",
      "sig": "def source_hash(source)",
-     "start": 80
+     "start": 79
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 112,
+     "end": 111,
      "kind": "function",
      "name": "validate_source",
      "qual": "validate_source",
      "sig": "def validate_source(source)",
-     "start": 84
+     "start": 83
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 167,
+     "end": 166,
      "kind": "function",
      "name": "validate_catalog",
      "qual": "validate_catalog",
      "sig": "def validate_catalog(catalog)",
-     "start": 115
+     "start": 114
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 175,
+     "end": 174,
      "kind": "function",
      "name": "new_learner",
      "qual": "new_learner",
      "sig": "def new_learner(language='fr', learner_id='local', catalog_version=None)",
-     "start": 170
+     "start": 169
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 210,
+     "end": 209,
      "kind": "function",
      "name": "validate_learner",
      "qual": "validate_learner",
      "sig": "def validate_learner(learner)",
-     "start": 178
+     "start": 177
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 243,
+     "end": 242,
      "kind": "function",
      "name": "validate_session",
      "qual": "validate_session",
      "sig": "def validate_session(session)",
-     "start": 213
+     "start": 212
     },
     {
      "decorators": [],
      "doc": "Explicit membership for parallel records, revision guard for legacy ones.",
-     "end": 253,
+     "end": 252,
      "kind": "function",
      "name": "session_is_active",
      "qual": "session_is_active",
      "sig": "def session_is_active(learner, session)",
-     "start": 246
+     "start": 245
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 296,
+     "end": 295,
      "kind": "function",
      "name": "validate_plan",
      "qual": "validate_plan",
      "sig": "def validate_plan(plan)",
-     "start": 256
+     "start": 255
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 328,
+     "end": 327,
      "kind": "function",
      "name": "validate_generated",
      "qual": "validate_generated",
      "sig": "def validate_generated(chunk)",
-     "start": 299
+     "start": 298
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 341,
+     "end": 340,
      "kind": "function",
      "name": "validate_recap",
      "qual": "validate_recap",
      "sig": "def validate_recap(recap)",
-     "start": 331
+     "start": 330
     },
     {
      "decorators": [],
      "doc": "Whitespace-delimited tokens containing a letter; combining marks preserved.",
-     "end": 346,
+     "end": 345,
      "kind": "function",
      "name": "word_count",
      "qual": "word_count",
      "sig": "def word_count(text)",
-     "start": 344
+     "start": 343
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 350,
+     "end": 349,
      "kind": "function",
      "name": "prepared_hash",
      "qual": "prepared_hash",
      "sig": "def prepared_hash(chunks, recaps)",
-     "start": 349
+     "start": 348
     }
    ],
    "syspath": []
@@ -27040,7 +27025,7 @@
     {
      "decorators": [],
      "doc": "Import a Hebrew EPUB into an independent LearningSource. Raises",
-     "end": 178,
+     "end": 179,
      "kind": "function",
      "name": "import_hebrew_epub",
      "qual": "import_hebrew_epub",
@@ -27050,12 +27035,12 @@
     {
      "decorators": [],
      "doc": "Import a server-resolved, completed Hebrew translation job snapshot",
-     "end": 218,
+     "end": 219,
      "kind": "function",
      "name": "import_translation_job",
      "qual": "import_translation_job",
      "sig": "def import_translation_job(snapshot, book_id=None)",
-     "start": 181
+     "start": 182
     }
    ],
    "syspath": []
@@ -63674,7 +63659,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 297,
+     "line": 305,
      "module": "scholarly_translation.sources.epub_archive",
      "names": [
       "MATH_OPEN"
@@ -63723,7 +63708,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 323,
+     "end": 331,
      "kind": "class",
      "name": "PreservedEpubTests",
      "qual": "PreservedEpubTests",
@@ -63772,92 +63757,102 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 201,
+     "end": 195,
      "kind": "test",
-     "name": "test_translation_canonical_ids_exact_sequence_and_extra_front_matter",
-     "qual": "PreservedEpubTests.test_translation_canonical_ids_exact_sequence_and_extra_front_matter",
-     "sig": "def test_translation_canonical_ids_exact_sequence_and_extra_front_matter(self)",
+     "name": "test_an_imported_book_with_line_breaks_and_entities_keeps_its_layout",
+     "qual": "PreservedEpubTests.test_an_imported_book_with_line_breaks_and_entities_keeps_its_layout",
+     "sig": "def test_an_imported_book_with_line_breaks_and_entities_keeps_its_layout(self)",
      "start": 189
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 214,
+     "end": 209,
+     "kind": "test",
+     "name": "test_translation_canonical_ids_exact_sequence_and_extra_front_matter",
+     "qual": "PreservedEpubTests.test_translation_canonical_ids_exact_sequence_and_extra_front_matter",
+     "sig": "def test_translation_canonical_ids_exact_sequence_and_extra_front_matter(self)",
+     "start": 197
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 222,
      "kind": "test",
      "name": "test_five_foreign_directions_and_highlight_without_inline_meaning",
      "qual": "PreservedEpubTests.test_five_foreign_directions_and_highlight_without_inline_meaning",
      "sig": "def test_five_foreign_directions_and_highlight_without_inline_meaning(self)",
-     "start": 203
+     "start": 211
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 225,
+     "end": 233,
      "kind": "test",
      "name": "test_multiple_learning_chapters_recaps_insert_at_their_boundaries",
      "qual": "PreservedEpubTests.test_multiple_learning_chapters_recaps_insert_at_their_boundaries",
      "sig": "def test_multiple_learning_chapters_recaps_insert_at_their_boundaries(self)",
-     "start": 216
+     "start": 224
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 256,
+     "end": 264,
      "kind": "test",
      "name": "test_merged_chapter_cross_spine_note_links_and_backlinks_resolve",
      "qual": "PreservedEpubTests.test_merged_chapter_cross_spine_note_links_and_backlinks_resolve",
      "sig": "def test_merged_chapter_cross_spine_note_links_and_backlinks_resolve(self)",
-     "start": 227
+     "start": 235
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 272,
+     "end": 280,
      "kind": "test",
      "name": "test_mapping_mismatch_ambiguity_and_nested_blocks_fail_without_guessing",
      "qual": "PreservedEpubTests.test_mapping_mismatch_ambiguity_and_nested_blocks_fail_without_guessing",
      "sig": "def test_mapping_mismatch_ambiguity_and_nested_blocks_fail_without_guessing(self)",
-     "start": 258
+     "start": 266
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 284,
+     "end": 292,
      "kind": "test",
      "name": "test_corrupt_archive_original_hash_incomplete_book_and_options_fail_explicitly",
      "qual": "PreservedEpubTests.test_corrupt_archive_original_hash_incomplete_book_and_options_fail_explicitly",
      "sig": "def test_corrupt_archive_original_hash_incomplete_book_and_options_fail_explicitly(self)",
-     "start": 274
+     "start": 282
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 290,
+     "end": 298,
      "kind": "test",
      "name": "test_original_epub2_package_is_copied_without_conversion",
      "qual": "PreservedEpubTests.test_original_epub2_package_is_copied_without_conversion",
      "sig": "def test_original_epub2_package_is_copied_without_conversion(self)",
-     "start": 286
+     "start": 294
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 306,
+     "end": 314,
      "kind": "test",
      "name": "test_main_mathml_coordinates_preserve_formula_and_surrounding_edits",
      "qual": "PreservedEpubTests.test_main_mathml_coordinates_preserve_formula_and_surrounding_edits",
      "sig": "def test_main_mathml_coordinates_preserve_formula_and_surrounding_edits(self)",
-     "start": 292
+     "start": 300
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 323,
+     "end": 331,
      "kind": "test",
      "name": "test_edit_crossing_protected_formula_offers_explicit_fallback",
      "qual": "PreservedEpubTests.test_edit_crossing_protected_formula_offers_explicit_fallback",
      "sig": "def test_edit_crossing_protected_formula_offers_explicit_fallback(self)",
-     "start": 308
+     "start": 316
     }
    ],
    "syspath": []
@@ -104663,5 +104658,5 @@
    "invokes": []
   }
  },
- "sources_digest": "da3a1ed21793ae25d3b746ce23ebb43c4ffb5cb130fc273483c3d581a2c9abd3"
+ "sources_digest": "4477ead0cf7e0503a6dd8f43b4959e25dc32df18ab2c4ca9b7181f95200c1fbd"
 }

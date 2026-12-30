@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/learning/contracts.py](../../../../../scholarly_translation/learning/contracts.py)
 - Kind: python
-- Lines: 350
+- Lines: 349
 
 ## Module docstring
 
@@ -12,11 +12,11 @@
 
 ### Internal (repo files)
 
-- `from .vocabulary import validate_vocabulary` -> [scholarly_translation/learning/vocabulary.py](vocabulary.py.md) (line 185, via relative) (inside a function)
-- `from .vocabulary import validate_vocabulary` -> [scholarly_translation/learning/vocabulary.py](vocabulary.py.md) (line 224, via relative) (inside a function)
-- `from .vocabulary import validate_vocabulary` -> [scholarly_translation/learning/vocabulary.py](vocabulary.py.md) (line 316, via relative) (inside a function)
-- `from .dictionary import validate_entries` -> [scholarly_translation/learning/dictionary.py](dictionary.py.md) (line 323, via relative) (inside a function)
-- `from .lesson import validate_lesson` -> [scholarly_translation/learning/lesson.py](lesson.py.md) (line 339, via relative) (inside a function)
+- `from .vocabulary import validate_vocabulary` -> [scholarly_translation/learning/vocabulary.py](vocabulary.py.md) (line 184, via relative) (inside a function)
+- `from .vocabulary import validate_vocabulary` -> [scholarly_translation/learning/vocabulary.py](vocabulary.py.md) (line 223, via relative) (inside a function)
+- `from .vocabulary import validate_vocabulary` -> [scholarly_translation/learning/vocabulary.py](vocabulary.py.md) (line 315, via relative) (inside a function)
+- `from .dictionary import validate_entries` -> [scholarly_translation/learning/dictionary.py](dictionary.py.md) (line 322, via relative) (inside a function)
+- `from .lesson import validate_lesson` -> [scholarly_translation/learning/lesson.py](lesson.py.md) (line 338, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -25,11 +25,10 @@
 ### Standard library
 
 - `__future__` (lines 2)
-- `copy` (lines 4)
-- `hashlib` (lines 5)
-- `json` (lines 6)
-- `math` (lines 7)
-- `re` (lines 8)
+- `hashlib` (lines 4)
+- `json` (lines 5)
+- `math` (lines 6)
+- `re` (lines 7)
 
 ### Unresolved internal-looking imports
 
@@ -114,28 +113,28 @@
 
 ## Classes and functions
 
-- **class `LearningError(ValueError)`** [L24-27]
-- **method `LearningError.__init__`** [L25-27]: `def __init__(self, code, message=None)`
-- **function `unwrap_json_fence`** [L30-34]: `def unwrap_json_fence(raw)` - A reply that is exactly one fenced JSON block (common for models without
-- **function `require`** [L37-39]: `def require(condition, code='invalid_record', message=None)`
-- **function `fingerprint`** [L42-44]: `def fingerprint(value)`
-- **function `text_hash`** [L47-48]: `def text_hash(text)`
-- **function `check_id`** [L51-54]: `def check_id(value)`
-- **function `require_fields`** [L57-59]: `def require_fields(row, fields, optional=(), code='invalid_record')`
-- **function `_version`** [L62-63]: `def _version(row)`
-- **function `_integer`** [L66-67]: `def _integer(value, minimum=0)`
-- **function `_text`** [L70-71]: `def _text(value, limit=2000000, empty=False)`
-- **function `_ids`** [L74-77]: `def _ids(rows, key)`
-- **function `source_hash`** [L80-81]: `def source_hash(source)`
-- **function `validate_source`** [L84-112]: `def validate_source(source)`
-- **function `validate_catalog`** [L115-167]: `def validate_catalog(catalog)`
-- **function `new_learner`** [L170-175]: `def new_learner(language='fr', learner_id='local', catalog_version=None)`
-- **function `validate_learner`** [L178-210]: `def validate_learner(learner)`
-- **function `validate_session`** [L213-243]: `def validate_session(session)`
-- **function `session_is_active`** [L246-253]: `def session_is_active(learner, session)` - Explicit membership for parallel records, revision guard for legacy ones.
-- **function `validate_plan`** [L256-296]: `def validate_plan(plan)`
-- **function `validate_generated`** [L299-328]: `def validate_generated(chunk)`
-- **function `validate_recap`** [L331-341]: `def validate_recap(recap)`
-- **function `word_count`** [L344-346]: `def word_count(text)` - Whitespace-delimited tokens containing a letter; combining marks preserved.
-- **function `prepared_hash`** [L349-350]: `def prepared_hash(chunks, recaps)`
+- **class `LearningError(ValueError)`** [L23-26]
+- **method `LearningError.__init__`** [L24-26]: `def __init__(self, code, message=None)`
+- **function `unwrap_json_fence`** [L29-33]: `def unwrap_json_fence(raw)` - A reply that is exactly one fenced JSON block (common for models without
+- **function `require`** [L36-38]: `def require(condition, code='invalid_record', message=None)`
+- **function `fingerprint`** [L41-43]: `def fingerprint(value)`
+- **function `text_hash`** [L46-47]: `def text_hash(text)`
+- **function `check_id`** [L50-53]: `def check_id(value)`
+- **function `require_fields`** [L56-58]: `def require_fields(row, fields, optional=(), code='invalid_record')`
+- **function `_version`** [L61-62]: `def _version(row)`
+- **function `_integer`** [L65-66]: `def _integer(value, minimum=0)`
+- **function `_text`** [L69-70]: `def _text(value, limit=2000000, empty=False)`
+- **function `_ids`** [L73-76]: `def _ids(rows, key)`
+- **function `source_hash`** [L79-80]: `def source_hash(source)`
+- **function `validate_source`** [L83-111]: `def validate_source(source)`
+- **function `validate_catalog`** [L114-166]: `def validate_catalog(catalog)`
+- **function `new_learner`** [L169-174]: `def new_learner(language='fr', learner_id='local', catalog_version=None)`
+- **function `validate_learner`** [L177-209]: `def validate_learner(learner)`
+- **function `validate_session`** [L212-242]: `def validate_session(session)`
+- **function `session_is_active`** [L245-252]: `def session_is_active(learner, session)` - Explicit membership for parallel records, revision guard for legacy ones.
+- **function `validate_plan`** [L255-295]: `def validate_plan(plan)`
+- **function `validate_generated`** [L298-327]: `def validate_generated(chunk)`
+- **function `validate_recap`** [L330-340]: `def validate_recap(recap)`
+- **function `word_count`** [L343-345]: `def word_count(text)` - Whitespace-delimited tokens containing a letter; combining marks preserved.
+- **function `prepared_hash`** [L348-349]: `def prepared_hash(chunks, recaps)`
 

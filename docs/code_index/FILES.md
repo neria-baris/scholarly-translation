@@ -587,14 +587,14 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [archive.py](files/scholarly_translation/learning/archive.py.md) | python | 283 lines | Local personal dictionary and immutable chapter grammar archive. |
 | [assets.py](files/scholarly_translation/learning/assets.py.md) | python | 51 lines | Durable immutable EPUB templates, separate from learning text/state. |
 | [catalog.py](files/scholarly_translation/learning/catalog.py.md) | python | 64 lines | Load the deterministic, explicit language learning catalogs (LEARN builder A). |
-| [contracts.py](files/scholarly_translation/learning/contracts.py.md) | python | 350 lines | LEARN schema 1: pure contracts shared by independent learning components. |
+| [contracts.py](files/scholarly_translation/learning/contracts.py.md) | python | 349 lines | LEARN schema 1: pure contracts shared by independent learning components. |
 | [controls.py](files/scholarly_translation/learning/controls.py.md) | python | 64 lines | User-adjustable learning preparation limits and explicit context accounting. |
 | [dictionary.py](files/scholarly_translation/learning/dictionary.py.md) | python | 133 lines | Learner's-dictionary entries for lexical items, and their read-only views. |
 | [epub_preserve.py](files/scholarly_translation/learning/epub_preserve.py.md) | python | 454 lines | Apply accepted learning edits to a retained EPUB without flattening its DOM. |
 | [export.py](files/scholarly_translation/learning/export.py.md) | python | 317 lines | Deterministic offline exports of complete, immutable learning books. |
 | [frontmatter.py](files/scholarly_translation/learning/frontmatter.py.md) | python | 21 lines | Local pass-through for a pinned prefix; original source remains intact. |
 | [generation.py](files/scholarly_translation/learning/generation.py.md) | python | 663 lines | LEARN builder C: one Luna generation role, deterministic validation. |
-| [importer.py](files/scholarly_translation/learning/importer.py.md) | python | 218 lines | Builder B: Hebrew EPUB and immutable translation-library import into an |
+| [importer.py](files/scholarly_translation/learning/importer.py.md) | python | 219 lines | Builder B: Hebrew EPUB and immutable translation-library import into an |
 | [install_check.py](files/scholarly_translation/learning/install_check.py.md) | python | 23 lines | Read-only installation check; never creates a service or contacts providers. |
 | [lesson.py](files/scholarly_translation/learning/lesson.py.md) | python | 207 lines | Per-chapter grammar lesson: one Luna call after a chapter's chunks are accepted. |
 | [planner.py](files/scholarly_translation/learning/planner.py.md) | python | 185 lines | Pure, deterministic chunk planning for language learning (LEARN builder A). |
@@ -885,7 +885,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [test_learning_controls.py](files/tests/learning/test_learning_controls.py.md) | python | 154 lines | Explicit budget/context/output changes preserve data and previous accounting. |
 | [test_learning_cumulative.py](files/tests/learning/test_learning_cumulative.py.md) | python | 195 lines | Cumulative learning invariants, exercised offline with accepted edit fixtures. |
 | [test_learning_dictionary.py](files/tests/learning/test_learning_dictionary.py.md) | python | 175 lines |  |
-| [test_learning_epub_preserve.py](files/tests/learning/test_learning_epub_preserve.py.md) | python | 327 lines | Asset/DOM fidelity and exact span checks for retained EPUB learning export. |
+| [test_learning_epub_preserve.py](files/tests/learning/test_learning_epub_preserve.py.md) | python | 335 lines | Asset/DOM fidelity and exact span checks for retained EPUB learning export. |
 | [test_learning_export.py](files/tests/learning/test_learning_export.py.md) | python | 285 lines | Offline learning export fidelity/coverage checks without model or network. |
 | [test_learning_export_service.py](files/tests/learning/test_learning_export_service.py.md) | python | 120 lines | Export is a read-only learning operation using the pinned prepared edition. |
 | [test_learning_frontmatter.py](files/tests/learning/test_learning_frontmatter.py.md) | python | 155 lines | Prefix exclusion is durable and free, while retaining complete book coverage. |
