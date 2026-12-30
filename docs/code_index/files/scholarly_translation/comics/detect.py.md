@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/comics/detect.py](../../../../../scholarly_translation/comics/detect.py)
 - Kind: python
-- Lines: 636
+- Lines: 657
 
 ## Module docstring
 
@@ -25,7 +25,7 @@
 - `collections` (lines 16)
 - `math` (lines 12)
 - `re` (lines 13)
-- `statistics` (lines 14, 451)
+- `statistics` (lines 14, 472)
 
 ### Unresolved internal-looking imports
 
@@ -47,11 +47,12 @@
 
 - [scholarly_translation/comics/edit.py](edit.py.md) (line 306, import)
 - [scholarly_translation/comics/edit.py](edit.py.md) (line 506, import)
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 75, import)
-- [scholarly_translation/comics/typeset.py](typeset.py.md) (line 369, import)
-- [scholarly_translation/comics/typeset.py](typeset.py.md) (line 399, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 78, import)
+- [scholarly_translation/comics/typeset.py](typeset.py.md) (line 379, import)
+- [scholarly_translation/comics/typeset.py](typeset.py.md) (line 409, import)
 - [tests/comics/test_comic_chain.py](../../tests/comics/test_comic_chain.py.md) (line 5, import)
 - [tests/comics/test_comic_detect.py](../../tests/comics/test_comic_detect.py.md) (line 6, import)
+- [tests/comics/test_comic_logic.py](../../tests/comics/test_comic_logic.py.md) (line 13, import)
 
 ## Top-level constants
 
@@ -94,18 +95,18 @@
 - **method `_Analysis.ring_colour`** [L288-298]: `def ring_colour(self, box)`
 - **function `_candidate`** [L301-304]: `def _candidate(an, glyphs, interior, background, confidence)`
 - **function `_step`** [L307-308]: `def _step(an, glyphs)`
-- **function `_row_clusters`** [L311-345]: `def _row_clusters(glyphs)` - Unassigned glyphs -> clusters of row-aligned glyphs (>= 3 in a row), for lettering on art.
-- **function `detect_candidates`** [L348-373]: `def detect_candidates(image)` - Text candidates of a page image, top to bottom then left to right.
-- **function `_pitch`** [L376-383]: `def _pitch(glyphs)` - Median distance between lettering lines (1.5x the line height for a single line).
-- **function `_lettering`** [L386-408]: `def _lettering(dark, box)` - ``(core, grow)``: glyph components of the lettering block in ``box`` (crop
-- **function `_grow`** [L411-426]: `def _grow(core, parts, height)`
-- **function `_letter_pitch`** [L429-444]: `def _letter_pitch(glyphs)` - Line pitch from the letters themselves: 1.5x the median height of the letter-sized
-- **function `_words`** [L447-475]: `def _words(glyphs, offset)` - Word boxes (page coordinates) of the lettering: glyphs joined when they overlap
-- **function `_letter_words`** [L478-482]: `def _letter_words(words, line_height)` - Words of letter height only: chains of outline strokes (a jagged balloon edge) are far
-- **function `_light_runs`** [L485-486]: `def _light_runs(row_bytes)`
-- **function `_free_space`** [L489-535]: `def _free_space(gray, bbox, line_height, light_level, letters=None)` - Interior rows: per sampled row, the light run around the lettering, inside a window
-- **function `_shaped`** [L538-559]: `def _shaped(interior, lines, line_height)` - Interior rows narrowed to the SHAPE of the original lettering: each sampled row keeps
-- **function `snap_region`** [L562-607]: `def snap_region(image, bbox)` - Candidate for a model-supplied lettering box (possibly loose or a little off): the
-- **function `_ring`** [L610-626]: `def _ring(gray, rgb, box, band)` - Pixels in a band around ``box``: median colour, median light colour, light share.
-- **function `_flat`** [L629-636]: `def _flat(gray, box)`
+- **function `_row_clusters`** [L311-348]: `def _row_clusters(glyphs)` - Unassigned glyphs (sorted by their top) -> clusters of row-aligned glyphs (>= 3 in a row),
+- **function `detect_candidates`** [L351-376]: `def detect_candidates(image)` - Text candidates of a page image, top to bottom then left to right.
+- **function `_pitch`** [L379-386]: `def _pitch(glyphs)` - Median distance between lettering lines (1.5x the line height for a single line).
+- **function `_lettering`** [L389-429]: `def _lettering(dark, box)` - ``(core, grow)``: glyph components of the lettering block in ``box`` (crop
+- **function `_grow`** [L432-447]: `def _grow(core, parts, height)`
+- **function `_letter_pitch`** [L450-465]: `def _letter_pitch(glyphs)` - Line pitch from the letters themselves: 1.5x the median height of the letter-sized
+- **function `_words`** [L468-496]: `def _words(glyphs, offset)` - Word boxes (page coordinates) of the lettering: glyphs joined when they overlap
+- **function `_letter_words`** [L499-503]: `def _letter_words(words, line_height)` - Words of letter height only: chains of outline strokes (a jagged balloon edge) are far
+- **function `_light_runs`** [L506-507]: `def _light_runs(row_bytes)`
+- **function `_free_space`** [L510-556]: `def _free_space(gray, bbox, line_height, light_level, letters=None)` - Interior rows: per sampled row, the light run around the lettering, inside a window
+- **function `_shaped`** [L559-580]: `def _shaped(interior, lines, line_height)` - Interior rows narrowed to the SHAPE of the original lettering: each sampled row keeps
+- **function `snap_region`** [L583-628]: `def snap_region(image, bbox)` - Candidate for a model-supplied lettering box (possibly loose or a little off): the
+- **function `_ring`** [L631-647]: `def _ring(gray, rgb, box, band)` - Pixels in a band around ``box``: median colour, median light colour, light share.
+- **function `_flat`** [L650-657]: `def _flat(gray, box)`
 

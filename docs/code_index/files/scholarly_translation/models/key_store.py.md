@@ -43,8 +43,8 @@
 ## Imported by
 
 - [scholarly_translation/account/google_auth.py](../account/google_auth.py.md) (line 326, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 242, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 1335, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 245, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 1534, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1266, import)
 - [tests/models/test_key_store.py](../../tests/models/test_key_store.py.md) (line 21, import)
 

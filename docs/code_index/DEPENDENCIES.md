@@ -77,7 +77,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `scholarly_translation/comics/detect.py`
 - -> none
-- <- scholarly_translation/comics/edit.py, scholarly_translation/comics/pipeline.py, scholarly_translation/comics/typeset.py, tests/comics/test_comic_chain.py, tests/comics/test_comic_detect.py
+- <- scholarly_translation/comics/edit.py, scholarly_translation/comics/pipeline.py, scholarly_translation/comics/typeset.py, tests/comics/test_comic_chain.py, tests/comics/test_comic_detect.py, tests/comics/test_comic_logic.py
 ### `scholarly_translation/comics/edit.py`
 - -> scholarly_translation/comics/detect.py, scholarly_translation/comics/typeset.py, scholarly_translation/export/common.py, scholarly_translation/models/adapter.py
 - <- scholarly_translation/comics/pipeline.py, tests/comics/test_comic_edit.py
@@ -86,16 +86,16 @@ Edge counts are file-to-file edges between different subpackages.
 - <- scholarly_translation/comics/pipeline.py, scholarly_translation/comics/review.py, tests/comics/test_comic_model.py, tests/comics/test_comic_pipeline.py, tests/comics/test_comic_review.py
 ### `scholarly_translation/comics/pipeline.py`
 - -> scholarly_translation/app_paths.py, scholarly_translation/budget/reasoning_budget.py, scholarly_translation/budget/runtime_controls.py, scholarly_translation/comics/detect.py, scholarly_translation/comics/edit.py, scholarly_translation/comics/model.py, scholarly_translation/comics/records.py, scholarly_translation/comics/review.py, scholarly_translation/comics/typeset.py, scholarly_translation/core/target_languages.py, scholarly_translation/core/work_journal.py, scholarly_translation/export/common.py, scholarly_translation/models/adapter.py, scholarly_translation/models/config.py, scholarly_translation/models/key_store.py, scholarly_translation/models/settings.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/job_blocks.py, scholarly_translation/translate/translation.py
-- <- tests/comics/test_comic_edit.py, tests/comics/test_comic_pipeline.py, tests/comics/test_comic_review.py
+- <- tests/comics/test_comic_edit.py, tests/comics/test_comic_logic.py, tests/comics/test_comic_pipeline.py, tests/comics/test_comic_review.py
 ### `scholarly_translation/comics/records.py`
 - -> none
-- <- scholarly_translation/comics/model.py, scholarly_translation/comics/pipeline.py, tests/comics/test_comic_chain.py, tests/comics/test_comic_detect.py, tests/comics/test_comic_model.py, tests/comics/test_comic_pipeline.py, tests/comics/test_comic_records.py, tests/comics/test_comic_review.py, tests/comics/test_comic_typeset.py
+- <- scholarly_translation/comics/model.py, scholarly_translation/comics/pipeline.py, tests/comics/test_comic_chain.py, tests/comics/test_comic_detect.py, tests/comics/test_comic_logic.py, tests/comics/test_comic_model.py, tests/comics/test_comic_pipeline.py, tests/comics/test_comic_records.py, tests/comics/test_comic_review.py, tests/comics/test_comic_typeset.py
 ### `scholarly_translation/comics/review.py`
 - -> scholarly_translation/comics/model.py, scholarly_translation/core/target_languages.py, scholarly_translation/models/adapter.py
-- <- scholarly_translation/comics/pipeline.py, tests/comics/test_comic_review.py
+- <- scholarly_translation/comics/pipeline.py, tests/comics/test_comic_logic.py, tests/comics/test_comic_review.py
 ### `scholarly_translation/comics/typeset.py`
 - -> scholarly_translation/comics/detect.py, scholarly_translation/core/target_languages.py, scholarly_translation/export/common.py
-- <- scholarly_translation/comics/edit.py, scholarly_translation/comics/pipeline.py, tests/comics/test_comic_chain.py, tests/comics/test_comic_typeset.py
+- <- scholarly_translation/comics/edit.py, scholarly_translation/comics/pipeline.py, tests/comics/test_comic_chain.py, tests/comics/test_comic_logic.py, tests/comics/test_comic_typeset.py
 ### `scholarly_translation/core/__init__.py`
 - -> none
 - <- none
@@ -212,7 +212,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `scholarly_translation/models/adapter.py`
 - -> scholarly_translation/models/catalog.py, scholarly_translation/models/config.py
-- <- scholarly_translation/budget/runtime_controls.py, scholarly_translation/comics/edit.py, scholarly_translation/comics/model.py, scholarly_translation/comics/pipeline.py, scholarly_translation/comics/review.py, scholarly_translation/learning/service.py, scholarly_translation/models/chatgpt_plan.py, scholarly_translation/review/review_qa.py, scholarly_translation/review/review_salvage.py, scholarly_translation/sources/scanned_ocr.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, scholarly_translation/ui/web_ui.py, tests/_chapter_pipeline_reference.py, tests/budget/test_reasoning_caps.py, tests/budget/test_runtime_controls.py, tests/comics/test_comic_pipeline.py, tests/core/test_target_languages.py, tests/learning/test_learning_integration.py, tests/learning/test_learning_lesson.py, tests/learning/test_learning_multilingual.py, tests/learning/test_learning_parallel.py, tests/models/test_chatgpt_plan.py, tests/models/test_model_adapter.py, tests/models/test_model_config.py, tests/models/test_reasoning_choice.py, tests/review/test_review_qa.py, tests/review/test_review_salvage.py, tests/review/test_review_suggestions.py, tests/sources/test_scanned_ocr.py, tests/translate/test_article_notes.py, tests/translate/test_document_draft.py, tests/translate/test_job_blocks.py, tests/translate/test_lit_budget_prompts.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_long_docs_integration.py, tests/translate/test_names_crossqa_integration.py, tests/translate/test_overlapping_chapters.py, tests/translate/test_parallel_calls.py, tests/translate/test_pipeline_recovery_contract.py, tests/translate/test_rejection_retry.py, tests/translate/test_translation.py, tests/ui/test_automation_1.py, tests/ui/test_automation_1_contract.py, tests/ui/test_automation_3.py, tests/ui/test_job_blocks_http.py, tests/ui/test_ui_automation_contract.py
+- <- scholarly_translation/budget/runtime_controls.py, scholarly_translation/comics/edit.py, scholarly_translation/comics/model.py, scholarly_translation/comics/pipeline.py, scholarly_translation/comics/review.py, scholarly_translation/learning/service.py, scholarly_translation/models/chatgpt_plan.py, scholarly_translation/review/review_qa.py, scholarly_translation/review/review_salvage.py, scholarly_translation/sources/scanned_ocr.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, scholarly_translation/ui/web_ui.py, tests/_chapter_pipeline_reference.py, tests/budget/test_reasoning_caps.py, tests/budget/test_runtime_controls.py, tests/comics/test_comic_logic.py, tests/comics/test_comic_pipeline.py, tests/core/test_target_languages.py, tests/learning/test_learning_integration.py, tests/learning/test_learning_lesson.py, tests/learning/test_learning_multilingual.py, tests/learning/test_learning_parallel.py, tests/models/test_chatgpt_plan.py, tests/models/test_model_adapter.py, tests/models/test_model_config.py, tests/models/test_reasoning_choice.py, tests/review/test_review_qa.py, tests/review/test_review_salvage.py, tests/review/test_review_suggestions.py, tests/sources/test_scanned_ocr.py, tests/translate/test_article_notes.py, tests/translate/test_document_draft.py, tests/translate/test_job_blocks.py, tests/translate/test_lit_budget_prompts.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_long_docs_integration.py, tests/translate/test_names_crossqa_integration.py, tests/translate/test_overlapping_chapters.py, tests/translate/test_parallel_calls.py, tests/translate/test_pipeline_recovery_contract.py, tests/translate/test_rejection_retry.py, tests/translate/test_translation.py, tests/ui/test_automation_1.py, tests/ui/test_automation_1_contract.py, tests/ui/test_automation_3.py, tests/ui/test_job_blocks_http.py, tests/ui/test_ui_automation_contract.py
 ### `scholarly_translation/models/catalog.py`
 - -> none
 - <- scholarly_translation/budget/reasoning_budget.py, scholarly_translation/budget/runtime_controls.py, scholarly_translation/models/adapter.py, scholarly_translation/models/chatgpt_plan.py, scholarly_translation/models/config.py, scholarly_translation/models/settings.py, scholarly_translation/review/review_qa.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, scholarly_translation/ui/web_ui.py, tests/_chapter_pipeline_reference.py, tests/models/test_model_config.py, tests/translate/test_pipeline_recovery_contract.py, tests/ui/test_account_sync.py, tests/ui/test_automation_1.py, tests/ui/test_keys_guide.py
@@ -380,6 +380,9 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `tests/comics/test_comic_edit.py`
 - -> scholarly_translation/comics/edit.py, scholarly_translation/comics/pipeline.py
+- <- none
+### `tests/comics/test_comic_logic.py`
+- -> scholarly_translation/comics/detect.py, scholarly_translation/comics/pipeline.py, scholarly_translation/comics/records.py, scholarly_translation/comics/review.py, scholarly_translation/comics/typeset.py, scholarly_translation/models/adapter.py
 - <- none
 ### `tests/comics/test_comic_model.py`
 - -> scholarly_translation/comics/model.py, scholarly_translation/comics/records.py
@@ -1701,6 +1704,13 @@ tests/comics/test_comic_edit.py
             scholarly_translation/translate/user_glossary.py (see above)
         scholarly_translation/translate/job_blocks.py (see above)
         scholarly_translation/translate/translation.py (see above)
+tests/comics/test_comic_logic.py
+    scholarly_translation/comics/detect.py (see above)
+    scholarly_translation/comics/pipeline.py (see above)
+    scholarly_translation/comics/records.py (see above)
+    scholarly_translation/comics/review.py (see above)
+    scholarly_translation/comics/typeset.py (see above)
+    scholarly_translation/models/adapter.py (see above)
 tests/comics/test_comic_model.py
     scholarly_translation/comics/model.py (see above)
     scholarly_translation/comics/records.py (see above)

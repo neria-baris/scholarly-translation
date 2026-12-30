@@ -83,7 +83,7 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 31, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 33, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 539, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 794, import)
 - [scholarly_translation/review/review_salvage.py](../review/review_salvage.py.md) (line 14, import)

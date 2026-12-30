@@ -2,7 +2,7 @@
 
 - Source: [tests/comics/test_comic_typeset.py](../../../../../tests/comics/test_comic_typeset.py)
 - Kind: python
-- Lines: 238
+- Lines: 239
 
 ## Module docstring
 
@@ -17,7 +17,7 @@
 
 ### External (third-party)
 
-- `PIL` (lines 5, 132, 231)
+- `PIL` (lines 5, 133, 232)
 - `tests` (lines 9)
 
 ### Standard library
@@ -53,7 +53,7 @@
 
 - **function `_interior`** [L15-28]: `def _interior(truth, inset=6)` - Interior rows from the fixture's balloon geometry (detection is another task).
 - **function `_region`** [L31-36]: `def _region(truth, number=1, interior=True, text=None)`
-- **class `TypesetTests(unittest.TestCase)`** [L39-222]
+- **class `TypesetTests(unittest.TestCase)`** [L39-223]
 - **method `TypesetTests.setUpClass`** [L41-47]: `def setUpClass(cls)` decorators: @classmethod
 - **method `TypesetTests.assert_in_spans`** [L49-56]: `def assert_in_spans(self, region, layout)`
 - **test `TypesetTests.test_fonts_and_min_size`** [L58-62]: `def test_fonts_and_min_size(self)`
@@ -61,15 +61,15 @@
 - **test `TypesetTests.test_short_text_larger_than_long_and_size_cap`** [L75-85]: `def test_short_text_larger_than_long_and_size_cap(self)`
 - **test `TypesetTests.test_overflow_reported_at_min_size`** [L87-93]: `def test_overflow_reported_at_min_size(self)`
 - **test `TypesetTests.test_long_word_is_split_only_when_needed`** [L95-102]: `def test_long_word_is_split_only_when_needed(self)`
-- **test `TypesetTests.test_hebrew_uses_visual_order`** [L104-119]: `def test_hebrew_uses_visual_order(self)`
-- **test `TypesetTests.test_render_erases_source_and_keeps_outside`** [L121-145]: `def test_render_erases_source_and_keeps_outside(self)`
-- **test `TypesetTests.test_balloon_outline_untouched`** [L147-155]: `def test_balloon_outline_untouched(self)`
-- **test `TypesetTests.test_lettering_erased_even_without_a_translation`** [L157-166]: `def test_lettering_erased_even_without_a_translation(self)`
-- **test `TypesetTests.test_box_style_on_art`** [L168-183]: `def test_box_style_on_art(self)`
-- **test `TypesetTests.test_subtitle_keeps_art`** [L185-197]: `def test_subtitle_keeps_art(self)`
-- **test `TypesetTests.test_caption_without_interior`** [L199-204]: `def test_caption_without_interior(self)`
-- **test `TypesetTests.test_capacity_grows_with_balloon`** [L206-210]: `def test_capacity_grows_with_balloon(self)`
-- **test `TypesetTests.test_deterministic_and_valid`** [L212-222]: `def test_deterministic_and_valid(self)`
-- **class `TrimToInkTests(unittest.TestCase)`** [L229-238]
-- **test `TrimToInkTests.test_a_line_between_samples_cuts_the_area`** [L230-238]: `def test_a_line_between_samples_cuts_the_area(self)`
+- **test `TypesetTests.test_hebrew_uses_visual_order`** [L104-120]: `def test_hebrew_uses_visual_order(self)`
+- **test `TypesetTests.test_render_erases_source_and_keeps_outside`** [L122-146]: `def test_render_erases_source_and_keeps_outside(self)`
+- **test `TypesetTests.test_balloon_outline_untouched`** [L148-156]: `def test_balloon_outline_untouched(self)`
+- **test `TypesetTests.test_lettering_erased_even_without_a_translation`** [L158-167]: `def test_lettering_erased_even_without_a_translation(self)`
+- **test `TypesetTests.test_box_style_on_art`** [L169-184]: `def test_box_style_on_art(self)`
+- **test `TypesetTests.test_subtitle_keeps_art`** [L186-198]: `def test_subtitle_keeps_art(self)`
+- **test `TypesetTests.test_caption_without_interior`** [L200-205]: `def test_caption_without_interior(self)`
+- **test `TypesetTests.test_capacity_grows_with_balloon`** [L207-211]: `def test_capacity_grows_with_balloon(self)`
+- **test `TypesetTests.test_deterministic_and_valid`** [L213-223]: `def test_deterministic_and_valid(self)`
+- **class `TrimToInkTests(unittest.TestCase)`** [L230-239]
+- **test `TrimToInkTests.test_a_line_between_samples_cuts_the_area`** [L231-239]: `def test_a_line_between_samples_cuts_the_area(self)`
 

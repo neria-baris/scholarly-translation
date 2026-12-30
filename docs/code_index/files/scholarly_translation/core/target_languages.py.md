@@ -46,7 +46,7 @@
 ## Imported by
 
 - [scholarly_translation/comics/model.py](../comics/model.py.md) (line 18, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 37, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 39, import)
 - [scholarly_translation/comics/review.py](../comics/review.py.md) (line 23, import)
 - [scholarly_translation/comics/typeset.py](../comics/typeset.py.md) (line 19, import)
 - [scholarly_translation/core/formal_checks.py](formal_checks.py.md) (line 13, import)

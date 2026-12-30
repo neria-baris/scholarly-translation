@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/comics/review.py](../../../../../scholarly_translation/comics/review.py)
 - Kind: python
-- Lines: 317
+- Lines: 319
 
 ## Module docstring
 
@@ -45,7 +45,8 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 33, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 35, import)
+- [tests/comics/test_comic_logic.py](../../tests/comics/test_comic_logic.py.md) (line 13, import)
 - [tests/comics/test_comic_review.py](../../tests/comics/test_comic_review.py.md) (line 8, import)
 
 ## Top-level constants
@@ -72,19 +73,19 @@
 - **function `parse_scope`** [L53-60]: `def parse_scope(scope)` - ``panel``, ``page`` or ``pages:N`` (N >= 2) -> (kind, pages per unit).
 - **function `label`** [L63-65]: `def label(region)`
 - **function `applies`** [L68-75]: `def applies(issue)` - The review-suggestions rule for automatic application.
-- **function `units`** [L78-93]: `def units(pages, scope)` - Review units: lists of (page, regions). ``panel`` groups a page's regions by panel.
-- **function `_jpeg`** [L98-101]: `def _jpeg(image)`
-- **function `unit_image`** [L104-122]: `def unit_image(unit, images)` - The unit's pages side by side, each with its unit regions framed and labelled.
-- **function `crops_image`** [L125-151]: `def crops_image(items, images)` - Each doubted region enlarged (its box plus a margin), one under the other, labelled.
-- **function `_template`** [L156-158]: `def _template(path, target_code)`
-- **function `_rows`** [L161-171]: `def _rows(unit, with_translation=True)`
-- **function `_panels`** [L174-181]: `def _panels(unit)`
-- **function `critic_prompt`** [L184-199]: `def critic_prompt(unit, images, notebook, source_language, target_code, focus=None)` - Independent critic prompt for a unit; ``focus`` (labels) makes it a focused recheck.
-- **function `_category`** [L202-207]: `def _category(value)`
-- **function `parse_critique`** [L210-247]: `def parse_critique(text, labels)` - Validator for the critic: verdict and issues on known labels, spans as strings, a
-- **function `apply_span`** [L250-255]: `def apply_span(text, issue)` - The translation with the issue's span replaced, when that span occurs exactly once.
-- **function `correction_prompt`** [L260-275]: `def correction_prompt(unit, images, pending, notebook, source_language, target_code)` - ``pending``: label -> list of issues for regions whose spans could not be replaced.
-- **function `parse_correction`** [L278-281]: `def parse_correction(text, labels, target_code, kinds=None, sources=None)`
-- **function `reread_prompt`** [L284-295]: `def reread_prompt(items, images, issues, source_language)` - ``items``: [(page, region)] doubted; ``issues``: label -> the source_reading issue.
-- **function `parse_reread`** [L298-317]: `def parse_reread(text, labels)`
+- **function `units`** [L78-95]: `def units(pages, scope)` - Review units: lists of (page, regions). ``panel`` groups a page's regions by panel.
+- **function `_jpeg`** [L100-103]: `def _jpeg(image)`
+- **function `unit_image`** [L106-124]: `def unit_image(unit, images)` - The unit's pages side by side, each with its unit regions framed and labelled.
+- **function `crops_image`** [L127-153]: `def crops_image(items, images)` - Each doubted region enlarged (its box plus a margin), one under the other, labelled.
+- **function `_template`** [L158-160]: `def _template(path, target_code)`
+- **function `_rows`** [L163-173]: `def _rows(unit, with_translation=True)`
+- **function `_panels`** [L176-183]: `def _panels(unit)`
+- **function `critic_prompt`** [L186-201]: `def critic_prompt(unit, images, notebook, source_language, target_code, focus=None)` - Independent critic prompt for a unit; ``focus`` (labels) makes it a focused recheck.
+- **function `_category`** [L204-209]: `def _category(value)`
+- **function `parse_critique`** [L212-249]: `def parse_critique(text, labels)` - Validator for the critic: verdict and issues on known labels, spans as strings, a
+- **function `apply_span`** [L252-257]: `def apply_span(text, issue)` - The translation with the issue's span replaced, when that span occurs exactly once.
+- **function `correction_prompt`** [L262-277]: `def correction_prompt(unit, images, pending, notebook, source_language, target_code)` - ``pending``: label -> list of issues for regions whose spans could not be replaced.
+- **function `parse_correction`** [L280-283]: `def parse_correction(text, labels, target_code, kinds=None, sources=None)`
+- **function `reread_prompt`** [L286-297]: `def reread_prompt(items, images, issues, source_language)` - ``items``: [(page, region)] doubted; ``issues``: label -> the source_reading issue.
+- **function `parse_reread`** [L300-319]: `def parse_reread(text, labels)`
 
