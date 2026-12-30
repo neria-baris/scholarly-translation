@@ -51,6 +51,17 @@ class SpanResolutionTests(unittest.TestCase):
     def parse(self, edits, **kwargs):
         return parse_response(answer(self.plan, edits), self.plan, self.catalog, self.hash, **kwargs)
 
+    def test_unusable_gloss_or_replacement_drops_only_its_edit(self):
+        good, start = edit('בבית', TEXT.index('בבית'), TEXT.index('בבית') + 4), TEXT.index('הלך')
+        for field, value, reason in (('gloss_he', '', 'gloss'), ('gloss_he', 'א' * 1001, 'gloss'),
+                                     ('replacement', ' ', 'replacement')):
+            with self.subTest(field=field, length=len(value)):
+                report = {}
+                bad = dict(edit('הלך', start, start + 3), **{field: value})
+                chunk, _ = self.parse([bad, good], report=report)
+                self.assertEqual([e['original'] for e in chunk['edits']], ['בבית'])
+                self.assertIn(reason, report['dropped'])
+
     def test_miscounted_offsets_are_located_by_original_text(self):
         start = TEXT.index('בבית')
         for given in (start - 1, start + 1, start + 9, 0):

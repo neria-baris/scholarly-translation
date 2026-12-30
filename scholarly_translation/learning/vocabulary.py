@@ -71,13 +71,15 @@ def validate_vocabulary(vocabulary, language):
 
 def merge_vocabulary(vocabulary, chunks, language):
     rows = deepcopy(validate_vocabulary(vocabulary, language))
-    by_id = {row['item']['item_id']: row['item'] for row in rows}
+    known = {row['item']['item_id'] for row in rows}
     for chunk in chunks:
         for item in chunk.get('introduced_items', []):
-            require(item['item_id'] not in by_id or by_id[item['item_id']] == item, 'catalog_changed')
-            if item['item_id'] not in by_id:
+            if item['item_id'] in known:
+                # Parallel books may list the same forms in another order: the id names the definition, the first is kept.
+                require(item['item_id'] == dynamic_id(language, item), 'catalog_changed')
+            else:
                 rows.append({'item': deepcopy(item), 'origin': {key: chunk[key] for key in ORIGIN_FIELDS}})
-                by_id[item['item_id']] = item
+                known.add(item['item_id'])
     return validate_vocabulary(rows, language)
 
 

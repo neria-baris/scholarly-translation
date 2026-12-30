@@ -76,6 +76,19 @@ class PersonalArchiveTests(unittest.TestCase):
         self.assertTrue(Path(third['grammar']['markdown']).exists())
         self.assertEqual(json_path.stat().st_mtime_ns, modified_time)
 
+    def test_unchanged_dictionary_is_not_rewritten(self):
+        from scholarly_translation.learning import archive
+        first = save_personal_archive(self.root, 'fr', progress())
+        with patch.object(archive, '_atomic_text', side_effect=AssertionError('rewritten')):
+            save_personal_archive(self.root, 'fr', progress())
+        Path(first['dictionary']['markdown']).unlink()
+        save_personal_archive(self.root, 'fr', progress())
+        self.assertTrue(Path(first['dictionary']['markdown']).exists())
+        changed = progress()
+        changed['completed_items'][0]['encounters'] = 9
+        save_personal_archive(self.root, 'fr', changed)
+        self.assertIn('"encounters": 9', Path(first['dictionary']['json']).read_text(encoding='utf-8'))
+
     def test_changed_explanation_or_book_identity_preserves_prior_artifact(self):
         first = save_personal_archive(self.root, 'fr', progress(), chapter())
         old_bytes = Path(first['grammar']['json']).read_bytes()

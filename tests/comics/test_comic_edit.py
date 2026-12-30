@@ -92,6 +92,35 @@ class SignEditTests(unittest.TestCase):
         dark = sum(1 for x in range(300, 420) for y in range(200, 240) if image.getpixel((x, y))[0] < 100)
         self.assertGreater(dark, 30)                                        # new lettering drawn locally
 
+    def test_unmetered_and_failed_edits_count_against_the_ceiling(self):
+        class Unmetered(FakeImages):
+            def edit(self, **kwargs):
+                response = super().edit(**kwargs)
+                response.usage = None
+                return response
+        editor = edit.SignEditor(Path(self.tmp.name), SimpleNamespace(images=Unmetered()), budget_usd=0.01)
+        editor.edit(self.page(), self.region, "א")
+        self.assertEqual(editor.spent(), edit.UNKNOWN_EDIT_USD)
+        with self.assertRaises(edit.SignEditError):
+            editor.edit(self.page(), self.region, "ב")
+        self.assertEqual(len(editor.client.images.calls), 1)
+        self.assertEqual({p.suffix for p in editor.dir.iterdir()}, {".png", ".jsonl"})      # no partial file
+        failing = edit.SignEditor(Path(self.tmp.name) / "b", SimpleNamespace(images=FakeImages(fail=True)))
+        with self.assertRaises(edit.SignEditError):
+            failing.edit(self.page(), self.region, "x")
+        self.assertEqual(failing.spent(), edit.UNKNOWN_EDIT_USD)
+
+        class Refused(Exception):
+            status_code = 401
+
+        class Refusing:
+            def edit(self, **kwargs):
+                raise Refused()
+        refused = edit.SignEditor(Path(self.tmp.name) / "c", SimpleNamespace(images=Refusing()))
+        with self.assertRaises(edit.SignEditError):
+            refused.edit(self.page(), self.region, "x")
+        self.assertEqual(refused.spent(), 0.0)                              # refused, not billed
+
     def test_budget_and_failure(self):
         editor = edit.SignEditor(Path(self.tmp.name), SimpleNamespace(images=FakeImages()), budget_usd=0.0)
         with self.assertRaises(edit.SignEditError):

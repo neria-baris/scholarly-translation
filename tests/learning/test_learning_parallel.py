@@ -310,6 +310,29 @@ class ParallelLearningTests(unittest.TestCase):
         self._background_preparations('fr')
         self.assertEqual(self.service.store.get_learner()['items'][0]['introduced_count'], 2)
 
+    def test_same_definition_with_forms_in_another_order_is_one_definition(self):
+        class Forms(ProposalAdapter):
+            forms = ['mariposa', 'mariposas']
+
+            def generate(self, prompt, model):
+                result = super().generate(prompt, model)
+                if is_lesson(prompt):
+                    return result
+                raw = json.loads(result.text)
+                for item in raw['introduced_items']:
+                    item['forms'] = self.forms
+                return replace(result, text=json.dumps(raw, ensure_ascii=False))
+        self.service.select_language('es')
+        first = self.start('one', Forms(self.service))
+        adapter = Forms(self.service)
+        adapter.forms = Forms.forms[::-1]
+        second = self.start('two', adapter)
+        self.assertEqual(len(self.service.summary()['progress']['active_books']), 2)
+        self.complete(first)
+        self.complete(second)
+        vocabulary = self.service.store.get_learner('es')['vocabulary']
+        self.assertEqual([row['item']['forms'] for row in vocabulary], [['mariposa', 'mariposas']])
+
 
 if __name__ == '__main__':
     unittest.main()

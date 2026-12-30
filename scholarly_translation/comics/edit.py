@@ -14,6 +14,7 @@ import base64
 import hashlib
 import io
 import json
+import os
 import time
 from pathlib import Path
 
@@ -25,6 +26,9 @@ EDIT_VERSION = "comic-sign-edit@1"
 # 2026-10-09; a labelled list-price estimate, not a billing record).
 RATES_PER_MILLION = {"text_input": 5.0, "image_input": 8.0, "image_output": 30.0}
 EDIT_TIMEOUT_SECONDS = 300.0
+# Charged against the ceiling when an edit's usage is unknown (none reported, a timeout, an unreadable
+# image): above the dearest edit seen, one high-quality call at about $0.22.
+UNKNOWN_EDIT_USD = 0.25
 _SIZES = {"square": (1024, 1024), "landscape": (1536, 1024), "portrait": (1024, 1536)}
 
 
@@ -108,7 +112,7 @@ class SignEditor:
         total = 0.0
         for line in self.ledger.read_text(encoding="utf-8").splitlines():
             cost = json.loads(line).get("estimated_cost_usd")
-            total += cost if isinstance(cost, (int, float)) else 0.0
+            total += cost if isinstance(cost, (int, float)) else UNKNOWN_EDIT_USD
         return total
 
     def _request(self, region, crop_png, mask_png, prompt, size, purpose, quality=None):
@@ -122,6 +126,14 @@ class SignEditor:
         if self.spent() >= self.budget:
             raise SignEditError("sign-edit budget reached")
         start = time.monotonic()
+
+        def record(usage):
+            with self.ledger.open("a", encoding="utf-8") as ledger:
+                ledger.write(json.dumps({"key": key, "region": region.get("region_id"), "purpose": purpose,
+                                         "model": self.model, "quality": quality, "size": size, "usage": usage,
+                                         "estimated_cost_usd": estimate_cost(usage),
+                                         "seconds": round(time.monotonic() - start, 2)}) + "\n")
+        response = None
         try:
             extra = {"mask": ("mask.png", mask_png, "image/png")} if mask_png else {}
             response = self.client.images.edit(
@@ -131,14 +143,13 @@ class SignEditor:
             raw = base64.b64decode(getattr(data[0], "b64_json", "") or "", validate=True) if data else b""
             Image.open(io.BytesIO(raw)).verify()
         except Exception as exc:
+            if not 400 <= (getattr(exc, "status_code", None) or 0) < 500:      # refused: no edit was made
+                record(_usage(response))
             raise SignEditError("image edit failed (%s)" % type(exc).__name__) from None
-        usage = _usage(response)
-        cached.write_bytes(raw)
-        with self.ledger.open("a", encoding="utf-8") as ledger:
-            ledger.write(json.dumps({"key": key, "region": region.get("region_id"), "purpose": purpose,
-                                     "model": self.model, "quality": quality, "size": size, "usage": usage,
-                                     "estimated_cost_usd": estimate_cost(usage),
-                                     "seconds": round(time.monotonic() - start, 2)}) + "\n")
+        record(_usage(response))
+        partial = cached.with_suffix(".tmp")
+        partial.write_bytes(raw)
+        os.replace(partial, cached)
         return raw
 
     def edit(self, image, region, text, language_name="Hebrew", rtl=True, locate=None):

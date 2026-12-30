@@ -4,7 +4,8 @@ import unittest
 import tempfile
 from pathlib import Path
 
-from scholarly_translation.learning.contracts import LearningError, fixture_source, prepared_hash
+from scholarly_translation.learning.contracts import LearningError, prepared_hash
+from tests.learning.fixtures import fixture_source
 from scholarly_translation.learning.store import LearningStore
 
 

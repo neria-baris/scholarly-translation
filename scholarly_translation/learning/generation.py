@@ -258,8 +258,11 @@ def _checked_edit(raw_edit, units_by_id, items_by_id, selected_ids, limits, take
 
     replacement = raw_edit.get("replacement")
     gloss_he = raw_edit.get("gloss_he", "")
-    require(isinstance(replacement, str) and bool(replacement), "invalid_generation", "replacement")
-    require(isinstance(gloss_he, str), "invalid_generation", "gloss")
+    # The limits of validate_generated, so that one bad edit never rejects the whole answer there.
+    require(isinstance(replacement, str) and bool(replacement.strip()) and len(replacement) <= 1000,
+            "invalid_generation", "replacement")
+    require(isinstance(gloss_he, str) and bool(gloss_he.strip()) and len(gloss_he) <= 1000,
+            "invalid_generation", "gloss")
     if item_ids:
         require(all(replacement in items_by_id[item_id]["forms"] for item_id in item_ids),
                 "invalid_generation", "unapproved_surface")
@@ -605,21 +608,6 @@ def parse_response(raw, plan, catalog, input_hash, provider=DEFAULT_PROVIDER, mo
             if not any(x['item_id'] == item_id for x in recap_proposal['grammar']):
                 recap_proposal['grammar'].append({'item_id': item_id, 'explanation_he': items_by_id[item_id]['explanation_he'], 'edit_indexes': [edits.index(edit)]})
     return chunk, recap_proposal
-
-
-def generate_chunk(plan, catalog, context="", *, controlled_generate,
-                    provider=DEFAULT_PROVIDER, model=DEFAULT_MODEL):
-    """Builds the request, calls controlled_generate exactly once, validates the reply."""
-    prompt, input_hash = build_request(plan, catalog, context)
-    raw_result = controlled_generate(prompt, input_hash)
-    if hasattr(raw_result, "status") and hasattr(raw_result, "text"):
-        require(raw_result.status == "completed", "invalid_generation", raw_result.status)
-        raw_text = raw_result.text
-    elif isinstance(raw_result, str):
-        raw_text = raw_result
-    else:
-        raise LearningError("invalid_generation", "unexpected_result_type")
-    return parse_response(raw_text, plan, catalog, input_hash, provider=provider, model=model)
 
 
 def build_chapter_recap(chapter_id, accepted_chunks, proposed_entries):

@@ -6,10 +6,11 @@ import re
 import tempfile
 import unittest
 
-from scholarly_translation.learning.contracts import LearningError, fixture_source, source_hash
+from scholarly_translation.learning.contracts import LearningError, source_hash
 from scholarly_translation.learning.service import LearningService
 from scholarly_translation.models.adapter import TextGenerationResult
 from learning.test_learning_integration import configuration, is_lesson, lesson_reply
+from tests.learning.fixtures import fixture_source
 
 FORMS = {'fr': 'papillon', 'de': 'Schmetterling', 'es': 'mariposa',
          'yi': 'פֿלאַטערל', 'it': 'farfalla', 'ar': 'فراشة'}

@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 from scholarly_translation.learning.contracts import (
-    LearningError, fixture_source, new_learner, source_hash, validate_catalog,
+    LearningError, new_learner, source_hash, validate_catalog,
 )
 from scholarly_translation.learning.catalog import load_catalog
 from scholarly_translation.learning.generation import build_request, parse_response
@@ -17,6 +17,7 @@ from scholarly_translation.learning.planner import plan_book, replan_chunk
 from learning.test_learning_generation import catalog as small_catalog, plan as small_plan, valid_payload
 from scholarly_translation.learning.service import LearningService
 from learning.test_learning_integration import source, configuration, Adapter, is_lesson
+from tests.learning.fixtures import fixture_source
 
 
 class CumulativePlanningTests(unittest.TestCase):

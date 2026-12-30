@@ -5,12 +5,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scholarly_translation.learning.contracts import LearningError, fixture_source, source_hash
+from scholarly_translation.learning.contracts import LearningError, source_hash
 from scholarly_translation.learning.service import LearningService
 from scholarly_translation.models.adapter import TextGenerationResult
 from scholarly_translation.models.settings import build_configuration
 from scholarly_translation.learning.planner import replan_chunk
 from scholarly_translation.learning.catalog import load_catalog
+from tests.learning.fixtures import fixture_source
 
 
 def configuration():
@@ -121,6 +122,30 @@ class LearningIntegrationTests(unittest.TestCase):
         self.assertIn('fr-bonjour', next_plan['review_item_ids'])
         self.assertEqual(next_session['level_id'], ready['level_id'])
         self.assertEqual(next_session['support_mode'], ready['support_mode'])
+
+    def test_refresh_reads_no_source_again(self):
+        ready = self.prepare()
+        before = self.service.summary()
+        self.assertEqual(before['books'][0]['chapters'], [{'chapter_id': 'chapter-0', 'title': 'פרק 0'}])
+        self.assertEqual(before['progress']['active_books'][0]['session_id'], ready['session_id'])
+        with patch.object(self.service.store, 'get_source', side_effect=AssertionError('read again')):
+            self.assertEqual(self.service.summary(), before)
+
+    def test_accepted_passage_costs_at_most_two_checkpoints(self):
+        saves, save = [], self.service._save
+
+        def counted():
+            saves.append(1)
+            save()
+        self.service._save = counted
+        totals = []
+        for book, chapters in (('two', 2), ('four', 4)):
+            self.service._add_source(source(book, chapters))
+            saves.clear()
+            self.assertEqual(self.service.start(book, 1, configuration(), self.adapter.factory,
+                                                background=False)['status'], 'ready')
+            totals.append(len(saves))
+        self.assertLessEqual(totals[1] - totals[0], 2 * (2 + 1))   # two more passages, each with its lesson
 
     def test_rename_changes_display_title_only(self):
         renamed = self.service.rename_book('book-one', '  Jade   City ')

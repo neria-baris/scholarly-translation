@@ -125,8 +125,6 @@ def _wrap(text, font, rtl, avail, split=True):
         words = paragraph.split()
         current = ""
         if not words:
-            if not current and paragraph == "" and lines:
-                pass
             continue
         for word in words:
             while True:
@@ -153,8 +151,6 @@ def _wrap(text, font, rtl, avail, split=True):
                 word = word[cut:]
                 if not word:
                     break
-            if not word:
-                continue
         if current:
             lines.append(current)
     return lines
@@ -454,25 +450,6 @@ def _erase_balloon(image, region, protected=()):
                 draw.line([(a, y), (b - 1, y)], fill=255)
     mask = mask.filter(ImageFilter.MaxFilter(5))
     image.paste(tuple(region["background"]), box, mask)
-
-
-def _erase_bubble(draw, region, size):
-    width, height = size
-    x0, y0, x1, y1 = region["bbox"]
-    x0, y0, x1, y1 = max(0, x0 - ERASE_GROW), max(0, y0 - ERASE_GROW), min(width, x1 + ERASE_GROW), \
-        min(height, y1 + ERASE_GROW)
-    colour = tuple(region["background"])
-    if not region.get("interior"):
-        draw.rectangle([x0, y0, x1 - 1, y1 - 1], fill=colour)
-        return
-    area = _Area(region)
-    for y in range(y0, y1):
-        span = area.span(y, y + 1, strict=False)
-        if span is None:
-            continue
-        a, b = max(x0, span[0]), min(x1, span[1])
-        if b > a:
-            draw.line([(a, y), (b - 1, y)], fill=colour)
 
 
 def trim_to_ink(region, erased, key="interior", band=None):

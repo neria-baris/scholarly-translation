@@ -259,8 +259,10 @@ def _save_personal_archive(root, language, progress, chapter=None):
             if not grammar_md.exists():
                 _atomic_text(grammar_md, grammar_text)
             grammar_paths = {'json': str(grammar_json), 'markdown': str(grammar_md)}
-        _atomic_text(dictionary_json, _json_text(record))
-        _atomic_text(dictionary_md, _dictionary_md(record))
+        for path, text in ((dictionary_json, _json_text(record)), (dictionary_md, _dictionary_md(record))):
+            # Every screen refresh comes through here; an unchanged file is not written again.
+            if not path.exists() or path.read_bytes() != text.encode('utf-8'):
+                _atomic_text(path, text)
         return {'status': 'saved', 'directory': str(directory),
                 'dictionary': {'json': str(dictionary_json), 'markdown': str(dictionary_md)},
                 'grammar': grammar_paths, 'chapter_reused': reused}

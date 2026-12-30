@@ -2,11 +2,12 @@ import copy
 import json
 import unittest
 from scholarly_translation.learning import contracts as c
+from tests.learning.fixtures import fixture_source
 
 
 class LearningContractsTests(unittest.TestCase):
     def test_source_roundtrip_and_hash(self):
-        source = c.fixture_source()
+        source = fixture_source()
         self.assertEqual(c.validate_source(json.loads(json.dumps(source))), source)
         changed = copy.deepcopy(source)
         changed['chapters'][0]['units'][0]['text'] += ' שינוי'
@@ -14,7 +15,7 @@ class LearningContractsTests(unittest.TestCase):
             c.validate_source(changed)
 
     def test_duplicates_and_unknown_fields_refused(self):
-        source = c.fixture_source()
+        source = fixture_source()
         source['chapters'][0]['units'] *= 2
         source['source_hash'] = c.source_hash(source)
         with self.assertRaises(c.LearningError):

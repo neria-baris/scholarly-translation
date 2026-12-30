@@ -68,9 +68,8 @@ def dictionary_entry(raw, language):
 
 def parse_entries(raw_entries, *, language, aliases, eligible_ids):
     """Entries for eligible lexical ids (first one wins); invalid rows are dropped."""
-    if raw_entries is None:
+    if not isinstance(raw_entries, list):
         return []
-    require(isinstance(raw_entries, list), 'invalid_generation', 'dictionary_entries')
     result, seen = [], set()
     for raw in raw_entries:
         if not isinstance(raw, dict) or not isinstance(raw.get('item_id'), str):

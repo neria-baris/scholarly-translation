@@ -6,13 +6,14 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 from scholarly_translation.learning.contracts import (
-    DEFAULT_LEVELS, LearningError, fingerprint, fixture_source, new_learner,
+    DEFAULT_LEVELS, LearningError, fingerprint, new_learner,
     prepared_hash, source_hash,
 )
 from scholarly_translation.learning.export import export_learning_book
 from scholarly_translation.learning.generation import build_chapter_recap
 from scholarly_translation.learning.planner import plan_book
 from scholarly_translation.learning.vocabulary import proposal_item
+from tests.learning.fixtures import fixture_source
 
 FORMS = {'fr': ('bonjour', 'suis'), 'de': ('Hallo', 'bin'), 'es': ('hola', 'soy'),
          'yi': ('שלום', 'בין'), 'it': ('ciao', 'sono')}

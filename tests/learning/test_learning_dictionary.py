@@ -58,6 +58,12 @@ class DictionaryParsingTests(unittest.TestCase):
         chunk, _ = parse_response(with_entries([MAISON]), plan(), catalog(), input_hash, dictionary_known=['fr-maison'])
         self.assertNotIn('dictionary_entries', chunk)
 
+    def test_malformed_field_is_ignored(self):
+        _, input_hash = build_request(plan(), catalog(), dictionary_needed=[])
+        chunk, _ = parse_response(with_entries({}), plan(), catalog(), input_hash, dictionary_known=[])
+        self.assertNotIn('dictionary_entries', chunk)
+        self.assertTrue(chunk['edits'])
+
     def test_field_is_refused_when_not_enabled_and_contract_checks_usage(self):
         _, input_hash = build_request(plan(), catalog())
         with self.assertRaises(LearningError):
