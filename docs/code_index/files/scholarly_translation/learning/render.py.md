@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/learning/render.py](../../../../../scholarly_translation/learning/render.py)
 - Kind: python
-- Lines: 92
+- Lines: 70
 
 ## Module docstring
 
@@ -48,11 +48,10 @@
 
 ## Top-level constants
 
-- `_NO_NEW_ITEMS_HE`
+- none
 
 ## Classes and functions
 
-- **function `render_chunk`** [L17-54]: `def render_chunk(source_units, generated_chunk, support_mode)` - Returns one escaped HTML fragment string for the chunk's source units.
-- **function `_render_occurrence`** [L57-72]: `def _render_occurrence(unit_id, index, edit, support_mode, language)`
-- **function `render_recap`** [L75-92]: `def render_recap(chapter_recap)` - Escaped RTL HTML for a merged ChapterRecap; an honest Hebrew note if empty.
+- **function `render_chunk`** [L15-52]: `def render_chunk(source_units, generated_chunk, support_mode)` - Returns one escaped HTML fragment string for the chunk's source units.
+- **function `_render_occurrence`** [L55-70]: `def _render_occurrence(unit_id, index, edit, support_mode, language)`
 

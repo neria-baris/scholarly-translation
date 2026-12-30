@@ -45,8 +45,8 @@
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 317, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 328, import)
 - [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 10, import)
-- [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 206, import)
-- [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 228, import)
+- [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 231, import)
+- [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 253, import)
 
 ## Top-level constants
 

@@ -62,7 +62,7 @@
 - [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 632, import)
 - [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 639, import)
 - [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 689, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 41, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 43, import)
 - [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 31, import)
 - [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 35, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 30, import)

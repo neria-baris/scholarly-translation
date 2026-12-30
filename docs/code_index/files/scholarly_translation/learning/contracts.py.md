@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/learning/contracts.py](../../../../../scholarly_translation/learning/contracts.py)
 - Kind: python
-- Lines: 360
+- Lines: 350
 
 ## Module docstring
 
@@ -72,6 +72,7 @@
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 325, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 892, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 965, import)
+- [tests/learning/fixtures.py](../../tests/learning/fixtures.py.md) (line 2, import)
 - [tests/learning/test_learning_arabic.py](../../tests/learning/test_learning_arabic.py.md) (line 4, import)
 - [tests/learning/test_learning_archive.py](../../tests/learning/test_learning_archive.py.md) (line 12, import)
 - [tests/learning/test_learning_assets.py](../../tests/learning/test_learning_assets.py.md) (line 8, import)
@@ -84,24 +85,24 @@
 - [tests/learning/test_learning_export.py](../../tests/learning/test_learning_export.py.md) (line 8, import)
 - [tests/learning/test_learning_export_service.py](../../tests/learning/test_learning_export_service.py.md) (line 10, import)
 - [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 6, import)
-- [tests/learning/test_learning_generation.py](../../tests/learning/test_learning_generation.py.md) (line 7, import)
-- [tests/learning/test_learning_generation.py](../../tests/learning/test_learning_generation.py.md) (line 109, import)
+- [tests/learning/test_learning_generation.py](../../tests/learning/test_learning_generation.py.md) (line 5, import)
+- [tests/learning/test_learning_generation.py](../../tests/learning/test_learning_generation.py.md) (line 101, import)
 - [tests/learning/test_learning_import.py](../../tests/learning/test_learning_import.py.md) (line 12, import)
 - [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 8, import)
-- [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 241, import)
+- [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 266, import)
 - [tests/learning/test_learning_lesson.py](../../tests/learning/test_learning_lesson.py.md) (line 10, import)
-- [tests/learning/test_learning_lesson.py](../../tests/learning/test_learning_lesson.py.md) (line 164, import)
+- [tests/learning/test_learning_lesson.py](../../tests/learning/test_learning_lesson.py.md) (line 169, import)
 - [tests/learning/test_learning_multilingual.py](../../tests/learning/test_learning_multilingual.py.md) (line 9, import)
 - [tests/learning/test_learning_open_vocabulary.py](../../tests/learning/test_learning_open_vocabulary.py.md) (line 7, import)
 - [tests/learning/test_learning_parallel.py](../../tests/learning/test_learning_parallel.py.md) (line 12, import)
-- [tests/learning/test_learning_planner.py](../../tests/learning/test_learning_planner.py.md) (line 6, import)
-- [tests/learning/test_learning_planner.py](../../tests/learning/test_learning_planner.py.md) (line 15, import)
-- [tests/learning/test_learning_planner.py](../../tests/learning/test_learning_planner.py.md) (line 44, import)
+- [tests/learning/test_learning_planner.py](../../tests/learning/test_learning_planner.py.md) (line 7, import)
+- [tests/learning/test_learning_planner.py](../../tests/learning/test_learning_planner.py.md) (line 17, import)
+- [tests/learning/test_learning_planner.py](../../tests/learning/test_learning_planner.py.md) (line 46, import)
 - [tests/learning/test_learning_render.py](../../tests/learning/test_learning_render.py.md) (line 4, import)
 - [tests/learning/test_learning_salvage.py](../../tests/learning/test_learning_salvage.py.md) (line 6, import)
 - [tests/learning/test_learning_state.py](../../tests/learning/test_learning_state.py.md) (line 5, import)
 - [tests/learning/test_learning_store.py](../../tests/learning/test_learning_store.py.md) (line 7, import)
-- [tests/learning/test_learning_store.py](../../tests/learning/test_learning_store.py.md) (line 65, import)
+- [tests/learning/test_learning_store.py](../../tests/learning/test_learning_store.py.md) (line 66, import)
 
 ## Top-level constants
 
@@ -137,5 +138,4 @@
 - **function `validate_recap`** [L331-341]: `def validate_recap(recap)`
 - **function `word_count`** [L344-346]: `def word_count(text)` - Whitespace-delimited tokens containing a letter; combining marks preserved.
 - **function `prepared_hash`** [L349-350]: `def prepared_hash(chunks, recaps)`
-- **function `fixture_source`** [L353-360]: `def fixture_source(book_id='book-one')`
 

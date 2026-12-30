@@ -44,7 +44,7 @@
 
 - [scholarly_translation/learning/store.py](store.py.md) (line 330, import)
 - [tests/learning/test_learning_state.py](../../tests/learning/test_learning_state.py.md) (line 6, import)
-- [tests/learning/test_learning_store.py](../../tests/learning/test_learning_store.py.md) (line 178, import)
+- [tests/learning/test_learning_store.py](../../tests/learning/test_learning_store.py.md) (line 179, import)
 
 ## Top-level constants
 

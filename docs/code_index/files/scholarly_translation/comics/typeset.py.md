@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/comics/typeset.py](../../../../../scholarly_translation/comics/typeset.py)
 - Kind: python
-- Lines: 559
+- Lines: 536
 
 ## Module docstring
 
@@ -15,8 +15,8 @@
 
 - `from ..core import target_languages` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 19, via relative)
 - `from ..export.common import reorder_bidi_line` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 20, via relative)
-- `from .detect import _label, _otsu, _runs` -> [scholarly_translation/comics/detect.py](detect.py.md) (line 373, via relative) (inside a function)
-- `from .detect import _label, _otsu, _runs` -> [scholarly_translation/comics/detect.py](detect.py.md) (line 403, via relative) (inside a function)
+- `from .detect import _label, _otsu, _runs` -> [scholarly_translation/comics/detect.py](detect.py.md) (line 369, via relative) (inside a function)
+- `from .detect import _label, _otsu, _runs` -> [scholarly_translation/comics/detect.py](detect.py.md) (line 399, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -48,10 +48,9 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/edit.py](edit.py.md) (line 384, import)
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 74, import)
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 597, import)
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 649, import)
+- [scholarly_translation/comics/edit.py](edit.py.md) (line 395, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 76, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 641, import)
 - [tests/comics/test_comic_chain.py](../../tests/comics/test_comic_chain.py.md) (line 7, import)
 - [tests/comics/test_comic_typeset.py](../../tests/comics/test_comic_typeset.py.md) (line 8, import)
 
@@ -77,21 +76,20 @@
 - **method `_Area.__init__`** [L73-87]: `def __init__(self, region)`
 - **method `_Area.span`** [L89-104]: `def span(self, y0, y1, strict=True)` - Common x-span of all rows covering [y0, y1); None when outside the area.
 - **function `_avail`** [L107-112]: `def _avail(span)`
-- **function `_wrap`** [L117-160]: `def _wrap(text, font, rtl, avail, split=True)` - Greedy word wrap on logical text; ``avail(i)`` is line i's width or None (fail).
-- **function `_make_lines`** [L163-168]: `def _make_lines(texts, font, rtl, tops, xcs)`
-- **function `_bounds`** [L171-173]: `def _bounds(lines, lh, grow=0)`
-- **function `_layout`** [L176-182]: `def _layout(style, size, lh, lines, box, overflow, font_path, rtl)`
-- **function `_try_block`** [L187-203]: `def _try_block(area, text, font, rtl, lh, cy, strict=True)` - Wrap into n lines centred on cy; first n whose wrap gives exactly n lines.
-- **function `_fit_bubble`** [L206-251]: `def _fit_bubble(region, text, font_path, rtl, page_height, page_width=None)`
-- **function `_fit_box`** [L254-300]: `def _fit_box(region, text, font_path, rtl, page_height, page_width)`
-- **function `_fit_subtitle`** [L303-332]: `def _fit_subtitle(region, text, font_path, rtl, page_height, page_width)`
-- **function `fit`** [L335-342]: `def fit(region, text, font_path, rtl, page_height, page_width=None) -> dict` - Layout of ``text`` in ``region`` (contract COMIC-B). ``page_width`` is optional and,
-- **function `capacity`** [L345-359]: `def capacity(region, font_path, rtl, page_height) -> int` - Approximate characters that fit at a comfortable size (a length hint for the prompt).
-- **function `_luminance`** [L364-365]: `def _luminance(color)`
-- **function `_erase_ink`** [L368-395]: `def _erase_ink(image, region)` - Erase only the lettering's ink: dark components inside the lettering box (grown a few
-- **function `_erase_balloon`** [L398-456]: `def _erase_balloon(image, region, protected=())` - Erase ALL lettering inside the balloon's free light area, whether or not it was part of
-- **function `_erase_bubble`** [L459-475]: `def _erase_bubble(draw, region, size)`
-- **function `trim_to_ink`** [L478-513]: `def trim_to_ink(region, erased, key='interior', band=None)` - Cut a region's text area (``key``) to pixels free of drawn lines in ``erased`` (the page
-- **function `erase_balloons`** [L516-525]: `def erase_balloons(image, regions)` - Erase every balloon's lettering in place (independent of the translation). Lettering
-- **function `render_page`** [L528-559]: `def render_page(image, regions, erase=True) -> Image.Image` - Erase the source lettering and draw the translations on a copy of ``image``
+- **function `_wrap`** [L117-156]: `def _wrap(text, font, rtl, avail, split=True)` - Greedy word wrap on logical text; ``avail(i)`` is line i's width or None (fail).
+- **function `_make_lines`** [L159-164]: `def _make_lines(texts, font, rtl, tops, xcs)`
+- **function `_bounds`** [L167-169]: `def _bounds(lines, lh, grow=0)`
+- **function `_layout`** [L172-178]: `def _layout(style, size, lh, lines, box, overflow, font_path, rtl)`
+- **function `_try_block`** [L183-199]: `def _try_block(area, text, font, rtl, lh, cy, strict=True)` - Wrap into n lines centred on cy; first n whose wrap gives exactly n lines.
+- **function `_fit_bubble`** [L202-247]: `def _fit_bubble(region, text, font_path, rtl, page_height, page_width=None)`
+- **function `_fit_box`** [L250-296]: `def _fit_box(region, text, font_path, rtl, page_height, page_width)`
+- **function `_fit_subtitle`** [L299-328]: `def _fit_subtitle(region, text, font_path, rtl, page_height, page_width)`
+- **function `fit`** [L331-338]: `def fit(region, text, font_path, rtl, page_height, page_width=None) -> dict` - Layout of ``text`` in ``region`` (contract COMIC-B). ``page_width`` is optional and,
+- **function `capacity`** [L341-355]: `def capacity(region, font_path, rtl, page_height) -> int` - Approximate characters that fit at a comfortable size (a length hint for the prompt).
+- **function `_luminance`** [L360-361]: `def _luminance(color)`
+- **function `_erase_ink`** [L364-391]: `def _erase_ink(image, region)` - Erase only the lettering's ink: dark components inside the lettering box (grown a few
+- **function `_erase_balloon`** [L394-452]: `def _erase_balloon(image, region, protected=())` - Erase ALL lettering inside the balloon's free light area, whether or not it was part of
+- **function `trim_to_ink`** [L455-490]: `def trim_to_ink(region, erased, key='interior', band=None)` - Cut a region's text area (``key``) to pixels free of drawn lines in ``erased`` (the page
+- **function `erase_balloons`** [L493-502]: `def erase_balloons(image, regions)` - Erase every balloon's lettering in place (independent of the translation). Lettering
+- **function `render_page`** [L505-536]: `def render_page(image, regions, erase=True) -> Image.Image` - Erase the source lettering and draw the translations on a copy of ``image``
 

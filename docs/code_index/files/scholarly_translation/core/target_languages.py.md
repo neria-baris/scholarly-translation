@@ -46,7 +46,7 @@
 ## Imported by
 
 - [scholarly_translation/comics/model.py](../comics/model.py.md) (line 18, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 35, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 37, import)
 - [scholarly_translation/comics/review.py](../comics/review.py.md) (line 23, import)
 - [scholarly_translation/comics/typeset.py](../comics/typeset.py.md) (line 19, import)
 - [scholarly_translation/core/formal_checks.py](formal_checks.py.md) (line 13, import)
@@ -67,7 +67,7 @@
 - [scholarly_translation/translate/term_correction.py](../translate/term_correction.py.md) (line 12, import)
 - [scholarly_translation/translate/translation_profiles.py](../translate/translation_profiles.py.md) (line 13, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 21, import)
-- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 544, import)
+- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 684, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 17, import)
 - [tests/core/test_typography.py](../../tests/core/test_typography.py.md) (line 4, import)
 

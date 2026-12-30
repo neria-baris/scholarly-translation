@@ -54,7 +54,7 @@
 
 - [scholarly_translation/learning/service.py](service.py.md) (line 28, import)
 - [tests/learning/test_learning_parallel.py](../../tests/learning/test_learning_parallel.py.md) (line 15, import)
-- [tests/learning/test_learning_store.py](../../tests/learning/test_learning_store.py.md) (line 8, import)
+- [tests/learning/test_learning_store.py](../../tests/learning/test_learning_store.py.md) (line 9, import)
 
 ## Top-level constants
 

@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 564 tracked files; 254 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 565 tracked files; 255 code files (linked to their pages).
 
 ## (repo root)
 
@@ -536,13 +536,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 564 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/comics/__init__.py.md) | python | 0 lines |  |
-| [detect.py](files/scholarly_translation/comics/detect.py.md) | python | 646 lines | COMIC-A local text/balloon detection (audit/contracts/comic_translation.md). |
-| [edit.py](files/scholarly_translation/comics/edit.py.md) | python | 604 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md). |
+| [detect.py](files/scholarly_translation/comics/detect.py.md) | python | 636 lines | COMIC-A local text/balloon detection (audit/contracts/comic_translation.md). |
+| [edit.py](files/scholarly_translation/comics/edit.py.md) | python | 615 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md). |
 | [model.py](files/scholarly_translation/comics/model.py.md) | python | 598 lines | COMIC model stages (audit/contracts/comic_translation.md): prompts, strict validators, |
-| [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1400 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
+| [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1431 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
 | [records.py](files/scholarly_translation/comics/records.py.md) | python | 242 lines | COMIC data spine (audit/contracts/comic_translation.md). |
 | [review.py](files/scholarly_translation/comics/review.py.md) | python | 317 lines | COMIC review on the literary engine's mechanism (audit/contracts/comic_review.md). |
-| [typeset.py](files/scholarly_translation/comics/typeset.py.md) | python | 559 lines | COMIC-B: typeset translated text into comic regions and render the page |
+| [typeset.py](files/scholarly_translation/comics/typeset.py.md) | python | 536 lines | COMIC-B: typeset translated text into comic regions and render the page |
 
 ## scholarly_translation/core/
 
@@ -584,25 +584,25 @@ The generated index itself (`docs/code_index/`) is not indexed. 564 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/learning/__init__.py.md) | python | 0 lines |  |
-| [archive.py](files/scholarly_translation/learning/archive.py.md) | python | 281 lines | Local personal dictionary and immutable chapter grammar archive. |
+| [archive.py](files/scholarly_translation/learning/archive.py.md) | python | 283 lines | Local personal dictionary and immutable chapter grammar archive. |
 | [assets.py](files/scholarly_translation/learning/assets.py.md) | python | 51 lines | Durable immutable EPUB templates, separate from learning text/state. |
 | [catalog.py](files/scholarly_translation/learning/catalog.py.md) | python | 64 lines | Load the deterministic, explicit language learning catalogs (LEARN builder A). |
-| [contracts.py](files/scholarly_translation/learning/contracts.py.md) | python | 360 lines | LEARN schema 1: pure contracts shared by independent learning components. |
+| [contracts.py](files/scholarly_translation/learning/contracts.py.md) | python | 350 lines | LEARN schema 1: pure contracts shared by independent learning components. |
 | [controls.py](files/scholarly_translation/learning/controls.py.md) | python | 64 lines | User-adjustable learning preparation limits and explicit context accounting. |
-| [dictionary.py](files/scholarly_translation/learning/dictionary.py.md) | python | 134 lines | Learner's-dictionary entries for lexical items, and their read-only views. |
+| [dictionary.py](files/scholarly_translation/learning/dictionary.py.md) | python | 133 lines | Learner's-dictionary entries for lexical items, and their read-only views. |
 | [epub_preserve.py](files/scholarly_translation/learning/epub_preserve.py.md) | python | 454 lines | Apply accepted learning edits to a retained EPUB without flattening its DOM. |
 | [export.py](files/scholarly_translation/learning/export.py.md) | python | 317 lines | Deterministic offline exports of complete, immutable learning books. |
 | [frontmatter.py](files/scholarly_translation/learning/frontmatter.py.md) | python | 21 lines | Local pass-through for a pinned prefix; original source remains intact. |
-| [generation.py](files/scholarly_translation/learning/generation.py.md) | python | 675 lines | LEARN builder C: one Luna generation role, deterministic validation. |
+| [generation.py](files/scholarly_translation/learning/generation.py.md) | python | 663 lines | LEARN builder C: one Luna generation role, deterministic validation. |
 | [importer.py](files/scholarly_translation/learning/importer.py.md) | python | 218 lines | Builder B: Hebrew EPUB and immutable translation-library import into an |
 | [install_check.py](files/scholarly_translation/learning/install_check.py.md) | python | 23 lines | Read-only installation check; never creates a service or contacts providers. |
 | [lesson.py](files/scholarly_translation/learning/lesson.py.md) | python | 207 lines | Per-chapter grammar lesson: one Luna call after a chapter's chunks are accepted. |
-| [planner.py](files/scholarly_translation/learning/planner.py.md) | python | 183 lines | Pure, deterministic chunk planning for language learning (LEARN builder A). |
-| [render.py](files/scholarly_translation/learning/render.py.md) | python | 92 lines | LEARN builder C: safe RTL HTML rendering for a prepared reading chunk. |
+| [planner.py](files/scholarly_translation/learning/planner.py.md) | python | 185 lines | Pure, deterministic chunk planning for language learning (LEARN builder A). |
+| [render.py](files/scholarly_translation/learning/render.py.md) | python | 70 lines | LEARN builder C: safe RTL HTML rendering for a prepared reading chunk. |
 | [service.py](files/scholarly_translation/learning/service.py.md) | python | 941 lines | Isolated learning orchestration; the translation worker is never invoked. |
 | [state.py](files/scholarly_translation/learning/state.py.md) | python | 106 lines | Pure learner-state transition for the single "קראתי" completion event. |
 | [store.py](files/scholarly_translation/learning/store.py.md) | python | 366 lines | Small local filesystem store for language learning state (LEARN builder A). |
-| [vocabulary.py](files/scholarly_translation/learning/vocabulary.py.md) | python | 95 lines | Bounded model proposals and persistent definitions; no model or file I/O. |
+| [vocabulary.py](files/scholarly_translation/learning/vocabulary.py.md) | python | 97 lines | Bounded model proposals and persistent definitions; no model or file I/O. |
 
 ## scholarly_translation/learning/data/
 
@@ -838,9 +838,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 564 tracked file
 | [__init__.py](files/tests/comics/__init__.py.md) | python | 0 lines |  |
 | [test_comic_chain.py](files/tests/comics/test_comic_chain.py.md) | python | 69 lines | COMIC integration: local detection feeds typesetting and rendering |
 | [test_comic_detect.py](files/tests/comics/test_comic_detect.py.md) | python | 144 lines | COMIC-A (audit/contracts/comic_translation.md): local text/balloon detection on synthetic |
-| [test_comic_edit.py](files/tests/comics/test_comic_edit.py.md) | python | 209 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md): offline, fake image client. |
+| [test_comic_edit.py](files/tests/comics/test_comic_edit.py.md) | python | 238 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md): offline, fake image client. |
 | [test_comic_model.py](files/tests/comics/test_comic_model.py.md) | python | 390 lines | COMIC model stages (audit/contracts/comic_translation.md): prompts, validators, |
-| [test_comic_pipeline.py](files/tests/comics/test_comic_pipeline.py.md) | python | 595 lines | COMIC pipeline (audit/contracts/comic_translation.md): input loading, mock end-to-end, |
+| [test_comic_pipeline.py](files/tests/comics/test_comic_pipeline.py.md) | python | 710 lines | COMIC pipeline (audit/contracts/comic_translation.md): input loading, mock end-to-end, |
 | [test_comic_records.py](files/tests/comics/test_comic_records.py.md) | python | 79 lines | COMIC-0 data spine and fixture (audit/contracts/comic_translation.md). |
 | [test_comic_review.py](files/tests/comics/test_comic_review.py.md) | python | 106 lines | COMIC review on the literary mechanism (audit/contracts/comic_review.md). |
 | [test_comic_typeset.py](files/tests/comics/test_comic_typeset.py.md) | python | 238 lines | COMIC-B acceptance tests (audit/contracts/comic_translation.md), offline. |
@@ -877,31 +877,32 @@ The generated index itself (`docs/code_index/`) is not indexed. 564 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/tests/learning/__init__.py.md) | python | 0 lines |  |
+| [fixtures.py](files/tests/learning/fixtures.py.md) | python | 12 lines | Shared synthetic records for the learning tests. |
 | [test_learning_arabic.py](files/tests/learning/test_learning_arabic.py.md) | python | 25 lines |  |
-| [test_learning_archive.py](files/tests/learning/test_learning_archive.py.md) | python | 193 lines | Personal learning artifacts retain evidence without granting completion. |
+| [test_learning_archive.py](files/tests/learning/test_learning_archive.py.md) | python | 206 lines | Personal learning artifacts retain evidence without granting completion. |
 | [test_learning_assets.py](files/tests/learning/test_learning_assets.py.md) | python | 91 lines | Retained archives are immutable, hash-pinned and never silently discarded. |
-| [test_learning_catalog_v2.py](files/tests/learning/test_learning_catalog_v2.py.md) | python | 55 lines | Frequency coverage, compatibility and honest eligibility of the teaching catalog. |
-| [test_learning_contracts.py](files/tests/learning/test_learning_contracts.py.md) | python | 45 lines |  |
+| [test_learning_catalog_v2.py](files/tests/learning/test_learning_catalog_v2.py.md) | python | 56 lines | Frequency coverage, compatibility and honest eligibility of the teaching catalog. |
+| [test_learning_contracts.py](files/tests/learning/test_learning_contracts.py.md) | python | 46 lines |  |
 | [test_learning_controls.py](files/tests/learning/test_learning_controls.py.md) | python | 146 lines | Explicit budget/context/output changes preserve data and previous accounting. |
-| [test_learning_cumulative.py](files/tests/learning/test_learning_cumulative.py.md) | python | 194 lines | Cumulative learning invariants, exercised offline with accepted edit fixtures. |
-| [test_learning_dictionary.py](files/tests/learning/test_learning_dictionary.py.md) | python | 169 lines |  |
+| [test_learning_cumulative.py](files/tests/learning/test_learning_cumulative.py.md) | python | 195 lines | Cumulative learning invariants, exercised offline with accepted edit fixtures. |
+| [test_learning_dictionary.py](files/tests/learning/test_learning_dictionary.py.md) | python | 175 lines |  |
 | [test_learning_epub_preserve.py](files/tests/learning/test_learning_epub_preserve.py.md) | python | 327 lines | Asset/DOM fidelity and exact span checks for retained EPUB learning export. |
-| [test_learning_export.py](files/tests/learning/test_learning_export.py.md) | python | 284 lines | Offline learning export fidelity/coverage checks without model or network. |
-| [test_learning_export_service.py](files/tests/learning/test_learning_export_service.py.md) | python | 110 lines | Export is a read-only learning operation using the pinned prepared edition. |
+| [test_learning_export.py](files/tests/learning/test_learning_export.py.md) | python | 285 lines | Offline learning export fidelity/coverage checks without model or network. |
+| [test_learning_export_service.py](files/tests/learning/test_learning_export_service.py.md) | python | 120 lines | Export is a read-only learning operation using the pinned prepared edition. |
 | [test_learning_frontmatter.py](files/tests/learning/test_learning_frontmatter.py.md) | python | 155 lines | Prefix exclusion is durable and free, while retaining complete book coverage. |
-| [test_learning_generation.py](files/tests/learning/test_learning_generation.py.md) | python | 335 lines | Offline fixtures for learning_generation; no network, fakes only. |
+| [test_learning_generation.py](files/tests/learning/test_learning_generation.py.md) | python | 306 lines | Offline fixtures for learning_generation; no network, fakes only. |
 | [test_learning_http.py](files/tests/learning/test_learning_http.py.md) | python | 166 lines |  |
 | [test_learning_import.py](files/tests/learning/test_learning_import.py.md) | python | 204 lines | Tests for learning_import.py (LEARN-1 builder B): Hebrew EPUB and |
-| [test_learning_integration.py](files/tests/learning/test_learning_integration.py.md) | python | 330 lines |  |
-| [test_learning_lesson.py](files/tests/learning/test_learning_lesson.py.md) | python | 220 lines |  |
-| [test_learning_multilingual.py](files/tests/learning/test_learning_multilingual.py.md) | python | 199 lines | Five-language lifecycle fixtures; one controlled fake call per chunk. |
+| [test_learning_integration.py](files/tests/learning/test_learning_integration.py.md) | python | 355 lines |  |
+| [test_learning_lesson.py](files/tests/learning/test_learning_lesson.py.md) | python | 225 lines |  |
+| [test_learning_multilingual.py](files/tests/learning/test_learning_multilingual.py.md) | python | 200 lines | Five-language lifecycle fixtures; one controlled fake call per chunk. |
 | [test_learning_open_vocabulary.py](files/tests/learning/test_learning_open_vocabulary.py.md) | python | 130 lines | Proposal admission, grounding, legacy prompts and immutable definitions. |
-| [test_learning_parallel.py](files/tests/learning/test_learning_parallel.py.md) | python | 315 lines | Parallel learning through real local service/store, with offline fake adapters. |
-| [test_learning_planner.py](files/tests/learning/test_learning_planner.py.md) | python | 135 lines |  |
-| [test_learning_render.py](files/tests/learning/test_learning_render.py.md) | python | 117 lines | Offline fixtures for learning_render; pure string transforms, no model calls. |
-| [test_learning_salvage.py](files/tests/learning/test_learning_salvage.py.md) | python | 264 lines | LEARN-SALVAGE: miscounted spans, partial acceptance, the book notebook and |
+| [test_learning_parallel.py](files/tests/learning/test_learning_parallel.py.md) | python | 338 lines | Parallel learning through real local service/store, with offline fake adapters. |
+| [test_learning_planner.py](files/tests/learning/test_learning_planner.py.md) | python | 150 lines |  |
+| [test_learning_render.py](files/tests/learning/test_learning_render.py.md) | python | 93 lines | Offline fixtures for learning_render; pure string transforms, no model calls. |
+| [test_learning_salvage.py](files/tests/learning/test_learning_salvage.py.md) | python | 275 lines | LEARN-SALVAGE: miscounted spans, partial acceptance, the book notebook and |
 | [test_learning_state.py](files/tests/learning/test_learning_state.py.md) | python | 149 lines |  |
-| [test_learning_store.py](files/tests/learning/test_learning_store.py.md) | python | 213 lines |  |
+| [test_learning_store.py](files/tests/learning/test_learning_store.py.md) | python | 214 lines |  |
 | [test_learning_ui.py](files/tests/learning/test_learning_ui.py.md) | python | 200 lines | LEARN builder D: offline static contract checks for the learning UI. |
 
 ## tests/models/

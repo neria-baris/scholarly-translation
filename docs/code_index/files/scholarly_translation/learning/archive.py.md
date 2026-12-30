@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/learning/archive.py](../../../../../scholarly_translation/learning/archive.py)
 - Kind: python
-- Lines: 281
+- Lines: 283
 
 ## Module docstring
 
@@ -52,7 +52,8 @@
 
 - [scholarly_translation/learning/service.py](service.py.md) (line 19, import)
 - [tests/learning/test_learning_archive.py](../../tests/learning/test_learning_archive.py.md) (line 11, import)
-- [tests/learning/test_learning_archive.py](../../tests/learning/test_learning_archive.py.md) (line 167, import)
+- [tests/learning/test_learning_archive.py](../../tests/learning/test_learning_archive.py.md) (line 80, import)
+- [tests/learning/test_learning_archive.py](../../tests/learning/test_learning_archive.py.md) (line 180, import)
 - [tests/learning/test_learning_dictionary.py](../../tests/learning/test_learning_dictionary.py.md) (line 6, import)
 - [tests/learning/test_learning_lesson.py](../../tests/learning/test_learning_lesson.py.md) (line 9, import)
 
@@ -73,6 +74,6 @@
 - **function `_dictionary_md`** [L123-148]: `def _dictionary_md(record)`
 - **function `_chapter_record`** [L151-191]: `def _chapter_record(language, chapter)`
 - **function `_chapter_md`** [L194-225]: `def _chapter_md(record)`
-- **function `_save_personal_archive`** [L228-270]: `def _save_personal_archive(root, language, progress, chapter=None)` - Save a dictionary snapshot and, if given, one immutable received recap.
-- **function `save_personal_archive`** [L273-281]: `def save_personal_archive(root, language, progress, chapter=None)` - Atomically save each file and serialize chapter identity checks locally.
+- **function `_save_personal_archive`** [L228-272]: `def _save_personal_archive(root, language, progress, chapter=None)` - Save a dictionary snapshot and, if given, one immutable received recap.
+- **function `save_personal_archive`** [L275-283]: `def save_personal_archive(root, language, progress, chapter=None)` - Atomically save each file and serialize chapter identity checks locally.
 

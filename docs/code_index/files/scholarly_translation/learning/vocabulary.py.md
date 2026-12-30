@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/learning/vocabulary.py](../../../../../scholarly_translation/learning/vocabulary.py)
 - Kind: python
-- Lines: 95
+- Lines: 97
 
 ## Module docstring
 
@@ -45,7 +45,7 @@
 - [scholarly_translation/learning/contracts.py](contracts.py.md) (line 185, import)
 - [scholarly_translation/learning/contracts.py](contracts.py.md) (line 224, import)
 - [scholarly_translation/learning/contracts.py](contracts.py.md) (line 316, import)
-- [scholarly_translation/learning/generation.py](generation.py.md) (line 419, import)
+- [scholarly_translation/learning/generation.py](generation.py.md) (line 422, import)
 - [scholarly_translation/learning/service.py](service.py.md) (line 16, import)
 - [scholarly_translation/learning/state.py](state.py.md) (line 81, import)
 - [tests/learning/test_learning_arabic.py](../../tests/learning/test_learning_arabic.py.md) (line 5, import)
@@ -63,6 +63,6 @@
 - **function `dynamic_id`** [L19-22]: `def dynamic_id(language, item)`
 - **function `proposal_item`** [L25-47]: `def proposal_item(raw, language, level, frequency_seed=())`
 - **function `validate_vocabulary`** [L50-69]: `def validate_vocabulary(vocabulary, language)`
-- **function `merge_vocabulary`** [L72-81]: `def merge_vocabulary(vocabulary, chunks, language)`
-- **function `effective_catalog`** [L84-95]: `def effective_catalog(base, vocabulary, chunks=())` - Merge frozen base and admitted definitions without mutating/redefining either.
+- **function `merge_vocabulary`** [L72-83]: `def merge_vocabulary(vocabulary, chunks, language)`
+- **function `effective_catalog`** [L86-97]: `def effective_catalog(base, vocabulary, chunks=())` - Merge frozen base and admitted definitions without mutating/redefining either.
 

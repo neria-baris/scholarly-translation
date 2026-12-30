@@ -2,7 +2,7 @@
 
 - Source: [tests/learning/test_learning_render.py](../../../../../tests/learning/test_learning_render.py)
 - Kind: python
-- Lines: 117
+- Lines: 93
 
 ## Module docstring
 
@@ -13,7 +13,7 @@
 ### Internal (repo files)
 
 - `from scholarly_translation.learning.contracts import LearningError` -> [scholarly_translation/learning/contracts.py](../../scholarly_translation/learning/contracts.py.md) (line 4, via unique basename)
-- `from scholarly_translation.learning.render import render_chunk, render_recap` -> [scholarly_translation/learning/render.py](../../scholarly_translation/learning/render.py.md) (line 5, via unique basename)
+- `from scholarly_translation.learning.render import render_chunk` -> [scholarly_translation/learning/render.py](../../scholarly_translation/learning/render.py.md) (line 5, via unique basename)
 
 ### External (third-party)
 
@@ -63,8 +63,4 @@
 - **test `RenderChunkTests.test_click_support_mode_marks_class_and_no_inline_gloss_span`** [L76-79]: `def test_click_support_mode_marks_class_and_no_inline_gloss_span(self)`
 - **test `RenderChunkTests.test_invalid_support_mode_rejected`** [L81-83]: `def test_invalid_support_mode_rejected(self)`
 - **test `RenderChunkTests.test_edit_referencing_unknown_unit_rejected`** [L85-89]: `def test_edit_referencing_unknown_unit_rejected(self)`
-- **class `RenderRecapTests(unittest.TestCase)`** [L92-113]
-- **test `RenderRecapTests.test_empty_recap_renders_plain_hebrew_note`** [L93-96]: `def test_empty_recap_renders_plain_hebrew_note(self)`
-- **test `RenderRecapTests.test_populated_recap_renders_items`** [L98-106]: `def test_populated_recap_renders_items(self)`
-- **test `RenderRecapTests.test_escapes_malicious_recap_content`** [L108-113]: `def test_escapes_malicious_recap_content(self)`
 

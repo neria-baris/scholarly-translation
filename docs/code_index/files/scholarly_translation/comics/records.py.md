@@ -42,11 +42,11 @@
 ## Imported by
 
 - [scholarly_translation/comics/model.py](model.py.md) (line 17, import)
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 36, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 38, import)
 - [tests/comics/test_comic_chain.py](../../tests/comics/test_comic_chain.py.md) (line 6, import)
 - [tests/comics/test_comic_detect.py](../../tests/comics/test_comic_detect.py.md) (line 7, import)
 - [tests/comics/test_comic_model.py](../../tests/comics/test_comic_model.py.md) (line 12, import)
-- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 19, import)
+- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 21, import)
 - [tests/comics/test_comic_records.py](../../tests/comics/test_comic_records.py.md) (line 5, import)
 - [tests/comics/test_comic_review.py](../../tests/comics/test_comic_review.py.md) (line 8, import)
 - [tests/comics/test_comic_typeset.py](../../tests/comics/test_comic_typeset.py.md) (line 7, import)

@@ -41,8 +41,8 @@
 ## Imported by
 
 - [scholarly_translation/learning/export.py](export.py.md) (line 91, import)
-- [scholarly_translation/learning/planner.py](planner.py.md) (line 129, import)
-- [scholarly_translation/learning/service.py](service.py.md) (line 561, import)
+- [scholarly_translation/learning/planner.py](planner.py.md) (line 131, import)
+- [scholarly_translation/learning/service.py](service.py.md) (line 568, import)
 - [scholarly_translation/learning/store.py](store.py.md) (line 148, import)
 - [scholarly_translation/learning/store.py](store.py.md) (line 286, import)
 

@@ -2,7 +2,7 @@
 
 - Source: [tests/learning/test_learning_contracts.py](../../../../../tests/learning/test_learning_contracts.py)
 - Kind: python
-- Lines: 45
+- Lines: 46
 
 ## Module docstring
 
@@ -16,7 +16,7 @@
 
 ### External (third-party)
 
-- none
+- `tests` (lines 5)
 
 ### Standard library
 
@@ -50,9 +50,9 @@
 
 ## Classes and functions
 
-- **class `LearningContractsTests(unittest.TestCase)`** [L7-41]
-- **test `LearningContractsTests.test_source_roundtrip_and_hash`** [L8-14]: `def test_source_roundtrip_and_hash(self)`
-- **test `LearningContractsTests.test_duplicates_and_unknown_fields_refused`** [L16-25]: `def test_duplicates_and_unknown_fields_refused(self)`
-- **test `LearningContractsTests.test_unicode_and_initial_state`** [L27-33]: `def test_unicode_and_initial_state(self)`
-- **test `LearningContractsTests.test_unsupported_language_and_schema`** [L35-41]: `def test_unsupported_language_and_schema(self)`
+- **class `LearningContractsTests(unittest.TestCase)`** [L8-42]
+- **test `LearningContractsTests.test_source_roundtrip_and_hash`** [L9-15]: `def test_source_roundtrip_and_hash(self)`
+- **test `LearningContractsTests.test_duplicates_and_unknown_fields_refused`** [L17-26]: `def test_duplicates_and_unknown_fields_refused(self)`
+- **test `LearningContractsTests.test_unicode_and_initial_state`** [L28-34]: `def test_unicode_and_initial_state(self)`
+- **test `LearningContractsTests.test_unsupported_language_and_schema`** [L36-42]: `def test_unsupported_language_and_schema(self)`
 

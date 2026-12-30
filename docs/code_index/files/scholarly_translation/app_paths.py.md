@@ -49,6 +49,7 @@
 ## Imported by
 
 - [scholarly_translation/account/openai_auth.py](account/openai_auth.py.md) (line 416, import)
+- [scholarly_translation/comics/pipeline.py](comics/pipeline.py.md) (line 35, import)
 - [scholarly_translation/ui/web_ui.py](ui/web_ui.py.md) (line 24, import)
 - [scholarly_translation/update/updater.py](update/updater.py.md) (line 29, import)
 - [tests/ui/test_single_instance.py](../tests/ui/test_single_instance.py.md) (line 7, import)

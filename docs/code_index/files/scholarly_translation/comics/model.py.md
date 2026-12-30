@@ -55,8 +55,8 @@
 - [scholarly_translation/comics/review.py](review.py.md) (line 22, import)
 - [scholarly_translation/comics/review.py](review.py.md) (line 24, import)
 - [tests/comics/test_comic_model.py](../../tests/comics/test_comic_model.py.md) (line 11, import)
-- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 496, import)
-- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 536, import)
+- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 622, import)
+- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 676, import)
 - [tests/comics/test_comic_review.py](../../tests/comics/test_comic_review.py.md) (line 9, import)
 - [tests/comics/test_comic_review.py](../../tests/comics/test_comic_review.py.md) (line 98, import)
 

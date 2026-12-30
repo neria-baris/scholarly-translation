@@ -2,7 +2,7 @@
 
 - Source: [tests/learning/test_learning_parallel.py](../../../../../tests/learning/test_learning_parallel.py)
 - Kind: python
-- Lines: 315
+- Lines: 338
 
 ## Module docstring
 
@@ -62,7 +62,7 @@
 
 - **class `PluralAdapter(ProposalAdapter)`** [L20-30]
 - **method `PluralAdapter.generate`** [L21-30]: `def generate(self, prompt, model)`
-- **class `ParallelLearningTests(unittest.TestCase)`** [L33-311]
+- **class `ParallelLearningTests(unittest.TestCase)`** [L33-334]
 - **method `ParallelLearningTests.setUp`** [L34-40]: `def setUp(self)`
 - **method `ParallelLearningTests.start`** [L42-44]: `def start(self, book, adapter=None)`
 - **method `ParallelLearningTests.complete`** [L46-47]: `def complete(self, session)`
@@ -82,4 +82,5 @@
 - **method `ParallelLearningTests._background_preparations`** [L244-304]: `def _background_preparations(self, second_language)`
 - **test `ParallelLearningTests.test_different_language_background_jobs_are_independent`** [L306-307]: `def test_different_language_background_jobs_are_independent(self)`
 - **test `ParallelLearningTests.test_same_language_background_jobs_share_baseline_and_merge_completion`** [L309-311]: `def test_same_language_background_jobs_share_baseline_and_merge_completion(self)`
+- **test `ParallelLearningTests.test_same_definition_with_forms_in_another_order_is_one_definition`** [L313-334]: `def test_same_definition_with_forms_in_another_order_is_one_definition(self)`
 
