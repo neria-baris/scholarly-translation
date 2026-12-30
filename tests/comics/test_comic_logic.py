@@ -1,0 +1,240 @@
+"""COMICS-LOGIC (audit/contracts/comics_screen.md): one test per defect found on real pages, and
+the incremental run of the comics screen. Offline: fake adapters, drawn pages."""
+from __future__ import annotations
+
+import json
+import threading
+import time
+import unittest
+from unittest import mock
+
+from PIL import Image, ImageDraw, ImageFont
+
+from scholarly_translation.comics import detect, pipeline as cp, records, review, typeset as ts
+from scholarly_translation.models.adapter import TextGenerationResult
+from tests.comic_fixtures import LATIN_FONT
+from tests.comics.test_comic_pipeline import ConfiguredTests, FakeConfigured, png, stub_stages
+
+
+def region(bbox, source="HOLA", **extra):
+    return dict({"region_id": "p001-r01", "bbox": bbox, "source_box": bbox, "source_text": source, "kind": "speech",
+                 "plain_background": True, "warnings": [], "translation": {"text": "שלום", "status": "ok", "note": ""}},
+                **extra)
+
+
+class DetectionTests(unittest.TestCase):
+    def test_a_screentone_page_is_read_in_seconds(self):
+        image = Image.new("RGB", (1000, 1400), "white")
+        draw = ImageDraw.Draw(image)
+        for y in range(20, 1380, 7):
+            for x in range(20 + (y % 2) * 3, 980, 7):
+                draw.ellipse((x, y, x + 2, y + 2), fill=(60, 60, 60))
+        started = time.monotonic()
+        detect.detect_candidates(image)
+        self.assertLess(time.monotonic() - started, 30)      # was minutes without end
+
+    def test_dots_do_not_hide_the_letters(self):
+        image = Image.new("L", (400, 160), 255)
+        draw = ImageDraw.Draw(image)
+        draw.text((40, 40), "LA MADRE", font=ImageFont.truetype(str(LATIN_FONT), 40), fill=0)
+        for i in range(12):                                       # more specks than letters
+            draw.rectangle((35 + 5 * (i % 4), 100 + 4 * (i // 4), 36 + 5 * (i % 4), 101 + 4 * (i // 4)), fill=0)
+        dark = image.point(lambda v: 255 if v < 128 else 0)
+        words, _ = detect._lettering(dark, (30, 35, 270, 115))
+        self.assertGreater(max(w[2] for w in words) - min(w[0] for w in words), 150)
+
+
+class RegionTests(unittest.TestCase):
+    def test_a_small_balloon_inside_a_captions_box_keeps_its_words(self):
+        word = [120, 120, 160, 140]
+        small = region([110, 110, 170, 150], words=[word], line_height=20)
+        caption = region([0, 0, 400, 300], words=[[10, 10, 90, 30], word], line_height=20)
+        cp.resolve_shared_words([small, caption])
+        self.assertEqual(small["words"], [word])
+        self.assertEqual(caption["words"], [[10, 10, 90, 30]])
+
+    def test_wordless_lettering_is_neither_translated_nor_reviewed(self):
+        regions = [region([0, 0, 9, 9], text) for text in ("?!", "100", "[?]", "HOLA", "えっ")]
+        cp.leave_wordless(regions)
+        self.assertEqual([bool(r.get("as_drawn")) for r in regions], [True, True, True, False, False])
+        self.assertEqual(regions[0]["translation"]["text"], "?!")
+        units = review.units([{"index": 1, "regions": regions}], "page")
+        self.assertEqual([r["source_text"] for _, group in units[0] for r in group], ["HOLA", "えっ"])
+
+    def test_small_punctuation_near_the_words_is_erased(self):
+        image = Image.new("RGB", (200, 200), "white")
+        draw = ImageDraw.Draw(image)
+        for y in (40, 67, 94):
+            draw.text((82, y - 6), "H", font=ImageFont.truetype(str(LATIN_FONT), 26), fill=0)
+        draw.ellipse((106, 114, 111, 119), fill=0)                 # the full stop, where the area is cut
+        rows = [[y, 60, 140 if y < 108 else 100] for y in range(20, 160, 2)]
+        candidate = {"bbox": [80, 40, 101, 121], "background": [255, 255, 255], "plain_background": True,
+                     "line_height": 22.0, "interior": {"step": 2, "rows": rows}, "confidence": 0.9}
+        item = records.new_region(candidate, 1, 1, kind="speech", source_text="はい。")
+        item["words"], item["balloon"] = [[80, 40, 101, 121]], {"step": 2, "rows": rows}
+        ts.erase_balloons(image, [item])
+        self.assertGreater(image.convert("L").getextrema()[0], 200)
+
+
+class RenderTests(unittest.TestCase):
+    def page(self):
+        image = Image.new("RGB", (200, 100), "white")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((20, 20, 29, 39), fill=(0, 255, 0))      # green on the left of the lettering
+        draw.rectangle((30, 20, 59, 39), fill=(0, 0, 255))
+        return image
+
+    def render(self, item, editor=None):
+        stages = mock.Mock(render_page=lambda img, regions, erase=True: img, spec=["render_page"])
+        return cp._render(stages, self.page(), [item], True, editor)
+
+    def test_a_sound_effect_whose_edit_failed_is_readable(self):
+        editor = mock.Mock()
+        editor.edit.side_effect = cp.comic_edit.SignEditError("refused")
+        item = region([20, 20, 60, 40], kind="sfx", plain_background=False, layout={"style": "subtitle"})
+        out = self.render(item, editor)
+        self.assertEqual(out.getpixel((142, 30)), (0, 255, 0))      # mirrored place, not mirrored itself
+        self.assertTrue(item["warnings"][0].startswith("sign_edit_failed"))
+
+    def test_lettering_left_as_drawn_is_readable_on_a_mirrored_page(self):
+        out = self.render(region([20, 20, 60, 40], as_drawn=True, layout=None))
+        self.assertEqual(out.getpixel((142, 30)), (0, 255, 0))
+
+    def test_no_patch_where_it_would_show(self):
+        base = Image.new("RGB", (200, 100), (90, 90, 90))
+        before = base.tobytes()
+        cp._paste_unflipped(base, self.page(), region([20, 20, 60, 40]))
+        self.assertEqual(base.tobytes(), before)
+
+    def test_a_japanese_footnote_gives_the_meaning(self):
+        item = region([20, 20, 60, 40], "居酒屋")
+        item["translation"]["text"] = "פונדק"
+        with mock.patch.object(ts, "_wrap", wraps=ts._wrap) as wrap:
+            cp.draw_footnotes(self.page(), [(item, item)])
+        self.assertEqual(wrap.call_args.args[0], "* פונדק")
+
+
+class ShortenTests(ConfiguredTests):
+    # only this class's own test: the inherited ones run in their module
+    def test_a_rewrite_that_loses_the_line_is_refused(self):
+        class Terse(FakeConfigured):
+            def generate(self, prompt, model):
+                answer = super().generate(prompt, model)
+                if self.calls[-1] != "shorten":
+                    return answer
+                Terse.prompt = str(prompt)
+                data = json.loads(answer.text)
+                for item in data["translations"]:
+                    item["text"] = "א"
+                return TextGenerationResult("completed", json.dumps(data), {"input": 1, "output": 1}, model, 0.0)
+        line = "המשפט הזה ארוך מדי ולא נכנס לבלון הקטן"
+        comic = self.run_comic(Terse(translation_text=line), stages=stub_stages(limit=10), pages="1")
+        for item in comic["pages"][0]["regions"]:
+            self.assertEqual(item["translation"]["text"], line)
+            self.assertIn("shorten_refused", item["warnings"])
+        self.assertNotIn('"max_chars": 10', Terse.prompt)
+
+
+class IncrementalTests(ConfiguredTests):
+    """Four pages; a finished page is saved and never made (or paid for) again."""
+
+    def setUp(self):
+        super().setUp()
+        for n in (3, 4):
+            (self.src / ("p%d.png" % n)).write_bytes(png(Image.new("RGB", (300 + n, 400), "white")))
+
+    def go(self, model, budget_usd=5.0, **extra):
+        return cp.run_comic(self.src, self.root / "out", "en", "he", model="configured", model_config=self.config,
+                            budget_usd=budget_usd, stages=stub_stages(), adapter_factory=lambda r, d: model,
+                            sleep=lambda s: None, review=False, incremental=True, **extra)
+
+    def test_one_failed_page_is_repeated_alone(self):
+        model, read = FakeConfigured(), cp.recognise_page
+
+        def third_fails(ctx, stages, number, name, image, raw, *rest):
+            if number != 3:
+                return read(ctx, stages, number, name, image, raw, *rest)
+            page = records.new_page(number, name, raw, image.width, image.height)
+            cp._failed(page, ValueError("the reader failed"))
+            return page
+        with mock.patch.object(cp, "recognise_page", third_fails):
+            comic = self.go(model)
+        self.assertEqual([p["status"] for p in comic["pages"]], ["rendered", "rendered", "failed", "rendered"])
+        before = len(model.calls)
+        again = self.go(model)
+        self.assertEqual([p["status"] for p in again["pages"]], ["rendered"] * 4)
+        self.assertEqual(model.calls[before:], ["recognition", "translation"])
+
+    def test_pause_and_resume_repeat_no_call(self):
+        model = FakeConfigured()
+        comic = self.go(model, stop=lambda pages: len(pages) == 2)
+        self.assertEqual(len(comic["pages"]), 2)
+        self.go(model)
+        self.assertEqual(sorted(model.calls), ["recognition"] * 4 + ["translation"] * 4)
+        calls = len(model.calls)
+        self.go(model)
+        self.assertEqual(len(model.calls), calls)
+
+    def test_stop_while_the_next_page_is_read_pays_for_it_once(self):
+        model = FakeConfigured()
+        answers = iter([False, False])
+        self.go(model, stop=lambda pages: next(answers, True))     # page 1 and the reading of page 2
+        self.assertEqual(sorted(model.calls), ["recognition", "recognition", "translation"])
+        self.go(model)
+        self.assertEqual(sorted(model.calls), ["recognition"] * 4 + ["translation"] * 4)
+
+    def test_the_next_page_is_read_while_this_one_is_translated(self):
+        together = []
+        translating = threading.Event()
+
+        class Paired(FakeConfigured):
+            def generate(self, prompt, model):
+                kind = self.kind(str(prompt))
+                if kind == "translation":
+                    translating.set()
+                    time.sleep(0.1)
+                elif self.calls:                                     # every page after the first
+                    together.append(translating.wait(3))
+                    translating.clear()
+                return super().generate(prompt, model)
+        self.go(Paired())
+        self.assertEqual(together, [True] * 3)
+
+    def test_a_failure_does_not_drop_the_call_of_the_page_being_read(self):
+        """A translation that raises while the next page is read must not declare that call lost."""
+        class Slow(FakeConfigured):
+            broken = False
+
+            def generate(self, prompt, model):
+                kind = self.kind(str(prompt))
+                if kind == "recognition" and self.calls.count("recognition") == 1:
+                    time.sleep(1.0)
+                if kind == "translation" and not self.broken:
+                    self.broken = True
+                    time.sleep(0.3)
+                    raise RuntimeError("socket")
+                return super().generate(prompt, model)
+        model = Slow()
+        comic = self.go(model)
+        self.assertEqual([p["status"] for p in comic["pages"]], ["rendered"] * 4)
+        self.assertEqual(model.calls.count("recognition"), 4)
+
+    def test_the_budget_ends_the_run_and_a_higher_one_goes_on(self):
+        model = FakeConfigured()
+        comic = self.go(model, budget_usd=0.0001)
+        self.assertTrue(comic["stopped"])
+        self.assertEqual(model.calls, [])
+        self.assertEqual([p["status"] for p in self.go(model)["pages"]], ["rendered"] * 4)
+
+
+def load_tests(loader, tests, pattern):
+    """The classes built on ConfiguredTests add tests; those they inherit run in its own module."""
+    suite = unittest.TestSuite()
+    for case in (DetectionTests, RegionTests, RenderTests, ShortenTests, IncrementalTests):
+        names = [n for n in case.__dict__ if n.startswith("test")]
+        suite.addTests(case(n) for n in names)
+    return suite
+
+
+if __name__ == "__main__":
+    unittest.main()

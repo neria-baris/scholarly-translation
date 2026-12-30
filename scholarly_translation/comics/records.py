@@ -135,6 +135,12 @@ def mirror_region(region, width):
     return mirrored
 
 
+def wordless(source_text):
+    """No word to translate: punctuation, numbers, or lettering that cannot be read (the reader
+    writes "[?]" for it; a script the artist invented is meant to stay unreadable)."""
+    return not any(ch.isalpha() for ch in source_text)
+
+
 def validate_region(region, path="region", width=None, height=None):
     validate_candidate(region, path, width, height)
     for key in ("region_id", "page_id", "order", "kind", "source_text", "speaker", "speaker_gender",

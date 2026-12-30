@@ -102,6 +102,7 @@ class TypesetTests(unittest.TestCase):
         self.assertEqual(" ".join(l["text"] for l in normal["lines"]), "Where were you")
 
     def test_hebrew_uses_visual_order(self):
+        ts._width.cache_clear()
         region = _region(self.balloon)
         with mock.patch.object(ts, "reorder_bidi_line", wraps=ts.reorder_bidi_line) as spy:
             layout = ts.fit(region, HEBREW, self.hebrew, True, self.h)

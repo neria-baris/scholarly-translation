@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import copy
 import hashlib
 import html
 import io
@@ -23,6 +24,7 @@ import re
 import sys
 import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 from types import SimpleNamespace
 
@@ -49,6 +51,7 @@ RECOGNITION_STAGE, TRANSLATION_STAGE, SHORTEN_STAGE = "comic-recognition", "comi
 REVIEW_STAGE, CORRECTION_STAGE, REREAD_STAGE = "comic-review", "comic-correction", "comic-reread"
 LOCATE_STAGE = "comic-sign-locate"
 PLACEMENT_STAGE = "comic-placement"
+READING_STAGES = (RECOGNITION_STAGE, PLACEMENT_STAGE)     # what the page-ahead reader calls
 MAX_CALLS = 20000                 # task call ceiling (fixed per task; the budget is the real limit)
 DEFAULT_OUTPUT_TOKENS = 16384
 PDF_RENDER_SCALE = 2.0
@@ -275,6 +278,16 @@ class _Context:
         self.recognizer_role = RECOGNIZER_ROLE if RECOGNIZER_ROLE in configuration.models else ROLE
         comic_review.parse_scope(review_unit)
         self.review_role = REVIEW_ROLE if REVIEW_ROLE in configuration.models else ROLE
+        self.stages = None       # ``(stages, True/False)``: whose lost calls are this context's to recover
+
+    @contextlib.contextmanager
+    def reading_ahead(self):
+        """This run's context for the thread that reads the next page: its own connections (sqlite's
+        belong to one thread), the same budget and call record."""
+        with ControlStore(self.store.path) as store, WorkJournal(self.journal.path) as journal:
+            other = copy.copy(self)
+            other.store, other.journal, other.stages = store, journal, (READING_STAGES, True)
+            yield other
 
     def spent(self):
         try:
@@ -304,7 +317,8 @@ class _Context:
         blocks every later call. Under the same rule as ``release_stop`` its worst-case charge stays
         on the account and the step counts as failed, so the next attempt may be sent. False when
         there is no such call or it may have cost AUTO_ACCEPT_BELOW_USD or more."""
-        lost = [s for s in self.journal.job_steps(self.job_id) if s["status"] in ("unknown", "dispatched")]
+        lost = [s for s in self.journal.job_steps(self.job_id) if s["status"] in ("unknown", "dispatched")
+                and (self.stages is None or (s["stage"] in self.stages[0]) == self.stages[1])]
         events = {s["event_id"] for s in lost} - {None}
         for event in events:
             with contextlib.suppress(RuntimeControlsError):      # already recorded as uncertain
@@ -349,14 +363,22 @@ class _Context:
         rows = [row for row, inputs in self._steps(stage, cap, role) if inputs == deps and row["raw_json"]]
         return bool(rows) and json.loads(rows[-1]["raw_json"])["status"] == "failed_truncated"
 
-    def call(self, stage, prompt, validator, dependencies, wanted_cap, role=ROLE):
+    def call(self, *arguments, **options):
+        """``_call``; with a page-ahead reader at work, the other thread's open call is only running."""
+        token = chapter_pipeline._HAS_PEERS.set(self.stages is not None)
+        try:
+            return self._call(*arguments, **options)
+        finally:
+            chapter_pipeline._HAS_PEERS.reset(token)
+
+    def _call(self, stage, prompt, validator, dependencies, wanted_cap, role=ROLE):
         """One controlled call with the automatic retry rule: a failed, truncated or invalid answer
         is resent (a new attempt number gives a new identity) while this failure row has cost less
         than AUTO_ACCEPT_BELOW_USD and is shorter than AUTO_ACCEPT_MAX_STREAK; otherwise it raises.
         A cut-off answer is resent with twice the room."""
         dependencies = json.loads(json.dumps(dependencies))      # as the journal returns them
         cap = self._first_cap(stage, prompt, dependencies, wanted_cap, role)
-        base, failures, attempt, skipped = self.spent(), 0, 0, 0
+        base, failures, attempt, skipped, waits = self.spent(), 0, 0, 0, 0
         while True:
             deps = dict(dependencies, attempt=attempt) if attempt else dict(dependencies)
             try:
@@ -386,8 +408,12 @@ class _Context:
                         raise
                     continue
                 if "unknown" in message and "refused" in message:
-                    if not self.recover_lost():
+                    if self.recover_lost():
+                        continue
+                    if self.stages is None or waits >= 20:
                         raise
+                    waits += 1       # the other thread's call: it is about to recover it
+                    time.sleep(0.25)
                     continue
                 if isinstance(exc, RuntimeControlsError) and not self.recover_lost():
                     raise
@@ -484,9 +510,17 @@ def apply_kinds(regions):
 def resolve_shared_words(regions):
     """A word claimed by several regions (a region's lettering grew into a neighbour's) belongs
     to the region whose recognised box (``source_box``) holds it deepest, else to the smallest
-    region; the others drop it and their lettering box is rebuilt from the words they keep."""
+    region; the others drop it and their lettering box is rebuilt from the words they keep. A
+    small balloon whose box lies in a much larger one (a caption around it) keeps its own words."""
     def area(b):
         return max(1, (b[2] - b[0]) * (b[3] - b[1]))
+
+    def nested(small, big):
+        a, b = small.get("source_box"), big.get("source_box")
+        if not a or not b or area(a) > 0.5 * area(b):
+            return False
+        shared = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
+        return shared >= 0.7 * area(a)
 
     def overlaps(w, other):
         ix = max(0, min(w[2], other[2]) - max(w[0], other[0]))
@@ -514,6 +548,8 @@ def resolve_shared_words(regions):
                 kept.append(w)
                 continue
             contenders = [region] + rivals
+            holding = [r for r in contenders if depth(r.get("source_box"), w) > 0]
+            contenders = [r for r in contenders if not any(nested(h, r) for h in holding)]
             owner = max(contenders, key=lambda r: (depth(r.get("source_box"), w) > 0, depth(r.get("source_box"), w),
                                                   -area(r["bbox"])))
             if owner is region:
@@ -554,9 +590,10 @@ def separate_regions(regions, gap=4, key="interior"):
                 rows.append([y, x0, x1])
                 continue
             step = max(1, (x1 - x0) // 120)
+            mine, theirs = _by_height(own, y), _by_height(near, y)
             runs, start = [], None
             for x in range(x0, x1 + step, step):
-                inside = x < x1 and _dist(own, x, y) <= _dist(near, x, y) - gap
+                inside = x < x1 and _dist(mine, x) <= _dist(theirs, x) - gap
                 if inside and start is None:
                     start = x
                 elif not inside and start is not None:
@@ -576,15 +613,19 @@ def _gap_y(box, y):
     return max(box[1] - y, 0, y - box[3])
 
 
-def _dist(boxes, x, y):
-    best = None
-    for b in boxes:
-        dx = max(b[0] - x, 0, x - b[2])
-        dy = max(b[1] - y, 0, y - b[3])
-        d = (dx * dx + dy * dy) ** 0.5
-        if best is None or d < best:
-            best = d
-    return best if best is not None else float("inf")
+def _by_height(boxes, y):
+    return sorted((_gap_y(b, y) ** 2, b[0], b[2]) for b in boxes)
+
+
+def _dist(boxes, x):
+    """Distance from ``x`` on a row to the nearest of its boxes (``_by_height``: nearest rows first)."""
+    best = float("inf")
+    for high, x0, x1 in boxes:
+        if high >= best:
+            break
+        across = x0 - x if x < x0 else max(0, x - x1)
+        best = min(best, across * across + high)
+    return best ** 0.5
 
 
 def make_room(regions):
@@ -633,6 +674,34 @@ def is_art_text(region):
     return region.get("kind") in ("sfx", "sign") or layout.get("style") in ("box", "subtitle")
 
 
+def leave_wordless(regions):
+    """Lettering without a word ("?!", "100", a script the artist invented) stays as drawn: it is
+    not sent to the translator, which would have to invent a meaning for it."""
+    for region in regions:
+        if records.wordless(region["source_text"]):
+            region["as_drawn"] = region["skip_layout"] = True
+            region["translation"] = {"text": region["source_text"], "status": "ok", "note": ""}
+
+
+def _paste_unflipped(base, image, region):
+    """The region's lettering of ``image`` put back readable on the mirrored page ``base``, where
+    the patch does not show: lettering over drawn art stays mirrored with it."""
+    width, height = image.size
+    a, b = region["bbox"], region.get("source_box") or region["bbox"]     # slanted lettering: all of it
+    box = (max(0, min(a[0], b[0]) - 2), max(0, min(a[1], b[1]) - 2),
+           min(width, max(a[2], b[2]) + 2), min(height, max(a[3], b[3]) + 2))
+    patch = image.crop(box)
+    place = (width - box[2], box[1])
+
+    def edge(part):
+        part, (w, h) = part.convert("L"), part.size
+        return b"".join(part.crop(side).tobytes() for side in
+                        ((0, 0, w, 1), (0, h - 1, w, h), (0, 0, 1, h), (w - 1, 0, w, h)))
+    seam = edge(patch) + edge(base.crop((*place, place[0] + patch.width, place[1] + patch.height)))
+    if sum(v >= 200 for v in seam) >= 0.85 * len(seam):
+        base.paste(patch, place)
+
+
 def draw_footnotes(image, notes, pack=None):
     """Translator's footnotes for scene lettering kept in the original: a numbered marker beside
     the lettering and the notes, smallest readable size, in the page's bottom margin (or on a
@@ -657,7 +726,9 @@ def draw_footnotes(image, notes, pack=None):
                   stroke_width=3, stroke_fill=(255, 255, 255))
         translation = region["translation"]
         note = region["source_text"]
-        if translation.get("footnote"):      # the meaning matters: add it
+        if any(ord(ch) >= 0x2E80 for ch in note):   # kana and kanji: neither the font nor the reader has them
+            note = translation["text"]
+        elif translation.get("footnote"):      # the meaning matters: add it
             note = "%s: %s" % (note, translation["text"])
         wrapped = typeset._wrap("%s %s" % (marker, note), font, rtl, lambda i: width - 24) or [note]
         lines.extend(wrapped)
@@ -703,9 +774,10 @@ def _render(stages, image, regions, mirror, editor=None, pack=None, locate=None,
             # an unflipped sound effect is pasted back only when it stays as drawn; one that an
             # image model re-letters is edited on the mirrored art (a pasted patch leaves a seam)
             if region["layout"]["style"] == "subtitle" and editor is None:
-                x0, y0, x1, y1 = region["bbox"]
-                box = (max(0, x0 - 2), max(0, y0 - 2), min(width, x1 + 2), min(height, y1 + 2))
-                base.paste(image.crop(box), (width - box[2], box[1]))
+                _paste_unflipped(base, image, region)
+        for region in regions:
+            if region.get("as_drawn") and region["plain_background"]:
+                _paste_unflipped(base, image, region)
     shown = [records.mirror_region(r, width) for r in regions] if mirror else regions
     if editor is not None:
         # balloons are erased BEFORE the art is re-lettered, so a balloon's erase can never wipe
@@ -728,6 +800,8 @@ def _render(stages, image, regions, mirror, editor=None, pack=None, locate=None,
                 region["edited"], region["edit_method"] = True, method
             except comic_edit.SignEditError as exc:
                 region["warnings"].append("sign_edit_failed: %s" % exc)
+                if mirror and region["layout"]["style"] == "subtitle":   # stays as drawn after all
+                    _paste_unflipped(base, image, region)
     if editor is None:
         for region in placed:
             if is_art_text(region) and (region.get("translation") or {}).get("keep_original"):
@@ -737,7 +811,8 @@ def _render(stages, image, regions, mirror, editor=None, pack=None, locate=None,
         out = stages.render_page(base, shown, erase=False)
     else:
         out = stages.render_page(base, shown)
-    notes = [(r, s) for r, s in zip(regions, shown) if (r.get("translation") or {}).get("keep_original")]
+    notes = [(r, s) for r, s in zip(regions, shown) if (r.get("translation") or {}).get("keep_original")
+             and not r.get("as_drawn")]
     if notes:
         out = draw_footnotes(out, notes, pack)
     return out
@@ -748,12 +823,9 @@ def _failed(page, exc):
     page["warnings"].append("error: %s: %s" % (type(exc).__name__, str(exc)[:300]))
 
 
-def prepare_page(ctx, stages, number, name, image, raw, source_language, target_code, notebook, summaries,
-                 dialogue=None):
-    """Detection, recognition and translation of one page (always on the original page). The
-    page's summary and dialogue feed the next page's translation right away. Returns the page;
-    a failure marks it ``failed``."""
-    pack = target_languages.load(target_code)
+def recognise_page(ctx, stages, number, name, image, raw, source_language, target_code, notebook):
+    """Detection and recognition of one page (always on the original page). The characters it shows
+    wait in ``page["characters"]`` for ``translate_page``. A failure marks the page ``failed``."""
     page = records.new_page(number, name, raw, image.width, image.height)
     page["versions"] = {"detect": stages.DETECT_VERSION, "typeset": stages.TYPESET_VERSION,
                         "recognition": comic_model.RECOGNITION_VERSION,
@@ -787,19 +859,46 @@ def prepare_page(ctx, stages, number, name, image, raw, source_language, target_
         page["summary"] = parsed["summary"]
         page["panels"] = parsed.get("panels", [])
         page["status"] = "recognised"
-        update = records.new_notebook()
-        update["characters"] = [{"name": c["name"], "target_name": "", "gender": c["gender"],
-                                 "note": c["appearance"]} for c in parsed["characters"]]
-        _merge(notebook, update, page)
+        page["characters"] = [{"name": c["name"], "target_name": "", "gender": c["gender"],
+                               "note": c["appearance"]} for c in parsed["characters"]]
+        return page
+    except _FATAL:
+        raise
+    except Exception as exc:
+        _failed(page, exc)
+        return page
+
+
+def _dialogue(page):
+    """The page's lines as the next page's translator sees them (after the review)."""
+    return [{"speaker": r["speaker"], "source": r["source_text"], "target": r["translation"]["text"]}
+            for r in page["regions"] if r["translation"] and not r.get("as_drawn")]
+
+
+def translate_page(ctx, stages, page, image, source_language, target_code, notebook, summaries, dialogue=None):
+    """Translation of a recognised page; its summary feeds the next page's translation. Returns
+    the page; a failure marks it ``failed``."""
+    if page["status"] == "failed":
+        return page
+    pack = target_languages.load(target_code)
+    base_deps = _base_deps(page, stages, source_language, target_code)
+    try:
+        _merge(notebook, dict(records.new_notebook(), characters=page.pop("characters")), page)
         if not page["regions"]:
             page["warnings"].append("no_text")
             return page
         font = stages.font_for(target_code)
         for region in page["regions"]:
             region["capacity"] = max(1, int(stages.capacity(region, font, pack.rtl, image.height)))
-        answer = _translate(ctx, image, page, page["regions"], notebook, summaries, source_language, target_code,
+        leave_wordless(page["regions"])
+        worded = [r for r in page["regions"] if not r.get("as_drawn")]
+        if not worded:
+            page["status"] = "translated"
+            summaries.append(page["summary"])
+            return page
+        answer = _translate(ctx, image, page, worded, notebook, summaries, source_language, target_code,
                             dialogue, base_deps)
-        for item, region in zip(answer["translations"], page["regions"]):
+        for item, region in zip(answer["translations"], worded):
             region["translation"] = {"text": item["text"], "status": "ok", "note": item["note"]}
             if region["kind"] == "sign":      # scene lettering stays in the original
                 region["translation"]["keep_original"] = True
@@ -809,9 +908,6 @@ def prepare_page(ctx, stages, number, name, image, raw, source_language, target_
         page["summary"] = answer["summary"] or page["summary"]
         page["status"] = "translated"
         summaries.append(page["summary"])
-        if dialogue is not None:   # the next page's translator sees this page's dialogue
-            dialogue[:] = [{"speaker": r["speaker"], "source": r["source_text"], "target": r["translation"]["text"]}
-                           for r in page["regions"]]
         return page
     except _FATAL:
         raise
@@ -836,7 +932,10 @@ def _translate(ctx, image, page, regions, notebook, summaries, source_language, 
     ids = [r["region_id"] for r in regions]
     kinds = {r["region_id"]: r["kind"] for r in regions}
     sources = {r["region_id"]: r["source_text"] for r in regions}
-    capacities = {r["region_id"]: r.get("capacity", 0) for r in regions}
+    # A mismeasured balloon must not make the translator drop the meaning: the hint never asks
+    # for less than the source needs (Japanese says it in far fewer characters).
+    need = 2 if source_language in comic_model.RIGHT_TO_LEFT_SOURCES else 0.8
+    capacities = {r["region_id"]: max(r.get("capacity", 0), int(need * len(r["source_text"]))) for r in regions}
     view = dict(page, regions=regions)
     prompt = comic_model.translation_prompt(image, view, notebook, summaries, source_language, target_code,
                                             capacities, dialogue)
@@ -1010,6 +1109,7 @@ def _quad(text):
         raise comic_model.ComicModelError(str(exc)) from None
 
 
+SHORTEN_LEAST = 0.6      # a shortened translation keeps at least this share of its characters
 PROSE_PAGE_CHARS = 800   # narration on a page beyond this: a text page, not a comic page
 
 
@@ -1054,8 +1154,11 @@ def finish_page(ctx, stages, page, image, source_language, target_code, mirror=F
             _fit_region(stages, region, font, pack.rtl, image.size, mirror)
         over = [r for r in page["regions"] if r["translation"]["status"] == "overflow"]
         if over:
-            items = [{"id": r["region_id"], "text": r["translation"]["text"], "max_chars": r.get("capacity", 0)}
-                     for r in over]
+            # asked for, and accepted, down to a share of the text: shorter than that is not the
+            # same line said briefly but another line ("La madre que..." became one letter)
+            least = {r["region_id"]: int(SHORTEN_LEAST * len(r["translation"]["text"])) for r in over}
+            items = [{"id": r["region_id"], "text": r["translation"]["text"],
+                      "max_chars": max(r.get("capacity", 0), least[r["region_id"]])} for r in over]
             over_ids = [i["id"] for i in items]
             current = {i["id"]: i["text"] for i in items}
             try:
@@ -1071,6 +1174,9 @@ def finish_page(ctx, stages, page, image, source_language, target_code, mirror=F
                 page["warnings"].append("shorten_failed")
             else:
                 for region in over:
+                    if len(shorter[region["region_id"]]) < least[region["region_id"]]:
+                        region["warnings"].append("shorten_refused")
+                        continue
                     region["translation"]["text"] = shorter[region["region_id"]]
                     _fit_region(stages, region, font, pack.rtl, image.size, mirror)
         rendered = _render(stages, image, page["regions"], mirror, ctx.editor, pack, _locator(ctx, page),
@@ -1194,12 +1300,36 @@ def _settled_cap(store, comic_id, shared_cap):
         return shared_cap                      # no call yet
 
 
+def comic_id_for(input_path, source_language, target_code):
+    return "comic-" + hashlib.sha256(
+        ("%s|%s|%s" % (Path(input_path).name, source_language, target_code)).encode("utf-8")).hexdigest()[:12]
+
+
+def saved_page(out, index, image_sha256=None):
+    """The record of a page an incremental run finished, or None: ``{"page", "notebook", "seen"}``."""
+    try:
+        record = json.loads((Path(out) / ".state" / "pages" / ("%03d.json" % index)).read_text(encoding="utf-8"))
+        records.validate_page(record["page"])
+        records.validate_notebook(record["notebook"])
+        records.validate_notebook(record["seen"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if image_sha256 is not None and record["page"]["image_sha256"] != image_sha256:
+        return None
+    return record if (Path(out) / "pages" / ("%03d.png" % index)).is_file() else None
+
+
 def run_comic(input_path, out_dir, source_language, target_code, model="mock", model_config=None, budget_usd=1.0,
               pages=None, notebook_path=None, adapter_factory=None, stages=None, progress=None, sleep=None,
               mirror="auto", review=True, configuration=None, review_unit="page", recheck=True,
               edit_art_text=False, edit_budget_usd=1.0, edit_quality="medium", edit_client=None,
-              placement_check=False):
-    """Translate a comic into ``out_dir`` and return the validated comic dict."""
+              placement_check=False, incremental=False, stop=None):
+    """Translate a comic into ``out_dir`` and return the validated comic dict.
+
+    ``incremental`` (the application): every finished page is saved with the notebook as it stood
+    and is not made again by a later run; the next page is read while the current one is translated;
+    the work ends when the budget does; PDF, CBZ and review page are left to the caller.
+    ``stop(pages so far)`` is asked before each page: true ends the run there."""
     if model not in ("mock", "configured"):
         raise ComicPipelineError("model must be mock or configured")
     try:
@@ -1224,11 +1354,10 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
         configuration.resolve(ROLE)
         adapter_factory = adapter_factory or _configured_adapter_factory()
     notebook = _read_notebook(notebook_path)
-    for sub in ("pages", "originals", ".state"):
+    for sub in ("pages", "originals", ".state", ".state/pages"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     selected = parse_pages(pages)
-    comic_id = "comic-" + hashlib.sha256(
-        ("%s|%s|%s" % (Path(input_path).name, source_language, target_code)).encode("utf-8")).hexdigest()[:12]
+    comic_id = comic_id_for(input_path, source_language, target_code)
     comic = records.new_comic(comic_id, source_language, target_code)
     names = []
     store = ControlStore(validate_store_path(out / ".state" / "controls.sqlite3"), create=True)
@@ -1252,33 +1381,99 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
             group_size = comic_review.parse_scope(review_unit)[1] if review else 1
             results, group = [], []
 
+            def done(page, file_name):
+                results.append((page, file_name))
+                if progress:
+                    progress(len(results), len(todo), page["page_id"])
+
             def flush():
                 if review and group:
-                    review_group(ctx, stages, [page for page, _ in group], {page["index"]: image
-                                 for page, image in group}, notebook, source_language, target_code)
-                for page, image in group:
+                    review_group(ctx, stages, [page for page, _, _ in group], {page["index"]: image
+                                 for page, image, _ in group}, notebook, source_language, target_code)
+                for page, image, seen in group:
                     rendered = finish_page(ctx, stages, page, image, source_language, target_code, mirror)
                     file_name = "%03d.png" % page["index"]
                     image.save(out / "originals" / file_name)
                     rendered.save(out / "pages" / file_name)
-                    results.append((page, file_name))
-                    if progress:
-                        progress(len(results), len(todo), page["page_id"])
+                    if incremental and page["status"] == "rendered":
+                        _write_json(out / ".state" / "pages" / ("%03d.json" % page["index"]),
+                                    {"page": page, "notebook": notebook, "seen": seen})
+                    done(page, file_name)
+                if group:
+                    dialogue[:] = _dialogue(group[-1][0])
                 group.clear()
 
-            for number, (name, load) in todo:
-                try:
-                    image, raw = load()
-                except ComicPipelineError as exc:
+            loaded = {}
+
+            def load(position):
+                """``(image, bytes, saved record)`` of a page, or the reason it cannot be read."""
+                if position not in loaded:
+                    number, (_, read) = todo[position]
+                    try:
+                        image, raw = read()
+                        loaded[position] = (image, raw, saved_page(out, number, records.image_sha256(raw))
+                                            if incremental else None)
+                    except ComicPipelineError as exc:
+                        loaded[position] = exc
+                return loaded[position]
+
+            def recognise(context, position, image, raw, known):
+                number, (name, _) = todo[position]
+                return recognise_page(context, stages, number, name, image, raw, source_language, target_code, known)
+
+            def read_ahead(*arguments):
+                with ctx.reading_ahead() as context:
+                    return recognise(context, *arguments), context
+
+            if incremental:
+                ctx.recover_lost()      # of a run that was killed: no other call is under way yet
+                if not journal.count(comic_id, "unknown", "dispatched"):
+                    ctx.stages = (READING_STAGES, False)
+
+            reader = stack.enter_context(ThreadPoolExecutor(1, thread_name_prefix="comic-reader"))
+            ahead, known = None, copy.deepcopy(notebook)
+            for position, (number, (name, _)) in enumerate(todo):
+                if (stop and stop([page for page, _ in results])) or (incremental and ctx.stopped):
+                    break
+                source = load(position)
+                loaded.pop(position)
+                if isinstance(source, ComicPipelineError):
                     flush()
                     page = records.new_page(number, name, b"unreadable", 1, 1)
                     page["status"] = "failed"
-                    page["warnings"].append("error: %s" % exc)
+                    page["warnings"].append("error: %s" % source)
                     results.append((page, None))
                     continue
-                page = prepare_page(ctx, stages, number, name, image, raw, source_language, target_code, notebook,
-                                    summaries, dialogue)
-                group.append((page, image))
+                image, raw, record = source
+                if record:
+                    flush()
+                    page = record["page"]
+                    # what earlier pages have added since (a page that failed then) is kept
+                    merged, _ = comic_model.merge_notebook(record["notebook"], dict(notebook, story=""))
+                    notebook.clear()
+                    notebook.update(merged)
+                    known = record["seen"]
+                    summaries.append(page["summary"])
+                    dialogue[:] = _dialogue(page)
+                    done(page, "%03d.png" % number)
+                    continue
+                if ahead is not None:
+                    (page, context), ahead = ahead.result(), None
+                    ctx.recognizer_role = context.recognizer_role
+                    ctx.stopped = ctx.stopped or context.stopped
+                    if ctx.stopped:
+                        break
+                else:
+                    page = recognise(ctx, position, image, raw, known if incremental else notebook)
+                seen, _ = comic_model.merge_notebook(notebook, {"characters": page.get("characters", [])})
+                if ctx.stages and position + 1 < len(todo) and not (stop and stop([p for p, _ in results])):
+                    following = load(position + 1)
+                    if not isinstance(following, ComicPipelineError) and not following[2]:
+                        ahead = reader.submit(read_ahead, position + 1, following[0], following[1], seen)
+                known = seen
+                page = translate_page(ctx, stages, page, image, source_language, target_code, notebook, summaries,
+                                      dialogue)
+                group.append((page, image, seen))
                 if len(group) >= group_size:
                     flush()
             flush()
@@ -1286,9 +1481,13 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
                 comic["pages"].append(page)
                 names.append(file_name)
             comic["notebook"] = notebook
+            if ctx.stopped:
+                comic["stopped"] = ctx.stopped
             records.validate_comic(comic)
     finally:
         store.close()
+    if incremental:
+        return comic
     good = [n for n in names if n]
     if good:
         _write_cbz(out / "comic.cbz", out / "pages", good, target_code, pack.rtl)

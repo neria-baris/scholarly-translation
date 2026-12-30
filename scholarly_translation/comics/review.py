@@ -78,19 +78,21 @@ def applies(issue):
 def units(pages, scope):
     """Review units: lists of (page, regions). ``panel`` groups a page's regions by panel."""
     kind, size = parse_scope(scope)
-    usable = [p for p in pages if p["regions"] and all(r["translation"] for r in p["regions"])]
+    # lettering left as drawn has no translation to review
+    regions = {p["index"]: [r for r in p["regions"] if not r.get("as_drawn")] for p in pages}
+    usable = [p for p in pages if regions[p["index"]] and all(r["translation"] for r in regions[p["index"]])]
     if kind == "page":
-        return [[(p, list(p["regions"]))] for p in usable]
+        return [[(p, regions[p["index"]])] for p in usable]
     if kind == "panel":
         result = []
         for page in usable:
             groups = {}
-            for region in page["regions"]:
+            for region in regions[page["index"]]:
                 key = region.get("panel") if region.get("panel") is not None else "r%d" % region["order"]
                 groups.setdefault(key, []).append(region)
-            result.extend([[(page, regions)] for regions in groups.values()])
+            result.extend([[(page, group)] for group in groups.values()])
         return result
-    return [[(p, list(p["regions"])) for p in usable[i:i + size]] for i in range(0, len(usable), size)]
+    return [[(p, regions[p["index"]]) for p in usable[i:i + size]] for i in range(0, len(usable), size)]
 
 
 # ---------------------------------------------------------------- images

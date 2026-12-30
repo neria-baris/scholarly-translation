@@ -17,7 +17,7 @@ from collections import Counter
 
 from PIL import Image, ImageChops, ImageFilter
 
-DETECT_VERSION = "comic-detect@7"
+DETECT_VERSION = "comic-detect@7"  # part of every paid call's identity: raise it when detect_candidates changes
 WORK_EDGE = 1200          # long edge of the analysis copy
 LIGHT = 200               # gray >= LIGHT is fill
 MAX_DARK = 110            # gray < min(Otsu, MAX_DARK) is ink
@@ -309,7 +309,8 @@ def _step(an, glyphs):
 
 
 def _row_clusters(glyphs):
-    """Unassigned glyphs -> clusters of row-aligned glyphs (>= 3 in a row), for lettering on art."""
+    """Unassigned glyphs (sorted by their top) -> clusters of row-aligned glyphs (>= 3 in a row),
+    for lettering on art."""
     parent = list(range(len(glyphs)))
 
     def find(i):
@@ -321,6 +322,8 @@ def _row_clusters(glyphs):
     for i, a in enumerate(glyphs):
         for j in range(i + 1, len(glyphs)):
             b = glyphs[j]
+            if b[1] >= a[3]:
+                break         # below a, as are all that follow (a screentone page has 10,000+ dots)
             ha, hb = a[3] - a[1], b[3] - b[1]
             gap = max(a[0], b[0]) - min(a[2], b[2])
             overlap = min(a[3], b[3]) - max(a[1], b[1])
@@ -390,16 +393,34 @@ def _lettering(dark, box):
     outlines, panel borders, long hatching) are never lettering."""
     cw, ch = dark.size
     _, stats = _label(_runs(dark), True)
-    parts = [tuple(st[:4]) for st in stats.values()
-             if st[0] > 0 and st[1] > 0 and st[2] < cw and st[3] < ch and st[4] >= 3]
+    ink = {tuple(st[:4]): st[4] for st in stats.values()
+           if st[0] > 0 and st[1] > 0 and st[2] < cw and st[3] < ch and st[4] >= 3}
+    parts = list(ink)
     inside = [g for g in parts if box[0] <= (g[0] + g[2]) / 2 < box[2] and box[1] <= (g[1] + g[3]) / 2 < box[3]]
     if not inside:
         return [], None
+
+    def block(height):
+        kept = [g for g in inside if g[3] - g[1] <= 3 * height + 2]
+        return _main_text(kept) if kept else []
+
+    def share(parts):
+        b = _union(parts)
+        return (b[2] - b[0]) * (b[3] - b[1]) / ((box[2] - box[0]) * (box[3] - box[1]))
     height = statistics.median(g[3] - g[1] for g in inside)
-    inside = [g for g in inside if g[3] - g[1] <= 3 * height + 2]
-    if not inside:
+    core = block(height)
+    if core and share(core) < 0.1:
+        # Dots and specks outnumber the letters of "LA MADRE QUE..." and make them look too tall
+        # to be lettering; the letters hold the ink, so take the height at half of it.
+        half = sum(ink[g] for g in inside) / 2
+        for g in sorted(inside, key=lambda g: g[3] - g[1]):
+            half -= ink[g]
+            if half <= 0:
+                height = max(height, 0.5 * (g[3] - g[1]))
+                break
+        core = block(height)
+    if not core:
         return [], None
-    core = _main_text(inside)
     # growth stays near the given box sideways (the model's split between neighbouring balloons
     # wins) but may follow stacked lines a model box cut off at its top or bottom
     near, stacked = 0.75 * height, 2.5 * height

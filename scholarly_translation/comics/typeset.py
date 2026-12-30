@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from ..core import target_languages
 from ..export.common import reorder_bidi_line
 
-TYPESET_VERSION = "comic-typeset@4"
+TYPESET_VERSION = "comic-typeset@5"
 FONT_DIR = Path(__file__).resolve().parents[1] / "assets" / "fonts"
 HEBREW_FONT = FONT_DIR / "culmus" / "HadasimCLM-Bold.ttf"
 LATIN_FONT = FONT_DIR / "notosans" / "NotoSans-Regular.ttf"
@@ -54,6 +54,7 @@ def _visual(text, rtl):
     return reorder_bidi_line(text, rtl_paragraph=True) if rtl else text
 
 
+@functools.lru_cache(maxsize=100_000)      # the same line is measured again for every try at a place
 def _width(font, text, rtl):
     return font.getlength(_visual(text, rtl))
 
@@ -180,10 +181,16 @@ def _layout(style, size, lh, lines, box, overflow, font_path, rtl):
 
 # ---------------------------------------------------------------- styles
 
-def _try_block(area, text, font, rtl, lh, cy, strict=True):
-    """Wrap into n lines centred on cy; first n whose wrap gives exactly n lines."""
+def _least_lines(area, text, font, rtl):
+    """Fewer lines than this cannot hold the text, whatever their place."""
+    widest = max(r[2] - r[1] for r in area.rows) if area.interior else area.rect[2] - area.rect[0]
+    return max(1, int(0.95 * sum(_width(font, word, rtl) for word in text.split()) / widest))
+
+
+def _try_block(area, text, font, rtl, lh, cy, strict=True, least=1):
+    """Wrap into n lines centred on cy; first n (from ``least``) whose wrap gives exactly n lines."""
     nmax = max(1, int((area.bottom - area.top) / lh) + 1)
-    for n in range(1, nmax + 1):
+    for n in range(least, nmax + 1):
         top = int(round(cy - n * lh / 2))
         spans = {}
 
@@ -208,9 +215,12 @@ def _fit_bubble(region, text, font_path, rtl, page_height, page_width=None):
         font = _font(font_path, size)
         lh = _line_height(font)
         sweep = range(int(area.top + lh / 2), int(area.bottom - lh / 2) + 1, max(2, lh // 3))
+        least = _least_lines(area, text, font, rtl)
+        if least > int((area.bottom - area.top) / lh) + 1:
+            continue
         centres = [src_cy, area.cy] + sorted(sweep, key=lambda y: abs(y - src_cy))
         for cy in centres:
-            lines = _try_block(area, text, font, rtl, lh, cy)
+            lines = _try_block(area, text, font, rtl, lh, cy, least=least)
             if lines:
                 return _layout("bubble", size, lh, lines, _bounds(lines, lh), False, font_path, rtl)
     # nothing fits: smallest size, centred in the area, kept on the page, overflow reported
@@ -435,6 +445,13 @@ def _erase_balloon(image, region, protected=()):
         if any(st[0] >= w[0] and st[1] >= w[1] and st[2] <= w[2] and st[3] <= w[3] for w in own):
             outside.discard(root)
             keep.discard(root)
+    small, near = 0.35 * float(region["line_height"]), 0.6 * float(region["line_height"])
+    for root in outside - keep:              # and its small punctuation (a full stop under a column of kana)
+        st = stats[root]
+        if max(st[2] - st[0], st[3] - st[1]) <= small and any(
+                st[0] < w[2] + near and st[2] > w[0] - near and st[1] < w[3] + near and st[3] > w[1] - near
+                for w in own):
+            outside = outside - {root}
     for root, st in stats.items():           # ink of protected art lettering stays
         gx0, gy0, gx1, gy1 = st[0] + box[0], st[1] + box[1], st[2] + box[0], st[3] + box[1]
         if any(gx0 < p[2] and gx1 > p[0] and gy0 < p[3] and gy1 > p[1] for p in protected):
@@ -494,7 +511,8 @@ def erase_balloons(image, regions):
     """Erase every balloon's lettering in place (independent of the translation). Lettering
     that belongs to the art (signs, sound effects, text on art) is protected: a balloon whose
     area reaches it never erases it."""
-    art = [r for r in regions if r.get("kind") in ("sfx", "sign") or not r.get("plain_background")]
+    art = [r for r in regions if r.get("kind") in ("sfx", "sign") or not r.get("plain_background")
+           or r.get("as_drawn")]
     protected = [r["bbox"] for r in art]
     for region in regions:
         if region in art:
