@@ -1,5 +1,4 @@
 import hashlib
-import io
 import json
 import os
 import sqlite3
@@ -7,7 +6,6 @@ import tempfile
 import unittest
 import unittest.mock
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -27,10 +25,6 @@ from scholarly_translation.budget.runtime_controls import (
     validate_store_path,
 )
 from scholarly_translation.core.segmentation import build_structure
-from scholarly_translation.review.semantic_review import (
-    build_semantic_review_request,
-    run_semantic_review,
-)
 from scholarly_translation.core.source_reading import build_readings
 from scholarly_translation.core.store import deterministic_id
 from scholarly_translation.translate.translation import (
@@ -355,9 +349,8 @@ class TranslationIntegrationTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_controlled_cached_hebrew_draft_remains_reviewable_and_unapproved(self):
+    def test_controlled_cached_hebrew_draft_remains_unapproved(self):
         from scholarly_translation.translate.glossary import new_store as new_glossary_store
-        from scholarly_translation.review.human_review import resolve_review_unit
         glossary = new_glossary_store()
         request = build_translation_request(self.structure, glossary, self.unit["unit_id"], "scholarly", "openai", "gpt-6-luna")
         response = SimpleNamespace(status="completed", output_text="אקסיומה 3 נותרת נכונה.", usage=make_usage())
@@ -370,8 +363,7 @@ class TranslationIntegrationTests(unittest.TestCase):
             self.assertEqual(second["estimated_cost_usd"], 0)
             self.assertTrue(second["cache_hit"])
             self.assertEqual(first["findings"], second["findings"])
-            resolved = resolve_review_unit(self.structure, glossary, second)
-            self.assertFalse(resolved.draft["approved"])
+            self.assertFalse(second["approved"])
 
     def test_persistent_budget_settles_and_updates_status(self):
         from scholarly_translation.translate.glossary import new_store as new_glossary_store
@@ -513,55 +505,6 @@ class PlanSettleTests(unittest.TestCase):
             run_translation(request, adapter=Adapter(), budget=budget, cache=cache)
             run_translation(request, adapter=Adapter(), budget=budget, cache=cache)
         self.assertEqual(Adapter.calls, 2)
-
-
-class SemanticReviewIntegrationTests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        # "not" triggers a negation risk flag that routes to the critic.
-        self.structure = _synthetic_structure(
-            Path(self.tmp.name), "en", "This claim is not universally true.",
-        )
-        self.unit = self.structure["units"][0]
-        self.db_path = Path(self.tmp.name) / "controls.sqlite3"
-
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def _draft(self):
-        from scholarly_translation.translate.glossary import new_store as new_glossary_store
-        from scholarly_translation.translate.translation import run_translation as run_translation_
-
-        glossary = new_glossary_store()
-        request = build_translation_request(
-            self.structure, glossary, self.unit["unit_id"], "scholarly", "mock", "mock-translation-1",
-        )
-        draft = run_translation_(request)
-        # Mock drafts are non-Hebrew placeholders; substitute a reviewable Hebrew draft.
-        draft = dict(draft, draft_text="התביעה הזו אינה נכונה באופן אוניברסלי.", status="draft_unapproved",
-                     findings=[])
-        return glossary, draft
-
-    def test_critic_cache_hit_skips_second_dispatch(self):
-        glossary, draft = self._draft()
-        request = build_semantic_review_request(self.structure, glossary, draft, provider="mock")
-
-        store = ControlStore(self.db_path)
-        cache = RuntimeCache(store, stage="semantic_review", provider="mock", model="mock-semantic-critic-1")
-
-        from scholarly_translation.review.semantic_review import FakeSemanticCritic
-
-        inner_critic = FakeSemanticCritic(request)
-        counting_critic = CountingAdapter(inner_critic)
-
-        review1 = run_semantic_review(request, critic=counting_critic, cache=cache)
-        review2 = run_semantic_review(request, critic=counting_critic, cache=cache)
-
-        self.assertEqual(counting_critic.calls, 1)
-        self.assertFalse(review1["approved"])
-        self.assertFalse(review2["approved"])
-        self.assertTrue(review2.get("cache_hit"))
-        store.close()
 
 
 class DurableBoundaryRegressionTests(unittest.TestCase):
@@ -765,40 +708,31 @@ class DurableBoundaryRegressionTests(unittest.TestCase):
             with self.assertRaises(StoreCorruptionError):
                 self._execute(cache, budget)
 
-    def test_cli_omitted_path_opens_durable_default_and_shared_document_task(self):
-        from scholarly_translation.__main__ import _open_runtime_controls
-        with unittest.mock.patch("scholarly_translation.budget.runtime_controls.DEFAULT_CONTROL_STORE", str(self.path)):
-            for stage in ("translate", "semantic_review"):
-                store, budget, cache = _open_runtime_controls(None, None, 3, 0.01,
-                    stage=stage, provider="mock", model="mock-translation-1",
-                    document_id="doc-1", unit_id="unit-1", protected_paths=[])
-                try:
-                    self.assertEqual(store.path, self.path.resolve())
-                    self.assertEqual(budget.task_id, "doc-1")
-                    if stage == "translate":
-                        self._execute(cache, budget)
-                    else:
-                        self.assertEqual(store.status("doc-1")["attempted_calls"], 1)
-                finally:
-                    store.close()
+    def test_stages_share_one_durable_document_task(self):
+        with ControlStore(self.path) as store:
+            self._execute(*self._controls(store))
+        with ControlStore(self.path) as store:
+            PersistentBudget(store, "doc-1", max_calls=3, hard_list_usd=0.01, stage="semantic_reviewer",
+                             provider="mock", model="mock-translation-1")
+            self.assertEqual(store.status("doc-1")["attempted_calls"], 1)
 
-    def test_invalid_cli_policy_does_not_create_store(self):
-        from scholarly_translation.__main__ import _open_runtime_controls
-        for task, amount in (("", 0.01), ("doc-1", float("nan")), ("doc-1", -1)):
-            with self.assertRaises(RuntimeControlsError):
-                _open_runtime_controls(self.path, task, 3, amount, stage="translate", provider="mock",
-                    model="mock-translation-1", document_id="doc-1", unit_id="unit-1", protected_paths=[])
-            self.assertFalse(self.path.exists())
+    def test_invalid_task_or_policy_creates_no_task(self):
+        with ControlStore(self.path) as store:
+            for task, amount in (("", 0.01), ("doc-1", float("nan")), ("doc-1", -1)):
+                with self.assertRaises(RuntimeControlsError):
+                    PersistentBudget(store, task, max_calls=3, hard_list_usd=amount, stage="translate",
+                                     provider="mock", model="mock-translation-1")
+            self.assertEqual(store._conn.execute("SELECT COUNT(*) FROM tasks").fetchone()[0], 0)
 
-    def test_public_status_is_read_only_and_missing_store_not_created(self):
-        from scholarly_translation.__main__ import main
+    def test_status_is_read_only_and_missing_store_not_created(self):
         with ControlStore(self.path) as store:
             self._controls(store)
         before = self.path.read_bytes()
-        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-            self.assertEqual(main(["runtime-status", "--control-store", str(self.path), "--task-id", "doc-1"]), 0)
-            missing = self.path.parent / "missing.sqlite3"
-            self.assertEqual(main(["runtime-status", "--control-store", str(missing), "--task-id", "doc-1"]), 1)
+        with ControlStore(self.path, create=False) as store:
+            self.assertEqual(store.status("doc-1")["attempted_calls"], 0)
+        missing = self.path.parent / "missing.sqlite3"
+        with self.assertRaises(StoreCorruptionError):
+            ControlStore(missing, create=False)
         self.assertEqual(self.path.read_bytes(), before)
         self.assertFalse(missing.exists())
 

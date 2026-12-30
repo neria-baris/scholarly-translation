@@ -269,32 +269,3 @@ def effective_fingerprint(rules):
     return fingerprint([{k: r[k] for k in
                         ("rule_id", "source_language", "source_term", "target_term", "scope", "loaded")}
                         for r in sorted(rules, key=lambda r:r["rule_id"])])
-
-
-def validate_resolution(resolution, unit):
-    fields = {"schema_version", "stage", "unit_id", "unit_hash", "approved_rules",
-              "proposed_rules", "status", "warnings", "policy_fingerprint"}
-    _require(isinstance(resolution, dict) and set(resolution) == fields
-             and type(resolution["schema_version"]) is int and resolution["schema_version"] == 1
-             and resolution["stage"] == "terminology-resolution@1"
-             and resolution["unit_id"] == unit["unit_id"] and resolution["unit_hash"] == fingerprint(unit),
-             "invalid terminology resolution source binding")
-    _require(isinstance(resolution["approved_rules"], list) and isinstance(resolution["proposed_rules"], list)
-             and strings(resolution["warnings"]), "invalid terminology resolution collections")
-    seen, targets = set(), {}
-    for expected, collection in (("approved", resolution["approved_rules"]), ("proposed", resolution["proposed_rules"])):
-        for row in collection:
-            _validate_rule_row(row)
-            _require(row["status"] == expected and row["rule_id"] not in seen
-                     and row["source_language"] == unit["language"] and row["source_term"] in unit["text"],
-                     "invalid applicable rule")
-            scope = row["scope"]
-            _require((not scope["document_ids"] or unit["document_id"] in scope["document_ids"])
-                     and (not scope["unit_ids"] or unit["unit_id"] in scope["unit_ids"]), "rule scope mismatch")
-            seen.add(row["rule_id"])
-            if expected == "approved":
-                prior = targets.setdefault(row["source_term"], row["target_term"])
-                _require(prior == row["target_term"], "conflicting effective terminology")
-    _require(resolution["status"] == ("needs_human" if resolution["warnings"] else "ready")
-             and resolution["policy_fingerprint"] == effective_fingerprint(resolution["approved_rules"]),
-             "invalid terminology policy fingerprint/status")

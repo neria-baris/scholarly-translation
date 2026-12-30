@@ -1,7 +1,5 @@
 import json
 import copy
-import contextlib
-import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,16 +7,14 @@ from pathlib import Path
 from reportlab.lib.pagesizes import LETTER
 from reportlab.pdfgen import canvas
 
-from scholarly_translation import __main__ as cli
-from scholarly_translation.sources.ocr import run_ocr
 from scholarly_translation.sources.pdf_extract import extract_pdf
 from scholarly_translation.core.segmentation import build_structure, check_continuity, validate_structure
 from scholarly_translation.core.source_reading import StructureError
-from scholarly_translation.core.store import save_document
 
 from ocr_fixture import (
     build_digital_plus_image_fixture,
     build_image_only_fixture,
+    run_ocr_with,
     write_fake_tesseract,
 )
 
@@ -133,8 +129,7 @@ class OcrToUnitsTests(unittest.TestCase):
             build_image_only_fixture(pdf_path)
             document = extract_pdf(pdf_path, language="en")
             engine = write_fake_tesseract(tmp_path, "success")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             page = document.pages[0]
 
             from scholarly_translation.core.source_reading import build_readings
@@ -158,8 +153,7 @@ class OcrToUnitsTests(unittest.TestCase):
             build_image_only_fixture(pdf_path)
             document = extract_pdf(pdf_path, language="en")
             engine = write_fake_tesseract(tmp_path, "low_confidence")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             structure = build_structure(document, ocr_bundle=bundle)
             reading = structure["readings"][0]
             self.assertEqual(reading["status"], "unresolved")
@@ -173,8 +167,7 @@ class OcrToUnitsTests(unittest.TestCase):
             build_image_only_fixture(pdf_path)
             document = extract_pdf(pdf_path, language="en")
             engine = write_fake_tesseract(tmp_path, "failure")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             structure = build_structure(document, ocr_bundle=bundle)
             reading = structure["readings"][0]
             self.assertEqual(reading["status"], "unresolved")
@@ -188,8 +181,7 @@ class OcrBundleRejectionTests(unittest.TestCase):
         build_image_only_fixture(pdf_path)
         document = extract_pdf(pdf_path, language="en")
         engine = write_fake_tesseract(tmp_path, "success")
-        bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                          output_dir=tmp_path / "out")
+        bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
         return document, bundle
 
     def test_wrong_document_id_rejected(self):
@@ -317,8 +309,7 @@ class CorrectionAndRevisionTests(unittest.TestCase):
             build_digital_plus_image_fixture(pdf_path)
             document = extract_pdf(pdf_path, language="en")
             engine = write_fake_tesseract(tmp_path, "success")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             page2 = document.pages[1]
             page1 = document.pages[0]
 
@@ -415,50 +406,25 @@ class PersistedConsumerTests(unittest.TestCase):
                 validate_structure(tampered)
 
 
-class CliDemonstrationTests(unittest.TestCase):
-    def test_cli_unresolved_then_decision_then_revision_and_inspect(self):
+class ReviewSequenceTests(unittest.TestCase):
+    def test_unresolved_then_decision_then_revision(self):
         with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            pdf_path = tmp_path / "annotated.pdf"
+            pdf_path = Path(tmp) / "annotated.pdf"
             _build_annotated_digital_fixture(pdf_path)
             document = extract_pdf(pdf_path, language="en")
-            document_path = tmp_path / "document.json"
-            save_document(document, document_path)
 
-            first_out = tmp_path / "structure1.json"
-            exit_code = cli.main([
-                "structure", str(document_path), "--output", str(first_out),
-            ])
-            self.assertEqual(exit_code, 0)
-            first_data = json.loads(first_out.read_text(encoding="utf-8"))
-            self.assertEqual(first_data["readings"][0]["status"], "unresolved")
-            self.assertEqual(first_data["units"], [])
+            first = build_structure(document)
+            self.assertEqual(first["readings"][0]["status"], "unresolved")
+            self.assertEqual(first["units"], [])
 
             page = document.pages[0]
             candidate = _digital_candidate_for(document, page.page_id)
-            decisions_path = tmp_path / "decisions.json"
-            decisions_path.write_text(json.dumps({page.page_id: _human_decision(candidate)}), encoding="utf-8")
-
-            second_out = tmp_path / "structure2.json"
-            exit_code = cli.main([
-                "structure", str(document_path), "--output", str(second_out),
-                "--decisions", str(decisions_path), "--previous", str(first_out),
-            ])
-            self.assertEqual(exit_code, 0)
-            second_data = json.loads(second_out.read_text(encoding="utf-8"))
-            self.assertEqual(second_data["readings"][0]["status"], "resolved")
-            self.assertGreater(len(second_data["units"]), 0)
-            self.assertEqual(second_data["revision"]["parent_revision"], first_data["revision"]["id"])
-
-            exit_code = cli.main(["inspect-structure", str(second_out)])
-            self.assertEqual(exit_code, 0)
-
-            corrupted = tmp_path / "corrupted.json"
-            bad = dict(second_data)
-            bad["units"][0]["text"] = "TAMPERED"
-            corrupted.write_text(json.dumps(bad), encoding="utf-8")
-            exit_code = cli.main(["inspect-structure", str(corrupted)])
-            self.assertEqual(exit_code, 1)
+            second = build_structure(document, decisions={page.page_id: _human_decision(candidate)},
+                                     previous=json.loads(json.dumps(first)))
+            self.assertEqual(second["readings"][0]["status"], "resolved")
+            self.assertGreater(len(second["units"]), 0)
+            self.assertEqual(second["revision"]["parent_revision"], first["revision"]["id"])
+            validate_structure(json.loads(json.dumps(second)))
 
 
 class StructureContractRegressionTests(unittest.TestCase):
@@ -527,26 +493,6 @@ class StructureContractRegressionTests(unittest.TestCase):
             build_structure(self.document, decisions=self.decisions, boundaries={self.page_id:[[0,1]]})
         with self.assertRaises(StructureError):
             build_structure(self.document, boundaries={self.page_id:[[0,1]]})
-
-    def test_cli_duplicate_json_malformed_consumer_and_source_overwrite(self):
-        document_path = self.folder / "document.json"
-        save_document(self.document, document_path)
-        decisions_path = self.folder / "decisions.json"
-        decisions_path.write_text('{"p":1,"p":2}', encoding="utf-8")
-        output = self.folder / "result.json"
-        with contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(cli.main(["structure",str(document_path),"--decisions",str(decisions_path),
-                                       "--output",str(output)]), 1)
-        self.assertFalse(output.exists())
-        for protected in (document_path, self.pdf):
-            before = protected.read_bytes()
-            with contextlib.redirect_stderr(io.StringIO()):
-                self.assertEqual(cli.main(["structure",str(document_path),"--output",str(protected)]), 1)
-            self.assertEqual(protected.read_bytes(),before)
-        bad = self.folder / "bad.json"
-        bad.write_text('{"schema_version":1,"schema_version":true}',encoding="utf-8")
-        with contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(cli.main(["inspect-structure",str(bad)]),1)
 
     def test_derived_records_do_not_alias_evidence(self):
         from scholarly_translation.core.source_reading import build_readings

@@ -27,4 +27,4 @@
   powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
   .\run-ui.ps1
   ```
-- OCR למסמכי PDF סרוקים הוא רכיב CLI מקומי נפרד שדורש התקנת [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) בנפרד; הוא אינו מותקן על ידי `Install.bat` ואינו חלק מהממשק הפשוט (ראו README.md, Gate 3).
+- זיהוי טקסט (OCR) במסמכי PDF סרוקים הוא חלק מהממשק, ומנוע [Tesseract](https://github.com/tesseract-ocr/tesseract) ל־Windows מצורף לתוכנה; אין צורך בהתקנה נפרדת.

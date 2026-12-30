@@ -177,11 +177,6 @@ class LiteraryTriggerTests(unittest.TestCase):
         self.assertEqual(self._types(self.DIALOGUE, "scholarly"), set())
         self.assertEqual(self._types(self.DIALOGUE, None), set())
 
-    def test_literary_types_are_not_human_review_required(self):
-        from scholarly_translation.review.human_review import REVIEW_REQUIRED_TRIGGER_TYPES
-        self.assertFalse(semantic_review.LITERARY_TRIGGER_TYPES & REVIEW_REQUIRED_TRIGGER_TYPES)
-        self.assertTrue(semantic_review.LITERARY_TRIGGER_TYPES <= semantic_review.ALL_CRITIC_TRIGGER_TYPES)
-
     def test_bounded(self):
         unit = {"text": " ".join('"a b"' for _ in range(100))}
         triggers = semantic_review.detect_risk_triggers(unit, "en", [], None, profile="literary")

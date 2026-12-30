@@ -30,7 +30,7 @@ from ..models.adapter import (
     compute_estimate,
     estimate_model_cost,
 )
-from ..models.config import ModelCapabilities, ModelConfiguration, ProviderDefinition
+from ..models.config import ModelCapabilities, ProviderDefinition
 from ..core.segmentation import validate_structure
 from ..core.source_reading import StructureError, fingerprint, text_hash
 from .translation_profiles import (
@@ -561,25 +561,6 @@ def build_translation_request(
         context_headroom_fraction=effective_headroom,
         document_state=document_state, document_state_version=document_state_version,
         document_state_fingerprint=document_state_fingerprint,
-    )
-
-
-def build_translation_request_for_role(structure, glossary, unit_id, profile_id,
-                                       configuration: ModelConfiguration,
-                                       role="translator", context_headroom_fraction=None,
-                                       document_state=None) -> TranslationRequest:
-    """Resolve an explicit role selection before constructing the core request.
-
-    The resolved role's `ModelCapabilities` automatically activates the
-    Session D chapter-aware context strategy (see `build_translation_request`).
-    """
-    if not isinstance(configuration, ModelConfiguration):
-        raise TranslationRequestError("configuration must be a validated ModelConfiguration")
-    selection, definition = configuration.resolve(role)
-    return build_translation_request(
-        structure, glossary, unit_id, profile_id, selection.provider, selection.model,
-        provider_definition=definition, capabilities=selection.capabilities,
-        context_headroom_fraction=context_headroom_fraction, document_state=document_state,
     )
 
 

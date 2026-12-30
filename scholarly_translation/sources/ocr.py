@@ -1,7 +1,7 @@
 """Local Tesseract OCR fallback for image-only or failed-text pages.
 
-Produces a separate OCR bundle (schema 1); never edits the base Document
-or its source_text. OCR confidence is not proof of accuracy.
+Reads one page for the OCR bundle (schema 1) that scanned_ocr.py builds; never
+edits the base Document or its source_text. OCR confidence is not proof of accuracy.
 """
 from __future__ import annotations
 
@@ -29,45 +29,6 @@ _TSV_HEADER = [
     "level", "page_num", "block_num", "par_num", "line_num", "word_num",
     "left", "top", "width", "height", "conf", "text",
 ]
-
-
-class OCRInputError(Exception):
-    """Raised for invalid input, detected before any OCR work is attempted."""
-
-
-def _require_positive_number(value, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
-        raise OCRInputError(f"{name} must be a positive number")
-    return float(value)
-
-
-def _tesseract_language(language: str) -> str:
-    if not isinstance(language, str) or language not in LANGUAGE_MAP:
-        raise OCRInputError(
-            f"unsupported language; expected one of {sorted(LANGUAGE_MAP)}"
-        )
-    return LANGUAGE_MAP[language]
-
-
-def _select_pages(document: Document, requested_pages: Optional[List[int]]):
-    """Return (selected pages in document order, set of page numbers forced by explicit selection)."""
-    by_number = {p.page_number: p for p in document.pages}
-    if requested_pages is None:
-        selected = [p for p in document.pages if not (p.source_text or "").strip()]
-        return selected, set()
-    if not requested_pages:
-        raise OCRInputError("explicit page selection must not be empty")
-    seen = set()
-    for number in requested_pages:
-        if isinstance(number, bool) or not isinstance(number, int) or number <= 0:
-            raise OCRInputError(f"invalid page number {number!r}")
-        if number in seen:
-            raise OCRInputError(f"duplicate page number {number!r} in selection")
-        if number not in by_number:
-            raise OCRInputError(f"page {number} not found in document")
-        seen.add(number)
-    selected = [p for p in document.pages if p.page_number in seen]
-    return selected, seen
 
 
 def _canonical_document_hash(document: Document) -> str:
@@ -315,74 +276,4 @@ def _ocr_page(pdf_path, page, tess_language, tesseract_path, tessdata_dir, timeo
         "transcription": transcription,
         "words": word_records,
         "warnings": warnings,
-    }
-
-
-def run_ocr(
-    pdf_path,
-    document: Document,
-    language: str,
-    tesseract_path: str,
-    output_dir,
-    tessdata_dir: Optional[str] = None,
-    timeout: float = 30.0,
-    pages: Optional[List[int]] = None,
-) -> dict:
-    """Run local OCR on selected pages of a validated schema-3 Document. Never mutates document."""
-    pdf_path = Path(pdf_path)
-    output_dir = Path(output_dir)
-    timeout = _require_positive_number(timeout, "timeout")
-    if timeout > 120:
-        raise OCRInputError("timeout exceeds 120-second local limit")
-    if document.schema_version != 3 or document.source_kind != "pdf":
-        raise OCRInputError("OCR requires a schema 3 PDF extraction")
-    tess_language = _tesseract_language(language)
-
-    if not pdf_path.exists() or not pdf_path.is_file():
-        raise OCRInputError("PDF not found")
-    try:
-        raw_bytes = pdf_path.read_bytes()
-    except OSError:
-        raise OCRInputError("PDF could not be accessed") from None
-    file_hash = hashlib.sha256(raw_bytes).hexdigest()
-    if file_hash != document.input_hash:
-        raise OCRInputError("PDF bytes do not match document input_hash")
-
-    selected_pages, forced_numbers = _select_pages(document, pages)
-
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    engine_version = _engine_version(tesseract_path, timeout)
-    model_hash = _model_file_hash(tessdata_dir, tess_language)
-    base_extraction_hash = _canonical_document_hash(document)
-
-    selected_numbers = {p.page_number for p in selected_pages}
-    skipped = [
-        {"page_number": p.page_number,
-         "reason": "digital_text_available" if (p.source_text or "").strip() else "not_selected"}
-        for p in document.pages
-        if p.page_number not in selected_numbers
-    ]
-
-    page_results = [
-        _ocr_page(
-            pdf_path, page, tess_language, tesseract_path, tessdata_dir, timeout,
-            output_dir, forced_page_review=page.page_number in forced_numbers,
-        )
-        for page in selected_pages
-    ]
-
-    return {
-        "schema_version": SCHEMA_VERSION,
-        "stage": f"{STAGE_ID}@{STAGE_VERSION}",
-        "document_id": document.document_id,
-        "source_uri": pdf_path.resolve().as_uri(),
-        "source_hash": file_hash,
-        "base_extraction_hash": base_extraction_hash,
-        "language": language,
-        "tesseract_language": tess_language,
-        "engine_version": engine_version,
-        "model_file_hash": model_hash,
-        "pages": page_results,
-        "skipped_pages": skipped,
     }
