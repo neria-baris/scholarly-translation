@@ -273,6 +273,27 @@ class NamesCrossQATests(unittest.TestCase):
         self.assertEqual({k: w['status'] for k, w in job['cross_qa']['windows'].items()},
                          {'0-7': 'completed', '7-9': 'completed'})
 
+    def test_pause_between_correction_and_recheck_still_rechecks(self):
+        class Stopped(BaseException):
+            pass
+        real, stops = pipeline._run_review, []
+
+        def review(*args, **kwargs):
+            if kwargs.get('stage') == 'cross-recheck' and not stops:
+                stops.append(1)
+                raise Stopped()
+            return real(*args, **kwargs)
+        job = self.job()
+        with unittest.mock.patch.object(pipeline, '_run_review', side_effect=review):
+            with self.assertRaises(Stopped):   # stopped after the correction was saved, before its recheck
+                self.execute(job, self.factory(cross_issue_window=0))
+        job = json.loads(json.dumps(job))      # as read back from disk
+        self.execute(job, self.factory(cross_issue_window=99))
+        fixed = [r for r in job['units'] if any(v['reason'] == 'cross_chapter_correction' for v in r['target_versions'])]
+        self.assertGreater(len(fixed), 1)
+        self.assertTrue(all(r.get('recheck') for r in fixed))
+        self.assertEqual([e for e in job.get('exceptions', []) if e['type'] == 'cross_qa_unlocated'], [])
+
     def test_human_edited_unit_is_reported_not_corrected(self):
         job = self.job()
         self.execute(job, self.factory(cross_issue_window=99))
@@ -330,6 +351,37 @@ class NamesCrossQATests(unittest.TestCase):
         self.assertEqual(job['name_table']['status'], 'ready')
         self.assertEqual(job['name_table']['entries'][0]['origin'], 'prepass')
         self.assertNotIn('משלב וקול הספר', [e['title'] for e in job['book_notebook']['entries']])
+
+
+class LongChapterQATests(NamesCrossQATests):
+    """A chapter that only fits the reviewer in parts is reviewed in parts, not stopped after paying."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        line = '静かな海辺の町でシェイは港に沿って歩き続けた%s。その夜の海は穏やかで誰もいなかった。'
+        body = '<h1>Chapter</h1>' + ''.join('<h2>Part %s</h2><p>%s</p>' % (k, ' '.join(line % (k + str(i)) for i in range(130)))
+                                           for k in 'abcdefgh')
+        book = Path(cls.temp.name) / 'long.epub'
+        book.write_bytes(build_epub([('c.xhtml', XHTML % body)]))
+        cls.structure = dd.extract_structure(book, 'ja')
+
+    def test_chapter_review_is_split_to_fit_the_real_prompt(self):
+        config = config_dict()
+        config['models']['chapter_qa']['capabilities'] = {
+            'context_window': 250000, 'usable_context_tokens': 240000, 'max_output_tokens': 64000}
+        self.config = ModelConfiguration.from_dict(config)
+        job = self.job()
+        with unittest.mock.patch(__name__ + '.HEBREW', HEBREW * 40):
+            self.execute(job, self.factory(cross_issue_window=99))
+        self.assertTrue(all(job['chapter_completion'].values()))
+        self.assertGreater(len(job['automation_qa']), 1)
+        reviewed = [uid for r in job['chapter_qa_results'] for uid in r['unit_ids']]
+        self.assertEqual(sorted(reviewed), sorted(u['unit_id'] for u in self.structure['units']))
+
+
+for _name in [n for n in dir(NamesCrossQATests) if n.startswith('test_')]:
+    setattr(LongChapterQATests, _name, None)     # the short book's tests do not run again here
 
 
 if __name__ == '__main__':

@@ -1,6 +1,7 @@
 import copy
 import json
 import unittest
+from unittest import mock
 
 from scholarly_translation.translate import name_table as nt
 
@@ -203,6 +204,16 @@ class MergeTests(unittest.TestCase):
         new, rep = nt.merge_names(t, [{"source": "Extra", "hebrew": "ב"}], 0, "keeper")
         self.assertEqual(len(new["entries"]), nt.MAX_ENTRIES)
         self.assertEqual(rep["added"], [])
+
+
+class OccursTests(unittest.TestCase):
+    def test_whole_words_and_no_pattern_work_for_absent_names(self):
+        text = "Then Kaul Shae met O'Neil at the gate. ゲーデルの定理"
+        for form, expected in (("Shae", True), ("Kaul Shae", True), ("Sha", False), ("gat", False), ("ゲーデル", True)):
+            self.assertIs(nt._occurs(form, text), expected, form)
+        with mock.patch.object(nt.re, "search") as search:
+            self.assertFalse(nt._occurs("Ayt Yugontin", text))
+        search.assert_not_called()
 
 
 class RenderTests(unittest.TestCase):

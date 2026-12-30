@@ -292,10 +292,10 @@ def _unit_review_is_risky(risk_flags: dict) -> bool:
 
 _UNIT_ISSUE_RE = re.compile(
     r"\d+\.\s*Severity:\s*(?P<severity>[^\n]+)\n"
-    r"\s*Source span:\s*(?P<source_span>[^\n]*)\n"
-    r"\s*Translation span:\s*(?P<translation_span>[^\n]*)\n"
-    r"\s*Problem:\s*(?P<problem>[^\n]*)\n"
-    r"\s*Suggested correction:\s*(?P<correction>[^\n]*)",
+    r"\s*Source span:[ \t]*(?P<source_span>[^\n]*)\n"
+    r"\s*Translation span:[ \t]*(?P<translation_span>[^\n]*)\n"
+    r"\s*Problem:[ \t]*(?P<problem>[^\n]*)\n"
+    r"\s*Suggested correction:[ \t]*(?P<correction>[^\n]*)",
 )
 
 
@@ -342,12 +342,21 @@ def ground_span(span, *texts):
     return None
 
 
+_ISSUE_START_RE = re.compile(r"^[ \t]*\d+\.\s*\**(?:Severity|Category)\b", re.MULTILINE)
+
+
 def _issue_slices(block, matches):
     """(match, stray) per structured issue; ``stray`` is any non-blank text between this
-    issue and the next one (comments, retractions, extra lines)."""
+    issue and the start of the next one (comments, retractions, extra lines)."""
     for index, match in enumerate(matches):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(block)
-        yield match, block[match.end():end].strip()
+        malformed = _ISSUE_START_RE.search(block, match.end(), end)
+        yield match, block[match.end():malformed.start() if malformed else end].strip()
+
+
+def _malformed_issues(block, matches):
+    """How many numbered issues of ``block`` do not have the required fields."""
+    return max(0, len(_ISSUE_START_RE.findall(block)) - len(matches))
 
 
 def _parse_unit_review_response(raw_text, request: UnitReviewRequest):
@@ -370,6 +379,7 @@ def _parse_unit_review_response(raw_text, request: UnitReviewRequest):
             return None, "ISSUES section contains malformed or unexpected content"
         # Each issue stands alone: one that is ungrounded, incomplete or followed by
         # stray text (often a retraction) is dropped and counted, never guessed at.
+        dropped = _malformed_issues(issues_block, matches)
         for match, stray in _issue_slices(issues_block, matches):
             severity = match.group("severity").strip()
             source_span = ground_span(match.group("source_span"), request.source_text)
@@ -728,8 +738,8 @@ def build_chapter_qa_request_for_role(
 _CHAPTER_ISSUE_RE = re.compile(
     r"\d+\.\s*Category:\s*(?P<category>[^\n]+)\n"
     r"\s*Severity:\s*(?P<severity>[^\n]+)\n"
-    r"\s*Span:\s*(?P<span>[^\n]*)\n"
-    r"\s*Correction:\s*(?P<correction>[^\n]*)",
+    r"\s*Span:[ \t]*(?P<span>[^\n]*)\n"
+    r"\s*Correction:[ \t]*(?P<correction>[^\n]*)",
 )
 
 _STATE_UPDATE_LINE_RE = re.compile(
@@ -788,6 +798,7 @@ def _parse_chapter_qa_response(raw_text, request: ChapterQARequest):
         matches = list(_CHAPTER_ISSUE_RE.finditer(issues_block))
         if not matches:
             return None, "ISSUES section contains malformed or unexpected content"
+        dropped = _malformed_issues(issues_block, matches)
         for match, stray in _issue_slices(issues_block, matches):
             category = match.group("category").strip()
             severity = match.group("severity").strip()

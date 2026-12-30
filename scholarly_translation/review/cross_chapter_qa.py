@@ -9,7 +9,7 @@ from ..translate.name_table import plain_form
 from ..budget.reasoning_budget import review_output_cap
 from ..core.target_languages import localize
 from .review_qa import (
-    SEVERITIES, VERDICTS, _CHAPTER_ISSUE_RE, _issue_slices, _unwrap, ground_span,
+    SEVERITIES, VERDICTS, _CHAPTER_ISSUE_RE, _issue_slices, _malformed_issues, _unwrap, ground_span,
 )
 
 WINDOW_CHAPTERS = 8
@@ -138,6 +138,7 @@ def parse_cross_qa_response(raw, source_text, hebrew_text):
         if not matches:
             return _needs_human("ISSUES section contains malformed or unexpected content",
                                 verdict, notes)
+        dropped = _malformed_issues(issues_block, matches)
         for match, stray in _issue_slices(issues_block, matches):
             category = match.group("category").strip()
             severity = match.group("severity").strip()

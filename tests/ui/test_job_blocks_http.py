@@ -67,6 +67,9 @@ class InProgressHttpTests(unittest.TestCase):
 
         job = self.post("/document-job", {"job_id": job_id})
         self.assertEqual(job["blocker"]["options"][0]["id"], "accept_and_retry")
+        # The page asks every 1.4 s: working state it never shows is not sent.
+        self.assertFalse({"structure", "chapter_contexts", "qa_notebooks", "document_state"} & set(job))
+        self.assertTrue(job["units"])
         with self.assertRaises(HTTPError):
             self.post("/document-decide", {"job_id": job_id, "option": "raise_budget", "value": 5})
         decided = self.post("/document-decide", {"job_id": job_id, "option": "accept_and_retry"})

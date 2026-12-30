@@ -55,7 +55,13 @@ _HEADING_WORD_RE = re.compile(
     re.IGNORECASE,
 )
 _JAPANESE_HEADING_RE = re.compile(r"^第[0-9一二三四五六七八九十百千]+([部章節項])")
-_NUMBERED_HEADING_RE = re.compile(r"^\d+(\.\d+)*[\.\)]?\s+\S")
+# What follows a heading word: a number, a Roman numeral, a single letter or a number word.
+_HEADING_NUMBER_RE = re.compile(
+    r"^(?:\d+(?:\.\d+)*|[ivxlcdm]+|[a-z]|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve"
+    r"|premi(?:er|\u00e8re)|deuxi\u00e8me|second(?:e)?|troisi\u00e8me|quatri\u00e8me|cinqui\u00e8me|un|deux|trois|quatre|cinq)\b",
+    re.IGNORECASE)
+# A section number, never a year ("1938 the German army...") or a quantity ("25 percent of...").
+_NUMBERED_HEADING_RE = re.compile(r"^(\d{1,3}(?:\.\d{1,3})*)[\.\)]?\s+(\S)")
 # "1. タイトル" / "2.3 タイトル": a short section number, never a year or a count ("1938 年").
 _CJK_NUMBERED_HEADING_RE = re.compile(r"^\d{1,2}(?:\.\d{1,2})*(?:[\.．]\s*|\s+)(?![\d年月日世紀頁巻号回人歳%％])\S")
 _NOTE_RE = re.compile(r"^(?:\[\d+\]|［\d+］|[※＊])\s*\S")
@@ -74,6 +80,29 @@ _CJK_CHARACTER_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 _JAPANESE_SECTION_WORD_RE = re.compile(r"^(?:\u5e8f\u8ad6|\u5e8f|\u5e8f\u7ae0|\u306f\u3058\u3081\u306b|\u307e\u3048\u304c\u304d|\u7d50\u8ad6|\u7d50\u3073|\u7d50\u8a9e|\u3080\u3059\u3073|\u304a\u308f\u308a\u306b|\u3042\u3068\u304c\u304d|\u8b1d\u8f9e)$")
 # A run of Japanese emphasis dots (boten) extracted as its own visual line.
 _EMPHASIS_DOTS_RE = re.compile(r"^[\u3001\ufe45\ufe46\u30fb\s]{2,}$")
+
+
+def _is_word_heading(stripped, word):
+    """"Chapter 3", "Part II: The War", "Section Methods" -- not a sentence that merely starts
+    with such a word ("part of the reason", "Chapter 3 shows that")."""
+    rest = stripped[len(word):].strip()
+    number = _HEADING_NUMBER_RE.match(rest)
+    title = rest[number.end():] if number else rest
+    if number and (not title or title.lstrip()[0] in ".:()\u2014\u2013-"):
+        return True
+    title = title.lstrip()
+    if title[0].islower() or title[0] in ",;'\u2019":
+        return False
+    return number is not None or (word[0].isupper() and len(stripped) <= 80 and not _SENTENCE_END_RE.search(stripped))
+
+
+def _numbered_heading(stripped):
+    """The section number of a numbered heading, or None: the title must not start in lower case."""
+    match = _NUMBERED_HEADING_RE.match(stripped)
+    if match is None or len(stripped) > 80 or _SENTENCE_END_RE.search(stripped):
+        return None
+    first = match.group(2)
+    return match.group(1) if (first.isalpha() and not first.islower()) or first in "\"'\u201c\u2018\u00ab([" else None
 
 
 def classify_line(line: str):
@@ -109,8 +138,8 @@ def classify_line(line: str):
         if len(stripped) > 1 and stripped.startswith(open_q) and stripped.endswith(close_q):
             return "quotation", None
     heading = _HEADING_WORD_RE.match(stripped)
-    if heading:
-        word = stripped.split(None, 1)[0].lower()
+    if heading and _is_word_heading(stripped, heading.group(1)):
+        word = heading.group(1).lower()
         aliases = {"partie": "part", "chapitre": "chapter", "sous-section": "subsection"}
         kind = aliases.get(word, word)
         return kind, {
@@ -124,11 +153,9 @@ def classify_line(line: str):
         ]
         return kind, {"part": 1, "chapter": 2, "section": 3, "subsection": 4}[kind]
     # Japanese lines took the stricter numbered rule above ("1938 年に…" is running text).
-    if (not cjk and len(stripped) <= 80 and not _SENTENCE_END_RE.search(stripped)
-            and re.match(r"^\d+(?:\.\d+){2,}[\.\)]?\s+\S", stripped)):
-        return "subheading", 6
-    if not cjk and len(stripped) <= 80 and not _SENTENCE_END_RE.search(stripped) and _NUMBERED_HEADING_RE.match(stripped):
-        return "subsection", 4
+    section_number = None if cjk else _numbered_heading(stripped)
+    if section_number:
+        return ("subheading", 6) if section_number.count(".") >= 2 else ("subsection", 4)
     # Case is a heading signal only in scripts that have case: a Japanese line with one
     # capital ("体系A") or a romanised name ("Kurt Gödel") is ordinary body text.
     if not cjk and len(stripped) <= 80 and not _SENTENCE_END_RE.search(stripped) and (

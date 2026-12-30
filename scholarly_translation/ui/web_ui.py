@@ -1168,7 +1168,12 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     job["review_suggestions"] = sum(chapter_pipeline.review_suggestions(job).values())
                     if job.get("status") == "completed":
                         _note_completed([job.get("job_id")])
-                    self._json(200, job)
+                    # The page polls this every 1.4 s: leave out working state it never shows,
+                    # and the units while the progress screen is up.
+                    unused = ["structure", "chapter_contexts", "qa_notebooks", "document_state"]
+                    if job["status"] in ("queued", "reading", "translating", "reviewing", "rebuilding"):
+                        unused.append("units")
+                    self._json(200, {key: value for key, value in job.items() if key not in unused})
                 elif route.path == "/document-recheck-reviews":
                     self._json(200, document_jobs.recheck_saved_reviews(data.get("job_id")))
                 elif route.path == "/document-apply-suggestions":

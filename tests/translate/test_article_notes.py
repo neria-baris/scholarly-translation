@@ -73,6 +73,19 @@ class LayoutTests(_Article):
         self.assertEqual(reasons, ["bibliography_entry", "formula", "page_furniture"])
         self.assertNotIn(self.unit_with("References")["unit_id"], self.index["passthrough"])
 
+    def test_note_whose_mark_is_not_shown_stays_in_place(self):
+        # A partial download shows untranslated units as plain source text, without [^n] marks.
+        shown = {uid: al.marked_text(self.structure, u) for uid, u in self.units.items()}
+        notes, consumed = al.footnotes(self.structure, shown.get)
+        self.assertEqual(sorted(label for _, label in notes), ["1", "2", "3"])
+        body = self.unit_with("as argued earlier")["unit_id"]
+        shown[body] = shown[body].replace("[^1]", "1")
+        notes, consumed = al.footnotes(self.structure, shown.get)
+        self.assertEqual(sorted(label for _, label in notes), ["2", "3"])
+        self.assertNotIn(self.unit_with("1 See Smith")["unit_id"], consumed)
+        plain = export_html(self.structure, {}, title="t").decode("utf-8")
+        self.assertIn("See Smith", plain)
+
     def test_marks_skip_mathematics(self):
         body = self.unit_with("as argued earlier")
         marked = al.marked_text(self.structure, body)

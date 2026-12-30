@@ -1,9 +1,9 @@
-# Current state - REVIEW-FIXES-1 done (Claude Code conductor, 2026-12-30)
-Eight findings of the code review are fixed with tests (contract audit/contracts/review_fixes_1.md, evidence in run_history). A generated code index (docs/code_index) and its Git hooks (.githooks) were added. The user asked for main to be pushed after every tested version.
-In progress, at the user's request: REVIEW-FIXES-2, the remaining findings: digit-led note lines, headings from ordinary capitalised lines, note label stripping, wasted chapter QA on oversized chapters, one malformed review issue dropping its neighbour, stale job answers in the page, uploads kept after deletion, slow name table, repeated document hashing, heavy job polling. A read-only review of the translation logic runs in parallel; its findings are for discussion, not for changing.
-Installed copies get these fixes only from a new release (1.0.2), which the user decides on. The earlier truststore idea for the updater is still open.
+# Current state - REVIEW-FIXES-1 and -2 done (Claude Code conductor, 2026-12-30)
+All 19 findings of the code review are fixed with tests (contracts audit/contracts/review_fixes_1.md and review_fixes_2.md; evidence in run_history). A generated code index (docs/code_index) and its Git hooks (.githooks) were added. The user asked for main to be pushed after every tested version.
+Open for discussion with the user, nothing changed yet (translation logic): short names forced to the full name; notebook written before review and never updated by corrections; corrected text kept whatever the recheck says; valid unit-review issues dropped because the unit is looked up again; no span format for omissions; "Chapter N" running headers and contents lines splitting PDFs; output room of the notebook and name-table calls; no Hebrew context across a cut; notebook updates erasing renderings; no in-book correction of a term; "checked" and "thorough" nearly equal, and short Japanese sentences skipped.
+Also open: removing unused code (step 3 of the review), about 50 smaller findings, truststore in the updater, uploads that never became a job. Installed copies get the fixes only from a new release (1.0.2), which the user decides on.
 Uncommitted: only the untracked comic PDF (do not commit).
-Next action: finish REVIEW-FIXES-2, run the full suite, commit, push.
+Next action: the user picks which translation-logic items to change; write a contract for them first.
 
 ---
 # Current state - RELEASE-DIST v1.0.1 published (Claude Code conductor, 2026-11-05)

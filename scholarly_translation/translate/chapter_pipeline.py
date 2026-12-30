@@ -1165,8 +1165,10 @@ def _run_cross_window(job, groups, structure, glossary, configuration, profile, 
         job['local_replays'] = job.get('local_replays', 0) + int(replay)
         state['parts'][str(part)] = dict(result, chapters=[low + 1, high + 1])
         save()
-    issues_by_id = {}
-    for part, (low, high) in enumerate(state['bounds']):
+    # Located once and saved: after a pause a corrected unit no longer holds the span, and
+    # locating again would lose its recheck.
+    issues_by_id = dict(state.get('issues_by_id') or {})
+    for part, (low, high) in enumerate([] if 'issues_by_id' in state else state['bounds']):
         result = state['parts'][str(part)]
         reference = _cross_reference(start, low)
         # The reference chapter decides; only the chapters after it are corrected.
@@ -1187,6 +1189,8 @@ def _run_cross_window(job, groups, structure, glossary, configuration, profile, 
                 item = dict(issue, apply_to='every occurrence of span in this unit') if len(located) > 1 else dict(issue)
                 if item not in issues_by_id.setdefault(record['unit_id'], []):
                     issues_by_id[record['unit_id']].append(item)
+    state['issues_by_id'] = issues_by_id
+    save()
     units = _units_by_id(structure)
     translator, _ = configuration.resolve('translator')
     reviewer, _ = configuration.resolve('semantic_reviewer')
@@ -1616,6 +1620,23 @@ def repartition_qa_groups(unit_records, capabilities, headroom_fraction=None, *,
             return 'yes'
         return 'maybe'
     return _pack_fast(records, weights, verdict, fits)
+
+def _split_until_fits(groups, fits):
+    """Halve only the groups that do not fit; the others (and their saved results) keep their place."""
+    result, queue = [], deque(groups)
+    while queue:
+        group = queue.popleft()
+        if len(group) == 1 or fits(group):
+            result.append(group)
+        else:
+            queue.extendleft((group[len(group) // 2:], group[:len(group) // 2]))
+    return result
+
+def _qa_group_fits(group, configuration, profile, selection, notebook, prefix):
+    """The group with everything its real call carries: notebook, names and source units."""
+    cap = _review_cap(selection, len(group))
+    request = _review_request('chapter_qa', group, configuration, profile, cap, book_notebook=notebook)
+    return _fits(_resolved_review_prompt(request, 'chapter_qa', group, prefix), selection, cap)
 
 def detect_risk_triggers(record, profile=None):
     language = record.get('source_language', 'en')
@@ -2186,7 +2207,9 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 records = [r for r in records if not _untranslatable_passthrough(r)]
                 prefix = _prefix(structure, glossary, prefix_ids, profile)
                 qa_selection, qa_definition = configuration.resolve('chapter_qa')
-                qa_groups = repartition_qa_groups(records, qa_selection.capabilities, selection=qa_selection)
+                qa_groups = _split_until_fits(
+                    repartition_qa_groups(records, qa_selection.capabilities, selection=qa_selection),
+                    lambda group: _qa_group_fits(group, configuration, profile, qa_selection, qa_notebook, prefix))
                 # Recheck total actual QA input/call envelopes before any reviews.
                 pending = {}
                 for qa_index, qa_group in enumerate(qa_groups):

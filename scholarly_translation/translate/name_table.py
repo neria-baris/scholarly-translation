@@ -441,8 +441,10 @@ def _default_count(text):
 def _occurs(form, text):
     """``form`` in ``text`` as a whole word. CJK text has no spaces (ゲーデルの, 形式主義を), so a
     CJK form is found as a substring and a CJK neighbour is never part of the word."""
+    if form not in text:
+        return False            # most names of a book are absent from one unit; a pattern per name is slow
     if _CJK_RE.search(form):
-        return form in text
+        return True
     return re.search("(?<!" + _SPACED_WORD + ")" + re.escape(form) + "(?!" + _SPACED_WORD + ")", text) is not None
 
 

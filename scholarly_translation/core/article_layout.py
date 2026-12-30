@@ -480,7 +480,9 @@ def footnotes(structure, text_of):
     where they were)."""
     idx = note_index(structure)
     pages = {u["unit_id"]: u["page_id"] for u in structure.get("units", [])}
-    marked = {(pages[uid], label) for uid, marks in idx["marks"].items() for _, _, label in marks}
+    # The shown text decides: source text or an older translation carries no [^n], and then the
+    # note stays where it stood instead of vanishing.
+    marked = {(pages[uid], label) for uid in idx["marks"] for label in MARK_TOKEN_RE.findall(text_of(uid) or "")}
     notes, consumed, key_of = {}, set(), {}
     for uid, info in idx["notes"].items():
         if info["label"] is not None:

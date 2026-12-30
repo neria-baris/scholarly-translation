@@ -45,6 +45,20 @@ console.log(JSON.stringify(out));""".replace("LINE", line.strip().rstrip(";")))
 
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")
+class DecisionBoxTests(unittest.TestCase):
+    def test_same_decision_is_drawn_again_after_the_box_was_cleared(self):
+        out = _node("""
+const make=()=>({dataset:{},kids:[],append(x){this.kids.push(x)},replaceChildren(){this.kids=[]},querySelector:()=>({})});
+const elements={},$=id=>elements[id]||(elements[id]=make()),document={createElement:make};
+const srvText=()=>{},esc=x=>x,serverText=x=>x,t=x=>x,applyAutoDirs=()=>{},decide=()=>{};
+let currentJob={status:'failed'};const blocker={message:'m',options:[{id:'a',label:'A'},{id:'b',label:'B'}]},out=[];
+FUNCTION
+for(const [status,b] of [['failed',blocker],['translating',null],['failed',blocker]]){currentJob={status};renderDecision(b);out.push($('decision-options').kids.length)}
+console.log(JSON.stringify(out));""".replace("FUNCTION", _function(_read("ui.js"), "renderDecision")))
+        self.assertEqual(out, [2, 0, 2])
+
+
+@unittest.skipUnless(shutil.which("node"), "node not installed")
 class LearningKeyTests(unittest.TestCase):
     def save(self, value):
         handler = re.search(r"^\$\('save-key'\)\.onclick=async\(\)=>\{.*?^\};", _read("learning.js"), re.S | re.M).group(0)

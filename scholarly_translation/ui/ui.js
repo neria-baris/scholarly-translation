@@ -963,7 +963,7 @@ async function prepareCrossReview(){
 function renderDecision(blocker){
   const box=$('decision-box'),options=$('decision-options');
   const waiting=blocker&&['paused','interrupted','failed'].includes(currentJob.status);
-  box.hidden=!waiting;if(!waiting){options.replaceChildren();return}
+  box.hidden=!waiting;if(!waiting){options.replaceChildren();delete box.dataset.rendered;return}
   if(box.dataset.rendered===JSON.stringify(blocker))return;
   box.dataset.rendered=JSON.stringify(blocker);
   srvText($('decision-message'),blocker.message);$('decision-error').hidden=true;

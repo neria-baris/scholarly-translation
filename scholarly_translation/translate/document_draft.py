@@ -24,6 +24,7 @@ budget and cache (runtime_controls.ControlStore), not just translation.
 """
 from __future__ import annotations
 
+import filecmp
 import json
 import math
 import os
@@ -177,9 +178,11 @@ _CJK_RE = re.compile(r"[぀-ヿ一-鿿]")
 
 def _detect_language(document) -> str:
     sample = "\n".join(p.source_text or "" for p in document.pages)[:10000]
-    if _CJK_RE.search(sample):
+    # By share: an English book that quotes a Japanese word or a French title stays English.
+    # (These words are about a tenth of running French.)
+    if len(_CJK_RE.findall(sample)) >= max(1, 0.1 * sum(ch.isalpha() for ch in sample)):
         return "ja"
-    if len(_LANGUAGE_WORD_RE.findall(sample.lower())) >= 3:
+    if len(_LANGUAGE_WORD_RE.findall(sample.lower())) >= max(3, 0.03 * len(sample.split())):
         return "fr"
     return "en"
 
@@ -1191,8 +1194,16 @@ class DocumentJobs:
             if folder.resolve().parent != self.root.resolve():
                 raise DocumentDraftError("מסמך לא נמצא.")
             self._job_adapter_factories.pop(job_id, None)
+            self._delete_uploaded_copies(folder)
             shutil.rmtree(folder)
         return {"deleted": job_id}
+
+    def _delete_uploaded_copies(self, folder):
+        """The browser's upload of the same file is a second copy of the source."""
+        for source in folder.glob("source.*"):
+            for copy in list((self.root.parent / "uploads").glob("*/*" + source.suffix)):
+                if copy.is_file() and filecmp.cmp(source, copy, shallow=False):
+                    shutil.rmtree(copy.parent)
 
     def pause(self, job_id):
         """Request a safe pause of a running automation job: the in-flight

@@ -556,6 +556,39 @@ class DocumentDraftTests(unittest.TestCase):
         self.assertEqual(len(decision["accepted_charges"]), 1)
         self.assertGreater(translator.calls, 1)
 
+    def test_language_detection_goes_by_share_not_by_a_few_words(self):
+        from types import SimpleNamespace
+        from scholarly_translation.translate.document_draft import _detect_language
+
+        def detect(text):
+            return _detect_language(SimpleNamespace(pages=[SimpleNamespace(source_text=text)]))
+        english = "The scholars of the period did not accept this claim about the text. " * 30
+        self.assertEqual(detect(english + "The ideal of iki (粋) and 物の哀れ."), "en")
+        self.assertEqual(detect(english + "See Les Mots et les choses, and Des dieux dans la ville, pour une critique."), "en")
+        self.assertEqual(detect("Les savants de la période ne sont pas d'accord avec cette thèse, qui est fausse."), "fr")
+        self.assertEqual(detect(english[:600] + "Les savants dans une ville des lettres, pour un lecteur qui est avec eux. " * 40), "fr")
+        self.assertEqual(detect("ゲーデル（Kurt Gödel）の不完全性定理は1931年に発表された。"), "ja")
+        self.assertEqual(detect(english[:600] + "この論文では数学の現象学を論じる。" * 60), "ja")
+        self.assertEqual(detect(""), "en")
+
+    def test_permanent_delete_removes_the_uploaded_copies_too(self):
+        # The app keeps documents under <ui>/documents and the browser's uploads under <ui>/uploads.
+        uploads = self.root / "uploads"
+        mine, other = uploads / "a1" / "book.pdf", uploads / "b2" / "other.pdf"
+        for path, content in ((mine, b"%PDF same"), (other, b"%PDF diff")):
+            path.parent.mkdir(parents=True)
+            path.write_bytes(content)
+        jobs = DocumentJobs(self.root)
+        folder = self.root / "documents" / ("d" * 32)
+        folder.mkdir(parents=True)
+        (folder / "source.pdf").write_bytes(b"%PDF same")
+        (folder / "job.json").write_text(json.dumps({"job_id": "d" * 32, "status": "completed", "settings": {}}),
+                                         encoding="utf-8")
+        jobs.delete("d" * 32)
+        self.assertFalse(folder.exists())
+        self.assertFalse(mine.parent.exists())
+        self.assertTrue(other.is_file())
+
     def test_pause_cancels_the_pending_automatic_resend(self):
         jobs = DocumentJobs(self.root)
         job_id = "c" * 32

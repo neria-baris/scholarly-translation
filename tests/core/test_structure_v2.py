@@ -98,6 +98,24 @@ class ParagraphReconstructionTests(unittest.TestCase):
             self.assertTrue(all(n["kind"] == "paragraph" for n in structure["nodes"]))
 
 
+class ReadingCostTests(unittest.TestCase):
+    def test_document_is_hashed_once_not_once_per_page(self):
+        from unittest import mock
+        from scholarly_translation.core import source_reading
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "pages.pdf"
+            _build_pages_fixture(path, [["Page %d holds one sentence." % i] for i in range(6)])
+            document = extract_pdf(path, "en")
+            expected = source_reading.fingerprint(document.to_dict())
+            real, calls = type(document).to_dict, []
+            with mock.patch.object(type(document), "to_dict", lambda self: calls.append(1) or real(self)):
+                readings = source_reading.build_readings(document)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual({c["provenance"]["base_extraction_hash"] for r in readings for c in r["alternatives"]},
+                         {expected})
+
+
 class MultilingualHeuristicTests(unittest.TestCase):
     def test_french_and_japanese_markers_are_conservative_structural_kinds(self):
         self.assertEqual(classify_line("Partie I")[0], "part")
@@ -105,6 +123,27 @@ class MultilingualHeuristicTests(unittest.TestCase):
         self.assertEqual(classify_line("Tableau 3")[0], "caption")
         self.assertEqual(classify_line("第三章 方法")[0], "chapter")
         self.assertEqual(classify_line("図2")[0], "caption")
+
+    def test_running_text_is_not_a_heading(self):
+        for line in ("part of the reason why the treaty failed", "Part of the reason why the treaty failed",
+                     "part I played in the negotiations", "section of the population that had no vote",
+                     "Chapter 3 shows that the argument fails", "Chapter 2, which deals with memory",
+                     "Section 3.2 we show the converse", "partie de la population",
+                     "1938 the German army crossed the border", "1938 German troops crossed the border",
+                     "25 percent of the voters stayed home", "3.5 million people were displaced",
+                     "12.3.1938 the army crossed the border"):
+            self.assertEqual(classify_line(line), ("paragraph", None), line)
+
+    def test_real_headings_are_kept(self):
+        for line, kind in (("Part One", "part"), ("PART II", "part"), ("Part II: The War", "part"),
+                           ("Part Two The War Years", "part"), ("Partie première", "part"),
+                           ("Chapter 3", "chapter"), ("chapter 3", "chapter"), ("Chapter 3.", "chapter"),
+                           ("Chapter IV – the long road", "chapter"), ("CHAPTER THE FIRST", "chapter"),
+                           ("Chapter 7 “Quoted Title”", "chapter"), ("Section A", "section"),
+                           ("Section 3.2 Methods", "section"), ("Subheading Detailed implications", "subheading"),
+                           ("2 Results and Discussion", "subsection"), ("2.1 “Being” and time", "subsection"),
+                           ("2.1.3 Further results", "subheading")):
+            self.assertEqual(classify_line(line)[0], kind, line)
 
     def test_japanese_size_heuristic_and_sentence_boundary_do_not_require_spaces(self):
         text = "第一の文です。第二の文です。"

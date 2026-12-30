@@ -203,16 +203,16 @@ def _candidate(document, page, origin, text, anchors, warnings, image, error, pr
     return c
 
 
-def _digital_candidate(document, page):
+def _digital_candidate(document, page, document_hash):
     anchors = [dict(kind="line", segment_id=s.segment_id, region_id=s.region_id,
                     source_char_start=s.source_char_start, source_char_end=s.source_char_end,
                     bbox=list(s.bbox)) for s in page.segments]
     return _candidate(document, page, "digital", page.source_text, anchors, list(document.warnings), None, None,
-                      {"base_extraction_hash": fingerprint(document.to_dict()),
+                      {"base_extraction_hash": document_hash,
                        "stage": f"{document.stage_id}@{document.stage_version}"})
 
 
-def _digital_text_candidate(document, page):
+def _digital_text_candidate(document, page, document_hash):
     """Non-geometric EPUB source evidence: one 'block' anchor per discovered
     HTML block (Segment), carrying the block's already-known node_kind/
     node_level instead of PDF line geometry. pdf_width/pdf_height stay
@@ -221,7 +221,7 @@ def _digital_text_candidate(document, page):
                     source_char_start=s.source_char_start, source_char_end=s.source_char_end,
                     node_kind=s.node_kind, node_level=s.node_level) for s in page.segments]
     return _candidate(document, page, "digital-text", page.source_text, anchors, list(document.warnings), None, None,
-                      {"base_extraction_hash": fingerprint(document.to_dict()),
+                      {"base_extraction_hash": document_hash,
                        "stage": f"{document.stage_id}@{document.stage_version}"})
 
 
@@ -295,11 +295,12 @@ def build_readings(document: Document, ocr_bundle=None, decisions=None, previous
     ocr = validate_ocr_bundle(document, ocr_bundle) if ocr_bundle is not None else {}
     previous_by_page = {r["page_id"]: r for r in (previous_readings or [])}
     readings = []
+    document_hash = fingerprint(document.to_dict())   # the whole document: once, not once per page
     for page in document.pages:
         if document.source_kind == "epub":
-            alternatives = [_digital_text_candidate(document, page)]
+            alternatives = [_digital_text_candidate(document, page, document_hash)]
         else:
-            alternatives = [_digital_candidate(document, page)] + ([ocr[page.page_id]] if page.page_id in ocr else [])
+            alternatives = [_digital_candidate(document, page, document_hash)] + ([ocr[page.page_id]] if page.page_id in ocr else [])
         decision, selected = decisions.get(page.page_id), None
         if decision is not None:
             selected = next((c for c in alternatives if c["usable"] and c["origin"] == decision["origin"]

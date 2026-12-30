@@ -152,6 +152,27 @@ class UnitReviewTests(unittest.TestCase):
         self.assertEqual([i["severity"] for i in review["issues"]], ["CRITICAL"])
         self.assertEqual(review["dropped_issues"], 1)
 
+    def test_malformed_issue_drops_only_itself(self):
+        request = build_unit_review_request(SOURCE, TRANSLATION_ISSUE, policy="all")
+        good = ("1. Severity: CRITICAL\n   Source span: not valid\n   Translation span: תקפה\n"
+                "   Problem: negation dropped\n   Suggested correction: אינה תקפה\n")
+        for bad in ("2. Severity: MAJOR\n   Source span: in this case\n   Problem: no translation span\n",
+                    "2. **Severity:** MAJOR\n   Source span: in this case\n"):
+            review = run_unit_review(request, _fake_generate("VERDICT: REVISE\n\nISSUES:\n" + good + bad))
+            self.assertEqual([i["severity"] for i in review["issues"]], ["CRITICAL"], bad)
+            self.assertEqual(review["dropped_issues"], 1, bad)
+
+    def test_empty_last_field_does_not_swallow_the_next_issue(self):
+        request = build_unit_review_request(SOURCE, TRANSLATION_ISSUE, policy="all")
+        review = run_unit_review(request, _fake_generate(
+            "VERDICT: REVISE\n\nISSUES:\n"
+            "1. Severity: MAJOR\n   Source span: in this case\n   Translation span: במקרה זה\n"
+            "   Problem: scope\n   Suggested correction:\n"
+            "2. Severity: CRITICAL\n   Source span: not valid\n   Translation span: תקפה\n"
+            "   Problem: negation dropped\n   Suggested correction: אינה תקפה\n"))
+        self.assertEqual([i["severity"] for i in review["issues"]], ["CRITICAL"])
+        self.assertEqual(review["dropped_issues"], 1)
+
     def test_quoted_spans_are_grounded_and_stored_unwrapped(self):
         request = build_unit_review_request(SOURCE, TRANSLATION_ISSUE, policy="all")
         response = (
