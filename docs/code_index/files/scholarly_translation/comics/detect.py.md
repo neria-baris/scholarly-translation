@@ -47,7 +47,7 @@
 
 - [scholarly_translation/comics/edit.py](edit.py.md) (line 306, import)
 - [scholarly_translation/comics/edit.py](edit.py.md) (line 506, import)
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 78, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 82, import)
 - [scholarly_translation/comics/typeset.py](typeset.py.md) (line 379, import)
 - [scholarly_translation/comics/typeset.py](typeset.py.md) (line 409, import)
 - [tests/comics/test_comic_chain.py](../../tests/comics/test_comic_chain.py.md) (line 5, import)

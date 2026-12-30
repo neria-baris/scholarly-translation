@@ -46,7 +46,7 @@
 - [scholarly_translation/learning/install_check.py](install_check.py.md) (line 6, import)
 - [scholarly_translation/learning/service.py](service.py.md) (line 15, import)
 - [scholarly_translation/learning/store.py](store.py.md) (line 278, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 800, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 835, import)
 - [tests/learning/test_learning_arabic.py](../../tests/learning/test_learning_arabic.py.md) (line 3, import)
 - [tests/learning/test_learning_catalog_v2.py](../../tests/learning/test_learning_catalog_v2.py.md) (line 6, import)
 - [tests/learning/test_learning_cumulative.py](../../tests/learning/test_learning_cumulative.py.md) (line 14, import)

@@ -56,7 +56,7 @@
 - [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 658, import)
 - [scholarly_translation/comics/edit.py](../comics/edit.py.md) (line 425, import)
 - [scholarly_translation/comics/model.py](../comics/model.py.md) (line 19, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 42, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 43, import)
 - [scholarly_translation/comics/review.py](../comics/review.py.md) (line 25, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 631, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 706, import)

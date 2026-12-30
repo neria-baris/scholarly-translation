@@ -42,7 +42,7 @@
 ## Imported by
 
 - [scholarly_translation/comics/model.py](model.py.md) (line 17, import)
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 40, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 41, import)
 - [tests/comics/test_comic_chain.py](../../tests/comics/test_comic_chain.py.md) (line 6, import)
 - [tests/comics/test_comic_detect.py](../../tests/comics/test_comic_detect.py.md) (line 7, import)
 - [tests/comics/test_comic_logic.py](../../tests/comics/test_comic_logic.py.md) (line 13, import)

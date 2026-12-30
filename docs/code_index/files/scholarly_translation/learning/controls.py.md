@@ -41,9 +41,12 @@
 
 ## Imported by
 
+- [scholarly_translation/comics/service.py](../comics/service.py.md) (line 45, import)
+- [scholarly_translation/comics/service.py](../comics/service.py.md) (line 56, import)
 - [scholarly_translation/learning/service.py](service.py.md) (line 17, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 317, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 328, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 326, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 348, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 371, import)
 - [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 10, import)
 - [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 231, import)
 - [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 253, import)

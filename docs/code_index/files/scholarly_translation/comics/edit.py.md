@@ -54,7 +54,7 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 36, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 37, import)
 - [tests/comics/test_comic_edit.py](../../tests/comics/test_comic_edit.py.md) (line 12, import)
 
 ## Top-level constants

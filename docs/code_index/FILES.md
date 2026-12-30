@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 561 tracked files; 251 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 567 tracked files; 253 code files (linked to their pages).
 
 ## (repo root)
 
@@ -13,7 +13,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | `AGENTS.md` | markdown | 22 lines | Repository execution contract |
 | `CLAUDE.md` | markdown | 36 lines | Claude Code in this repository |
 | `Install.bat` | bat | 32 lines |  |
-| `README.md` | markdown | 421 lines | Scholarly translation |
+| `README.md` | markdown | 432 lines | Scholarly translation |
 | `Run Scholarly Translation.vbs` | vbs | 23 lines |  |
 | [install.ps1](files/install.ps1.md) | powershell | 491 lines |  |
 | `model_config.example.json` | json | 31 lines |  |
@@ -538,9 +538,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | [detect.py](files/scholarly_translation/comics/detect.py.md) | python | 657 lines | COMIC-A local text/balloon detection (audit/contracts/comic_translation.md). |
 | [edit.py](files/scholarly_translation/comics/edit.py.md) | python | 615 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md). |
 | [model.py](files/scholarly_translation/comics/model.py.md) | python | 598 lines | COMIC model stages (audit/contracts/comic_translation.md): prompts, strict validators, |
-| [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1630 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
+| [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1642 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
 | [records.py](files/scholarly_translation/comics/records.py.md) | python | 248 lines | COMIC data spine (audit/contracts/comic_translation.md). |
 | [review.py](files/scholarly_translation/comics/review.py.md) | python | 319 lines | COMIC review on the literary engine's mechanism (audit/contracts/comic_review.md). |
+| [service.py](files/scholarly_translation/comics/service.py.md) | python | 299 lines | Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start, |
 | [typeset.py](files/scholarly_translation/comics/typeset.py.md) | python | 554 lines | COMIC-B: typeset translated text into comic regions and render the page |
 
 ## scholarly_translation/core/
@@ -712,7 +713,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | `bindery.js` | js | 35 lines |  |
 | `cat.css` | css | 152 lines |  |
 | `cat.js` | js | 933 lines |  |
-| `help.html` | html | 334 lines |  |
+| `comics.css` | css | 18 lines |  |
+| `comics.html` | html | 50 lines |  |
+| `comics.js` | js | 211 lines |  |
+| `help.html` | html | 346 lines |  |
 | `keys_guide.html` | html | 118 lines |  |
 | `learning-theme.css` | css | 51 lines |  |
 | `learning.css` | css | 136 lines |  |
@@ -723,11 +727,12 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | `profile.js` | js | 232 lines |  |
 | `segments.js` | js | 63 lines |  |
 | `shelf.js` | js | 167 lines |  |
-| `ui-theme.css` | css | 342 lines |  |
+| `ui-theme.css` | css | 351 lines |  |
 | `ui.css` | css | 65 lines |  |
-| `ui.html` | html | 179 lines |  |
-| `ui.js` | js | 1649 lines |  |
-| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1293 lines | The local browser interface. No runtime service beyond localhost. |
+| `ui.html` | html | 183 lines |  |
+| `ui.js` | js | 1674 lines |  |
+| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1389 lines | The local browser interface. No runtime service beyond localhost. |
+| `whats_new.json` | json | 25 lines |  |
 
 ## scholarly_translation/update/
 
@@ -754,7 +759,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 
 | File | Kind | Size | Purpose |
 |---|---|---|---|
-| [build_release.py](files/scripts/release/build_release.py.md) | python | 285 lines | Prepare a release of the runtime files for the public distribution repo. |
+| [build_release.py](files/scripts/release/build_release.py.md) | python | 290 lines | Prepare a release of the runtime files for the public distribution repo. |
 | [sign_manifest.py](files/scripts/release/sign_manifest.py.md) | python | 95 lines | Sign manifest.json with the owner's offline Ed25519 key, or create a key. |
 
 ## scripts/release/dist/
@@ -838,6 +843,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | [test_comic_pipeline.py](files/tests/comics/test_comic_pipeline.py.md) | python | 710 lines | COMIC pipeline (audit/contracts/comic_translation.md): input loading, mock end-to-end, |
 | [test_comic_records.py](files/tests/comics/test_comic_records.py.md) | python | 79 lines | COMIC-0 data spine and fixture (audit/contracts/comic_translation.md). |
 | [test_comic_review.py](files/tests/comics/test_comic_review.py.md) | python | 106 lines | COMIC review on the literary mechanism (audit/contracts/comic_review.md). |
+| [test_comic_service.py](files/tests/comics/test_comic_service.py.md) | python | 215 lines | COMICS-SCREEN (audit/contracts/comics_screen.md): the service behind the comics window and its |
 | [test_comic_typeset.py](files/tests/comics/test_comic_typeset.py.md) | python | 239 lines | COMIC-B acceptance tests (audit/contracts/comic_translation.md), offline. |
 
 ## tests/core/
@@ -998,7 +1004,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | [test_ui_automation_contract.py](files/tests/ui/test_ui_automation_contract.py.md) | python | 216 lines | Real HTTP-to-worker acceptance with injected providers; no external calls. |
 | [test_ui_fit.py](files/tests/ui/test_ui_fit.py.md) | python | 57 lines | Static checks for the one-screen layout (UI-POLISH / UI-FIT). Text-level only. |
 | [test_ui_language.py](files/tests/ui/test_ui_language.py.md) | python | 215 lines | Static and node checks for UI-EN: English interface switch for the main UI. |
-| [test_ui_redesign.py](files/tests/ui/test_ui_redesign.py.md) | python | 182 lines | UI-LIBRARY-REDESIGN: theme layer, bundled typeface, logo and the library cat (contract |
+| [test_ui_redesign.py](files/tests/ui/test_ui_redesign.py.md) | python | 196 lines | UI-LIBRARY-REDESIGN: theme layer, bundled typeface, logo and the library cat (contract |
 | [test_ui_status.py](files/tests/ui/test_ui_status.py.md) | python | 102 lines | Static and node checks for UI-STATUS: short result card and clear processing rows. |
 | [test_update_ui.py](files/tests/ui/test_update_ui.py.md) | python | 133 lines | CLOUD-LIBRARY C6 integration in the web UI: update status route, the |
 | [test_web_ui.py](files/tests/ui/test_web_ui.py.md) | python | 168 lines |  |
@@ -1012,5 +1018,5 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | [test_launcher_run.py](files/tests/update/test_launcher_run.py.md) | python | 138 lines | Runs the real run-ui.ps1 on a throwaway install root with a stand-in app and pip (no network). |
 | [test_launcher_scripts.py](files/tests/update/test_launcher_scripts.py.md) | python | 111 lines | Static checks of the C6 steps in run-ui.ps1 / install.ps1 / Install.bat. |
 | [test_manifest.py](files/tests/update/test_manifest.py.md) | python | 104 lines |  |
-| [test_release_scripts.py](files/tests/update/test_release_scripts.py.md) | python | 310 lines |  |
+| [test_release_scripts.py](files/tests/update/test_release_scripts.py.md) | python | 319 lines |  |
 | [test_updater.py](files/tests/update/test_updater.py.md) | python | 367 lines |  |

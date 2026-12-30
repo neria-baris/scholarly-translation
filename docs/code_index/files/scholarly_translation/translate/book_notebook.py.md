@@ -53,7 +53,7 @@
 - [scholarly_translation/translate/name_table.py](name_table.py.md) (line 358, import)
 - [scholarly_translation/translate/name_table.py](name_table.py.md) (line 389, import)
 - [scholarly_translation/translate/term_correction.py](term_correction.py.md) (line 13, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1210, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1306, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 10, import)
 - [tests/translate/test_book_notebook.py](../../tests/translate/test_book_notebook.py.md) (line 6, import)
 - [tests/translate/test_job_blocks.py](../../tests/translate/test_job_blocks.py.md) (line 9, import)

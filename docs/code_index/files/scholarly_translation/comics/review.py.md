@@ -45,7 +45,7 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 35, import)
+- [scholarly_translation/comics/pipeline.py](pipeline.py.md) (line 36, import)
 - [tests/comics/test_comic_logic.py](../../tests/comics/test_comic_logic.py.md) (line 13, import)
 - [tests/comics/test_comic_review.py](../../tests/comics/test_comic_review.py.md) (line 8, import)
 

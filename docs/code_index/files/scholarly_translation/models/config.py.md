@@ -46,7 +46,7 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 43, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 44, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 466, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 509, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 760, import)

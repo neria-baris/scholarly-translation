@@ -56,7 +56,7 @@
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 22, import)
 - [scholarly_translation/translate/term_correction.py](term_correction.py.md) (line 15, import)
 - [scholarly_translation/translate/user_glossary.py](user_glossary.py.md) (line 20, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1211, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1307, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 14, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 19, import)
 - [tests/translate/test_name_table.py](../../tests/translate/test_name_table.py.md) (line 6, import)

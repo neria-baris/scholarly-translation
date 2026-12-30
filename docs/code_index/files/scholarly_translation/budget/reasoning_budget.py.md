@@ -40,7 +40,7 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 38, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 39, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 53, import)
 - [scholarly_translation/review/cross_chapter_qa.py](../review/cross_chapter_qa.py.md) (line 9, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 38, import)

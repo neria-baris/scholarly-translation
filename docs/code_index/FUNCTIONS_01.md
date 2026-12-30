@@ -24,6 +24,8 @@
 | `__init__` | method | `Clock.__init__` | [tests/account/test_google_auth.py:62](../../tests/account/test_google_auth.py#L62) |  |
 | `__init__` | method | `Clock.__init__` | [tests/account/test_openai_auth.py:48](../../tests/account/test_openai_auth.py#L48) |  |
 | `__init__` | method | `Collector.__init__` | [tests/public_site/test_site_static.py:23](../../tests/public_site/test_site_static.py#L23) |  |
+| `__init__` | method | `ComicJobs.__init__` | [scholarly_translation/comics/service.py:64](../../scholarly_translation/comics/service.py#L64) |  |
+| `__init__` | method | `ComicServiceError.__init__` | [scholarly_translation/comics/service.py:33](../../scholarly_translation/comics/service.py#L33) |  |
 | `__init__` | method | `ControlStore.__init__` | [scholarly_translation/budget/runtime_controls.py:121](../../scholarly_translation/budget/runtime_controls.py#L121) |  |
 | `__init__` | method | `CountingAdapter.__init__` | [tests/budget/test_runtime_controls.py:333](../../tests/budget/test_runtime_controls.py#L333) |  |
 | `__init__` | method | `DocumentJobs.__init__` | [scholarly_translation/translate/document_draft.py:477](../../scholarly_translation/translate/document_draft.py#L477) |  |
@@ -64,7 +66,7 @@
 | `__init__` | method | `LearningService.__init__` | [scholarly_translation/learning/service.py:78](../../scholarly_translation/learning/service.py#L78) |  |
 | `__init__` | method | `LearningStore.__init__` | [scholarly_translation/learning/store.py:58](../../scholarly_translation/learning/store.py#L58) |  |
 | `__init__` | method | `MemoryStore.__init__` | [tests/models/test_key_store.py:25](../../tests/models/test_key_store.py#L25) |  |
-| `__init__` | method | `MockComicAdapter.__init__` | [scholarly_translation/comics/pipeline.py:199](../../scholarly_translation/comics/pipeline.py#L199) |  |
+| `__init__` | method | `MockComicAdapter.__init__` | [scholarly_translation/comics/pipeline.py:211](../../scholarly_translation/comics/pipeline.py#L211) |  |
 | `__init__` | method | `OpenAIAccount.__init__` | [scholarly_translation/account/openai_auth.py:225](../../scholarly_translation/account/openai_auth.py#L225) | ``store`` needs load() -> dict, save(dict) and host_id() -> str, |
 | `__init__` | method | `OpenAICompatibleTextGenerationAdapter.__init__` | [scholarly_translation/models/adapter.py:597](../../scholarly_translation/models/adapter.py#L597) |  |
 | `__init__` | method | `OpenAISignInError.__init__` | [scholarly_translation/account/openai_auth.py:53](../../scholarly_translation/account/openai_auth.py#L53) |  |
@@ -92,7 +94,7 @@
 | `__init__` | method | `_ChatClient.__init__` | [tests/models/test_model_config.py:135](../../tests/models/test_model_config.py#L135) |  |
 | `__init__` | method | `_Collect.__init__` | [tests/ui/test_ui_language.py:31](../../tests/ui/test_ui_language.py#L31) |  |
 | `__init__` | method | `_Collector.__init__` | [tests/ui/test_library_ui.py:22](../../tests/ui/test_library_ui.py#L22) |  |
-| `__init__` | method | `_Context.__init__` | [scholarly_translation/comics/pipeline.py:267](../../scholarly_translation/comics/pipeline.py#L267) |  |
+| `__init__` | method | `_Context.__init__` | [scholarly_translation/comics/pipeline.py:279](../../scholarly_translation/comics/pipeline.py#L279) |  |
 | `__init__` | method | `_MarkingTranslator.__init__` | [tests/translate/test_article_notes.py:197](../../tests/translate/test_article_notes.py#L197) |  |
 | `__init__` | method | `_PdfWriter.__init__` | [scholarly_translation/export/pdf.py:103](../../scholarly_translation/export/pdf.py#L103) |  |
 | `__init__` | method | `_ResponsesClient.__init__` | [tests/models/test_model_config.py:112](../../tests/models/test_model_config.py#L112) |  |
@@ -123,7 +125,7 @@
 | `_AnthropicClient` | class | `_AnthropicClient` | [tests/models/test_model_config.py:123](../../tests/models/test_model_config.py#L123) |  |
 | `_applies_automatically` | function | `_applies_automatically` | [scholarly_translation/translate/chapter_pipeline.py:128](../../scholarly_translation/translate/chapter_pipeline.py#L128) | Unit-review and chapter-QA issues the chapter correction sends to the translator. |
 | `_apply_edit` | function | `_apply_edit` | [scholarly_translation/learning/epub_preserve.py:248](../../scholarly_translation/learning/epub_preserve.py#L248) |  |
-| `_apply_issues` | function | `_apply_issues` | [scholarly_translation/comics/pipeline.py:1016](../../scholarly_translation/comics/pipeline.py#L1016) | Apply review findings in place, or by one correction call for those whose span is not found; |
+| `_apply_issues` | function | `_apply_issues` | [scholarly_translation/comics/pipeline.py:1028](../../scholarly_translation/comics/pipeline.py#L1028) | Apply review findings in place, or by one correction call for those whose span is not found; |
 | `_apply_layout_overrides` | function | `_apply_layout_overrides` | [scholarly_translation/core/document_structure.py:462](../../scholarly_translation/core/document_structure.py#L462) | Classified lines with ARTICLE-NOTES layout overrides applied: an overridden line takes |
 | `_apply_op` | function | `_apply_op` | [scholarly_translation/translate/book_notebook.py:455](../../scholarly_translation/translate/book_notebook.py#L455) |  |
 | `_apply_translation_to_element` | function | `_apply_translation_to_element` | [scholarly_translation/export/epub.py:185](../../scholarly_translation/export/epub.py#L185) | Substitute ``el``'s content with ``translated_text``. |
@@ -149,7 +151,7 @@
 | `_back_matter` | method | `JapaneseNotesAndReferencesTests._back_matter` | [tests/core/test_cjk_structure.py:107](../../tests/core/test_cjk_structure.py#L107) |  |
 | `_background_preparations` | method | `ParallelLearningTests._background_preparations` | [tests/learning/test_learning_parallel.py:244](../../tests/learning/test_learning_parallel.py#L244) |  |
 | `_balanced_cuts` | function | `_balanced_cuts` | [scholarly_translation/translate/chapter_pipeline.py:1621](../../scholarly_translation/translate/chapter_pipeline.py#L1621) | Cut positions (indices where a new part starts) splitting ``chars`` into |
-| `_base_deps` | function | `_base_deps` | [scholarly_translation/comics/pipeline.py:919](../../scholarly_translation/comics/pipeline.py#L919) |  |
+| `_base_deps` | function | `_base_deps` | [scholarly_translation/comics/pipeline.py:931](../../scholarly_translation/comics/pipeline.py#L931) |  |
 | `_base_record` | function | `_base_record` | [scholarly_translation/review/review_qa.py:175](../../scholarly_translation/review/review_qa.py#L175) |  |
 | `_batch_suffix` | function | `_batch_suffix` | [scholarly_translation/translate/chapter_pipeline.py:447](../../scholarly_translation/translate/chapter_pipeline.py#L447) |  |
 | `_beside_block` | function | `_beside_block` | [scholarly_translation/core/document_structure.py:271](../../scholarly_translation/core/document_structure.py#L271) | Whether something stands left of the block within its vertical span (a drop |
@@ -195,22 +197,22 @@
 | `_build_translations_mapping` | function | `_build_translations_mapping` | [scholarly_translation/translate/document_draft.py:404](../../scholarly_translation/translate/document_draft.py#L404) |  |
 | `_build_unit_node_links` | function | `_build_unit_node_links` | [scholarly_translation/core/document_structure.py:573](../../scholarly_translation/core/document_structure.py#L573) |  |
 | `_build_units_for_reading` | function | `_build_units_for_reading` | [scholarly_translation/core/segmentation.py:56](../../scholarly_translation/core/segmentation.py#L56) |  |
-| `_by_height` | function | `_by_height` | [scholarly_translation/comics/pipeline.py:616](../../scholarly_translation/comics/pipeline.py#L616) |  |
+| `_by_height` | function | `_by_height` | [scholarly_translation/comics/pipeline.py:628](../../scholarly_translation/comics/pipeline.py#L628) |  |
 | `_cache_write` | method | `ControlStore._cache_write` | [scholarly_translation/budget/runtime_controls.py:479](../../scholarly_translation/budget/runtime_controls.py#L479) |  |
 | `_CacheReady` | class | `_CacheReady` | [scholarly_translation/budget/runtime_controls.py:43](../../scholarly_translation/budget/runtime_controls.py#L43) |  |
 | `_call` | method | `DriveLibrary._call` | [scholarly_translation/account/drive_library.py:216](../../scholarly_translation/account/drive_library.py#L216) | fn(token) -> (status, body). Handles 401 (one refresh), quota, network. |
-| `_call` | method | `_Context._call` | [scholarly_translation/comics/pipeline.py:374](../../scholarly_translation/comics/pipeline.py#L374) | One controlled call with the automatic retry rule: a failed, truncated or invalid answer |
+| `_call` | method | `_Context._call` | [scholarly_translation/comics/pipeline.py:386](../../scholarly_translation/comics/pipeline.py#L386) | One controlled call with the automatic retry rule: a failed, truncated or invalid answer |
 | `_call_record` | function | `_call_record` | [scholarly_translation/review/review_qa.py:145](../../scholarly_translation/review/review_qa.py#L145) |  |
 | `_call_slot` | function | `_call_slot` | [scholarly_translation/translate/chapter_pipeline.py:2081](../../scholarly_translation/translate/chapter_pipeline.py#L2081) |  |
 | `_candidate` | function | `_candidate` | [scholarly_translation/comics/detect.py:301](../../scholarly_translation/comics/detect.py#L301) |  |
 | `_candidate` | function | `_candidate` | [scholarly_translation/core/source_reading.py:196](../../scholarly_translation/core/source_reading.py#L196) |  |
 | `_canonical_document_hash` | function | `_canonical_document_hash` | [scholarly_translation/sources/ocr.py:34](../../scholarly_translation/sources/ocr.py#L34) |  |
 | `_canonical_epub_structure` | function | `_canonical_epub_structure` | [tests/export/test_export_epub.py:301](../../tests/export/test_export_epub.py#L301) |  |
-| `_cap` | function | `_cap` | [scholarly_translation/comics/pipeline.py:440](../../scholarly_translation/comics/pipeline.py#L440) |  |
+| `_cap` | function | `_cap` | [scholarly_translation/comics/pipeline.py:452](../../scholarly_translation/comics/pipeline.py#L452) |  |
 | `_capabilities` | method | `ModelAwareBudgetingTests._capabilities` | [tests/translate/test_context_strategy.py:205](../../tests/translate/test_context_strategy.py#L205) |  |
-| `_catalogue_selection` | function | `_catalogue_selection` | [scholarly_translation/comics/pipeline.py:1542](../../scholarly_translation/comics/pipeline.py#L1542) |  |
+| `_catalogue_selection` | function | `_catalogue_selection` | [scholarly_translation/comics/pipeline.py:1554](../../scholarly_translation/comics/pipeline.py#L1554) |  |
 | `_category` | function | `_category` | [scholarly_translation/comics/review.py:204](../../scholarly_translation/comics/review.py#L204) |  |
-| `_cell` | function | `_cell` | [scholarly_translation/comics/pipeline.py:1214](../../scholarly_translation/comics/pipeline.py#L1214) |  |
+| `_cell` | function | `_cell` | [scholarly_translation/comics/pipeline.py:1226](../../scholarly_translation/comics/pipeline.py#L1226) |  |
 | `_cell` | function | `_cell` | [scholarly_translation/translate/name_table.py:555](../../scholarly_translation/translate/name_table.py#L555) |  |
 | `_changes_nothing` | function | `_changes_nothing` | [scholarly_translation/review/review_qa.py:344](../../scholarly_translation/review/review_qa.py#L344) | The correction repeats the span, as it stands in the text or as the model cited it. |
 | `_chapter_body` | function | `_chapter_body` | [scholarly_translation/learning/export.py:211](../../scholarly_translation/learning/export.py#L211) |  |
@@ -262,11 +264,11 @@
 | `_completed_job_snapshot` | function | `_completed_job_snapshot` | [tests/learning/test_learning_import.py:116](../../tests/learning/test_learning_import.py#L116) |  |
 | `_config` | function | `_config` | [tests/translate/test_chapter_pipeline.py:45](../../tests/translate/test_chapter_pipeline.py#L45) |  |
 | `_configured` | function | `_configured` | [tests/translate/test_lit_budget_prompts.py:22](../../tests/translate/test_lit_budget_prompts.py#L22) |  |
-| `_configured_adapter_factory` | function | `_configured_adapter_factory` | [scholarly_translation/comics/pipeline.py:236](../../scholarly_translation/comics/pipeline.py#L236) | Real provider adapters the way the web UI builds them: the key comes from the provider's |
+| `_configured_adapter_factory` | function | `_configured_adapter_factory` | [scholarly_translation/comics/pipeline.py:248](../../scholarly_translation/comics/pipeline.py#L248) | Real provider adapters the way the web UI builds them: the key comes from the provider's |
 | `_consume` | method | `ChatGPTPlanAdapter._consume` | [scholarly_translation/models/chatgpt_plan.py:207](../../scholarly_translation/models/chatgpt_plan.py#L207) | Stream until the response ends; returns (response, streamed_text). |
 | `_contains` | function | `_contains` | [scholarly_translation/review/output_checks.py:102](../../scholarly_translation/review/output_checks.py#L102) | ``form`` appears in ``target``; for Hebrew a prefix letter may stand before it. |
 | `_contains_term` | function | `_contains_term` | [scholarly_translation/review/output_checks.py:134](../../scholarly_translation/review/output_checks.py#L134) | A term rendering appears in ``target``; for a prefixed script (Hebrew) hyphen, maqaf and |
-| `_Context` | class | `_Context` | [scholarly_translation/comics/pipeline.py:266](../../scholarly_translation/comics/pipeline.py#L266) |  |
+| `_Context` | class | `_Context` | [scholarly_translation/comics/pipeline.py:278](../../scholarly_translation/comics/pipeline.py#L278) |  |
 | `_context_text` | function | `_context_text` | [scholarly_translation/review/review_qa.py:129](../../scholarly_translation/review/review_qa.py#L129) |  |
 | `_continue_with_key` | method | `PlanFirstAdapter._continue_with_key` | [scholarly_translation/models/chatgpt_plan.py:330](../../scholarly_translation/models/chatgpt_plan.py#L330) |  |
 | `_continues_paragraph` | function | `_continues_paragraph` | [scholarly_translation/core/document_structure.py:346](../../scholarly_translation/core/document_structure.py#L346) | Whether the visual line ``nxt`` continues the paragraph whose current line is |
@@ -291,7 +293,7 @@
 | `_cross_skip` | function | `_cross_skip` | [scholarly_translation/translate/chapter_pipeline.py:1264](../../scholarly_translation/translate/chapter_pipeline.py#L1264) |  |
 | `_crosses` | function | `_crosses` | [scholarly_translation/sources/pdf_extract.py:56](../../scholarly_translation/sources/pdf_extract.py#L56) |  |
 | `_decisions_for` | function | `_decisions_for` | [tests/sources/test_epub_extract.py:34](../../tests/sources/test_epub_extract.py#L34) |  |
-| `_decode_image` | function | `_decode_image` | [scholarly_translation/comics/pipeline.py:116](../../scholarly_translation/comics/pipeline.py#L116) |  |
+| `_decode_image` | function | `_decode_image` | [scholarly_translation/comics/pipeline.py:120](../../scholarly_translation/comics/pipeline.py#L120) |  |
 | `_decode_signature` | function | `_decode_signature` | [scholarly_translation/update/manifest.py:122](../../scholarly_translation/update/manifest.py#L122) |  |
 | `_decode_with_repair` | function | `_decode_with_repair` | [scholarly_translation/translate/book_notebook.py:211](../../scholarly_translation/translate/book_notebook.py#L211) | raw_decode at ``start``; delete a stray ] or } at the error position (<= 4 times). |
 | `_default_account` | function | `_default_account` | [scholarly_translation/ui/web_ui.py:52](../../scholarly_translation/ui/web_ui.py#L52) | The production Google account object, or None when the feature is unavailable |
@@ -303,7 +305,7 @@
 | `_delete_uploaded_copies` | method | `DocumentJobs._delete_uploaded_copies` | [scholarly_translation/translate/document_draft.py:938](../../scholarly_translation/translate/document_draft.py#L938) | The browser's upload of the same file is a second copy of the source. |
 | `_dense_output_cap` | method | `LearningService._dense_output_cap` | [scholarly_translation/learning/service.py:41](../../scholarly_translation/learning/service.py#L41) |  |
 | `_detect_language` | function | `_detect_language` | [scholarly_translation/translate/document_draft.py:96](../../scholarly_translation/translate/document_draft.py#L96) |  |
-| `_dialogue` | function | `_dialogue` | [scholarly_translation/comics/pipeline.py:872](../../scholarly_translation/comics/pipeline.py#L872) | The page's lines as the next page's translator sees them (after the review). |
+| `_dialogue` | function | `_dialogue` | [scholarly_translation/comics/pipeline.py:884](../../scholarly_translation/comics/pipeline.py#L884) | The page's lines as the next page's translator sees them (after the review). |
 | `_dialogue_lines` | function | `_dialogue_lines` | [scholarly_translation/comics/model.py:372](../../scholarly_translation/comics/model.py#L372) |  |
 | `_dictionary` | function | `_dictionary` | [scholarly_translation/learning/archive.py:102](../../scholarly_translation/learning/archive.py#L102) |  |
 | `_dictionary_md` | function | `_dictionary_md` | [scholarly_translation/learning/archive.py:123](../../scholarly_translation/learning/archive.py#L123) |  |
@@ -313,7 +315,7 @@
 | `_digital_candidate_for` | function | `_digital_candidate_for` | [tests/core/test_structure_v2.py:26](../../tests/core/test_structure_v2.py#L26) |  |
 | `_digital_text_candidate` | function | `_digital_text_candidate` | [scholarly_translation/core/source_reading.py:216](../../scholarly_translation/core/source_reading.py#L216) | Non-geometric EPUB source evidence: one 'block' anchor per discovered |
 | `_dispatch` | method | `ReasoningCapTests._dispatch` | [tests/budget/test_reasoning_caps.py:119](../../tests/budget/test_reasoning_caps.py#L119) |  |
-| `_dist` | function | `_dist` | [scholarly_translation/comics/pipeline.py:620](../../scholarly_translation/comics/pipeline.py#L620) | Distance from ``x`` on a row to the nearest of its boxes (``_by_height``: nearest rows first). |
+| `_dist` | function | `_dist` | [scholarly_translation/comics/pipeline.py:632](../../scholarly_translation/comics/pipeline.py#L632) | Distance from ``x`` on a row to the nearest of its boxes (``_by_height``: nearest rows first). |
 | `_document` | function | `_document` | [scholarly_translation/learning/export.py:248](../../scholarly_translation/learning/export.py#L248) |  |
 | `_document` | function | `_document` | [tests/core/test_data_spine.py:9](../../tests/core/test_data_spine.py#L9) |  |
 | `_document_and_bundle` | method | `OcrBundleRejectionTests._document_and_bundle` | [tests/core/test_structure.py:179](../../tests/core/test_structure.py#L179) |  |
@@ -365,13 +367,13 @@
 | `_extract_usage` | function | `_extract_usage` | [scholarly_translation/models/adapter.py:91](../../scholarly_translation/models/adapter.py#L91) |  |
 | `_fail` | function | `_fail` | [scholarly_translation/comics/model.py:47](../../scholarly_translation/comics/model.py#L47) |  |
 | `_fail` | function | `_fail` | [scholarly_translation/comics/records.py:37](../../scholarly_translation/comics/records.py#L37) |  |
-| `_failed` | function | `_failed` | [scholarly_translation/comics/pipeline.py:821](../../scholarly_translation/comics/pipeline.py#L821) |  |
+| `_failed` | function | `_failed` | [scholarly_translation/comics/pipeline.py:833](../../scholarly_translation/comics/pipeline.py#L833) |  |
 | `_failure_kind` | function | `_failure_kind` | [scholarly_translation/models/adapter.py:181](../../scholarly_translation/models/adapter.py#L181) | The exception class (and its cause's) for the error text, e.g. |
 | `_fake_generate` | function | `_fake_generate` | [tests/review/test_review_qa.py:18](../../tests/review/test_review_qa.py#L18) |  |
 | `_fake_plan_module_patch` | class | `_fake_plan_module_patch` | [tests/ui/test_openai_account_ui.py:108](../../tests/ui/test_openai_account_ui.py#L108) |  |
 | `_fetch` | method | `DriveLibrary._fetch` | [scholarly_translation/account/drive_library.py:439](../../scholarly_translation/account/drive_library.py#L439) |  |
 | `_fetch` | method | `Updater._fetch` | [scholarly_translation/update/updater.py:255](../../scholarly_translation/update/updater.py#L255) |  |
-| `_file_version` | function | `_file_version` | [scripts/release/build_release.py:162](../../scripts/release/build_release.py#L162) |  |
+| `_file_version` | function | `_file_version` | [scripts/release/build_release.py:165](../../scripts/release/build_release.py#L165) |  |
 | `_filename_from_job_json` | method | `DriveLibrary._filename_from_job_json` | [scholarly_translation/account/drive_library.py:425](../../scholarly_translation/account/drive_library.py#L425) |  |
 | `_filename_id` | function | `_filename_id` | [scholarly_translation/learning/archive.py:33](../../scholarly_translation/learning/archive.py#L33) |  |
 | `_fill` | function | `_fill` | [scholarly_translation/comics/model.py:99](../../scholarly_translation/comics/model.py#L99) |  |
@@ -382,12 +384,13 @@
 | `_find` | function | `_find` | [scholarly_translation/translate/term_correction.py:90](../../scholarly_translation/translate/term_correction.py#L90) | ``(old rendering, other source forms, kind)`` of a name or term of this book. |
 | `_finding` | function | `_finding` | [scholarly_translation/review/output_checks.py:32](../../scholarly_translation/review/output_checks.py#L32) |  |
 | `_finish_status` | method | `LearningService._finish_status` | [scholarly_translation/learning/service.py:852](../../scholarly_translation/learning/service.py#L852) |  |
+| `_finished` | method | `ComicJobs._finished` | [scholarly_translation/comics/service.py:98](../../scholarly_translation/comics/service.py#L98) | Numbers of the pages an incremental run saved. |
 | `_finite_nonneg` | function | `_finite_nonneg` | [scholarly_translation/models/settings.py:59](../../scholarly_translation/models/settings.py#L59) |  |
 | `_finite_nonnegative` | function | `_finite_nonnegative` | [scholarly_translation/models/catalog.py:112](../../scholarly_translation/models/catalog.py#L112) |  |
-| `_first_cap` | method | `_Context._first_cap` | [scholarly_translation/comics/pipeline.py:346](../../scholarly_translation/comics/pipeline.py#L346) | The first attempt's output limit, with room for the model's reasoning (it counts as output). |
+| `_first_cap` | method | `_Context._first_cap` | [scholarly_translation/comics/pipeline.py:358](../../scholarly_translation/comics/pipeline.py#L358) | The first attempt's output limit, with room for the model's reasoning (it counts as output). |
 | `_fit_box` | function | `_fit_box` | [scholarly_translation/comics/typeset.py:260](../../scholarly_translation/comics/typeset.py#L260) |  |
 | `_fit_bubble` | function | `_fit_bubble` | [scholarly_translation/comics/typeset.py:209](../../scholarly_translation/comics/typeset.py#L209) |  |
-| `_fit_region` | function | `_fit_region` | [scholarly_translation/comics/pipeline.py:652](../../scholarly_translation/comics/pipeline.py#L652) | Layout in output-page coordinates: on a mirrored page it is fitted to the mirrored region. |
+| `_fit_region` | function | `_fit_region` | [scholarly_translation/comics/pipeline.py:664](../../scholarly_translation/comics/pipeline.py#L664) | Layout in output-page coordinates: on a mirrored page it is fitted to the mirrored region. |
 | `_fit_subtitle` | function | `_fit_subtitle` | [scholarly_translation/comics/typeset.py:309](../../scholarly_translation/comics/typeset.py#L309) |  |
 | `_fits` | function | `_fits` | [scholarly_translation/translate/chapter_pipeline.py:516](../../scholarly_translation/translate/chapter_pipeline.py#L516) |  |
 | `_fits` | function | `_fits` | [tests/_chapter_pipeline_reference.py:81](../../tests/_chapter_pipeline_reference.py#L81) |  |
@@ -406,19 +409,19 @@
 | `_fragment_link` | function | `_fragment_link` | [scholarly_translation/learning/epub_preserve.py:268](../../scholarly_translation/learning/epub_preserve.py#L268) |  |
 | `_frame` | function | `_frame` | [tests/_article_pdf.py:39](../../tests/_article_pdf.py#L39) |  |
 | `_free_space` | function | `_free_space` | [scholarly_translation/comics/detect.py:510](../../scholarly_translation/comics/detect.py#L510) | Interior rows: per sampled row, the light run around the lettering, inside a window |
-| `_from_bytes` | function | `_from_bytes` | [scholarly_translation/comics/pipeline.py:189](../../scholarly_translation/comics/pipeline.py#L189) |  |
-| `_from_file` | function | `_from_file` | [scholarly_translation/comics/pipeline.py:185](../../scholarly_translation/comics/pipeline.py#L185) |  |
+| `_from_bytes` | function | `_from_bytes` | [scholarly_translation/comics/pipeline.py:201](../../scholarly_translation/comics/pipeline.py#L201) |  |
+| `_from_file` | function | `_from_file` | [scholarly_translation/comics/pipeline.py:197](../../scholarly_translation/comics/pipeline.py#L197) |  |
 | `_from_format` | function | `_from_format` | [tests/ui/test_server_text_en.py:66](../../tests/ui/test_server_text_en.py#L66) |  |
 | `_from_pct` | function | `_from_pct` | [tests/ui/test_server_text_en.py:57](../../tests/ui/test_server_text_en.py#L57) |  |
 | `_frozen` | function | `_frozen` | [scholarly_translation/review/review_salvage.py:26](../../scholarly_translation/review/review_salvage.py#L26) |  |
 | `_full_reading_fits` | function | `_full_reading_fits` | [scholarly_translation/translate/chapter_pipeline.py:737](../../scholarly_translation/translate/chapter_pipeline.py#L737) | ``all(_fits(prompt([u])) for u in units)`` without rendering and counting |
 | `_function` | function | `_function` | [tests/ui/test_ui_status.py:16](../../tests/ui/test_ui_status.py#L16) |  |
 | `_function_body` | function | `_function_body` | [tests/ui/test_installer_scripts.py:39](../../tests/ui/test_installer_scripts.py#L39) |  |
-| `_gap_y` | function | `_gap_y` | [scholarly_translation/comics/pipeline.py:612](../../scholarly_translation/comics/pipeline.py#L612) |  |
+| `_gap_y` | function | `_gap_y` | [scholarly_translation/comics/pipeline.py:624](../../scholarly_translation/comics/pipeline.py#L624) |  |
 | `_gate` | method | `FakeDrive._gate` | [tests/account/test_drive_library.py:36](../../tests/account/test_drive_library.py#L36) |  |
 | `_gender` | function | `_gender` | [scholarly_translation/comics/model.py:163](../../scholarly_translation/comics/model.py#L163) |  |
 | `_generated_chunk` | function | `_generated_chunk` | [tests/learning/test_learning_state.py:11](../../tests/learning/test_learning_state.py#L11) |  |
-| `_git` | function | `_git` | [scripts/release/build_release.py:66](../../scripts/release/build_release.py#L66) |  |
+| `_git` | function | `_git` | [scripts/release/build_release.py:69](../../scripts/release/build_release.py#L69) |  |
 | `_glossary_text` | function | `_glossary_text` | [scholarly_translation/review/review_qa.py:135](../../scholarly_translation/review/review_qa.py#L135) |  |
 | `_glyph_map` | function | `_glyph_map` | [scholarly_translation/export/common.py:258](../../scholarly_translation/export/common.py#L258) |  |
 | `_grounded_entries` | function | `_grounded_entries` | [scholarly_translation/learning/generation.py:168](../../scholarly_translation/learning/generation.py#L168) |  |
@@ -458,7 +461,7 @@
 | `_init_schema` | method | `WorkJournal._init_schema` | [scholarly_translation/core/work_journal.py:112](../../scholarly_translation/core/work_journal.py#L112) |  |
 | `_ink_share` | function | `_ink_share` | [scholarly_translation/comics/edit.py:588](../../scholarly_translation/comics/edit.py#L588) |  |
 | `_insert_slot` | function | `_insert_slot` | [scholarly_translation/learning/epub_preserve.py:223](../../scholarly_translation/learning/epub_preserve.py#L223) |  |
-| `_inside` | function | `_inside` | [scripts/release/build_release.py:217](../../scripts/release/build_release.py#L217) |  |
+| `_inside` | function | `_inside` | [scripts/release/build_release.py:220](../../scripts/release/build_release.py#L220) |  |
 | `_inside_repo` | function | `_inside_repo` | [scripts/release/sign_manifest.py:27](../../scripts/release/sign_manifest.py#L27) |  |
 | `_instructions` | function | `_instructions` | [scholarly_translation/learning/lesson.py:30](../../scholarly_translation/learning/lesson.py#L30) |  |
 | `_int` | function | `_int` | [scholarly_translation/comics/model.py:172](../../scholarly_translation/comics/model.py#L172) |  |
@@ -466,7 +469,7 @@
 | `_integer` | function | `_integer` | [scholarly_translation/learning/contracts.py:65](../../scholarly_translation/learning/contracts.py#L65) |  |
 | `_interior` | function | `_interior` | [tests/comics/test_comic_typeset.py:15](../../tests/comics/test_comic_typeset.py#L15) | Interior rows from the fixture's balloon geometry (detection is another task). |
 | `_intersecting_anchors` | function | `_intersecting_anchors` | [scholarly_translation/core/segmentation.py:52](../../scholarly_translation/core/segmentation.py#L52) |  |
-| `_iou` | function | `_iou` | [scholarly_translation/comics/pipeline.py:494](../../scholarly_translation/comics/pipeline.py#L494) |  |
+| `_iou` | function | `_iou` | [scholarly_translation/comics/pipeline.py:506](../../scholarly_translation/comics/pipeline.py#L506) |  |
 | `_is_edge_punctuation` | function | `_is_edge_punctuation` | [scholarly_translation/export/common.py:457](../../scholarly_translation/export/common.py#L457) |  |
 | `_is_epub_structure` | function | `_is_epub_structure` | [scholarly_translation/translate/document_draft.py:214](../../scholarly_translation/translate/document_draft.py#L214) |  |
 | `_is_hebrew_token` | function | `_is_hebrew_token` | [scholarly_translation/export/common.py:358](../../scholarly_translation/export/common.py#L358) |  |
@@ -481,6 +484,7 @@
 | `_issue_unit` | function | `_issue_unit` | [scholarly_translation/translate/chapter_pipeline.py:2317](../../scholarly_translation/translate/chapter_pipeline.py#L2317) |  |
 | `_issue_unit` | function | `_issue_unit` | [tests/_chapter_pipeline_reference.py:506](../../tests/_chapter_pipeline_reference.py#L506) |  |
 | `_item_stream` | function | `_item_stream` | [scholarly_translation/translate/chapter_pipeline.py:1857](../../scholarly_translation/translate/chapter_pipeline.py#L1857) |  |
+| `_job` | method | `ComicJobs._job` | [scholarly_translation/comics/service.py:87](../../scholarly_translation/comics/service.py#L87) |  |
 | `_job` | method | `PipelineTests._job` | [tests/translate/test_user_terms.py:103](../../tests/translate/test_user_terms.py#L103) |  |
 | `_job_chapter_groups` | function | `_job_chapter_groups` | [scholarly_translation/translate/chapter_pipeline.py:2326](../../scholarly_translation/translate/chapter_pipeline.py#L2326) | Chapter groups for this job. Once planned, a job's grouping is fixed: |
 | `_job_folders` | method | `DriveLibrary._job_folders` | [scholarly_translation/account/drive_library.py:280](../../scholarly_translation/account/drive_library.py#L280) |  |
@@ -505,7 +509,7 @@
 | `_kinds` | function | `_kinds` | [tests/translate/test_article_notes.py:30](../../tests/translate/test_article_notes.py#L30) |  |
 | `_known_entry_ids` | method | `LearningService._known_entry_ids` | [scholarly_translation/learning/service.py:343](../../scholarly_translation/learning/service.py#L343) |  |
 | `_label` | function | `_label` | [scholarly_translation/comics/detect.py:59](../../scholarly_translation/comics/detect.py#L59) | Connected components of row runs. Returns (run ids per row, {root: [x0, y0, x1, y1, area]}). |
-| `_larger_cap` | method | `_Context._larger_cap` | [scholarly_translation/comics/pipeline.py:339](../../scholarly_translation/comics/pipeline.py#L339) | ``cap`` raised towards ``wanted`` within the model's and the task's limits, when the |
+| `_larger_cap` | method | `_Context._larger_cap` | [scholarly_translation/comics/pipeline.py:351](../../scholarly_translation/comics/pipeline.py#L351) | ``cap`` raised towards ``wanted`` within the model's and the task's limits, when the |
 | `_later_batch_context` | function | `_later_batch_context` | [scholarly_translation/translate/chapter_pipeline.py:949](../../scholarly_translation/translate/chapter_pipeline.py#L949) | The context of a chapter's later batch: the end of the chapter's own translation so far takes |
 | `_latest_by_key` | function | `_latest_by_key` | [scholarly_translation/core/document_state.py:128](../../scholarly_translation/core/document_state.py#L128) | Most recent version of every (category, label) item key. |
 | `_layout` | function | `_layout` | [scholarly_translation/comics/typeset.py:173](../../scholarly_translation/comics/typeset.py#L173) |  |
@@ -536,7 +540,7 @@
 | `_load_instructions` | function | `_load_instructions` | [scholarly_translation/learning/generation.py:47](../../scholarly_translation/learning/generation.py#L47) |  |
 | `_local_files` | method | `DriveLibrary._local_files` | [scholarly_translation/account/drive_library.py:323](../../scholarly_translation/account/drive_library.py#L323) |  |
 | `_local_ref` | function | `_local_ref` | [scholarly_translation/learning/generation.py:350](../../scholarly_translation/learning/generation.py#L350) | A proposal's local reference: any short string (it is remapped to a stable ID). |
-| `_locator` | function | `_locator` | [scholarly_translation/comics/pipeline.py:1088](../../scholarly_translation/comics/pipeline.py#L1088) | Sign locator for the editor's fallback: a journaled vision call returning the lettering's |
+| `_locator` | function | `_locator` | [scholarly_translation/comics/pipeline.py:1100](../../scholarly_translation/comics/pipeline.py#L1100) | Sign locator for the editor's fallback: a journaled vision call returning the lettering's |
 | `_long_source` | function | `_long_source` | [tests/learning/test_learning_planner.py:14](../../tests/learning/test_learning_planner.py#L14) |  |
 | `_loose_find` | function | `_loose_find` | [scholarly_translation/review/review_qa.py:314](../../scholarly_translation/review/review_qa.py#L314) | The part of ``text`` that ``span`` cites with other line breaks or letter case, or with |
 | `_luminance` | function | `_luminance` | [scholarly_translation/comics/typeset.py:370](../../scholarly_translation/comics/typeset.py#L370) |  |
@@ -555,7 +559,7 @@
 | `_max_size` | function | `_max_size` | [scholarly_translation/comics/typeset.py:62](../../scholarly_translation/comics/typeset.py#L62) | Largest size whose line pitch stays within about 1.05x the source line pitch |
 | `_may_fall_back` | method | `PlanFirstAdapter._may_fall_back` | [scholarly_translation/models/chatgpt_plan.py:326](../../scholarly_translation/models/chatgpt_plan.py#L326) |  |
 | `_median_colour` | method | `_Analysis._median_colour` | [scholarly_translation/comics/detect.py:266](../../scholarly_translation/comics/detect.py#L266) |  |
-| `_merge` | function | `_merge` | [scholarly_translation/comics/pipeline.py:924](../../scholarly_translation/comics/pipeline.py#L924) |  |
+| `_merge` | function | `_merge` | [scholarly_translation/comics/pipeline.py:936](../../scholarly_translation/comics/pipeline.py#L936) |  |
 | `_merge_names` | function | `_merge_names` | [scholarly_translation/translate/chapter_pipeline.py:981](../../scholarly_translation/translate/chapter_pipeline.py#L981) | Add-only merge into the job's name table; identical Hebrew for different names is noted. |
 | `_merge_paragraph_lines` | function | `_merge_paragraph_lines` | [scholarly_translation/core/document_structure.py:382](../../scholarly_translation/core/document_structure.py#L382) | Reconstruct wrapped visual lines into one paragraph node when the next |
 | `_merged_columns` | function | `_merged_columns` | [scholarly_translation/core/document_structure.py:202](../../scholarly_translation/core/document_structure.py#L202) | Whether the page's extracted lines join two text columns side by side: Japanese |
@@ -564,7 +568,7 @@
 | `_mirror_reverse` | function | `_mirror_reverse` | [scholarly_translation/export/common.py:486](../../scholarly_translation/export/common.py#L486) |  |
 | `_missing_findings` | function | `_missing_findings` | [scholarly_translation/core/formal_checks.py:95](../../scholarly_translation/core/formal_checks.py#L95) |  |
 | `_missing_outlines` | function | `_missing_outlines` | [scholarly_translation/translate/chapter_pipeline.py:889](../../scholarly_translation/translate/chapter_pipeline.py#L889) | OVERLAP-1: the source pass's outline of each earlier chapter whose notebook update has not |
-| `_mock_adapter_factory` | function | `_mock_adapter_factory` | [scholarly_translation/comics/pipeline.py:231](../../scholarly_translation/comics/pipeline.py#L231) |  |
+| `_mock_adapter_factory` | function | `_mock_adapter_factory` | [scholarly_translation/comics/pipeline.py:243](../../scholarly_translation/comics/pipeline.py#L243) |  |
 | `_model_file_hash` | function | `_model_file_hash` | [scholarly_translation/sources/ocr.py:52](../../scholarly_translation/sources/ocr.py#L52) |  |
 | `_model_identifier` | function | `_model_identifier` | [scholarly_translation/budget/runtime_controls.py:61](../../scholarly_translation/budget/runtime_controls.py#L61) | Provider model names can contain namespaces and exceed task-ID length. |
 | `_model_of` | method | `LearningService._model_of` | [scholarly_translation/learning/service.py:240](../../scholarly_translation/learning/service.py#L240) |  |
@@ -608,7 +612,7 @@
 | `_object` | function | `_object` | [scholarly_translation/models/config.py:34](../../scholarly_translation/models/config.py#L34) |  |
 | `_occurs` | function | `_occurs` | [scholarly_translation/translate/name_table.py:493](../../scholarly_translation/translate/name_table.py#L493) | ``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no |
 | `_ocr_page` | function | `_ocr_page` | [scholarly_translation/sources/ocr.py:195](../../scholarly_translation/sources/ocr.py#L195) |  |
-| `_openai_image_client` | function | `_openai_image_client` | [scholarly_translation/comics/pipeline.py:1529](../../scholarly_translation/comics/pipeline.py#L1529) | OpenAI client for image edits; the key comes from OPENAI_API_KEY or the saved key store. |
+| `_openai_image_client` | function | `_openai_image_client` | [scholarly_translation/comics/pipeline.py:1541](../../scholarly_translation/comics/pipeline.py#L1541) | OpenAI client for image edits; the key comes from OPENAI_API_KEY or the saved key store. |
 | `_option` | function | `_option` | [scholarly_translation/translate/job_blocks.py:43](../../scholarly_translation/translate/job_blocks.py#L43) |  |
 | `_otsu` | function | `_otsu` | [scholarly_translation/comics/detect.py:37](../../scholarly_translation/comics/detect.py#L37) |  |
 | `_overlaps` | function | `_overlaps` | [scholarly_translation/translate/chapter_pipeline.py:1078](../../scholarly_translation/translate/chapter_pipeline.py#L1078) |  |
@@ -638,7 +642,7 @@
 | `_partial_translations_mapping` | function | `_partial_translations_mapping` | [scholarly_translation/translate/document_draft.py:411](../../scholarly_translation/translate/document_draft.py#L411) | Translated units plus every not-yet-translated unit in its source text. |
 | `_passthrough_plan` | function | `_passthrough_plan` | [scholarly_translation/translate/chapter_pipeline.py:1593](../../scholarly_translation/translate/chapter_pipeline.py#L1593) | Plan for a chapter group holding only passthrough units: no provider call. |
 | `_paste` | function | `_paste` | [scholarly_translation/comics/edit.py:288](../../scholarly_translation/comics/edit.py#L288) |  |
-| `_paste_unflipped` | function | `_paste_unflipped` | [scholarly_translation/comics/pipeline.py:686](../../scholarly_translation/comics/pipeline.py#L686) | The region's lettering of ``image`` put back readable on the mirrored page ``base``, where |
+| `_paste_unflipped` | function | `_paste_unflipped` | [scholarly_translation/comics/pipeline.py:698](../../scholarly_translation/comics/pipeline.py#L698) | The region's lettering of ``image`` put back readable on the mirrored page ``base``, where |
 | `_paste_whole` | function | `_paste_whole` | [scholarly_translation/comics/edit.py:578](../../scholarly_translation/comics/edit.py#L578) | Paste the regenerated crop whole, fading into the page over its outer few pixels. |
 | `_pattern` | function | `_pattern` | [scholarly_translation/translate/term_correction.py:29](../../scholarly_translation/translate/term_correction.py#L29) | ``form`` as a whole word, with or without niqqud; Hebrew prefix letters may stand before it. |
 | `_payload` | method | `ChatGPTPlanAdapter._payload` | [scholarly_translation/models/chatgpt_plan.py:194](../../scholarly_translation/models/chatgpt_plan.py#L194) |  |
@@ -655,7 +659,7 @@
 | `_plan_module_missing` | class | `_plan_module_missing` | [tests/ui/test_openai_account_ui.py:97](../../tests/ui/test_openai_account_ui.py#L97) | Context manager: the plan module cannot be imported (touches only its own sys.modules key). |
 | `_planned_structure` | function | `_planned_structure` | [scholarly_translation/translate/document_draft.py:244](../../scholarly_translation/translate/document_draft.py#L244) | Structure for a planned run: default units unless an actual unit is too |
 | `_png` | function | `_png` | [scholarly_translation/comics/edit.py:71](../../scholarly_translation/comics/edit.py#L71) |  |
-| `_png_bytes` | function | `_png_bytes` | [scholarly_translation/comics/pipeline.py:130](../../scholarly_translation/comics/pipeline.py#L130) |  |
+| `_png_bytes` | function | `_png_bytes` | [scholarly_translation/comics/pipeline.py:134](../../scholarly_translation/comics/pipeline.py#L134) |  |
 | `_policy` | method | `TerminologyContractRegressionTests._policy` | [tests/translate/test_terminology.py:221](../../tests/translate/test_terminology.py#L221) |  |
 | `_policy_fingerprint` | function | `_policy_fingerprint` | [scholarly_translation/budget/runtime_controls.py:74](../../scholarly_translation/budget/runtime_controls.py#L74) |  |
 | `_polygon_mask` | function | `_polygon_mask` | [scholarly_translation/comics/edit.py:464](../../scholarly_translation/comics/edit.py#L464) |  |
@@ -678,7 +682,7 @@
 | `_q` | function | `_q` | [scholarly_translation/account/drive_library.py:177](../../scholarly_translation/account/drive_library.py#L177) |  |
 | `_qa_group_fits` | function | `_qa_group_fits` | [scholarly_translation/translate/chapter_pipeline.py:1790](../../scholarly_translation/translate/chapter_pipeline.py#L1790) | The group with everything its real call carries: notebook, names and source units. |
 | `_qa_notebook` | function | `_qa_notebook` | [scholarly_translation/translate/chapter_pipeline.py:1063](../../scholarly_translation/translate/chapter_pipeline.py#L1063) | The names and notebook the chapter's QA follows: the decisions of the chapters before it, not |
-| `_quad` | function | `_quad` | [scholarly_translation/comics/pipeline.py:1105](../../scholarly_translation/comics/pipeline.py#L1105) |  |
+| `_quad` | function | `_quad` | [scholarly_translation/comics/pipeline.py:1117](../../scholarly_translation/comics/pipeline.py#L1117) |  |
 | `_quote` | function | `_quote` | [scholarly_translation/translate/chapter_pipeline.py:620](../../scholarly_translation/translate/chapter_pipeline.py#L620) |  |
 | `_quote` | function | `_quote` | [tests/_chapter_pipeline_reference.py:135](../../tests/_chapter_pipeline_reference.py#L135) |  |
 | `_quote_indent` | function | `_quote_indent` | [scholarly_translation/core/document_structure.py:249](../../scholarly_translation/core/document_structure.py#L249) |  |
@@ -692,7 +696,7 @@
 | `_read` | function | `_read` | [tests/ui/test_library_ui.py:17](../../tests/ui/test_library_ui.py#L17) |  |
 | `_read` | function | `_read` | [tests/ui/test_ui_fit.py:9](../../tests/ui/test_ui_fit.py#L9) |  |
 | `_read` | function | `_read` | [tests/ui/test_ui_language.py:24](../../tests/ui/test_ui_language.py#L24) |  |
-| `_read` | function | `_read` | [tests/ui/test_ui_redesign.py:15](../../tests/ui/test_ui_redesign.py#L15) |  |
+| `_read` | function | `_read` | [tests/ui/test_ui_redesign.py:16](../../tests/ui/test_ui_redesign.py#L16) |  |
 | `_read` | function | `_read` | [tests/ui/test_ui_status.py:12](../../tests/ui/test_ui_status.py#L12) |  |
 | `_read_bytes` | function | `_read_bytes` | [scholarly_translation/sources/epub_extract.py:72](../../scholarly_translation/sources/epub_extract.py#L72) |  |
 | `_read_document` | method | `DocumentJobs._read_document` | [scholarly_translation/translate/document_draft.py:590](../../scholarly_translation/translate/document_draft.py#L590) |  |
@@ -700,13 +704,14 @@
 | `_read_json` | function | `_read_json` | [scholarly_translation/learning/store.py:45](../../scholarly_translation/learning/store.py#L45) |  |
 | `_read_learner_locked` | method | `LearningStore._read_learner_locked` | [scholarly_translation/learning/store.py:179](../../scholarly_translation/learning/store.py#L179) |  |
 | `_read_local_bpe` | function | `_read_local_bpe` | [scholarly_translation/budget/token_counting.py:95](../../scholarly_translation/budget/token_counting.py#L95) |  |
-| `_read_notebook` | function | `_read_notebook` | [scholarly_translation/comics/pipeline.py:1264](../../scholarly_translation/comics/pipeline.py#L1264) |  |
+| `_read_notebook` | function | `_read_notebook` | [scholarly_translation/comics/pipeline.py:1276](../../scholarly_translation/comics/pipeline.py#L1276) |  |
 | `_read_scanned_pages` | method | `DocumentJobs._read_scanned_pages` | [scholarly_translation/translate/document_draft.py:679](../../scholarly_translation/translate/document_draft.py#L679) | OCR stage for scanned PDF pages (None when every page has digital text): |
 | `_read_status` | method | `ControlStore._read_status` | [scholarly_translation/budget/runtime_controls.py:536](../../scholarly_translation/budget/runtime_controls.py#L536) |  |
 | `_read_task` | method | `ControlStore._read_task` | [scholarly_translation/budget/runtime_controls.py:232](../../scholarly_translation/budget/runtime_controls.py#L232) |  |
 | `_reading` | function | `_reading` | [tests/translate/test_article_notes.py:129](../../tests/translate/test_article_notes.py#L129) | A resolved OCR-shaped reading: one word anchor per line, pdf_bbox geometry. |
 | `_ready_scenario` | function | `_ready_scenario` | [tests/learning/test_learning_state.py:42](../../tests/learning/test_learning_state.py#L42) |  |
 | `_ready_session` | function | `_ready_session` | [tests/learning/test_learning_state.py:31](../../tests/learning/test_learning_state.py#L31) |  |
+| `_reason` | function | `_reason` | [scholarly_translation/comics/service.py:295](../../scholarly_translation/comics/service.py#L295) |  |
 | `_reason_for_code` | function | `_reason_for_code` | [scholarly_translation/models/chatgpt_plan.py:149](../../scholarly_translation/models/chatgpt_plan.py#L149) |  |
 | `_reasoning_effort` | method | `ChatGPTPlanAdapter._reasoning_effort` | [scholarly_translation/models/chatgpt_plan.py:177](../../scholarly_translation/models/chatgpt_plan.py#L177) |  |
 | `_reasoning_effort` | method | `OpenAITextGenerationAdapter._reasoning_effort` | [scholarly_translation/models/adapter.py:319](../../scholarly_translation/models/adapter.py#L319) |  |
@@ -730,7 +735,7 @@
 | `_release` | method | `LearningStore._release` | [scholarly_translation/learning/store.py:210](../../scholarly_translation/learning/store.py#L210) |  |
 | `_remaining_reserve` | function | `_remaining_reserve` | [scholarly_translation/translate/chapter_pipeline.py:1073](../../scholarly_translation/translate/chapter_pipeline.py#L1073) | Conservative ceiling of the chapters not completed yet (protected from table/window calls). |
 | `_remapped_recap` | function | `_remapped_recap` | [scholarly_translation/learning/generation.py:328](../../scholarly_translation/learning/generation.py#L328) | Lenient recap: entries keep only accepted edits' indexes (renumbered); a |
-| `_render` | function | `_render` | [scholarly_translation/comics/pipeline.py:763](../../scholarly_translation/comics/pipeline.py#L763) | Output page. Mirrored: the page is flipped, sound effects left in the art are put back |
+| `_render` | function | `_render` | [scholarly_translation/comics/pipeline.py:775](../../scholarly_translation/comics/pipeline.py#L775) | Output page. Mirrored: the page is flipped, sound effects left in the art are put back |
 | `_render` | function | `_render` | [scholarly_translation/review/review_qa.py:115](../../scholarly_translation/review/review_qa.py#L115) |  |
 | `_render_download` | function | `_render_download` | [scholarly_translation/translate/document_draft.py:425](../../scholarly_translation/translate/document_draft.py#L425) | Rebuild the translated document from the job's current (possibly |
 | `_render_occurrence` | function | `_render_occurrence` | [scholarly_translation/learning/render.py:55](../../scholarly_translation/learning/render.py#L55) |  |
@@ -761,7 +766,7 @@
 | `_require_status` | method | `WorkJournal._require_status` | [scholarly_translation/core/work_journal.py:167](../../scholarly_translation/core/work_journal.py#L167) |  |
 | `_require_string_sequence` | function | `_require_string_sequence` | [scholarly_translation/review/review_qa.py:105](../../scholarly_translation/review/review_qa.py#L105) |  |
 | `_requirement_imports` | function | `_requirement_imports` | [tests/ui/test_installer_scripts.py:21](../../tests/ui/test_installer_scripts.py#L21) |  |
-| `_reread` | function | `_reread` | [scholarly_translation/comics/pipeline.py:1060](../../scholarly_translation/comics/pipeline.py#L1060) | Fresh reading of doubted lettering, then a retranslation of the regions whose reading |
+| `_reread` | function | `_reread` | [scholarly_translation/comics/pipeline.py:1072](../../scholarly_translation/comics/pipeline.py#L1072) | Fresh reading of doubted lettering, then a retranslation of the regions whose reading |
 | `_reset_stuck` | function | `_reset_stuck` | [scholarly_translation/translate/job_blocks.py:220](../../scholarly_translation/translate/job_blocks.py#L220) |  |
 | `_resolve_all_pages` | function | `_resolve_all_pages` | [tests/export/test_export_pdf.py:25](../../tests/export/test_export_pdf.py#L25) |  |
 | `_resolve_bundled_font` | function | `_resolve_bundled_font` | [scholarly_translation/export/common.py:198](../../scholarly_translation/export/common.py#L198) |  |
@@ -785,7 +790,7 @@
 | `_review_targets` | function | `_review_targets` | [scholarly_translation/learning/planner.py:77](../../scholarly_translation/learning/planner.py#L77) |  |
 | `_review_transport` | function | `_review_transport` | [scholarly_translation/translate/chapter_pipeline.py:614](../../scholarly_translation/translate/chapter_pipeline.py#L614) |  |
 | `_review_transport` | function | `_review_transport` | [tests/_chapter_pipeline_reference.py:129](../../tests/_chapter_pipeline_reference.py#L129) |  |
-| `_review_unit` | function | `_review_unit` | [scholarly_translation/comics/pipeline.py:972](../../scholarly_translation/comics/pipeline.py#L972) |  |
+| `_review_unit` | function | `_review_unit` | [scholarly_translation/comics/pipeline.py:984](../../scholarly_translation/comics/pipeline.py#L984) |  |
 | `_rewrite_chapter` | function | `_rewrite_chapter` | [scholarly_translation/export/epub.py:499](../../scholarly_translation/export/epub.py#L499) |  |
 | `_rewrite_package_language` | function | `_rewrite_package_language` | [scholarly_translation/export/epub.py:483](../../scholarly_translation/export/epub.py#L483) | Set ``dc:language`` to ``he`` in the package document, since the |
 | `_ring` | function | `_ring` | [scholarly_translation/comics/detect.py:631](../../scholarly_translation/comics/detect.py#L631) | Pixels in a band around ``box``: median colour, median light colour, light share. |
@@ -793,6 +798,7 @@
 | `_rows` | function | `_rows` | [scholarly_translation/comics/review.py:163](../../scholarly_translation/comics/review.py#L163) |  |
 | `_rows` | function | `_rows` | [scholarly_translation/learning/archive.py:62](../../scholarly_translation/learning/archive.py#L62) |  |
 | `_rows` | function | `_rows` | [tests/core/test_cjk_structure.py:32](../../tests/core/test_cjk_structure.py#L32) | ``[(text, x0, x1, height)]`` stacked at a regular line pitch. |
+| `_run` | method | `ComicJobs._run` | [scholarly_translation/comics/service.py:207](../../scholarly_translation/comics/service.py#L207) |  |
 | `_run` | method | `DocumentJobs._run` | [scholarly_translation/translate/document_draft.py:586](../../scholarly_translation/translate/document_draft.py#L586) |  |
 | `_run` | method | `LearningService._run` | [scholarly_translation/learning/service.py:538](../../scholarly_translation/learning/service.py#L538) |  |
 | `_run` | method | `PlanSettleTests._run` | [tests/budget/test_runtime_controls.py:442](../../tests/budget/test_runtime_controls.py#L442) |  |
@@ -809,9 +815,9 @@
 | `_run_together` | function | `_run_together` | [scholarly_translation/translate/chapter_pipeline.py:2100](../../scholarly_translation/translate/chapter_pipeline.py#L2100) | ``run(index, previous, store, journal)`` for every chapter, CHAPTERS_TOGETHER at a time. |
 | `_runs` | function | `_runs` | [scholarly_translation/comics/detect.py:53](../../scholarly_translation/comics/detect.py#L53) |  |
 | `_safe_join` | function | `_safe_join` | [scholarly_translation/update/updater.py:102](../../scholarly_translation/update/updater.py#L102) |  |
-| `_safe_member` | function | `_safe_member` | [scholarly_translation/comics/pipeline.py:136](../../scholarly_translation/comics/pipeline.py#L136) |  |
+| `_safe_member` | function | `_safe_member` | [scholarly_translation/comics/pipeline.py:140](../../scholarly_translation/comics/pipeline.py#L140) |  |
 | `_safe_path` | function | `_safe_path` | [scholarly_translation/learning/archive.py:24](../../scholarly_translation/learning/archive.py#L24) |  |
-| `_safe_print` | function | `_safe_print` | [scholarly_translation/comics/pipeline.py:1508](../../scholarly_translation/comics/pipeline.py#L1508) |  |
+| `_safe_print` | function | `_safe_print` | [scholarly_translation/comics/pipeline.py:1520](../../scholarly_translation/comics/pipeline.py#L1520) |  |
 | `_safe_recap_anchor` | function | `_safe_recap_anchor` | [scholarly_translation/learning/epub_preserve.py:308](../../scholarly_translation/learning/epub_preserve.py#L308) |  |
 | `_save` | method | `LearningService._save` | [scholarly_translation/learning/service.py:123](../../scholarly_translation/learning/service.py#L123) |  |
 | `_save_pending` | method | `OpenAIAccount._save_pending` | [scholarly_translation/account/openai_auth.py:240](../../scholarly_translation/account/openai_auth.py#L240) | OpenAI accepts only the newest refresh token: until a save succeeds it lives here alone. |
@@ -829,6 +835,7 @@
 | `_seed_user_terms` | function | `_seed_user_terms` | [scholarly_translation/translate/chapter_pipeline.py:1108](../../scholarly_translation/translate/chapter_pipeline.py#L1108) | USER-TERMS: the personal-glossary terms of the job's snapshot that occur in the document |
 | `_segment_page_ids` | function | `_segment_page_ids` | [scholarly_translation/translate/context_strategy.py:234](../../scholarly_translation/translate/context_strategy.py#L234) |  |
 | `_select_items` | function | `_select_items` | [scholarly_translation/learning/planner.py:46](../../scholarly_translation/learning/planner.py#L46) | Common-first/prerequisite-respecting selection; stable tie-break by item_id. |
+| `_selected` | method | `ComicJobs._selected` | [scholarly_translation/comics/service.py:104](../../scholarly_translation/comics/service.py#L104) |  |
 | `_selected` | function | `_selected` | [scholarly_translation/core/segmentation.py:147](../../scholarly_translation/core/segmentation.py#L147) |  |
 | `_selected_anchors` | function | `_selected_anchors` | [scholarly_translation/core/article_layout.py:170](../../scholarly_translation/core/article_layout.py#L170) |  |
 | `_sent_issue_keys` | function | `_sent_issue_keys` | [scholarly_translation/translate/chapter_pipeline.py:206](../../scholarly_translation/translate/chapter_pipeline.py#L206) |  |
@@ -839,8 +846,8 @@
 | `_set_off` | function | `_set_off` | [scholarly_translation/core/document_structure.py:294](../../scholarly_translation/core/document_structure.py#L294) | Whether the block ``group`` has extra space above or below it, beyond the normal |
 | `_set_rendering` | function | `_set_rendering` | [scholarly_translation/translate/book_notebook.py:433](../../scholarly_translation/translate/book_notebook.py#L433) | A changed rendering never disappears silently: a term with one form keeps it (reported in |
 | `_set_rtl_attributes` | function | `_set_rtl_attributes` | [scholarly_translation/export/epub.py:129](../../scholarly_translation/export/epub.py#L129) | Direction and language of the active target-language pack (Hebrew: rtl/he). |
-| `_settle_budget` | function | `_settle_budget` | [scholarly_translation/comics/pipeline.py:1279](../../scholarly_translation/comics/pipeline.py#L1279) | A task's budget is fixed by its first call. A higher ``--budget-usd`` on a later run is |
-| `_settled_cap` | function | `_settled_cap` | [scholarly_translation/comics/pipeline.py:1293](../../scholarly_translation/comics/pipeline.py#L1293) | The task's shared output limit is fixed by its first call too: a rerun with another model |
+| `_settle_budget` | function | `_settle_budget` | [scholarly_translation/comics/pipeline.py:1291](../../scholarly_translation/comics/pipeline.py#L1291) | A task's budget is fixed by its first call. A higher ``--budget-usd`` on a later run is |
+| `_settled_cap` | function | `_settled_cap` | [scholarly_translation/comics/pipeline.py:1305](../../scholarly_translation/comics/pipeline.py#L1305) | The task's shared output limit is fixed by its first call too: a rerun with another model |
 | `_sha256` | function | `_sha256` | [scholarly_translation/account/drive_library.py:169](../../scholarly_translation/account/drive_library.py#L169) |  |
 | `_shadowed_ids` | function | `_shadowed_ids` | [scholarly_translation/translate/book_notebook.py:419](../../scholarly_translation/translate/book_notebook.py#L419) | Model entries that share a source form with a human entry: the human choice wins, so |
 | `_shape` | function | `_shape` | [scholarly_translation/comics/edit.py:39](../../scholarly_translation/comics/edit.py#L39) |  |
@@ -856,6 +863,7 @@
 | `_single_page_structure` | function | `_single_page_structure` | [tests/translate/test_context_strategy.py:62](../../tests/translate/test_context_strategy.py#L62) |  |
 | `_slots` | function | `_slots` | [scholarly_translation/learning/epub_preserve.py:43](../../scholarly_translation/learning/epub_preserve.py#L43) | Text slots in itertext order, excluding comments/PI but retaining tails. |
 | `_snapshot` | method | `ControlStore._snapshot` | [scholarly_translation/budget/runtime_controls.py:217](../../scholarly_translation/budget/runtime_controls.py#L217) | Several reads of one moment: calls that run together write through other connections. |
+| `_source` | method | `ComicJobs._source` | [scholarly_translation/comics/service.py:95](../../scholarly_translation/comics/service.py#L95) |  |
 | `_source_chunk` | function | `_source_chunk` | [scholarly_translation/translate/chapter_pipeline.py:1090](../../scholarly_translation/translate/chapter_pipeline.py#L1090) | Last chapter of the next chunk from ``first``: consecutive chapters within |
 | `_source_path` | method | `LearningStore._source_path` | [scholarly_translation/learning/store.py:65](../../scholarly_translation/learning/store.py#L65) |  |
 | `_source_prompt` | function | `_source_prompt` | [scholarly_translation/translate/chapter_pipeline.py:1081](../../scholarly_translation/translate/chapter_pipeline.py#L1081) | Source-pass prompt for chapters ``first..last`` of the ORIGINAL book and the names so far; |
@@ -863,6 +871,7 @@
 | `_source_uri` | function | `_source_uri` | [scholarly_translation/sources/epub_extract.py:89](../../scholarly_translation/sources/epub_extract.py#L89) |  |
 | `_span` | function | `_span` | [scholarly_translation/sources/pdf_extract.py:110](../../scholarly_translation/sources/pdf_extract.py#L110) | Clamp a 1-D extent into [0, limit] and give it a positive length. |
 | `_spans` | function | `_spans` | [scholarly_translation/core/formal_checks.py:91](../../scholarly_translation/core/formal_checks.py#L91) |  |
+| `_spent` | method | `ComicJobs._spent` | [scholarly_translation/comics/service.py:107](../../scholarly_translation/comics/service.py#L107) |  |
 | `_spent` | method | `LearningService._spent` | [scholarly_translation/learning/service.py:723](../../scholarly_translation/learning/service.py#L723) | Charges so far, uncertain holds included (worst case). |
 | `_spine_groups` | function | `_spine_groups` | [scholarly_translation/translate/document_draft.py:223](../../scholarly_translation/translate/document_draft.py#L223) |  |
 | `_split_across_blocks` | function | `_split_across_blocks` | [scholarly_translation/export/epub.py:448](../../scholarly_translation/export/epub.py#L448) | Spread a merged unit's translation over its EPUB blocks: ``(parts, exact)``. |
@@ -876,7 +885,7 @@
 | `_state_candidates_from_chapter_qa` | function | `_state_candidates_from_chapter_qa` | [tests/_chapter_pipeline_reference.py:358](../../tests/_chapter_pipeline_reference.py#L358) | Adapt review_qa's grounded ``proposed_state_updates`` into |
 | `_state_with_one_item` | method | `TranslationIntegrationTests._state_with_one_item` | [tests/core/test_document_state.py:238](../../tests/core/test_document_state.py#L238) |  |
 | `_step` | function | `_step` | [scholarly_translation/comics/detect.py:307](../../scholarly_translation/comics/detect.py#L307) |  |
-| `_steps` | method | `_Context._steps` | [scholarly_translation/comics/pipeline.py:333](../../scholarly_translation/comics/pipeline.py#L333) | ``(row, dependencies)`` of the journaled steps of one stage, output limit and model. |
+| `_steps` | method | `_Context._steps` | [scholarly_translation/comics/pipeline.py:345](../../scholarly_translation/comics/pipeline.py#L345) | ``(row, dependencies)`` of the journaled steps of one stage, output limit and model. |
 | `_stored` | method | `GoogleAccount._stored` | [scholarly_translation/account/google_auth.py:160](../../scholarly_translation/account/google_auth.py#L160) |  |
 | `_structure` | method | `ChapterPipelineTests._structure` | [tests/translate/test_chapter_pipeline.py:73](../../tests/translate/test_chapter_pipeline.py#L73) |  |
 | `_synthetic_book_context` | function | `_synthetic_book_context` | [scholarly_translation/translate/chapter_pipeline.py:917](../../scholarly_translation/translate/chapter_pipeline.py#L917) |  |
@@ -913,7 +922,7 @@
 | `_token` | method | `ChatGPTPlanAdapter._token` | [scholarly_translation/models/chatgpt_plan.py:185](../../scholarly_translation/models/chatgpt_plan.py#L185) |  |
 | `_transaction` | method | `ControlStore._transaction` | [scholarly_translation/budget/runtime_controls.py:163](../../scholarly_translation/budget/runtime_controls.py#L163) |  |
 | `_transaction` | method | `WorkJournal._transaction` | [scholarly_translation/core/work_journal.py:99](../../scholarly_translation/core/work_journal.py#L99) |  |
-| `_translate` | function | `_translate` | [scholarly_translation/comics/pipeline.py:931](../../scholarly_translation/comics/pipeline.py#L931) |  |
+| `_translate` | function | `_translate` | [scholarly_translation/comics/pipeline.py:943](../../scholarly_translation/comics/pipeline.py#L943) |  |
 | `_translation_adapter` | method | `DocumentJobs._translation_adapter` | [scholarly_translation/translate/document_draft.py:575](../../scholarly_translation/translate/document_draft.py#L575) |  |
 | `_translation_base` | function | `_translation_base` | [scholarly_translation/translate/chapter_pipeline.py:727](../../scholarly_translation/translate/chapter_pipeline.py#L727) |  |
 | `_translation_cap` | function | `_translation_cap` | [scholarly_translation/translate/chapter_pipeline.py:490](../../scholarly_translation/translate/chapter_pipeline.py#L490) |  |
@@ -934,7 +943,7 @@
 | `_uncertain` | function | `_uncertain` | [scholarly_translation/translate/chapter_pipeline.py:2096](../../scholarly_translation/translate/chapter_pipeline.py#L2096) | Journal states of a call whose outcome is not known; beside peers an open call is only running. |
 | `_undo_worse_correction` | function | `_undo_worse_correction` | [scholarly_translation/translate/chapter_pipeline.py:155](../../scholarly_translation/translate/chapter_pipeline.py#L155) | Bring back the text before the last correction when the recheck finds, in words that |
 | `_union` | function | `_union` | [scholarly_translation/comics/detect.py:103](../../scholarly_translation/comics/detect.py#L103) |  |
-| `_unit_deps` | function | `_unit_deps` | [scholarly_translation/comics/pipeline.py:965](../../scholarly_translation/comics/pipeline.py#L965) |  |
+| `_unit_deps` | function | `_unit_deps` | [scholarly_translation/comics/pipeline.py:977](../../scholarly_translation/comics/pipeline.py#L977) |  |
 | `_unit_findings` | function | `_unit_findings` | [scholarly_translation/translate/chapter_pipeline.py:89](../../scholarly_translation/translate/chapter_pipeline.py#L89) | Formal findings for a unit, each proper-name candidate kept once per token, then the |
 | `_unit_notebook` | function | `_unit_notebook` | [scholarly_translation/translate/chapter_pipeline.py:1193](../../scholarly_translation/translate/chapter_pipeline.py#L1193) | Unit-review context: the names in the unit, then the notebook entries matching it. |
 | `_unit_record` | function | `_unit_record` | [scholarly_translation/translate/chapter_pipeline.py:1887](../../scholarly_translation/translate/chapter_pipeline.py#L1887) | A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit |
@@ -950,6 +959,7 @@
 | `_untranslatable_passthrough` | function | `_untranslatable_passthrough` | [scholarly_translation/translate/chapter_pipeline.py:1882](../../scholarly_translation/translate/chapter_pipeline.py#L1882) |  |
 | `_unwrap` | function | `_unwrap` | [scholarly_translation/review/review_qa.py:296](../../scholarly_translation/review/review_qa.py#L296) |  |
 | `_unwrap_once` | function | `_unwrap_once` | [scholarly_translation/review/review_qa.py:287](../../scholarly_translation/review/review_qa.py#L287) |  |
+| `_update` | method | `ComicJobs._update` | [scholarly_translation/comics/service.py:81](../../scholarly_translation/comics/service.py#L81) |  |
 | `_upgrade_inactive_learner` | method | `LearningService._upgrade_inactive_learner` | [scholarly_translation/learning/service.py:376](../../scholarly_translation/learning/service.py#L376) |  |
 | `_upload` | method | `DriveLibrary._upload` | [scholarly_translation/account/drive_library.py:370](../../scholarly_translation/account/drive_library.py#L370) |  |
 | `_upload` | method | `FakeDrive._upload` | [tests/account/test_drive_library.py:79](../../tests/account/test_drive_library.py#L79) |  |
@@ -985,7 +995,7 @@
 | `_wait` | function | `_wait` | [tests/export/test_library_html.py:33](../../tests/export/test_library_html.py#L33) |  |
 | `_wait_for` | function | `_wait_for` | [scholarly_translation/translate/chapter_pipeline.py:2060](../../scholarly_translation/translate/chapter_pipeline.py#L2060) |  |
 | `_walk_of` | function | `_walk_of` | [scholarly_translation/export/epub.py:377](../../scholarly_translation/export/epub.py#L377) | The block walk that produced ``structure``: a job saved before walk 2 keeps its own. |
-| `_was_truncated` | method | `_Context._was_truncated` | [scholarly_translation/comics/pipeline.py:362](../../scholarly_translation/comics/pipeline.py#L362) |  |
+| `_was_truncated` | method | `_Context._was_truncated` | [scholarly_translation/comics/pipeline.py:374](../../scholarly_translation/comics/pipeline.py#L374) |  |
 | `_whole_chapter_segments` | function | `_whole_chapter_segments` | [scholarly_translation/translate/context_strategy.py:150](../../scholarly_translation/translate/context_strategy.py#L150) |  |
 | `_whole_chapter_token_budget` | function | `_whole_chapter_token_budget` | [tests/translate/test_context_strategy.py:103](../../tests/translate/test_context_strategy.py#L103) | Exact real-token-counted size of ``target``'s enclosing chapter span. |
 | `_whole_word` | function | `_whole_word` | [scholarly_translation/learning/generation.py:190](../../scholarly_translation/learning/generation.py#L190) |  |
@@ -997,14 +1007,15 @@
 | `_word_count` | function | `_word_count` | [scholarly_translation/core/document_structure.py:588](../../scholarly_translation/core/document_structure.py#L588) | Deterministic size heuristic for spaced languages and Japanese. |
 | `_word_hits` | function | `_word_hits` | [scholarly_translation/review/semantic_review.py:90](../../scholarly_translation/review/semantic_review.py#L90) |  |
 | `_words` | function | `_words` | [scholarly_translation/comics/detect.py:468](../../scholarly_translation/comics/detect.py#L468) | Word boxes (page coordinates) of the lettering: glyphs joined when they overlap |
+| `_work` | method | `ComicJobs._work` | [scholarly_translation/comics/service.py:92](../../scholarly_translation/comics/service.py#L92) |  |
 | `_wrap` | function | `_wrap` | [scholarly_translation/comics/typeset.py:118](../../scholarly_translation/comics/typeset.py#L118) | Greedy word wrap on logical text; ``avail(i)`` is line i's width or None (fail). |
 | `_wrap_loose_text` | function | `_wrap_loose_text` | [scholarly_translation/sources/epub_archive.py:274](../../scholarly_translation/sources/epub_archive.py#L274) | Move each run of text and inline elements between the child blocks of ``el`` into a |
 | `_write` | function | `_write` | [tests/learning/test_learning_import.py:21](../../tests/learning/test_learning_import.py#L21) |  |
 | `_write_atomic` | method | `DpapiAccountStore._write_atomic` | [scholarly_translation/account/openai_auth.py:206](../../scholarly_translation/account/openai_auth.py#L206) |  |
-| `_write_cbz` | function | `_write_cbz` | [scholarly_translation/comics/pipeline.py:1196](../../scholarly_translation/comics/pipeline.py#L1196) |  |
-| `_write_json` | function | `_write_json` | [scholarly_translation/comics/pipeline.py:1273](../../scholarly_translation/comics/pipeline.py#L1273) |  |
+| `_write_cbz` | function | `_write_cbz` | [scholarly_translation/comics/pipeline.py:1208](../../scholarly_translation/comics/pipeline.py#L1208) |  |
+| `_write_json` | function | `_write_json` | [scholarly_translation/comics/pipeline.py:1285](../../scholarly_translation/comics/pipeline.py#L1285) |  |
 | `_write_json` | function | `_write_json` | [scholarly_translation/translate/document_draft.py:387](../../scholarly_translation/translate/document_draft.py#L387) |  |
-| `_write_pdf` | function | `_write_pdf` | [scholarly_translation/comics/pipeline.py:1206](../../scholarly_translation/comics/pipeline.py#L1206) | A few pages at a time: a long comic's rendered pages do not fit in memory together. |
+| `_write_pdf` | function | `_write_pdf` | [scholarly_translation/comics/pipeline.py:1218](../../scholarly_translation/comics/pipeline.py#L1218) | A few pages at a time: a long comic's rendered pages do not fit in memory together. |
 | `abandon` | method | `LearningService.abandon` | [scholarly_translation/learning/service.py:529](../../scholarly_translation/learning/service.py#L529) |  |
 | `abandon_session` | method | `LearningStore.abandon_session` | [scholarly_translation/learning/store.py:244](../../scholarly_translation/learning/store.py#L244) | Release a stopped book without recording exposures or completion. |
 | `AcademicTriggerTests` | class | `AcademicTriggerTests` | [tests/translate/test_scholarly_math.py:120](../../tests/translate/test_scholarly_math.py#L120) |  |
@@ -1025,6 +1036,8 @@
 | `AdapterDispatchTests` | class | `AdapterDispatchTests` | [tests/models/test_model_config.py:146](../../tests/models/test_model_config.py#L146) |  |
 | `adapters` | method | `OverlappingChaptersTests.adapters` | [tests/translate/test_overlapping_chapters.py:36](../../tests/translate/test_overlapping_chapters.py#L36) | The harness's answers; ``before`` runs first, ``finding`` lets every review ask for a correction. |
 | `AdapterTests` | class | `AdapterTests` | [tests/models/test_reasoning_choice.py:78](../../tests/models/test_reasoning_choice.py#L78) |  |
+| `add` | method | `ComicJobs.add` | [scholarly_translation/comics/service.py:132](../../scholarly_translation/comics/service.py#L132) | Save an uploaded comic; ``stream`` is read to ``length`` bytes. |
+| `add` | method | `ServiceTests.add` | [tests/comics/test_comic_service.py:45](../../tests/comics/test_comic_service.py#L45) |  |
 | `add` | function | `add` | [tests/translate/test_book_notebook.py:13](../../tests/translate/test_book_notebook.py#L13) |  |
 | `add_user_terms` | function | `add_user_terms` | [scholarly_translation/translate/book_notebook.py:368](../../scholarly_translation/translate/book_notebook.py#L368) | USER-TERMS: the user's personal-glossary terms (``user_glossary`` rows that occur in the |
 | `add_voice_entries` | function | `add_voice_entries` | [scholarly_translation/translate/book_notebook.py:324](../../scholarly_translation/translate/book_notebook.py#L324) | BOOK-VOICE: the register and key words decided before chapter 1 as ordinary global entries |
@@ -1045,14 +1058,14 @@
 | `apply_correction` | function | `apply_correction` | [scholarly_translation/translate/term_correction.py:165](../../scholarly_translation/translate/term_correction.py#L165) | Carry out ``plan`` (made from this very job). Sends nothing. |
 | `apply_decision` | function | `apply_decision` | [scholarly_translation/translate/job_blocks.py:273](../../scholarly_translation/translate/job_blocks.py#L273) | Apply one offered option. Mutates and returns ``job`` (caller persists). |
 | `apply_keeper_response` | function | `apply_keeper_response` | [scholarly_translation/translate/book_notebook.py:263](../../scholarly_translation/translate/book_notebook.py#L263) | Return ``(new_notebook, report)``; never mutates ``notebook``, never raises on model output. |
-| `apply_kinds` | function | `apply_kinds` | [scholarly_translation/comics/pipeline.py:502](../../scholarly_translation/comics/pipeline.py#L502) | Lettering on an object (kind sign) is set on a backing patch, never as a balloon: the |
+| `apply_kinds` | function | `apply_kinds` | [scholarly_translation/comics/pipeline.py:514](../../scholarly_translation/comics/pipeline.py#L514) | Lettering on an object (kind sign) is set on a backing patch, never as a balloon: the |
 | `apply_review_suggestions` | method | `DocumentJobs.apply_review_suggestions` | [scholarly_translation/translate/document_draft.py:870](../../scholarly_translation/translate/document_draft.py#L870) | Reopen the finished chapters whose review suggestions were never applied. Sends |
 | `apply_span` | function | `apply_span` | [scholarly_translation/comics/review.py:252](../../scholarly_translation/comics/review.py#L252) | The translation with the issue's span replaced, when that span occurs exactly once. |
 | `ArabicTests` | class | `ArabicTests` | [tests/learning/test_learning_arabic.py:9](../../tests/learning/test_learning_arabic.py#L9) |  |
 | `archive_path` | function | `archive_path` | [scholarly_translation/sources/epub_archive.py:110](../../scholarly_translation/sources/epub_archive.py#L110) |  |
 | `args` | method | `ExportTests.args` | [tests/update/test_release_scripts.py:92](../../tests/update/test_release_scripts.py#L92) |  |
 | `ArtTextSelectionTests` | class | `ArtTextSelectionTests` | [tests/comics/test_comic_edit.py:174](../../tests/comics/test_comic_edit.py#L174) |  |
-| `assert_clean` | function | `assert_clean` | [scripts/release/build_release.py:78](../../scripts/release/build_release.py#L78) | Fail when allow-listed paths are modified, staged or untracked. |
+| `assert_clean` | function | `assert_clean` | [scripts/release/build_release.py:81](../../scripts/release/build_release.py#L81) | Fail when allow-listed paths are modified, staged or untracked. |
 | `assert_code` | method | `LearningExportTests.assert_code` | [tests/learning/test_learning_export.py:109](../../tests/learning/test_learning_export.py#L109) |  |
 | `assert_code` | method | `PreservedEpubTests.assert_code` | [tests/learning/test_learning_epub_preserve.py:120](../../tests/learning/test_learning_epub_preserve.py#L120) |  |
 | `assert_in_spans` | method | `TypesetTests.assert_in_spans` | [tests/comics/test_comic_typeset.py:49](../../tests/comics/test_comic_typeset.py#L49) |  |
@@ -1105,6 +1118,7 @@
 | `build_chapter_qa_request` | function | `build_chapter_qa_request` | [scholarly_translation/review/review_qa.py:500](../../scholarly_translation/review/review_qa.py#L500) |  |
 | `build_chapter_qa_request_for_role` | function | `build_chapter_qa_request_for_role` | [scholarly_translation/review/review_qa.py:528](../../scholarly_translation/review/review_qa.py#L528) |  |
 | `build_chapter_recap` | function | `build_chapter_recap` | [scholarly_translation/learning/generation.py:613](../../scholarly_translation/learning/generation.py#L613) | Deterministic local merge of accepted-chunk recap proposals. No model call. |
+| `build_configuration` | function | `build_configuration` | [scholarly_translation/comics/service.py:54](../../scholarly_translation/comics/service.py#L54) | The model translates and reviews; it also reads the page, or Sol does. |
 | `build_configuration` | function | `build_configuration` | [scholarly_translation/models/settings.py:179](../../scholarly_translation/models/settings.py#L179) | Build a full :class:`ModelConfiguration` from simple per-role UI |
 | `build_cross_qa_prompt` | function | `build_cross_qa_prompt` | [scholarly_translation/review/cross_chapter_qa.py:80](../../scholarly_translation/review/cross_chapter_qa.py#L80) | ``reference_index``: the overlap chapter (0-based) already checked with the chapters |
 | `build_digital_plus_image_fixture` | function | `build_digital_plus_image_fixture` | [tests/ocr_fixture.py:81](../../tests/ocr_fixture.py#L81) | Page 1 real digital text, page 2 image-only: selection/skip producer-consumer fixture. |
@@ -1113,12 +1127,12 @@
 | `build_keeper_prompt` | function | `build_keeper_prompt` | [scholarly_translation/translate/book_notebook.py:186](../../scholarly_translation/translate/book_notebook.py#L186) |  |
 | `build_language_fixture` | function | `build_language_fixture` | [tests/ocr_fixture.py:69](../../tests/ocr_fixture.py#L69) | Original clear/degraded synthetic pages; no claim about real scholarly accuracy. |
 | `build_lesson_request` | function | `build_lesson_request` | [scholarly_translation/learning/lesson.py:85](../../scholarly_translation/learning/lesson.py#L85) | Returns (prompt, input_hash, grounding). Pure; makes no model call. |
-| `build_manifest` | function | `build_manifest` | [scripts/release/build_release.py:96](../../scripts/release/build_release.py#L96) |  |
+| `build_manifest` | function | `build_manifest` | [scripts/release/build_release.py:99](../../scripts/release/build_release.py#L99) |  |
 | `build_multi_page_mixed_fixture` | function | `build_multi_page_mixed_fixture` | [tests/ocr_fixture.py:60](../../tests/ocr_fixture.py#L60) | Page 1 clear image-only English, page 2 blurred image-only French. |
 | `build_preserved_epub` | function | `build_preserved_epub` | [scholarly_translation/learning/epub_preserve.py:438](../../scholarly_translation/learning/epub_preserve.py#L438) | Return an EPUB retaining original assets, or an explicit mapping error. |
 | `build_readings` | function | `build_readings` | [scholarly_translation/core/source_reading.py:284](../../scholarly_translation/core/source_reading.py#L284) |  |
 | `build_request` | function | `build_request` | [scholarly_translation/learning/generation.py:105](../../scholarly_translation/learning/generation.py#L105) | Returns (prompt_string, input_hash). Pure; makes no model call. |
-| `build_setup_exe` | function | `build_setup_exe` | [scripts/release/build_release.py:167](../../scripts/release/build_release.py#L167) | Compile the self-extracting Setup.exe with the Setup zip embedded. |
+| `build_setup_exe` | function | `build_setup_exe` | [scripts/release/build_release.py:170](../../scripts/release/build_release.py#L170) | Compile the self-extracting Setup.exe with the Setup zip embedded. |
 | `build_source_pass_prompt` | function | `build_source_pass_prompt` | [scholarly_translation/translate/name_table.py:262](../../scholarly_translation/translate/name_table.py#L262) | Prompt for one source-pass step: consecutive ORIGINAL chapters ``[{"index","source"}]``. |
 | `build_structure` | function | `build_structure` | [scholarly_translation/core/segmentation.py:299](../../scholarly_translation/core/segmentation.py#L299) | Build logical nodes and semantic units (schema 2). |
 | `build_structure_v2` | function | `build_structure_v2` | [scholarly_translation/core/document_structure.py:657](../../scholarly_translation/core/document_structure.py#L657) |  |
@@ -1139,7 +1153,7 @@
 | `CacheProvenanceCompatibilityTests` | class | `CacheProvenanceCompatibilityTests` | [tests/translate/test_context_strategy.py:391](../../tests/translate/test_context_strategy.py#L391) |  |
 | `CacheTests` | class | `CacheTests` | [tests/budget/test_runtime_controls.py:228](../../tests/budget/test_runtime_controls.py#L228) |  |
 | `call` | method | `JobBlocksTests.call` | [tests/translate/test_job_blocks.py:45](../../tests/translate/test_job_blocks.py#L45) |  |
-| `call` | method | `_Context.call` | [scholarly_translation/comics/pipeline.py:366](../../scholarly_translation/comics/pipeline.py#L366) | ``_call``; with a page-ahead reader at work, the other thread's open call is only running. |
+| `call` | method | `_Context.call` | [scholarly_translation/comics/pipeline.py:378](../../scholarly_translation/comics/pipeline.py#L378) | ``_call``; with a page-ahead reader at work, the other thread's open call is only running. |
 | `call_seconds` | function | `call_seconds` | [scholarly_translation/models/timing.py:33](../../scholarly_translation/models/timing.py#L33) | Expected wall seconds of one provider call; a mock call takes none. |
 | `callback` | function | `callback` | [tests/account/test_google_auth.py:77](../../tests/account/test_google_auth.py#L77) |  |
 | `CallbackTests` | class | `CallbackTests` | [tests/account/test_openai_auth.py:148](../../tests/account/test_openai_auth.py#L148) |  |
@@ -1154,7 +1168,8 @@
 | `CapTests` | class | `CapTests` | [tests/review/test_cross_chapter_qa.py:153](../../tests/review/test_cross_chapter_qa.py#L153) |  |
 | `catalog` | function | `catalog` | [tests/learning/test_learning_generation.py:11](../../tests/learning/test_learning_generation.py#L11) |  |
 | `catalogue` | function | `catalogue` | [scholarly_translation/models/settings.py:39](../../scholarly_translation/models/settings.py#L39) | Dated, secret-free real-translator-model catalogue for the UI select, |
-| `catalogue_configuration` | function | `catalogue_configuration` | [scholarly_translation/comics/pipeline.py:1552](../../scholarly_translation/comics/pipeline.py#L1552) | Model configuration from catalogue specs, built the way the web UI builds it (keys come |
+| `catalogue_configuration` | function | `catalogue_configuration` | [scholarly_translation/comics/pipeline.py:1564](../../scholarly_translation/comics/pipeline.py#L1564) | Model configuration from catalogue specs, built the way the web UI builds it (keys come |
+| `cbz` | function | `cbz` | [tests/comics/test_comic_service.py:25](../../tests/comics/test_comic_service.py#L25) |  |
 | `ChainTests` | class | `ChainTests` | [tests/comics/test_comic_chain.py:31](../../tests/comics/test_comic_chain.py#L31) |  |
 | `chapter` | function | `chapter` | [tests/core/test_target_languages.py:281](../../tests/core/test_target_languages.py#L281) |  |
 | `chapter` | function | `chapter` | [tests/learning/test_learning_archive.py:22](../../tests/learning/test_learning_archive.py#L22) |  |
@@ -1181,7 +1196,7 @@
 | `check_id` | function | `check_id` | [scholarly_translation/learning/contracts.py:50](../../scholarly_translation/learning/contracts.py#L50) |  |
 | `check_page` | method | `ComicDetectTests.check_page` | [tests/comics/test_comic_detect.py:32](../../tests/comics/test_comic_detect.py#L32) |  |
 | `check_partition` | method | `ChapterGroupTests.check_partition` | [tests/sources/test_long_docs_input.py:158](../../tests/sources/test_long_docs_input.py#L158) |  |
-| `check_placement` | function | `check_placement` | [scholarly_translation/comics/pipeline.py:446](../../scholarly_translation/comics/pipeline.py#L446) | One vision call per page: does each region's frame enclose its own lettering? A region |
+| `check_placement` | function | `check_placement` | [scholarly_translation/comics/pipeline.py:458](../../scholarly_translation/comics/pipeline.py#L458) | One vision call per page: does each region's frame enclose its own lettering? A region |
 | `checked_xml` | function | `checked_xml` | [scholarly_translation/sources/epub_archive.py:84](../../scholarly_translation/sources/epub_archive.py#L84) | ``content`` with HTML's named entities (``&nbsp;``) as numeric ones, once it is known to |
 | `choose_rollback_target` | function | `choose_rollback_target` | [scholarly_translation/update/updater.py:206](../../scholarly_translation/update/updater.py#L206) | Pure rollback selection: the previous version if it is distinct from |
 | `chunks` | function | `chunks` | [audit/support/prepare_gate10_candidates.py:41](../../audit/support/prepare_gate10_candidates.py#L41) | Keep exact full-line slices; all boundaries still require human review. |
@@ -1198,13 +1213,15 @@
 | `close` | method | `ControlStore.close` | [scholarly_translation/budget/runtime_controls.py:151](../../scholarly_translation/budget/runtime_controls.py#L151) |  |
 | `close` | method | `WorkJournal.close` | [scholarly_translation/core/work_journal.py:87](../../scholarly_translation/core/work_journal.py#L87) |  |
 | `Collector` | class | `Collector` | [tests/public_site/test_site_static.py:22](../../tests/public_site/test_site_static.py#L22) |  |
-| `comic_id_for` | function | `comic_id_for` | [scholarly_translation/comics/pipeline.py:1303](../../scholarly_translation/comics/pipeline.py#L1303) |  |
+| `comic_id_for` | function | `comic_id_for` | [scholarly_translation/comics/pipeline.py:1315](../../scholarly_translation/comics/pipeline.py#L1315) |  |
 | `ComicDetectTests` | class | `ComicDetectTests` | [tests/comics/test_comic_detect.py:17](../../tests/comics/test_comic_detect.py#L17) |  |
+| `ComicJobs` | class | `ComicJobs` | [scholarly_translation/comics/service.py:63](../../scholarly_translation/comics/service.py#L63) |  |
 | `ComicModelError` | class | `ComicModelError` | [scholarly_translation/comics/model.py:43](../../scholarly_translation/comics/model.py#L43) | A model answer does not match the strict contract. |
 | `ComicPageTests` | class | `ComicPageTests` | [tests/comics/test_comic_pipeline.py:701](../../tests/comics/test_comic_pipeline.py#L701) |  |
-| `ComicPipelineError` | class | `ComicPipelineError` | [scholarly_translation/comics/pipeline.py:70](../../scholarly_translation/comics/pipeline.py#L70) | User-facing reason why a comic cannot be processed. |
+| `ComicPipelineError` | class | `ComicPipelineError` | [scholarly_translation/comics/pipeline.py:74](../../scholarly_translation/comics/pipeline.py#L74) | User-facing reason why a comic cannot be processed. |
 | `ComicRecordError` | class | `ComicRecordError` | [scholarly_translation/comics/records.py:21](../../scholarly_translation/comics/records.py#L21) | A comic record does not match the schema. |
-| `commit_template` | method | `ExportTests.commit_template` | [tests/update/test_release_scripts.py:152](../../tests/update/test_release_scripts.py#L152) |  |
+| `ComicServiceError` | class | `ComicServiceError` | [scholarly_translation/comics/service.py:30](../../scholarly_translation/comics/service.py#L30) | ``code`` names the reason; the screen has its words. |
+| `commit_template` | method | `ExportTests.commit_template` | [tests/update/test_release_scripts.py:161](../../tests/update/test_release_scripts.py#L161) |  |
 | `commit_update` | function | `commit_update` | [scholarly_translation/core/document_state.py:175](../../scholarly_translation/core/document_state.py#L175) | Append accepted candidate items as one new persistent-state revision. |
 | `CommitUpdateTests` | class | `CommitUpdateTests` | [tests/core/test_document_state.py:96](../../tests/core/test_document_state.py#L96) |  |
 | `compare_versions` | function | `compare_versions` | [scholarly_translation/update/manifest.py:67](../../scholarly_translation/update/manifest.py#L67) |  |
@@ -1225,6 +1242,7 @@
 | `configs` | method | `PlannerEquivalenceTests.configs` | [tests/translate/test_long_docs_planner.py:92](../../tests/translate/test_long_docs_planner.py#L92) |  |
 | `ConfigTests` | class | `ConfigTests` | [tests/account/test_google_auth.py:250](../../tests/account/test_google_auth.py#L250) |  |
 | `ConfigTests` | class | `ConfigTests` | [tests/models/test_model_config.py:63](../../tests/models/test_model_config.py#L63) |  |
+| `configuration` | method | `ComicJobs.configuration` | [scholarly_translation/comics/service.py:172](../../scholarly_translation/comics/service.py#L172) | The model configuration a start would use; what the first start chose stays. |
 | `configuration` | method | `PipelineTests.configuration` | [tests/translate/test_article_notes.py:162](../../tests/translate/test_article_notes.py#L162) |  |
 | `configuration` | function | `configuration` | [tests/_long_docs_synth.py:62](../../tests/_long_docs_synth.py#L62) |  |
 | `configuration` | function | `configuration` | [tests/learning/test_learning_integration.py:17](../../tests/learning/test_learning_integration.py#L17) |  |
@@ -1280,9 +1298,10 @@
 | `default_key_store` | function | `default_key_store` | [scholarly_translation/models/key_store.py:109](../../scholarly_translation/models/key_store.py#L109) | The platform store, or None where persistent keys are not supported. |
 | `default_openai_account` | function | `default_openai_account` | [scholarly_translation/account/openai_auth.py:430](../../scholarly_translation/account/openai_auth.py#L430) | The Windows-protected account, or None where the feature is unsupported. |
 | `default_reasoning` | function | `default_reasoning` | [scholarly_translation/models/catalog.py:100](../../scholarly_translation/models/catalog.py#L100) | The default effort of a catalogue entry: its explicit default, else its first listed value, else None. |
-| `default_stages` | function | `default_stages` | [scholarly_translation/comics/pipeline.py:76](../../scholarly_translation/comics/pipeline.py#L76) | The real detection and typesetting modules (imported when first needed). |
+| `default_stages` | function | `default_stages` | [scholarly_translation/comics/pipeline.py:80](../../scholarly_translation/comics/pipeline.py#L80) | The real detection and typesetting modules (imported when first needed). |
 | `DefaultAccountTests` | class | `DefaultAccountTests` | [tests/account/test_openai_auth.py:472](../../tests/account/test_openai_auth.py#L472) |  |
 | `defects` | function | `defects` | [scholarly_translation/core/typography.py:39](../../scholarly_translation/core/typography.py#L39) | ``[(type, piece of text)]``: letters of a script the source does not use, and a final-form |
+| `delete` | method | `ComicJobs.delete` | [scholarly_translation/comics/service.py:248](../../scholarly_translation/comics/service.py#L248) |  |
 | `delete` | method | `DocumentJobs.delete` | [scholarly_translation/translate/document_draft.py:922](../../scholarly_translation/translate/document_draft.py#L922) | Permanently remove a saved job folder (source copy, translation, journal, |
 | `delete` | method | `FakeStore.delete` | [tests/account/test_google_auth.py:41](../../tests/account/test_google_auth.py#L41) |  |
 | `delete` | method | `MemoryStore.delete` | [tests/models/test_key_store.py:34](../../tests/models/test_key_store.py#L34) |  |
@@ -1319,20 +1338,21 @@
 | `DocumentJobs` | class | `DocumentJobs` | [scholarly_translation/translate/document_draft.py:474](../../scholarly_translation/translate/document_draft.py#L474) | One active document worker; durable local results, no background retries. |
 | `DocumentStateError` | class | `DocumentStateError` | [scholarly_translation/core/document_state.py:50](../../scholarly_translation/core/document_state.py#L50) | Invalid persistent document state input; never includes full source/chapter text. |
 | `DocumentStateShapeTests` | class | `DocumentStateShapeTests` | [tests/core/test_document_state.py:66](../../tests/core/test_document_state.py#L66) |  |
+| `download` | method | `ComicJobs.download` | [scholarly_translation/comics/service.py:275](../../scholarly_translation/comics/service.py#L275) | ``(path, file name, media type)`` of the finished pages as one file. |
 | `download` | method | `DriveLibrary.download` | [scholarly_translation/account/drive_library.py:443](../../scholarly_translation/account/drive_library.py#L443) | Restore a Drive job into jobs_root/<job_id>; never overwrites. |
 | `download` | method | `FakeDrive.download` | [tests/account/test_drive_library.py:104](../../tests/account/test_drive_library.py#L104) |  |
 | `download` | method | `FakeDrive.download` | [tests/ui/test_account_ui.py:90](../../tests/ui/test_account_ui.py#L90) |  |
 | `download` | method | `InProgressHttpTests.download` | [tests/ui/test_job_blocks_http.py:45](../../tests/ui/test_job_blocks_http.py#L45) |  |
 | `download` | method | `UrllibTransport.download` | [scholarly_translation/account/drive_library.py:158](../../scholarly_translation/account/drive_library.py#L158) |  |
 | `DpapiAccountStore` | class | `DpapiAccountStore` | [scholarly_translation/account/openai_auth.py:129](../../scholarly_translation/account/openai_auth.py#L129) | One DPAPI-protected record (current user) plus a non-secret host id file. |
-| `draw_footnotes` | function | `draw_footnotes` | [scholarly_translation/comics/pipeline.py:705](../../scholarly_translation/comics/pipeline.py#L705) | Translator's footnotes for scene lettering kept in the original: a numbered marker beside |
+| `draw_footnotes` | function | `draw_footnotes` | [scholarly_translation/comics/pipeline.py:717](../../scholarly_translation/comics/pipeline.py#L717) | Translator's footnotes for scene lettering kept in the original: a numbered marker beside |
 | `draw_text_block` | method | `_PdfWriter.draw_text_block` | [scholarly_translation/export/pdf.py:188](../../scholarly_translation/export/pdf.py#L188) | ``notes`` maps a mark label to its note text; the block's ``[^n]`` marks are drawn |
 | `DriveError` | class | `DriveError` | [scholarly_translation/account/drive_library.py:57](../../scholarly_translation/account/drive_library.py#L57) |  |
 | `DriveLibrary` | class | `DriveLibrary` | [scholarly_translation/account/drive_library.py:201](../../scholarly_translation/account/drive_library.py#L201) |  |
 | `DriveLibraryTests` | class | `DriveLibraryTests` | [tests/account/test_drive_library.py:133](../../tests/account/test_drive_library.py#L133) |  |
 | `DriveNetworkError` | class | `DriveNetworkError` | [scholarly_translation/account/drive_library.py:67](../../scholarly_translation/account/drive_library.py#L67) | Network trouble or a transient server error; retry later. |
 | `DriveQuotaError` | class | `DriveQuotaError` | [scholarly_translation/account/drive_library.py:63](../../scholarly_translation/account/drive_library.py#L63) | Drive storage quota is exhausted; shown to the user. |
-| `drop_duplicate_boxes` | function | `drop_duplicate_boxes` | [scholarly_translation/comics/pipeline.py:481](../../scholarly_translation/comics/pipeline.py#L481) | A region whose box almost coincides with an earlier region's (the recogniser placed two |
+| `drop_duplicate_boxes` | function | `drop_duplicate_boxes` | [scholarly_translation/comics/pipeline.py:493](../../scholarly_translation/comics/pipeline.py#L493) | A region whose box almost coincides with an earlier region's (the recogniser placed two |
 | `DurableBoundaryRegressionTests` | class | `DurableBoundaryRegressionTests` | [tests/budget/test_runtime_controls.py:510](../../tests/budget/test_runtime_controls.py#L510) |  |
 | `dynamic_id` | function | `dynamic_id` | [scholarly_translation/learning/vocabulary.py:19](../../scholarly_translation/learning/vocabulary.py#L19) |  |
 | `edge_change` | function | `edge_change` | [scholarly_translation/comics/edit.py:567](../../scholarly_translation/comics/edit.py#L567) | Mean grey difference in the outer band of the crop (where the patch meets the page). |
@@ -1393,7 +1413,7 @@
 | `export_html` | function | `export_html` | [scholarly_translation/export/html.py:99](../../scholarly_translation/export/html.py#L99) | Render a self-contained HTML page (direction and language of the active target-language |
 | `export_learning_book` | function | `export_learning_book` | [scholarly_translation/learning/export.py:294](../../scholarly_translation/learning/export.py#L294) | Return EPUB3 or standalone HTML bytes, or a specific LearningError. |
 | `export_pdf` | function | `export_pdf` | [scholarly_translation/export/pdf.py:299](../../scholarly_translation/export/pdf.py#L299) | Render a translated, reflowed, RTL-correct Hebrew PDF. |
-| `export_to_checkout` | function | `export_to_checkout` | [scripts/release/build_release.py:139](../../scripts/release/build_release.py#L139) | Replace the runtime paths in the distribution checkout and write the |
+| `export_to_checkout` | function | `export_to_checkout` | [scripts/release/build_release.py:142](../../scripts/release/build_release.py#L142) | Replace the runtime paths in the distribution checkout and write the |
 | `ExportError` | class | `ExportError` | [scholarly_translation/export/common.py:62](../../scholarly_translation/export/common.py#L62) | Raised for any export-time failure (invalid structure, missing or |
 | `ExportFromCanonicalDocumentStructureTests` | class | `ExportFromCanonicalDocumentStructureTests` | [tests/export/test_export_epub.py:306](../../tests/export/test_export_epub.py#L306) | Session G: export_epub_from_document_structure bridges the |
 | `ExportHtmlTests` | class | `ExportHtmlTests` | [tests/export/test_library_html.py:49](../../tests/export/test_library_html.py#L49) |  |
@@ -1457,14 +1477,14 @@
 | `Find-Python` | function | `Find-Python` | [install.ps1:227](../../install.ps1#L227) |  |
 | `find_7zip` | function | `find_7zip` | [scripts/release/tesseract/build_bundle.py:39](../../scripts/release/tesseract/build_bundle.py#L39) |  |
 | `find_conflicts` | function | `find_conflicts` | [scholarly_translation/core/document_state.py:156](../../scholarly_translation/core/document_state.py#L156) | Deterministic contradiction detection against the current latest |
-| `find_csc` | function | `find_csc` | [scripts/release/build_release.py:151](../../scripts/release/build_release.py#L151) |  |
+| `find_csc` | function | `find_csc` | [scripts/release/build_release.py:154](../../scripts/release/build_release.py#L154) |  |
 | `find_enclosing_chapter_node` | function | `find_enclosing_chapter_node` | [scholarly_translation/translate/context_strategy.py:76](../../scholarly_translation/translate/context_strategy.py#L76) | Nearest ``chapter``/``part`` ancestor node of ``unit``. |
 | `find_marks` | function | `find_marks` | [scholarly_translation/core/article_layout.py:353](../../scholarly_translation/core/article_layout.py#L353) | Marks for ``labels`` (in order, each at most once) in ``text``: ``[(start, end, label)]``. |
 | `find_tesseract` | function | `find_tesseract` | [scholarly_translation/sources/scanned_ocr.py:48](../../scholarly_translation/sources/scanned_ocr.py#L48) | Path of a usable Tesseract executable, or None. |
 | `fingerprint` | function | `fingerprint` | [scholarly_translation/core/source_reading.py:40](../../scholarly_translation/core/source_reading.py#L40) |  |
 | `fingerprint` | function | `fingerprint` | [scholarly_translation/learning/contracts.py:41](../../scholarly_translation/learning/contracts.py#L41) |  |
 | `finish` | method | `_PdfWriter.finish` | [scholarly_translation/export/pdf.py:290](../../scholarly_translation/export/pdf.py#L290) |  |
-| `finish_page` | function | `finish_page` | [scholarly_translation/comics/pipeline.py:1126](../../scholarly_translation/comics/pipeline.py#L1126) | Typesetting (at most one shorten call) and rendering; returns the output image (the |
+| `finish_page` | function | `finish_page` | [scholarly_translation/comics/pipeline.py:1138](../../scholarly_translation/comics/pipeline.py#L1138) | Typesetting (at most one shorten call) and rendering; returns the output image (the |
 | `finite_number` | function | `finite_number` | [scholarly_translation/core/source_reading.py:57](../../scholarly_translation/core/source_reading.py#L57) |  |
 | `fit` | function | `fit` | [scholarly_translation/comics/typeset.py:341](../../scholarly_translation/comics/typeset.py#L341) | Layout of ``text`` in ``region`` (contract COMIC-B). ``page_width`` is optional and, |
 | `fit_chapter_groups` | function | `fit_chapter_groups` | [scholarly_translation/translate/chapter_pipeline.py:1668](../../scholarly_translation/translate/chapter_pipeline.py#L1668) | Split any chapter group that exceeds ``MAX_CHAPTER_SOURCE_CHARS`` or whose |
@@ -1499,7 +1519,7 @@
 | `generate` | method | `FakeConfigured.generate` | [tests/comics/test_comic_pipeline.py:91](../../tests/comics/test_comic_pipeline.py#L91) |  |
 | `generate` | method | `FakeModel.generate` | [tests/sources/test_scanned_ocr.py:72](../../tests/sources/test_scanned_ocr.py#L72) |  |
 | `generate` | method | `FakeTranslationAdapter.generate` | [tests/translate/test_document_draft.py:50](../../tests/translate/test_document_draft.py#L50) |  |
-| `generate` | method | `MockComicAdapter.generate` | [scholarly_translation/comics/pipeline.py:202](../../scholarly_translation/comics/pipeline.py#L202) |  |
+| `generate` | method | `MockComicAdapter.generate` | [scholarly_translation/comics/pipeline.py:214](../../scholarly_translation/comics/pipeline.py#L214) |  |
 | `generate` | method | `MockTextGenerationAdapter.generate` | [scholarly_translation/models/adapter.py:261](../../scholarly_translation/models/adapter.py#L261) |  |
 | `generate` | method | `OpenAIAdapterFakeClientTests.generate` | [tests/models/test_model_adapter.py:51](../../tests/models/test_model_adapter.py#L51) |  |
 | `generate` | method | `OpenAICompatibleTextGenerationAdapter.generate` | [scholarly_translation/models/adapter.py:622](../../scholarly_translation/models/adapter.py#L622) |  |
@@ -1559,6 +1579,7 @@
 | `host_id` | method | `DpapiAccountStore.host_id` | [scholarly_translation/account/openai_auth.py:195](../../scholarly_translation/account/openai_auth.py#L195) |  |
 | `host_id` | method | `FakeStore.host_id` | [tests/account/test_openai_auth.py:37](../../tests/account/test_openai_auth.py#L37) |  |
 | `html_lang` | method | `Pack.html_lang` | [scholarly_translation/core/target_languages.py:50](../../scholarly_translation/core/target_languages.py#L50) |  |
+| `image` | method | `ComicJobs.image` | [scholarly_translation/comics/service.py:270](../../scholarly_translation/comics/service.py#L270) |  |
 | `image_sha256` | function | `image_sha256` | [scholarly_translation/comics/records.py:33](../../scholarly_translation/comics/records.py#L33) |  |
 | `ImagePrompt` | class | `ImagePrompt` | [scholarly_translation/models/adapter.py:234](../../scholarly_translation/models/adapter.py#L234) | A text prompt plus one image (PNG/JPEG bytes). The string value is the |
 | `import_epub` | method | `LearningService.import_epub` | [scholarly_translation/learning/service.py:153](../../scholarly_translation/learning/service.py#L153) |  |
@@ -1598,13 +1619,13 @@
 | `Invoke-ProcessWithUi` | function | `Invoke-ProcessWithUi` | [install.ps1:133](../../install.ps1#L133) |  |
 | `Invoke-UpdateCli` | function | `Invoke-UpdateCli` | [run-ui.ps1:54](../../run-ui.ps1#L54) |  |
 | `is_allowed_url` | function | `is_allowed_url` | [scholarly_translation/update/manifest.py:98](../../scholarly_translation/update/manifest.py#L98) |  |
-| `is_art_text` | function | `is_art_text` | [scholarly_translation/comics/pipeline.py:670](../../scholarly_translation/comics/pipeline.py#L670) | Lettering that belongs to the artwork rather than to a plain balloon or caption: sound |
-| `is_comic_page` | function | `is_comic_page` | [scholarly_translation/comics/pipeline.py:1116](../../scholarly_translation/comics/pipeline.py#L1116) | A page of panels to be read right to left: at least two panels or any balloon or sound |
+| `is_art_text` | function | `is_art_text` | [scholarly_translation/comics/pipeline.py:682](../../scholarly_translation/comics/pipeline.py#L682) | Lettering that belongs to the artwork rather than to a plain balloon or caption: sound |
+| `is_comic_page` | function | `is_comic_page` | [scholarly_translation/comics/pipeline.py:1128](../../scholarly_translation/comics/pipeline.py#L1128) | A page of panels to be read right to left: at least two panels or any balloon or sound |
 | `is_external` | function | `is_external` | [tests/public_site/test_site_static.py:50](../../tests/public_site/test_site_static.py#L50) |  |
 | `is_lesson` | function | `is_lesson` | [tests/learning/test_learning_integration.py:35](../../tests/learning/test_learning_integration.py#L35) |  |
 | `is_notebook_job` | function | `is_notebook_job` | [scholarly_translation/translate/chapter_pipeline.py:823](../../scholarly_translation/translate/chapter_pipeline.py#L823) | Single predicate: jobs planned with a book notebook; legacy jobs keep document_state. |
 | `is_paused` | method | `WorkJournal.is_paused` | [scholarly_translation/core/work_journal.py:306](../../scholarly_translation/core/work_journal.py#L306) |  |
-| `is_runtime_path` | function | `is_runtime_path` | [scripts/release/build_release.py:54](../../scripts/release/build_release.py#L54) | The runtime allow-list. Anything else (audit/, docs/, tests/, outputs/, |
+| `is_runtime_path` | function | `is_runtime_path` | [scripts/release/build_release.py:57](../../scripts/release/build_release.py#L57) | The runtime allow-list. Anything else (audit/, docs/, tests/, outputs/, |
 | `issue` | method | `ConfiguredTests.issue` | [tests/comics/test_comic_pipeline.py:306](../../tests/comics/test_comic_pipeline.py#L306) |  |
 | `issue` | method | `LocateTests.issue` | [tests/review/test_cross_chapter_qa.py:104](../../tests/review/test_cross_chapter_qa.py#L104) |  |
 | `issue` | function | `issue` | [tests/comics/test_comic_review.py:17](../../tests/comics/test_comic_review.py#L17) |  |
@@ -1617,6 +1638,7 @@
 | `job` | method | `NamesCrossQATests.job` | [tests/translate/test_names_crossqa_integration.py:57](../../tests/translate/test_names_crossqa_integration.py#L57) |  |
 | `job` | method | `OverlappingChaptersTests.job` | [tests/translate/test_overlapping_chapters.py:31](../../tests/translate/test_overlapping_chapters.py#L31) |  |
 | `job` | method | `ReviewSuggestionTests.job` | [tests/review/test_review_suggestions.py:84](../../tests/review/test_review_suggestions.py#L84) |  |
+| `job` | method | `ServiceTests.job` | [tests/comics/test_comic_service.py:64](../../tests/comics/test_comic_service.py#L64) |  |
 | `job_configuration` | method | `LearningService.job_configuration` | [scholarly_translation/learning/service.py:507](../../scholarly_translation/learning/service.py#L507) | The model configuration a saved preparation was started with. |
 | `job_steps` | method | `WorkJournal.job_steps` | [scholarly_translation/core/work_journal.py:315](../../scholarly_translation/core/work_journal.py#L315) |  |
 | `JobBlocksTests` | class | `JobBlocksTests` | [tests/translate/test_job_blocks.py:26](../../tests/translate/test_job_blocks.py#L26) |  |
@@ -1669,8 +1691,8 @@
 | `LearningTests` | class | `LearningTests` | [tests/learning/test_learning_planner.py:40](../../tests/learning/test_learning_planner.py#L40) |  |
 | `LearningTests` | class | `LearningTests` | [tests/learning/test_learning_state.py:64](../../tests/learning/test_learning_state.py#L64) |  |
 | `LearningTests` | class | `LearningTests` | [tests/learning/test_learning_store.py:46](../../tests/learning/test_learning_store.py#L46) |  |
-| `LearningWindowTests` | class | `LearningWindowTests` | [tests/ui/test_ui_redesign.py:137](../../tests/ui/test_ui_redesign.py#L137) |  |
-| `leave_wordless` | function | `leave_wordless` | [scholarly_translation/comics/pipeline.py:677](../../scholarly_translation/comics/pipeline.py#L677) | Lettering without a word ("?!", "100", a script the artist invented) stays as drawn: it is |
+| `LearningWindowTests` | class | `LearningWindowTests` | [tests/ui/test_ui_redesign.py:151](../../tests/ui/test_ui_redesign.py#L151) |  |
+| `leave_wordless` | function | `leave_wordless` | [scholarly_translation/comics/pipeline.py:689](../../scholarly_translation/comics/pipeline.py#L689) | Lettering without a word ("?!", "100", a script the artist invented) stays as drawn: it is |
 | `legacy_book` | method | `ReviewSuggestionTests.legacy_book` | [tests/review/test_review_suggestions.py:125](../../tests/review/test_review_suggestions.py#L125) | A book finished before 2026-10-10: only the old rule's issues were corrected. |
 | `LegacySchemaAcceptanceTests` | class | `LegacySchemaAcceptanceTests` | [tests/core/test_structure_v2.py:291](../../tests/core/test_structure_v2.py#L291) |  |
 | `lesson_inputs` | function | `lesson_inputs` | [scholarly_translation/learning/lesson.py:49](../../scholarly_translation/learning/lesson.py#L49) | Deterministic grounding view of one chapter: insertion refs and quotable units. |
@@ -1695,7 +1717,7 @@
 | `list_pdf_fonts` | function | `list_pdf_fonts` | [scholarly_translation/export/common.py:172](../../scholarly_translation/export/common.py#L172) | Return the closed set of bundled choices, without local filesystem paths. |
 | `list_remote` | method | `DriveLibrary.list_remote` | [scholarly_translation/account/drive_library.py:403](../../scholarly_translation/account/drive_library.py#L403) |  |
 | `list_remote` | method | `FakeDrive.list_remote` | [tests/ui/test_account_ui.py:87](../../tests/ui/test_account_ui.py#L87) |  |
-| `list_runtime_files` | function | `list_runtime_files` | [scripts/release/build_release.py:73](../../scripts/release/build_release.py#L73) |  |
+| `list_runtime_files` | function | `list_runtime_files` | [scripts/release/build_release.py:76](../../scripts/release/build_release.py#L76) |  |
 | `list_sessions` | method | `LearningStore.list_sessions` | [scholarly_translation/learning/store.py:220](../../scholarly_translation/learning/store.py#L220) |  |
 | `LiteraryTriggerTests` | class | `LiteraryTriggerTests` | [tests/translate/test_lit_budget_prompts.py:157](../../tests/translate/test_lit_budget_prompts.py#L157) |  |
 | `LitNotebookTests` | class | `LitNotebookTests` | [tests/translate/test_lit_notebook_integration.py:63](../../tests/translate/test_lit_notebook_integration.py#L63) |  |
@@ -1730,11 +1752,11 @@
 | `LongTitleTests` | class | `LongTitleTests` | [tests/translate/test_name_table.py:235](../../tests/translate/test_name_table.py#L235) |  |
 | `LookupOrderTests` | class | `LookupOrderTests` | [tests/sources/test_bundled_tesseract.py:55](../../tests/sources/test_bundled_tesseract.py#L55) |  |
 | `main` | function | `main` | [prompts/language_learning/wordlists/build_wordlists.py:83](../../prompts/language_learning/wordlists/build_wordlists.py#L83) |  |
-| `main` | function | `main` | [scholarly_translation/comics/pipeline.py:1577](../../scholarly_translation/comics/pipeline.py#L1577) |  |
-| `main` | function | `main` | [scholarly_translation/ui/web_ui.py:1250](../../scholarly_translation/ui/web_ui.py#L1250) |  |
+| `main` | function | `main` | [scholarly_translation/comics/pipeline.py:1589](../../scholarly_translation/comics/pipeline.py#L1589) |  |
+| `main` | function | `main` | [scholarly_translation/ui/web_ui.py:1346](../../scholarly_translation/ui/web_ui.py#L1346) |  |
 | `main` | function | `main` | [scholarly_translation/update/updater.py:472](../../scholarly_translation/update/updater.py#L472) |  |
 | `main` | function | `main` | [scripts/design/serve_ui_sandbox.py:16](../../scripts/design/serve_ui_sandbox.py#L16) |  |
-| `main` | function | `main` | [scripts/release/build_release.py:266](../../scripts/release/build_release.py#L266) |  |
+| `main` | function | `main` | [scripts/release/build_release.py:271](../../scripts/release/build_release.py#L271) |  |
 | `main` | function | `main` | [scripts/release/sign_manifest.py:72](../../scripts/release/sign_manifest.py#L72) |  |
 | `main` | function | `main` | [scripts/release/tesseract/build_bundle.py:46](../../scripts/release/tesseract/build_bundle.py#L46) |  |
 | `main` | function | `main` | [scripts/release/tesseract/strip_pe.py:80](../../scripts/release/tesseract/strip_pe.py#L80) |  |
@@ -1749,7 +1771,7 @@
 | `make_key` | function | `make_key` | [tests/update/__init__.py:16](../../tests/update/__init__.py#L16) |  |
 | `make_page` | function | `make_page` | [tests/comic_fixtures.py:72](../../tests/comic_fixtures.py#L72) |  |
 | `make_release` | function | `make_release` | [tests/update/__init__.py:26](../../tests/update/__init__.py#L26) | files: {path: bytes}. Returns (manifest_bytes, sig_bytes). |
-| `make_room` | function | `make_room` | [scholarly_translation/comics/pipeline.py:631](../../scholarly_translation/comics/pipeline.py#L631) | ``room``: the whole balloon area, kept off the neighbours, for text that does not fit |
+| `make_room` | function | `make_room` | [scholarly_translation/comics/pipeline.py:643](../../scholarly_translation/comics/pipeline.py#L643) | ``room``: the whole balloon area, kept off the neighbours, for text that does not fit |
 | `make_scanned_pdf` | function | `make_scanned_pdf` | [tests/sources/test_scanned_ocr.py:40](../../tests/sources/test_scanned_ocr.py#L40) |  |
 | `make_simple_pdf` | function | `make_simple_pdf` | [tests/translate/test_document_draft.py:36](../../tests/translate/test_document_draft.py#L36) |  |
 | `make_usage` | function | `make_usage` | [tests/budget/test_runtime_controls.py:309](../../tests/budget/test_runtime_controls.py#L309) |  |
@@ -1794,7 +1816,7 @@
 | `MirrorTests` | class | `MirrorTests` | [tests/comics/test_comic_pipeline.py:561](../../tests/comics/test_comic_pipeline.py#L561) |  |
 | `missing_glyphs` | function | `missing_glyphs` | [scholarly_translation/export/common.py:300](../../scholarly_translation/export/common.py#L300) | The characters of ``text`` that neither ``font_name`` nor a fallback can draw. |
 | `mixed_string_width` | function | `mixed_string_width` | [scholarly_translation/export/common.py:309](../../scholarly_translation/export/common.py#L309) |  |
-| `MockComicAdapter` | class | `MockComicAdapter` | [scholarly_translation/comics/pipeline.py:195](../../scholarly_translation/comics/pipeline.py#L195) | No network: valid JSON derived from the request. Recognition answers one region per mark |
+| `MockComicAdapter` | class | `MockComicAdapter` | [scholarly_translation/comics/pipeline.py:207](../../scholarly_translation/comics/pipeline.py#L207) | No network: valid JSON derived from the request. Recognition answers one region per mark |
 | `MockEndToEndTests` | class | `MockEndToEndTests` | [tests/comics/test_comic_pipeline.py:203](../../tests/comics/test_comic_pipeline.py#L203) |  |
 | `MockTextGenerationAdapter` | class | `MockTextGenerationAdapter` | [scholarly_translation/models/adapter.py:258](../../scholarly_translation/models/adapter.py#L258) | No network, no secret needed. Conspicuous non-Hebrew placeholder, never a real translation. |
 | `ModelAwareBudgetingTests` | class | `ModelAwareBudgetingTests` | [tests/translate/test_context_strategy.py:190](../../tests/translate/test_context_strategy.py#L190) | Two different ModelCapabilities sizes over the same structure/unit |
@@ -1818,7 +1840,7 @@
 | `NamesCrossQATests` | class | `NamesCrossQATests` | [tests/translate/test_names_crossqa_integration.py:38](../../tests/translate/test_names_crossqa_integration.py#L38) |  |
 | `NameTableError` | class | `NameTableError` | [scholarly_translation/translate/name_table.py:51](../../scholarly_translation/translate/name_table.py#L51) |  |
 | `NameTests` | class | `NameTests` | [tests/translate/test_term_correction.py:29](../../tests/translate/test_term_correction.py#L29) |  |
-| `natural_key` | function | `natural_key` | [scholarly_translation/comics/pipeline.py:90](../../scholarly_translation/comics/pipeline.py#L90) |  |
+| `natural_key` | function | `natural_key` | [scholarly_translation/comics/pipeline.py:94](../../scholarly_translation/comics/pipeline.py#L94) |  |
 | `New-DesktopShortcut` | function | `New-DesktopShortcut` | [install.ps1:328](../../install.ps1#L328) |  |
 | `new_comic` | function | `new_comic` | [scholarly_translation/comics/records.py:234](../../scholarly_translation/comics/records.py#L234) |  |
 | `new_document_state` | function | `new_document_state` | [scholarly_translation/core/document_state.py:59](../../scholarly_translation/core/document_state.py#L59) |  |
@@ -1861,7 +1883,7 @@
 | `OcrShapeTests` | class | `OcrShapeTests` | [tests/translate/test_article_notes.py:144](../../tests/translate/test_article_notes.py#L144) |  |
 | `OcrToUnitsTests` | class | `OcrToUnitsTests` | [tests/core/test_structure.py:124](../../tests/core/test_structure.py#L124) |  |
 | `ok_exchange` | function | `ok_exchange` | [tests/account/test_google_auth.py:56](../../tests/account/test_google_auth.py#L56) |  |
-| `open_input` | function | `open_input` | [scholarly_translation/comics/pipeline.py:145](../../scholarly_translation/comics/pipeline.py#L145) | List of ``(name, load)`` pages of ``path`` in natural order; ``load()`` returns |
+| `open_input` | function | `open_input` | [scholarly_translation/comics/pipeline.py:149](../../scholarly_translation/comics/pipeline.py#L149) | List of ``(name, load)`` pages of ``path`` in natural order; ``load()`` returns |
 | `open_validated_archive` | function | `open_validated_archive` | [scholarly_translation/sources/epub_archive.py:120](../../scholarly_translation/sources/epub_archive.py#L120) |  |
 | `openai_response` | function | `openai_response` | [tests/translate/test_rejection_retry.py:27](../../tests/translate/test_rejection_retry.py#L27) |  |
 | `OpenAIAccount` | class | `OpenAIAccount` | [scholarly_translation/account/openai_auth.py:224](../../scholarly_translation/account/openai_auth.py#L224) |  |
@@ -1884,14 +1906,16 @@
 | `outside_change` | function | `outside_change` | [scholarly_translation/comics/edit.py:277](../../scholarly_translation/comics/edit.py#L277) | Mean grey difference between the crop and the model's result OUTSIDE the mask hole. |
 | `OverlappingChaptersTests` | class | `OverlappingChaptersTests` | [tests/translate/test_overlapping_chapters.py:26](../../tests/translate/test_overlapping_chapters.py#L26) |  |
 | `OverlapSettingTests` | class | `OverlapSettingTests` | [tests/translate/test_overlapping_chapters.py:196](../../tests/translate/test_overlapping_chapters.py#L196) |  |
-| `owner_commands` | function | `owner_commands` | [scripts/release/build_release.py:202](../../scripts/release/build_release.py#L202) |  |
+| `owner_commands` | function | `owner_commands` | [scripts/release/build_release.py:205](../../scripts/release/build_release.py#L205) |  |
 | `Pack` | class | `Pack` | [scholarly_translation/core/target_languages.py:32](../../scholarly_translation/core/target_languages.py#L32) |  |
 | `PackFastTests` | class | `PackFastTests` | [tests/translate/test_long_docs_planner.py:184](../../tests/translate/test_long_docs_planner.py#L184) |  |
 | `PackTests` | class | `PackTests` | [tests/core/test_target_languages.py:58](../../tests/core/test_target_languages.py#L58) |  |
 | `Page` | class | `Page` | [scholarly_translation/core/records.py:126](../../scholarly_translation/core/records.py#L126) |  |
+| `page` | method | `ComicJobs.page` | [scholarly_translation/comics/service.py:257](../../scholarly_translation/comics/service.py#L257) | The texts of a finished page and the marks a person should look at. |
 | `page` | method | `RenderTests.page` | [tests/comics/test_comic_logic.py:80](../../tests/comics/test_comic_logic.py#L80) |  |
 | `page` | method | `SignEditTests.page` | [tests/comics/test_comic_edit.py:51](../../tests/comics/test_comic_edit.py#L51) |  |
 | `page` | function | `page` | [tests/comics/test_comic_review.py:24](../../tests/comics/test_comic_review.py#L24) |  |
+| `page_estimates` | function | `page_estimates` | [scholarly_translation/comics/service.py:43](../../scholarly_translation/comics/service.py#L43) | ``{model: {"own": usd, "sol": usd}}``: the list price of a page, by who reads it. |
 | `page_groups` | function | `page_groups` | [tests/translate/test_long_docs_planner.py:27](../../tests/translate/test_long_docs_planner.py#L27) |  |
 | `page_id` | function | `page_id` | [scholarly_translation/comics/records.py:25](../../scholarly_translation/comics/records.py#L25) |  |
 | `page_image_for_model` | function | `page_image_for_model` | [scholarly_translation/sources/scanned_ocr.py:161](../../scholarly_translation/sources/scanned_ocr.py#L161) | Deterministic JPEG of the page (long edge <= VISION_IMAGE_LONG_EDGE). |
@@ -1917,7 +1941,7 @@
 | `parse_manifest` | function | `parse_manifest` | [scholarly_translation/update/manifest.py:174](../../scholarly_translation/update/manifest.py#L174) | Validate manifest JSON (call only after the signature verified). |
 | `parse_names` | function | `parse_names` | [scholarly_translation/translate/name_table.py:332](../../scholarly_translation/translate/name_table.py#L332) | ``value`` (model output) -> ``(entries, dropped)``; never raises. |
 | `parse_outlines` | function | `parse_outlines` | [scholarly_translation/translate/name_table.py:356](../../scholarly_translation/translate/name_table.py#L356) | The optional ``chapters`` of a source-pass answer -> ``{"0": {"outline", "expressions"}}``; never raises. |
-| `parse_pages` | function | `parse_pages` | [scholarly_translation/comics/pipeline.py:94](../../scholarly_translation/comics/pipeline.py#L94) | ``"1-5,8"`` -> sorted set of 1-based page numbers (None = all pages). |
+| `parse_pages` | function | `parse_pages` | [scholarly_translation/comics/pipeline.py:98](../../scholarly_translation/comics/pipeline.py#L98) | ``"1-5,8"`` -> sorted set of 1-based page numbers (None = all pages). |
 | `parse_placement` | function | `parse_placement` | [scholarly_translation/comics/model.py:502](../../scholarly_translation/comics/model.py#L502) | Validator: every number once; a wrong placement carries a corrected 0..1000 box. |
 | `parse_prepass_response` | function | `parse_prepass_response` | [scholarly_translation/translate/name_table.py:348](../../scholarly_translation/translate/name_table.py#L348) |  |
 | `parse_quad` | function | `parse_quad` | [scholarly_translation/comics/edit.py:430](../../scholarly_translation/comics/edit.py#L430) | Validator: four corners in 0..1000, a non-degenerate quadrilateral. |
@@ -1940,6 +1964,7 @@
 | `ParseTsvTests` | class | `ParseTsvTests` | [tests/sources/test_ocr.py:30](../../tests/sources/test_ocr.py#L30) |  |
 | `passthrough` | function | `passthrough` | [scholarly_translation/learning/frontmatter.py:11](../../scholarly_translation/learning/frontmatter.py#L11) |  |
 | `PathTests` | class | `PathTests` | [tests/update/test_manifest.py:53](../../tests/update/test_manifest.py#L53) |  |
+| `pause` | method | `ComicJobs.pause` | [scholarly_translation/comics/service.py:241](../../scholarly_translation/comics/service.py#L241) |  |
 | `pause` | method | `DocumentJobs.pause` | [scholarly_translation/translate/document_draft.py:945](../../scholarly_translation/translate/document_draft.py#L945) | Request a safe pause of a running automation job: the in-flight |
 | `pause` | method | `LearningService.pause` | [scholarly_translation/learning/service.py:515](../../scholarly_translation/learning/service.py#L515) |  |
 | `pause` | method | `WorkJournal.pause` | [scholarly_translation/core/work_journal.py:292](../../scholarly_translation/core/work_journal.py#L292) |  |
@@ -1997,6 +2022,7 @@
 | `post` | method | `LearningHttpTests.post` | [tests/learning/test_learning_http.py:33](../../tests/learning/test_learning_http.py#L33) |  |
 | `post` | method | `LibraryHttpTests.post` | [tests/export/test_library_html.py:187](../../tests/export/test_library_html.py#L187) |  |
 | `post` | method | `RememberKeysHTTPTests.post` | [tests/models/test_key_store.py:66](../../tests/models/test_key_store.py#L66) |  |
+| `post` | method | `RouteTests.post` | [tests/comics/test_comic_service.py:173](../../tests/comics/test_comic_service.py#L173) |  |
 | `post` | method | `ServerCase.post` | [tests/ui/test_openai_account_ui.py:153](../../tests/ui/test_openai_account_ui.py#L153) |  |
 | `post` | method | `UIAutomationContractTests.post` | [tests/ui/test_ui_automation_contract.py:58](../../tests/ui/test_ui_automation_contract.py#L58) |  |
 | `post` | method | `UpdateRouteTests.post` | [tests/ui/test_update_ui.py:42](../../tests/ui/test_update_ui.py#L42) |  |
@@ -2033,12 +2059,12 @@
 | `raw` | function | `raw` | [tests/translate/test_job_blocks.py:22](../../tests/translate/test_job_blocks.py#L22) |  |
 | `read` | method | `LauncherRunTests.read` | [tests/update/test_launcher_run.py:66](../../tests/update/test_launcher_run.py#L66) |  |
 | `read` | function | `read` | [tests/update/test_launcher_scripts.py:12](../../tests/update/test_launcher_scripts.py#L12) |  |
-| `read_blob` | function | `read_blob` | [scripts/release/build_release.py:92](../../scripts/release/build_release.py#L92) |  |
+| `read_blob` | function | `read_blob` | [scripts/release/build_release.py:95](../../scripts/release/build_release.py#L95) |  |
 | `read_pointer` | function | `read_pointer` | [scholarly_translation/app_paths.py:85](../../scholarly_translation/app_paths.py#L85) | A one-line version pointer file (current.txt etc.), validated. |
 | `read_raw` | method | `WorkJournal.read_raw` | [scholarly_translation/core/work_journal.py:216](../../scholarly_translation/core/work_journal.py#L216) |  |
 | `read_validated` | method | `WorkJournal.read_validated` | [scholarly_translation/core/work_journal.py:237](../../scholarly_translation/core/work_journal.py#L237) |  |
 | `reader` | method | `LearningService.reader` | [scholarly_translation/learning/service.py:859](../../scholarly_translation/learning/service.py#L859) |  |
-| `reading_ahead` | method | `_Context.reading_ahead` | [scholarly_translation/comics/pipeline.py:284](../../scholarly_translation/comics/pipeline.py#L284) | This run's context for the thread that reads the next page: its own connections (sqlite's |
+| `reading_ahead` | method | `_Context.reading_ahead` | [scholarly_translation/comics/pipeline.py:296](../../scholarly_translation/comics/pipeline.py#L296) | This run's context for the thread that reads the next page: its own connections (sqlite's |
 | `ReadingCostTests` | class | `ReadingCostTests` | [tests/core/test_structure_v2.py:100](../../tests/core/test_structure_v2.py#L100) |  |
 | `RealEngineTests` | class | `RealEngineTests` | [tests/sources/test_ocr.py:174](../../tests/sources/test_ocr.py#L174) |  |
 | `reasoning_context` | method | `ConfiguredTests.reasoning_context` | [tests/comics/test_comic_pipeline.py:494](../../tests/comics/test_comic_pipeline.py#L494) |  |
@@ -2049,7 +2075,7 @@
 | `receive_reused` | method | `WorkJournal.receive_reused` | [scholarly_translation/core/work_journal.py:182](../../scholarly_translation/core/work_journal.py#L182) | A proven local cache result required no provider dispatch. |
 | `recheck_saved_reviews` | method | `DocumentJobs.recheck_saved_reviews` | [scholarly_translation/translate/document_draft.py:819](../../scholarly_translation/translate/document_draft.py#L819) | Re-read saved review/QA answers with the current parser (no provider call) |
 | `recheck_saved_reviews` | function | `recheck_saved_reviews` | [scholarly_translation/review/review_salvage.py:37](../../scholarly_translation/review/review_salvage.py#L37) | Mutates and returns a report; the caller persists ``job``. |
-| `recognise_page` | function | `recognise_page` | [scholarly_translation/comics/pipeline.py:826](../../scholarly_translation/comics/pipeline.py#L826) | Detection and recognition of one page (always on the original page). The characters it shows |
+| `recognise_page` | function | `recognise_page` | [scholarly_translation/comics/pipeline.py:838](../../scholarly_translation/comics/pipeline.py#L838) | Detection and recognition of one page (always on the original page). The characters it shows |
 | `recognition_prompt` | function | `recognition_prompt` | [scholarly_translation/comics/model.py:121](../../scholarly_translation/comics/model.py#L121) | Vision prompt for the recognition call: the page with numbered candidate marks. |
 | `RecognitionPromptTests` | class | `RecognitionPromptTests` | [tests/comics/test_comic_model.py:67](../../tests/comics/test_comic_model.py#L67) |  |
 | `RecognizerAndPlacementTests` | class | `RecognizerAndPlacementTests` | [tests/comics/test_comic_pipeline.py:615](../../tests/comics/test_comic_pipeline.py#L615) |  |
@@ -2066,15 +2092,16 @@
 | `RecordTests` | class | `RecordTests` | [tests/comics/test_comic_records.py:16](../../tests/comics/test_comic_records.py#L16) |  |
 | `RecordValidationError` | class | `RecordValidationError` | [scholarly_translation/core/records.py:17](../../scholarly_translation/core/records.py#L17) | Raised when a loaded or constructed record violates the record contract. |
 | `RecordValidationTests` | class | `RecordValidationTests` | [tests/core/test_skeleton.py:12](../../tests/core/test_skeleton.py#L12) |  |
-| `recover_lost` | method | `_Context.recover_lost` | [scholarly_translation/comics/pipeline.py:315](../../scholarly_translation/comics/pipeline.py#L315) | A run that was killed, or an adapter that raised, leaves a call without an outcome, which |
-| `RedesignRouteTests` | class | `RedesignRouteTests` | [tests/ui/test_ui_redesign.py:148](../../tests/ui/test_ui_redesign.py#L148) |  |
-| `RedesignStaticTests` | class | `RedesignStaticTests` | [tests/ui/test_ui_redesign.py:19](../../tests/ui/test_ui_redesign.py#L19) |  |
+| `recover_lost` | method | `_Context.recover_lost` | [scholarly_translation/comics/pipeline.py:327](../../scholarly_translation/comics/pipeline.py#L327) | A run that was killed, or an adapter that raised, leaves a call without an outcome, which |
+| `RedesignRouteTests` | class | `RedesignRouteTests` | [tests/ui/test_ui_redesign.py:162](../../tests/ui/test_ui_redesign.py#L162) |  |
+| `RedesignStaticTests` | class | `RedesignStaticTests` | [tests/ui/test_ui_redesign.py:20](../../tests/ui/test_ui_redesign.py#L20) |  |
 | `redirect_request` | method | `UrllibTransport._Redirects.redirect_request` | [scholarly_translation/update/updater.py:61](../../scholarly_translation/update/updater.py#L61) |  |
 | `refine_geometry` | function | `refine_geometry` | [scholarly_translation/comics/edit.py:500](../../scholarly_translation/comics/edit.py#L500) | Snap a located (approximate) lettering quadrilateral to the letters themselves: with the |
 | `refresh_chunk` | function | `refresh_chunk` | [tests/learning/test_learning_export.py:97](../../tests/learning/test_learning_export.py#L97) |  |
 | `refresh_ok` | method | `RefreshTests.refresh_ok` | [tests/account/test_openai_auth.py:266](../../tests/account/test_openai_auth.py#L266) |  |
 | `refresh_prepared` | function | `refresh_prepared` | [tests/learning/test_learning_export.py:104](../../tests/learning/test_learning_export.py#L104) |  |
 | `RefreshTests` | class | `RefreshTests` | [tests/account/test_openai_auth.py:265](../../tests/account/test_openai_auth.py#L265) |  |
+| `refused` | method | `ServiceTests.refused` | [tests/comics/test_comic_service.py:67](../../tests/comics/test_comic_service.py#L67) |  |
 | `region` | method | `KeepOriginalTests.region` | [tests/comics/test_comic_pipeline.py:695](../../tests/comics/test_comic_pipeline.py#L695) |  |
 | `region` | method | `SeparateRegionsTests.region` | [tests/comics/test_comic_pipeline.py:593](../../tests/comics/test_comic_pipeline.py#L593) |  |
 | `region` | function | `region` | [tests/comics/test_comic_logic.py:19](../../tests/comics/test_comic_logic.py#L19) |  |
@@ -2085,12 +2112,12 @@
 | `rejection_code` | method | `WorkJournal.rejection_code` | [scholarly_translation/core/work_journal.py:265](../../scholarly_translation/core/work_journal.py#L265) |  |
 | `RejectionRetryTests` | class | `RejectionRetryTests` | [tests/translate/test_rejection_retry.py:46](../../tests/translate/test_rejection_retry.py#L46) |  |
 | `release_routes` | method | `FakeTransport.release_routes` | [tests/update/__init__.py:55](../../tests/update/__init__.py#L55) |  |
-| `release_stop` | method | `_Context.release_stop` | [scholarly_translation/comics/pipeline.py:299](../../scholarly_translation/comics/pipeline.py#L299) | The user's standing rule for a failed provider call: while this failure row has cost less |
+| `release_stop` | method | `_Context.release_stop` | [scholarly_translation/comics/pipeline.py:311](../../scholarly_translation/comics/pipeline.py#L311) | The user's standing rule for a failed provider call: while this failure row has cost less |
 | `release_unstarted` | method | `ControlStore.release_unstarted` | [scholarly_translation/budget/runtime_controls.py:318](../../scholarly_translation/budget/runtime_controls.py#L318) |  |
 | `release_unstarted` | method | `PersistentBudget.release_unstarted` | [scholarly_translation/budget/runtime_controls.py:639](../../scholarly_translation/budget/runtime_controls.py#L639) |  |
 | `release_unstarted` | method | `TranslationBudget.release_unstarted` | [scholarly_translation/translate/translation.py:148](../../scholarly_translation/translate/translation.py#L148) |  |
 | `ReleaseError` | class | `ReleaseError` | [scripts/release/build_release.py:50](../../scripts/release/build_release.py#L50) |  |
-| `ReleaseTreeIsSelfContainedTests` | class | `ReleaseTreeIsSelfContainedTests` | [tests/update/test_release_scripts.py:208](../../tests/update/test_release_scripts.py#L208) | The installed app contains only the runtime allow-list. Anything the app |
+| `ReleaseTreeIsSelfContainedTests` | class | `ReleaseTreeIsSelfContainedTests` | [tests/update/test_release_scripts.py:217](../../tests/update/test_release_scripts.py#L217) | The installed app contains only the runtime allow-list. Anything the app |
 | `remaining_list_usd` | method | `ControlStore.remaining_list_usd` | [scholarly_translation/budget/runtime_controls.py:493](../../scholarly_translation/budget/runtime_controls.py#L493) | Hard list-price ceiling minus everything already spent or held in |
 | `remaining_list_usd` | method | `PersistentBudget.remaining_list_usd` | [scholarly_translation/budget/runtime_controls.py:618](../../scholarly_translation/budget/runtime_controls.py#L618) |  |
 | `RememberKeysHTTPTests` | class | `RememberKeysHTTPTests` | [tests/models/test_key_store.py:46](../../tests/models/test_key_store.py#L46) |  |
@@ -2108,7 +2135,7 @@
 | `render_page` | function | `render_page` | [scholarly_translation/comics/typeset.py:523](../../scholarly_translation/comics/typeset.py#L523) | Erase the source lettering and draw the translations on a copy of ``image`` |
 | `render_persistent_state_text` | function | `render_persistent_state_text` | [scholarly_translation/core/document_state.py:239](../../scholarly_translation/core/document_state.py#L239) | Bounded, labelled rendering of the current latest state for the |
 | `render_prompt` | function | `render_prompt` | [scholarly_translation/translate/translation_profiles.py:178](../../scholarly_translation/translate/translation_profiles.py#L178) | Render the layered, profile-specific prompt with exact section markers. |
-| `render_review` | function | `render_review` | [scholarly_translation/comics/pipeline.py:1218](../../scholarly_translation/comics/pipeline.py#L1218) | Side-by-side review page (relative links, escaped text). |
+| `render_review` | function | `render_review` | [scholarly_translation/comics/pipeline.py:1230](../../scholarly_translation/comics/pipeline.py#L1230) | Side-by-side review page (relative links, escaped text). |
 | `RenderChunkTests` | class | `RenderChunkTests` | [tests/learning/test_learning_render.py:27](../../tests/learning/test_learning_render.py#L27) |  |
 | `RenderDownloadHtmlTests` | class | `RenderDownloadHtmlTests` | [tests/export/test_library_html.py:127](../../tests/export/test_library_html.py#L127) |  |
 | `RenderTests` | class | `RenderTests` | [tests/comics/test_comic_logic.py:79](../../tests/comics/test_comic_logic.py#L79) |  |
@@ -2126,6 +2153,7 @@
 | `request` | method | `LibraryHttpTests.request` | [tests/export/test_library_html.py:182](../../tests/export/test_library_html.py#L182) |  |
 | `RequestIdentityTests` | class | `RequestIdentityTests` | [tests/learning/test_learning_generation.py:264](../../tests/learning/test_learning_generation.py#L264) |  |
 | `RequestValidationError` | class | `RequestValidationError` | [scholarly_translation/models/adapter.py:44](../../scholarly_translation/models/adapter.py#L44) | Raised for a malformed or unsupported request. |
+| `require` | function | `require` | [scholarly_translation/comics/service.py:38](../../scholarly_translation/comics/service.py#L38) |  |
 | `require` | function | `require` | [scholarly_translation/core/source_reading.py:23](../../scholarly_translation/core/source_reading.py#L23) |  |
 | `require` | function | `require` | [scholarly_translation/learning/contracts.py:36](../../scholarly_translation/learning/contracts.py#L36) |  |
 | `require_credential` | method | `ProviderDefinition.require_credential` | [scholarly_translation/models/config.py:153](../../scholarly_translation/models/config.py#L153) |  |
@@ -2146,7 +2174,7 @@
 | `resolve_keeper_role` | function | `resolve_keeper_role` | [scholarly_translation/translate/chapter_pipeline.py:827](../../scholarly_translation/translate/chapter_pipeline.py#L827) |  |
 | `resolve_package` | function | `resolve_package` | [scholarly_translation/sources/epub_archive.py:134](../../scholarly_translation/sources/epub_archive.py#L134) |  |
 | `resolve_reading_order` | function | `resolve_reading_order` | [scholarly_translation/sources/epub_archive.py:389](../../scholarly_translation/sources/epub_archive.py#L389) | Return ``(chapter_paths, fallback)``. ``fallback`` is ``None`` when the |
-| `resolve_shared_words` | function | `resolve_shared_words` | [scholarly_translation/comics/pipeline.py:510](../../scholarly_translation/comics/pipeline.py#L510) | A word claimed by several regions (a region's lettering grew into a neighbour's) belongs |
+| `resolve_shared_words` | function | `resolve_shared_words` | [scholarly_translation/comics/pipeline.py:522](../../scholarly_translation/comics/pipeline.py#L522) | A word claimed by several regions (a region's lettering grew into a neighbour's) belongs |
 | `resolve_spine` | function | `resolve_spine` | [scholarly_translation/sources/epub_archive.py:300](../../scholarly_translation/sources/epub_archive.py#L300) | Return ordered, validated chapter archive paths for the package's |
 | `ResolvedCall` | class | `ResolvedCall` | [scholarly_translation/translate/chapter_pipeline.py:2027](../../scholarly_translation/translate/chapter_pipeline.py#L2027) |  |
 | `ResolvedCall` | class | `ResolvedCall` | [tests/_chapter_pipeline_reference.py:385](../../tests/_chapter_pipeline_reference.py#L385) |  |
@@ -2157,7 +2185,7 @@
 | `result` | function | `result` | [tests/sources/test_scanned_ocr.py:62](../../tests/sources/test_scanned_ocr.py#L62) |  |
 | `result` | function | `result` | [tests/translate/test_pipeline_recovery_contract.py:39](../../tests/translate/test_pipeline_recovery_contract.py#L39) |  |
 | `ResultCardTests` | class | `ResultCardTests` | [tests/ui/test_ui_status.py:26](../../tests/ui/test_ui_status.py#L26) |  |
-| `ResultFixTests` | class | `ResultFixTests` | [tests/ui/test_ui_redesign.py:129](../../tests/ui/test_ui_redesign.py#L129) |  |
+| `ResultFixTests` | class | `ResultFixTests` | [tests/ui/test_ui_redesign.py:130](../../tests/ui/test_ui_redesign.py#L130) |  |
 | `resume` | method | `DocumentJobs.resume` | [scholarly_translation/translate/document_draft.py:967](../../scholarly_translation/translate/document_draft.py#L967) | Resume a paused (or interrupted) automation job from its saved |
 | `resume` | method | `LearningService.resume` | [scholarly_translation/learning/service.py:464](../../scholarly_translation/learning/service.py#L464) |  |
 | `resume` | method | `WorkJournal.resume` | [scholarly_translation/core/work_journal.py:299](../../scholarly_translation/core/work_journal.py#L299) |  |
@@ -2165,7 +2193,7 @@
 | `retain_epub` | function | `retain_epub` | [scholarly_translation/learning/assets.py:13](../../scholarly_translation/learning/assets.py#L13) |  |
 | `RetryPacingTests` | class | `RetryPacingTests` | [tests/learning/test_learning_salvage.py:258](../../tests/learning/test_learning_salvage.py#L258) |  |
 | `review` | method | `DocumentJobs.review` | [scholarly_translation/translate/document_draft.py:1162](../../scholarly_translation/translate/document_draft.py#L1162) |  |
-| `review_group` | function | `review_group` | [scholarly_translation/comics/pipeline.py:950](../../scholarly_translation/comics/pipeline.py#L950) | The literary review mechanism over ``group`` (translated pages), unit by unit. |
+| `review_group` | function | `review_group` | [scholarly_translation/comics/pipeline.py:962](../../scholarly_translation/comics/pipeline.py#L962) | The literary review mechanism over ``group`` (translated pages), unit by unit. |
 | `review_output_cap` | function | `review_output_cap` | [scholarly_translation/budget/reasoning_budget.py:28](../../scholarly_translation/budget/reasoning_budget.py#L28) |  |
 | `review_reasoning_headroom` | function | `review_reasoning_headroom` | [scholarly_translation/budget/reasoning_budget.py:15](../../scholarly_translation/budget/reasoning_budget.py#L15) |  |
 | `review_rule` | function | `review_rule` | [scholarly_translation/translate/glossary.py:177](../../scholarly_translation/translate/glossary.py#L177) |  |
@@ -2180,15 +2208,16 @@
 | `rgb` | method | `_Analysis.rgb` | [scholarly_translation/comics/detect.py:275](../../scholarly_translation/comics/detect.py#L275) |  |
 | `ring_colour` | method | `_Analysis.ring_colour` | [scholarly_translation/comics/detect.py:288](../../scholarly_translation/comics/detect.py#L288) |  |
 | `rollback` | function | `rollback` | [scholarly_translation/update/updater.py:425](../../scholarly_translation/update/updater.py#L425) | The new version did not start: switch back to the previous one. |
+| `RouteTests` | class | `RouteTests` | [tests/comics/test_comic_service.py:159](../../tests/comics/test_comic_service.py#L159) |  |
 | `RouteTests` | class | `RouteTests` | [tests/ui/test_openai_account_ui.py:170](../../tests/ui/test_openai_account_ui.py#L170) |  |
 | `row_spans` | method | `_Analysis.row_spans` | [scholarly_translation/comics/detect.py:204](../../scholarly_translation/comics/detect.py#L204) |  |
 | `rtl` | method | `Pack.rtl` | [scholarly_translation/core/target_languages.py:46](../../scholarly_translation/core/target_languages.py#L46) |  |
-| `run` | function | `run` | [scripts/release/build_release.py:221](../../scripts/release/build_release.py#L221) |  |
+| `run` | function | `run` | [scripts/release/build_release.py:224](../../scripts/release/build_release.py#L224) |  |
 | `Run-Install` | function | `Run-Install` | [install.ps1:396](../../install.ps1#L396) |  |
 | `run_chapter_qa` | function | `run_chapter_qa` | [scholarly_translation/review/review_qa.py:632](../../scholarly_translation/review/review_qa.py#L632) | Run the chapter-level QA workflow. Returns an unapproved schema-1 `chapter-qa@1` dict. |
 | `run_cli` | function | `run_cli` | [tests/update/test_updater.py:27](../../tests/update/test_updater.py#L27) |  |
 | `run_comic` | method | `ConfiguredTests.run_comic` | [tests/comics/test_comic_pipeline.py:291](../../tests/comics/test_comic_pipeline.py#L291) |  |
-| `run_comic` | function | `run_comic` | [scholarly_translation/comics/pipeline.py:1322](../../scholarly_translation/comics/pipeline.py#L1322) | Translate a comic into ``out_dir`` and return the validated comic dict. |
+| `run_comic` | function | `run_comic` | [scholarly_translation/comics/pipeline.py:1334](../../scholarly_translation/comics/pipeline.py#L1334) | Translate a comic into ``out_dir`` and return the validated comic dict. |
 | `run_fit` | method | `FitChapterGroupsTests.run_fit` | [tests/translate/test_long_docs_planner.py:298](../../tests/translate/test_long_docs_planner.py#L298) |  |
 | `run_formal_checks` | function | `run_formal_checks` | [scholarly_translation/core/formal_checks.py:114](../../scholarly_translation/core/formal_checks.py#L114) | Typed findings over protected source elements. |
 | `run_group` | method | `ParallelCallTests.run_group` | [tests/translate/test_parallel_calls.py:45](../../tests/translate/test_parallel_calls.py#L45) |  |
@@ -2200,7 +2229,7 @@
 | `run_release` | method | `ExportTests.run_release` | [tests/update/test_release_scripts.py:98](../../tests/update/test_release_scripts.py#L98) |  |
 | `run_translation` | function | `run_translation` | [scholarly_translation/translate/translation.py:567](../../scholarly_translation/translate/translation.py#L567) | Run the resolved request through a text-generation adapter and formal checks. |
 | `run_unit_review` | function | `run_unit_review` | [scholarly_translation/review/review_qa.py:413](../../scholarly_translation/review/review_qa.py#L413) | Run the unit-review workflow. Returns an unapproved schema-1 `unit-review@1` dict. |
-| `running_instance_url` | function | `running_instance_url` | [scholarly_translation/ui/web_ui.py:1241](../../scholarly_translation/ui/web_ui.py#L1241) | The address the live server recorded, if it is a local UI address. |
+| `running_instance_url` | function | `running_instance_url` | [scholarly_translation/ui/web_ui.py:1337](../../scholarly_translation/ui/web_ui.py#L1337) | The address the live server recorded, if it is a local UI address. |
 | `RuntimeCache` | class | `RuntimeCache` | [scholarly_translation/budget/runtime_controls.py:651](../../scholarly_translation/budget/runtime_controls.py#L651) |  |
 | `RuntimeControlsError` | class | `RuntimeControlsError` | [scholarly_translation/budget/runtime_controls.py:27](../../scholarly_translation/budget/runtime_controls.py#L27) | Sanitized, fail-closed control error. |
 | `RunTranslationMockTests` | class | `RunTranslationMockTests` | [tests/translate/test_translation.py:301](../../tests/translate/test_translation.py#L301) |  |
@@ -2222,7 +2251,7 @@
 | `save_prepared` | method | `LearningStore.save_prepared` | [scholarly_translation/learning/store.py:262](../../scholarly_translation/learning/store.py#L262) |  |
 | `save_source` | method | `LearningStore.save_source` | [scholarly_translation/learning/store.py:106](../../scholarly_translation/learning/store.py#L106) |  |
 | `save_status` | function | `save_status` | [scholarly_translation/update/updater.py:128](../../scholarly_translation/update/updater.py#L128) |  |
-| `saved_page` | function | `saved_page` | [scholarly_translation/comics/pipeline.py:1308](../../scholarly_translation/comics/pipeline.py#L1308) | The record of a page an incremental run finished, or None: ``{"page", "notebook", "seen"}``. |
+| `saved_page` | function | `saved_page` | [scholarly_translation/comics/pipeline.py:1320](../../scholarly_translation/comics/pipeline.py#L1320) | The record of a page an incremental run finished, or None: ``{"page", "notebook", "seen"}``. |
 | `scanned_pages` | function | `scanned_pages` | [scholarly_translation/sources/scanned_ocr.py:90](../../scholarly_translation/sources/scanned_ocr.py#L90) | PDF pages that have no usable digital text. |
 | `ScannedFlowTests` | class | `ScannedFlowTests` | [tests/sources/test_scanned_ocr.py:178](../../tests/sources/test_scanned_ocr.py#L178) |  |
 | `ScannedOcrError` | class | `ScannedOcrError` | [scholarly_translation/sources/scanned_ocr.py:44](../../scholarly_translation/sources/scanned_ocr.py#L44) | Clear, user-facing reason why scanned pages cannot be recognised. |
@@ -2236,11 +2265,12 @@
 | `SelectionTests` | class | `SelectionTests` | [tests/models/test_reasoning_choice.py:44](../../tests/models/test_reasoning_choice.py#L44) |  |
 | `SelectionTests` | class | `SelectionTests` | [tests/sources/test_ocr.py:73](../../tests/sources/test_ocr.py#L73) |  |
 | `SemanticUnitBoundaryTests` | class | `SemanticUnitBoundaryTests` | [tests/core/test_structure_v2.py:225](../../tests/core/test_structure_v2.py#L225) |  |
-| `separate_regions` | function | `separate_regions` | [scholarly_translation/comics/pipeline.py:571](../../scholarly_translation/comics/pipeline.py#L571) | Split the space between neighbouring regions by their actual lettering: a point of a |
+| `separate_regions` | function | `separate_regions` | [scholarly_translation/comics/pipeline.py:583](../../scholarly_translation/comics/pipeline.py#L583) | Split the space between neighbouring regions by their actual lettering: a point of a |
 | `SeparateRegionsTests` | class | `SeparateRegionsTests` | [tests/comics/test_comic_pipeline.py:592](../../tests/comics/test_comic_pipeline.py#L592) |  |
 | `server_table` | function | `server_table` | [tests/ui/test_server_text_en.py:126](../../tests/ui/test_server_text_en.py#L126) | SERVER_EN as {he: en}, read from the one-entry-per-line block in ui.js. |
 | `ServerCase` | class | `ServerCase` | [tests/ui/test_openai_account_ui.py:120](../../tests/ui/test_openai_account_ui.py#L120) |  |
 | `ServerTextBehaviourTests` | class | `ServerTextBehaviourTests` | [tests/ui/test_server_text_en.py:175](../../tests/ui/test_server_text_en.py#L175) |  |
+| `ServiceTests` | class | `ServiceTests` | [tests/comics/test_comic_service.py:34](../../tests/comics/test_comic_service.py#L34) |  |
 | `session_is_active` | function | `session_is_active` | [scholarly_translation/learning/contracts.py:245](../../scholarly_translation/learning/contracts.py#L245) | Explicit membership for parallel records, revision guard for legacy ones. |
 | `SessionCRoleIntegrationTests` | class | `SessionCRoleIntegrationTests` | [tests/models/test_model_config.py:244](../../tests/models/test_model_config.py#L244) |  |
 | `Set-Progress` | function | `Set-Progress` | [install.ps1:107](../../install.ps1#L107) |  |
@@ -2334,21 +2364,23 @@
 | `setUp` | method | `PlanFirstTests.setUp` | [tests/models/test_chatgpt_plan.py:309](../../tests/models/test_chatgpt_plan.py#L309) |  |
 | `setUp` | method | `PlanSettleTests.setUp` | [tests/budget/test_runtime_controls.py:433](../../tests/budget/test_runtime_controls.py#L433) |  |
 | `setUp` | method | `ProcessingRowsTests.setUp` | [tests/ui/test_ui_status.py:60](../../tests/ui/test_ui_status.py#L60) |  |
-| `setUp` | method | `RedesignRouteTests.setUp` | [tests/ui/test_ui_redesign.py:149](../../tests/ui/test_ui_redesign.py#L149) |  |
+| `setUp` | method | `RedesignRouteTests.setUp` | [tests/ui/test_ui_redesign.py:163](../../tests/ui/test_ui_redesign.py#L163) |  |
 | `setUp` | method | `RememberKeysHTTPTests.setUp` | [tests/models/test_key_store.py:56](../../tests/models/test_key_store.py#L56) |  |
 | `setUp` | method | `RenderDownloadHtmlTests.setUp` | [tests/export/test_library_html.py:128](../../tests/export/test_library_html.py#L128) |  |
 | `setUp` | method | `ResultCardTests.setUp` | [tests/ui/test_ui_status.py:27](../../tests/ui/test_ui_status.py#L27) |  |
 | `setUp` | method | `ReviewSalvageTests.setUp` | [tests/review/test_review_salvage.py:42](../../tests/review/test_review_salvage.py#L42) |  |
 | `setUp` | method | `ReviewSuggestionTests.setUp` | [tests/review/test_review_suggestions.py:46](../../tests/review/test_review_suggestions.py#L46) |  |
+| `setUp` | method | `RouteTests.setUp` | [tests/comics/test_comic_service.py:160](../../tests/comics/test_comic_service.py#L160) |  |
 | `setUp` | method | `RunTranslationMockTests.setUp` | [tests/translate/test_translation.py:302](../../tests/translate/test_translation.py#L302) |  |
 | `setUp` | method | `RunTranslationOpenAITests.setUp` | [tests/translate/test_translation.py:364](../../tests/translate/test_translation.py#L364) |  |
 | `setUp` | method | `RunUiScriptTests.setUp` | [tests/ui/test_installer_scripts.py:142](../../tests/ui/test_installer_scripts.py#L142) |  |
 | `setUp` | method | `RunUiUpdateTests.setUp` | [tests/update/test_launcher_scripts.py:17](../../tests/update/test_launcher_scripts.py#L17) |  |
 | `setUp` | method | `ScannedFlowTests.setUp` | [tests/sources/test_scanned_ocr.py:179](../../tests/sources/test_scanned_ocr.py#L179) |  |
 | `setUp` | method | `ServerCase.setUp` | [tests/ui/test_openai_account_ui.py:121](../../tests/ui/test_openai_account_ui.py#L121) |  |
+| `setUp` | method | `ServiceTests.setUp` | [tests/comics/test_comic_service.py:35](../../tests/comics/test_comic_service.py#L35) |  |
 | `setUp` | method | `SignEditTests.setUp` | [tests/comics/test_comic_edit.py:46](../../tests/comics/test_comic_edit.py#L46) |  |
 | `setUp` | method | `SignatureTests.setUp` | [tests/update/test_manifest.py:15](../../tests/update/test_manifest.py#L15) |  |
-| `setUp` | method | `SigningTests.setUp` | [tests/update/test_release_scripts.py:270](../../tests/update/test_release_scripts.py#L270) |  |
+| `setUp` | method | `SigningTests.setUp` | [tests/update/test_release_scripts.py:279](../../tests/update/test_release_scripts.py#L279) |  |
 | `setUp` | method | `SpanResolutionTests.setUp` | [tests/learning/test_learning_salvage.py:47](../../tests/learning/test_learning_salvage.py#L47) |  |
 | `setUp` | method | `SplitBlockTests.setUp` | [tests/export/test_export_epub.py:502](../../tests/export/test_export_epub.py#L502) |  |
 | `setUp` | method | `StaticTests.setUp` | [tests/ui/test_ui_language.py:67](../../tests/ui/test_ui_language.py#L67) |  |
@@ -2383,30 +2415,30 @@
 | `setUpClass` | method | `PlannerEquivalenceTests.setUpClass` | [tests/translate/test_long_docs_planner.py:76](../../tests/translate/test_long_docs_planner.py#L76) |  |
 | `setUpClass` | method | `PlannerSpeedTests.setUpClass` | [tests/translate/test_long_docs_planner.py:254](../../tests/translate/test_long_docs_planner.py#L254) |  |
 | `setUpClass` | method | `ProfileEverywhereTests.setUpClass` | [tests/ui/test_profile_everywhere.py:23](../../tests/ui/test_profile_everywhere.py#L23) |  |
-| `setUpClass` | method | `RedesignStaticTests.setUpClass` | [tests/ui/test_ui_redesign.py:21](../../tests/ui/test_ui_redesign.py#L21) |  |
+| `setUpClass` | method | `RedesignStaticTests.setUpClass` | [tests/ui/test_ui_redesign.py:22](../../tests/ui/test_ui_redesign.py#L22) |  |
 | `setUpClass` | method | `ReviewSalvageTests.setUpClass` | [tests/review/test_review_salvage.py:29](../../tests/review/test_review_salvage.py#L29) |  |
 | `setUpClass` | method | `ReviewSuggestionTests.setUpClass` | [tests/review/test_review_suggestions.py:32](../../tests/review/test_review_suggestions.py#L32) |  |
 | `setUpClass` | method | `ServerTextBehaviourTests.setUpClass` | [tests/ui/test_server_text_en.py:177](../../tests/ui/test_server_text_en.py#L177) |  |
-| `setUpClass` | method | `ShelfTests.setUpClass` | [tests/ui/test_ui_redesign.py:71](../../tests/ui/test_ui_redesign.py#L71) |  |
+| `setUpClass` | method | `ShelfTests.setUpClass` | [tests/ui/test_ui_redesign.py:72](../../tests/ui/test_ui_redesign.py#L72) |  |
 | `setUpClass` | method | `SnapRegionTests.setUpClass` | [tests/comics/test_comic_detect.py:89](../../tests/comics/test_comic_detect.py#L89) |  |
-| `setUpClass` | method | `StartScreenTests.setUpClass` | [tests/ui/test_ui_redesign.py:106](../../tests/ui/test_ui_redesign.py#L106) |  |
+| `setUpClass` | method | `StartScreenTests.setUpClass` | [tests/ui/test_ui_redesign.py:107](../../tests/ui/test_ui_redesign.py#L107) |  |
 | `setUpClass` | method | `StaticAccountUiTests.setUpClass` | [tests/ui/test_account_ui.py:359](../../tests/ui/test_account_ui.py#L359) |  |
 | `setUpClass` | method | `StaticTests.setUpClass` | [tests/ui/test_openai_account_ui.py:375](../../tests/ui/test_openai_account_ui.py#L375) |  |
 | `setUpClass` | method | `StaticUpdateUiTests.setUpClass` | [tests/ui/test_update_ui.py:104](../../tests/ui/test_update_ui.py#L104) |  |
 | `setUpClass` | method | `TableTests.setUpClass` | [tests/ui/test_ui_language.py:131](../../tests/ui/test_ui_language.py#L131) |  |
 | `setUpClass` | method | `TypesetTests.setUpClass` | [tests/comics/test_comic_typeset.py:41](../../tests/comics/test_comic_typeset.py#L41) |  |
 | `setUpClass` | method | `_Article.setUpClass` | [tests/translate/test_article_notes.py:36](../../tests/translate/test_article_notes.py#L36) |  |
-| `SetupExeSourceTests` | class | `SetupExeSourceTests` | [tests/update/test_release_scripts.py:248](../../tests/update/test_release_scripts.py#L248) |  |
+| `SetupExeSourceTests` | class | `SetupExeSourceTests` | [tests/update/test_release_scripts.py:257](../../tests/update/test_release_scripts.py#L257) |  |
 | `sha` | function | `sha` | [scholarly_translation/core/source_reading.py:36](../../scholarly_translation/core/source_reading.py#L36) |  |
 | `sha` | function | `sha` | [tests/update/__init__.py:22](../../tests/update/__init__.py#L22) |  |
 | `sha256` | function | `sha256` | [scripts/release/tesseract/build_bundle.py:35](../../scripts/release/tesseract/build_bundle.py#L35) |  |
 | `sha256` | function | `sha256` | [tests/sources/test_bundled_tesseract.py:17](../../tests/sources/test_bundled_tesseract.py#L17) |  |
 | `sha256_file` | function | `sha256_file` | [scholarly_translation/update/updater.py:94](../../scholarly_translation/update/updater.py#L94) |  |
-| `ShelfTests` | class | `ShelfTests` | [tests/ui/test_ui_redesign.py:67](../../tests/ui/test_ui_redesign.py#L67) | Stage 2: the shelf is built from the rendered list items and keeps their handlers. |
+| `ShelfTests` | class | `ShelfTests` | [tests/ui/test_ui_redesign.py:68](../../tests/ui/test_ui_redesign.py#L68) | Stage 2: the shelf is built from the rendered list items and keeps their handlers. |
 | `shorten_prompt` | function | `shorten_prompt` | [scholarly_translation/comics/model.py:524](../../scholarly_translation/comics/model.py#L524) | Vision prompt asking for shorter translations of the ``overflowing`` regions. |
 | `ShortenTests` | class | `ShortenTests` | [tests/comics/test_comic_logic.py:117](../../tests/comics/test_comic_logic.py#L117) |  |
 | `ShortenTests` | class | `ShortenTests` | [tests/comics/test_comic_model.py:338](../../tests/comics/test_comic_model.py#L338) |  |
-| `should_mirror` | function | `should_mirror` | [scholarly_translation/comics/pipeline.py:640](../../scholarly_translation/comics/pipeline.py#L640) | ``auto``: mirror the page when a left-to-right comic is translated into a right-to-left |
+| `should_mirror` | function | `should_mirror` | [scholarly_translation/comics/pipeline.py:652](../../scholarly_translation/comics/pipeline.py#L652) | ``auto``: mirror the page when a left-to-right comic is translated into a right-to-left |
 | `sign_file` | function | `sign_file` | [scripts/release/sign_manifest.py:54](../../scripts/release/sign_manifest.py#L54) | Write ``<manifest>.sig`` (base64 Ed25519 signature of the exact bytes). |
 | `sign_in` | method | `Base.sign_in` | [tests/account/test_openai_auth.py:90](../../tests/account/test_openai_auth.py#L90) |  |
 | `sign_out` | method | `FakeAccount.sign_out` | [tests/ui/test_account_ui.py:62](../../tests/ui/test_account_ui.py#L62) |  |
@@ -2426,7 +2458,7 @@
 | `SignedOutTests` | class | `SignedOutTests` | [tests/ui/test_account_ui.py:169](../../tests/ui/test_account_ui.py#L169) |  |
 | `SignInError` | class | `SignInError` | [scholarly_translation/account/google_auth.py:41](../../scholarly_translation/account/google_auth.py#L41) | Sign-in failed. ``reason`` is a short machine-readable code. |
 | `SigningError` | class | `SigningError` | [scripts/release/sign_manifest.py:23](../../scripts/release/sign_manifest.py#L23) |  |
-| `SigningTests` | class | `SigningTests` | [tests/update/test_release_scripts.py:269](../../tests/update/test_release_scripts.py#L269) |  |
+| `SigningTests` | class | `SigningTests` | [tests/update/test_release_scripts.py:278](../../tests/update/test_release_scripts.py#L278) |  |
 | `SignOutTests` | class | `SignOutTests` | [tests/account/test_openai_auth.py:402](../../tests/account/test_openai_auth.py#L402) |  |
 | `SignRouteTests` | class | `SignRouteTests` | [tests/comics/test_comic_edit.py:198](../../tests/comics/test_comic_edit.py#L198) |  |
 | `SingleInstanceTests` | class | `SingleInstanceTests` | [tests/ui/test_single_instance.py:15](../../tests/ui/test_single_instance.py#L15) |  |
@@ -2445,24 +2477,27 @@
 | `span` | method | `_Area.span` | [scholarly_translation/comics/typeset.py:90](../../scholarly_translation/comics/typeset.py#L90) | Common x-span of all rows covering [y0, y1); None when outside the area. |
 | `SpanResolutionTests` | class | `SpanResolutionTests` | [tests/learning/test_learning_salvage.py:46](../../tests/learning/test_learning_salvage.py#L46) |  |
 | `spent` | method | `SignEditor.spent` | [scholarly_translation/comics/edit.py:109](../../scholarly_translation/comics/edit.py#L109) |  |
-| `spent` | method | `_Context.spent` | [scholarly_translation/comics/pipeline.py:292](../../scholarly_translation/comics/pipeline.py#L292) |  |
+| `spent` | method | `_Context.spent` | [scholarly_translation/comics/pipeline.py:304](../../scholarly_translation/comics/pipeline.py#L304) |  |
 | `SplitAcrossBlocksTests` | class | `SplitAcrossBlocksTests` | [tests/export/test_export_epub.py:539](../../tests/export/test_export_epub.py#L539) |  |
 | `SplitBlockTests` | class | `SplitBlockTests` | [tests/export/test_export_epub.py:499](../../tests/export/test_export_epub.py#L499) | One long EPUB block cut into several units keeps the translation of all of them. |
 | `stage` | method | `LauncherRunTests.stage` | [tests/update/test_launcher_run.py:86](../../tests/update/test_launcher_run.py#L86) |  |
 | `stage` | method | `SwitchAndRollbackTests.stage` | [tests/update/test_updater.py:239](../../tests/update/test_updater.py#L239) |  |
 | `StagingTests` | class | `StagingTests` | [tests/update/test_updater.py:64](../../tests/update/test_updater.py#L64) |  |
+| `start` | method | `ComicJobs.start` | [scholarly_translation/comics/service.py:177](../../scholarly_translation/comics/service.py#L177) | First start, going on after a pause, repeating failed pages, or adding pages. The language, |
 | `start` | method | `DocumentJobs.start` | [scholarly_translation/translate/document_draft.py:518](../../scholarly_translation/translate/document_draft.py#L518) |  |
 | `start` | method | `LearningService.start` | [scholarly_translation/learning/service.py:438](../../scholarly_translation/learning/service.py#L438) |  |
 | `start` | method | `ParallelLearningTests.start` | [tests/learning/test_learning_parallel.py:42](../../tests/learning/test_learning_parallel.py#L42) |  |
 | `start` | method | `RememberKeysHTTPTests.start` | [tests/models/test_key_store.py:47](../../tests/models/test_key_store.py#L47) |  |
 | `start` | method | `ServerCase.start` | [tests/ui/test_openai_account_ui.py:138](../../tests/ui/test_openai_account_ui.py#L138) |  |
+| `start` | method | `ServiceTests.start` | [tests/comics/test_comic_service.py:49](../../tests/comics/test_comic_service.py#L49) |  |
 | `start` | method | `UIAutomationContractTests.start` | [tests/ui/test_ui_automation_contract.py:95](../../tests/ui/test_ui_automation_contract.py#L95) |  |
 | `Start-App` | function | `Start-App` | [run-ui.ps1:119](../../run-ui.ps1#L119) |  |
 | `start_background_check` | function | `start_background_check` | [scholarly_translation/update/updater.py:459](../../scholarly_translation/update/updater.py#L459) | Fire-and-forget check at app start. No-op in a development checkout. |
 | `start_heartbeat_thread` | function | `start_heartbeat_thread` | [scholarly_translation/app_paths.py:152](../../scholarly_translation/app_paths.py#L152) |  |
 | `start_server` | method | `AccountServerCase.start_server` | [tests/ui/test_account_ui.py:110](../../tests/ui/test_account_ui.py#L110) |  |
 | `starting_learner` | method | `LearningStore.starting_learner` | [scholarly_translation/learning/store.py:206](../../scholarly_translation/learning/store.py#L206) | Opening state for a new book; active books retain their own snapshots. |
-| `StartScreenTests` | class | `StartScreenTests` | [tests/ui/test_ui_redesign.py:102](../../tests/ui/test_ui_redesign.py#L102) | Stage 3: grouped options and option cards over the original selects. |
+| `StartScreenTests` | class | `StartScreenTests` | [tests/ui/test_ui_redesign.py:103](../../tests/ui/test_ui_redesign.py#L103) | Stage 3: grouped options and option cards over the original selects. |
+| `state` | method | `ComicJobs.state` | [scholarly_translation/comics/service.py:126](../../scholarly_translation/comics/service.py#L126) |  |
 | `static_font` | function | `static_font` | [scholarly_translation/assets/fonts/build_fonts.py:29](../../scholarly_translation/assets/fonts/build_fonts.py#L29) |  |
 | `StaticAccountUiTests` | class | `StaticAccountUiTests` | [tests/ui/test_account_ui.py:357](../../tests/ui/test_account_ui.py#L357) |  |
 | `StaticTests` | class | `StaticTests` | [tests/ui/test_openai_account_ui.py:373](../../tests/ui/test_openai_account_ui.py#L373) |  |
@@ -2498,7 +2533,7 @@
 | `stuck_job` | method | `InProgressHttpTests.stuck_job` | [tests/ui/test_job_blocks_http.py:25](../../tests/ui/test_job_blocks_http.py#L25) |  |
 | `style_profile_text` | function | `style_profile_text` | [scholarly_translation/translate/translation_profiles.py:173](../../scholarly_translation/translate/translation_profiles.py#L173) |  |
 | `substitute_missing_glyphs` | function | `substitute_missing_glyphs` | [scholarly_translation/export/common.py:287](../../scholarly_translation/export/common.py#L287) | Replace punctuation no available font can draw with a close stand-in |
-| `summarize` | function | `summarize` | [scholarly_translation/comics/pipeline.py:1513](../../scholarly_translation/comics/pipeline.py#L1513) |  |
+| `summarize` | function | `summarize` | [scholarly_translation/comics/pipeline.py:1525](../../scholarly_translation/comics/pipeline.py#L1525) |  |
 | `summary` | method | `LearningService.summary` | [scholarly_translation/learning/service.py:205](../../scholarly_translation/learning/service.py#L205) |  |
 | `surface_is_light` | function | `surface_is_light` | [scholarly_translation/comics/edit.py:342](../../scholarly_translation/comics/edit.py#L342) | True when the surface right around the letters is mostly light (a plain sign or awning), |
 | `surrounding_context` | function | `surrounding_context` | [scholarly_translation/learning/controls.py:13](../../scholarly_translation/learning/controls.py#L13) |  |
@@ -2531,7 +2566,7 @@
 | `tearDown` | method | `OriginalSourceOverSummaryTests.tearDown` | [tests/translate/test_context_strategy.py:268](../../tests/translate/test_context_strategy.py#L268) |  |
 | `tearDown` | method | `PersistentBudgetCallOutputCapTests.tearDown` | [tests/ui/test_automation_1.py:233](../../tests/ui/test_automation_1.py#L233) |  |
 | `tearDown` | method | `PlanSettleTests.tearDown` | [tests/budget/test_runtime_controls.py:439](../../tests/budget/test_runtime_controls.py#L439) |  |
-| `tearDown` | method | `RedesignRouteTests.tearDown` | [tests/ui/test_ui_redesign.py:155](../../tests/ui/test_ui_redesign.py#L155) |  |
+| `tearDown` | method | `RedesignRouteTests.tearDown` | [tests/ui/test_ui_redesign.py:169](../../tests/ui/test_ui_redesign.py#L169) |  |
 | `tearDown` | method | `RenderDownloadHtmlTests.tearDown` | [tests/export/test_library_html.py:132](../../tests/export/test_library_html.py#L132) |  |
 | `tearDown` | method | `RunTranslationMockTests.tearDown` | [tests/translate/test_translation.py:310](../../tests/translate/test_translation.py#L310) |  |
 | `tearDown` | method | `RunTranslationOpenAITests.tearDown` | [tests/translate/test_translation.py:375](../../tests/translate/test_translation.py#L375) |  |
@@ -2547,7 +2582,7 @@
 | `tearDownClass` | method | `ReviewSuggestionTests.tearDownClass` | [tests/review/test_review_suggestions.py:43](../../tests/review/test_review_suggestions.py#L43) |  |
 | `tearDownClass` | method | `_Article.tearDownClass` | [tests/translate/test_article_notes.py:44](../../tests/translate/test_article_notes.py#L44) |  |
 | `TempCase` | class | `TempCase` | [tests/comics/test_comic_pipeline.py:122](../../tests/comics/test_comic_pipeline.py#L122) |  |
-| `template_files` | function | `template_files` | [scripts/release/build_release.py:125](../../scripts/release/build_release.py#L125) | Committed distribution-repo template files, keyed by their path in the |
+| `template_files` | function | `template_files` | [scripts/release/build_release.py:128](../../scripts/release/build_release.py#L128) | Committed distribution-repo template files, keyed by their path in the |
 | `TermCorrectionError` | class | `TermCorrectionError` | [scholarly_translation/translate/term_correction.py:25](../../scholarly_translation/translate/term_correction.py#L25) | The correction cannot be made; the (Hebrew) message is shown to the user. |
 | `TerminologyContractRegressionTests` | class | `TerminologyContractRegressionTests` | [tests/translate/test_terminology.py:205](../../tests/translate/test_terminology.py#L205) |  |
 | `TermResolverTests` | class | `TermResolverTests` | [tests/translate/test_long_docs_planner.py:214](../../tests/translate/test_long_docs_planner.py#L214) |  |
@@ -2564,8 +2599,10 @@
 | `test_403_quota` | test | `DriveLibraryTests.test_403_quota` | [tests/account/test_drive_library.py:317](../../tests/account/test_drive_library.py#L317) |  |
 | `test_800k_char_50_chapter_preview_is_fast_in_every_quality` | test | `PlannerSpeedTests.test_800k_char_50_chapter_preview_is_fast_in_every_quality` | [tests/translate/test_long_docs_planner.py:260](../../tests/translate/test_long_docs_planner.py#L260) |  |
 | `test_800k_chars_50_documents` | test | `LongBookTests.test_800k_chars_50_documents` | [tests/sources/test_long_docs_input.py:234](../../tests/sources/test_long_docs_input.py#L234) |  |
+| `test_a_bad_page_is_named_and_the_others_are_finished` | test | `ServiceTests.test_a_bad_page_is_named_and_the_others_are_finished` | [tests/comics/test_comic_service.py:92](../../tests/comics/test_comic_service.py#L92) |  |
 | `test_a_call_left_in_flight_by_an_earlier_run_blocks_the_group` | test | `ParallelCallTests.test_a_call_left_in_flight_by_an_earlier_run_blocks_the_group` | [tests/translate/test_parallel_calls.py:116](../../tests/translate/test_parallel_calls.py#L116) |  |
 | `test_a_chapter_starts_on_the_draft_of_the_one_before_and_ends_in_order` | test | `OverlappingChaptersTests.test_a_chapter_starts_on_the_draft_of_the_one_before_and_ends_in_order` | [tests/translate/test_overlapping_chapters.py:77](../../tests/translate/test_overlapping_chapters.py#L77) |  |
+| `test_a_comic_from_upload_to_download` | test | `ServiceTests.test_a_comic_from_upload_to_download` | [tests/comics/test_comic_service.py:72](../../tests/comics/test_comic_service.py#L72) |  |
 | `test_a_dead_server_is_named_and_leaving_a_deleted_job_frees_the_form` | test | `AutoRetryPollingTests.test_a_dead_server_is_named_and_leaving_a_deleted_job_frees_the_form` | [tests/ui/test_job_polling.py:49](../../tests/ui/test_job_polling.py#L49) |  |
 | `test_a_decimal_ratio_or_page_reference_is_no_mark` | test | `NoteMarkTests.test_a_decimal_ratio_or_page_reference_is_no_mark` | [tests/core/test_structure_v2.py:316](../../tests/core/test_structure_v2.py#L316) |  |
 | `test_a_failed_call_stops_the_other_chapters_and_a_retry_finishes` | test | `OverlappingChaptersTests.test_a_failed_call_stops_the_other_chapters_and_a_retry_finishes` | [tests/translate/test_overlapping_chapters.py:136](../../tests/translate/test_overlapping_chapters.py#L136) |  |
@@ -2584,6 +2621,7 @@
 | `test_a_pause_and_a_resume_pay_for_nothing_twice` | test | `OverlappingChaptersTests.test_a_pause_and_a_resume_pay_for_nothing_twice` | [tests/translate/test_overlapping_chapters.py:109](../../tests/translate/test_overlapping_chapters.py#L109) |  |
 | `test_a_pause_stops_the_waiting_calls_and_keeps_the_running_ones` | test | `ParallelCallTests.test_a_pause_stops_the_waiting_calls_and_keeps_the_running_ones` | [tests/translate/test_parallel_calls.py:97](../../tests/translate/test_parallel_calls.py#L97) |  |
 | `test_a_plain_doctype_and_html_entities_are_read` | test | `EpubTextBlockTests.test_a_plain_doctype_and_html_entities_are_read` | [tests/sources/test_epub_extract.py:150](../../tests/sources/test_epub_extract.py#L150) |  |
+| `test_a_program_closed_in_the_middle_leaves_a_paused_comic` | test | `ServiceTests.test_a_program_closed_in_the_middle_leaves_a_paused_comic` | [tests/comics/test_comic_service.py:126](../../tests/comics/test_comic_service.py#L126) |  |
 | `test_a_rewrite_that_loses_the_line_is_refused` | test | `ShortenTests.test_a_rewrite_that_loses_the_line_is_refused` | [tests/comics/test_comic_logic.py:119](../../tests/comics/test_comic_logic.py#L119) |  |
 | `test_a_screentone_page_is_read_in_seconds` | test | `DetectionTests.test_a_screentone_page_is_read_in_seconds` | [tests/comics/test_comic_logic.py:26](../../tests/comics/test_comic_logic.py#L26) |  |
 | `test_a_second_window_during_a_trial_does_not_roll_it_back` | test | `LauncherRunTests.test_a_second_window_during_a_trial_does_not_roll_it_back` | [tests/update/test_launcher_run.py:128](../../tests/update/test_launcher_run.py#L128) |  |
@@ -2593,6 +2631,7 @@
 | `test_a_staged_update_waits_while_automatic_updates_are_off` | test | `UpdateDisabledTests.test_a_staged_update_waits_while_automatic_updates_are_off` | [tests/update/test_updater.py:211](../../tests/update/test_updater.py#L211) |  |
 | `test_a_term_fix_renews_the_notebook_of_unfinished_reviews` | test | `OverlappingChaptersTests.test_a_term_fix_renews_the_notebook_of_unfinished_reviews` | [tests/translate/test_overlapping_chapters.py:189](../../tests/translate/test_overlapping_chapters.py#L189) |  |
 | `test_a_term_may_hold_the_dividing_signs` | test | `UserGlossaryTests.test_a_term_may_hold_the_dividing_signs` | [tests/translate/test_user_terms.py:29](../../tests/translate/test_user_terms.py#L29) |  |
+| `test_a_version_without_notes_in_the_whats_new_window_is_refused` | test | `ExportTests.test_a_version_without_notes_in_the_whats_new_window_is_refused` | [tests/update/test_release_scripts.py:134](../../tests/update/test_release_scripts.py#L134) |  |
 | `test_a_word_changed_by_the_vision_review_leaves_its_line_in_place` | test | `NoteMarkTests.test_a_word_changed_by_the_vision_review_leaves_its_line_in_place` | [tests/core/test_structure_v2.py:330](../../tests/core/test_structure_v2.py#L330) |  |
 | `test_a_word_wider_than_the_line_is_broken_and_its_note_stays` | test | `PdfExportStructureTests.test_a_word_wider_than_the_line_is_broken_and_its_note_stays` | [tests/export/test_export_pdf.py:125](../../tests/export/test_export_pdf.py#L125) |  |
 | `test_a_working_update_ends_its_trial_at_the_first_heartbeat` | test | `LauncherRunTests.test_a_working_update_ends_its_trial_at_the_first_heartbeat` | [tests/update/test_launcher_run.py:106](../../tests/update/test_launcher_run.py#L106) |  |
@@ -2630,7 +2669,7 @@
 | `test_all_relevant_known_items_survive_beyond_new_quota` | test | `CumulativePlanningTests.test_all_relevant_known_items_survive_beyond_new_quota` | [tests/learning/test_learning_cumulative.py:24](../../tests/learning/test_learning_cumulative.py#L24) |  |
 | `test_all_source500_forms_are_present_without_losing_previous_items` | test | `ExpandedCatalogTests.test_all_source500_forms_are_present_without_losing_previous_items` | [tests/learning/test_learning_catalog_v2.py:15](../../tests/learning/test_learning_catalog_v2.py#L15) |  |
 | `test_all_tiny_single_group` | test | `ChapterGroupTests.test_all_tiny_single_group` | [tests/sources/test_long_docs_input.py:184](../../tests/sources/test_long_docs_input.py#L184) |  |
-| `test_allow_listed_files_alone_pass_the_installer_verification` | test | `ReleaseTreeIsSelfContainedTests.test_allow_listed_files_alone_pass_the_installer_verification` | [tests/update/test_release_scripts.py:213](../../tests/update/test_release_scripts.py#L213) |  |
+| `test_allow_listed_files_alone_pass_the_installer_verification` | test | `ReleaseTreeIsSelfContainedTests.test_allow_listed_files_alone_pass_the_installer_verification` | [tests/update/test_release_scripts.py:222](../../tests/update/test_release_scripts.py#L222) |  |
 | `test_allowed_hosts` | test | `VersionAndUrlTests.test_allowed_hosts` | [tests/update/test_manifest.py:85](../../tests/update/test_manifest.py#L85) |  |
 | `test_allowed_redirect_host_accepted` | test | `StagingTests.test_allowed_redirect_host_accepted` | [tests/update/test_updater.py:146](../../tests/update/test_updater.py#L146) |  |
 | `test_alternate_issuer_accepted` | test | `CompleteTests.test_alternate_issuer_accepted` | [tests/account/test_google_auth.py:149](../../tests/account/test_google_auth.py#L149) |  |
@@ -2647,7 +2686,7 @@
 | `test_anthropic_overloaded_is_resent` | test | `RejectionRetryTests.test_anthropic_overloaded_is_resent` | [tests/translate/test_rejection_retry.py:112](../../tests/translate/test_rejection_retry.py#L112) |  |
 | `test_any_key_makes_the_light_blink_green_unless_reduced_motion` | test | `KeyLightTests.test_any_key_makes_the_light_blink_green_unless_reduced_motion` | [tests/ui/test_account_sync.py:71](../../tests/ui/test_account_sync.py#L71) |  |
 | `test_app_folder_without_marker_is_not_an_install` | test | `DataRootTests.test_app_folder_without_marker_is_not_an_install` | [tests/update/test_app_paths.py:79](../../tests/update/test_app_paths.py#L79) |  |
-| `test_app_hooks_are_guarded` | test | `RedesignStaticTests.test_app_hooks_are_guarded` | [tests/ui/test_ui_redesign.py:62](../../tests/ui/test_ui_redesign.py#L62) |  |
+| `test_app_hooks_are_guarded` | test | `RedesignStaticTests.test_app_hooks_are_guarded` | [tests/ui/test_ui_redesign.py:63](../../tests/ui/test_ui_redesign.py#L63) |  |
 | `test_applicable_approved_glossary_reaches_provider_prompt` | test | `BuildTranslationRequestTests.test_applicable_approved_glossary_reaches_provider_prompt` | [tests/translate/test_translation.py:249](../../tests/translate/test_translation.py#L249) |  |
 | `test_applicable_matches_cjk_substrings_and_latin_words` | test | `UserGlossaryTests.test_applicable_matches_cjk_substrings_and_latin_words` | [tests/translate/test_user_terms.py:59](../../tests/translate/test_user_terms.py#L59) |  |
 | `test_apply_completion_commits_items_and_increments_revision` | test | `LearningTests.test_apply_completion_commits_items_and_increments_revision` | [tests/learning/test_learning_state.py:69](../../tests/learning/test_learning_state.py#L69) |  |
@@ -2673,7 +2712,7 @@
 | `test_auto_is_the_default_and_requires_no_model_config` | test | `DocumentDraftTests.test_auto_is_the_default_and_requires_no_model_config` | [tests/translate/test_document_draft.py:139](../../tests/translate/test_document_draft.py#L139) |  |
 | `test_auto_mirrors_ltr_comics_into_rtl_languages_only` | test | `MirrorTests.test_auto_mirrors_ltr_comics_into_rtl_languages_only` | [tests/comics/test_comic_pipeline.py:562](../../tests/comics/test_comic_pipeline.py#L562) |  |
 | `test_auto_mode_review_is_a_graceful_noop_not_a_crash` | test | `DocumentDraftTests.test_auto_mode_review_is_a_graceful_noop_not_a_crash` | [tests/translate/test_document_draft.py:189](../../tests/translate/test_document_draft.py#L189) |  |
-| `test_auto_quality_label_returns_a_value` | test | `ResultFixTests.test_auto_quality_label_returns_a_value` | [tests/ui/test_ui_redesign.py:130](../../tests/ui/test_ui_redesign.py#L130) |  |
+| `test_auto_quality_label_returns_a_value` | test | `ResultFixTests.test_auto_quality_label_returns_a_value` | [tests/ui/test_ui_redesign.py:131](../../tests/ui/test_ui_redesign.py#L131) |  |
 | `test_auto_update_checkbox_has_a_localised_label` | test | `StaticUpdateUiTests.test_auto_update_checkbox_has_a_localised_label` | [tests/ui/test_update_ui.py:114](../../tests/ui/test_update_ui.py#L114) |  |
 | `test_auto_works_without_budget_but_given_budget_must_be_valid` | test | `MandatoryBudgetTests.test_auto_works_without_budget_but_given_budget_must_be_valid` | [tests/translate/test_lit_budget_prompts.py:45](../../tests/translate/test_lit_budget_prompts.py#L45) |  |
 | `test_automatic_limits_size_context_and_grow_after_cut_off_answer` | test | `LearningIntegrationTests.test_automatic_limits_size_context_and_grow_after_cut_off_answer` | [tests/learning/test_learning_integration.py:252](../../tests/learning/test_learning_integration.py#L252) |  |
@@ -2708,7 +2747,7 @@
 | `test_blocks_with_line_breaks_keep_their_own_lines` | test | `BlockWalkTests.test_blocks_with_line_breaks_keep_their_own_lines` | [tests/export/test_export_epub.py:469](../../tests/export/test_export_epub.py#L469) |  |
 | `test_body_edge_needs_a_share_of_wide_lines` | test | `NotAQuotationTests.test_body_edge_needs_a_share_of_wide_lines` | [tests/core/test_indented_quotes.py:98](../../tests/core/test_indented_quotes.py#L98) |  |
 | `test_book_is_scaled_down` | test | `UiFitTests.test_book_is_scaled_down` | [tests/ui/test_ui_fit.py:38](../../tests/ui/test_ui_fit.py#L38) |  |
-| `test_books_are_matte` | test | `ShelfTests.test_books_are_matte` | [tests/ui/test_ui_redesign.py:95](../../tests/ui/test_ui_redesign.py#L95) |  |
+| `test_books_are_matte` | test | `ShelfTests.test_books_are_matte` | [tests/ui/test_ui_redesign.py:96](../../tests/ui/test_ui_redesign.py#L96) |  |
 | `test_bool_field_not_metered` | test | `PricingEstimateTests.test_bool_field_not_metered` | [tests/models/test_model_adapter.py:20](../../tests/models/test_model_adapter.py#L20) |  |
 | `test_both_completion_orders_accumulate_and_freeze_sibling` | test | `ParallelLearningTests.test_both_completion_orders_accumulate_and_freeze_sibling` | [tests/learning/test_learning_parallel.py:49](../../tests/learning/test_learning_parallel.py#L49) |  |
 | `test_both_containers_exist_and_hebrew_is_default` | test | `HelpEnglishTests.test_both_containers_exist_and_hebrew_is_default` | [tests/ui/test_help_en.py:18](../../tests/ui/test_help_en.py#L18) |  |
@@ -2784,9 +2823,9 @@
 | `test_caption_without_interior` | test | `TypesetTests.test_caption_without_interior` | [tests/comics/test_comic_typeset.py:200](../../tests/comics/test_comic_typeset.py#L200) |  |
 | `test_card_and_window_announce_changes_to_each_other` | test | `AccountStateIsSharedTests.test_card_and_window_announce_changes_to_each_other` | [tests/ui/test_account_sync.py:19](../../tests/ui/test_account_sync.py#L19) |  |
 | `test_card_takes_the_windows_state_and_rechecks_what_needs_a_key` | test | `AccountStateIsSharedTests.test_card_takes_the_windows_state_and_rechecks_what_needs_a_key` | [tests/ui/test_account_sync.py:26](../../tests/ui/test_account_sync.py#L26) |  |
-| `test_cards_write_the_select_and_follow_it` | test | `StartScreenTests.test_cards_write_the_select_and_follow_it` | [tests/ui/test_ui_redesign.py:120](../../tests/ui/test_ui_redesign.py#L120) |  |
-| `test_cat_is_local_and_decorative` | test | `RedesignStaticTests.test_cat_is_local_and_decorative` | [tests/ui/test_ui_redesign.py:55](../../tests/ui/test_ui_redesign.py#L55) |  |
-| `test_cat_perches_mark_real_surfaces` | test | `RedesignStaticTests.test_cat_perches_mark_real_surfaces` | [tests/ui/test_ui_redesign.py:43](../../tests/ui/test_ui_redesign.py#L43) |  |
+| `test_cards_write_the_select_and_follow_it` | test | `StartScreenTests.test_cards_write_the_select_and_follow_it` | [tests/ui/test_ui_redesign.py:121](../../tests/ui/test_ui_redesign.py#L121) |  |
+| `test_cat_is_local_and_decorative` | test | `RedesignStaticTests.test_cat_is_local_and_decorative` | [tests/ui/test_ui_redesign.py:56](../../tests/ui/test_ui_redesign.py#L56) |  |
+| `test_cat_perches_mark_real_surfaces` | test | `RedesignStaticTests.test_cat_perches_mark_real_surfaces` | [tests/ui/test_ui_redesign.py:44](../../tests/ui/test_ui_redesign.py#L44) |  |
 | `test_catalog_extensions_have_no_500_item_ceiling` | test | `CumulativePlanningTests.test_catalog_extensions_have_no_500_item_ceiling` | [tests/learning/test_learning_cumulative.py:47](../../tests/learning/test_learning_cumulative.py#L47) |  |
 | `test_catalogue_lists_levels_and_default` | test | `SelectionTests.test_catalogue_lists_levels_and_default` | [tests/models/test_reasoning_choice.py:68](../../tests/models/test_reasoning_choice.py#L68) |  |
 | `test_catalogue_specs_build_a_configuration` | test | `ConfiguredTests.test_catalogue_specs_build_a_configuration` | [tests/comics/test_comic_pipeline.py:362](../../tests/comics/test_comic_pipeline.py#L362) |  |
@@ -2962,12 +3001,12 @@
 | `test_different_models_price_differently_under_one_task` | test | `PersistentBudgetCallOutputCapTests.test_different_models_price_differently_under_one_task` | [tests/ui/test_automation_1.py:251](../../tests/ui/test_automation_1.py#L251) |  |
 | `test_digital_page_is_skipped_and_image_page_is_read` | test | `SelectionTests.test_digital_page_is_skipped_and_image_page_is_read` | [tests/sources/test_ocr.py:84](../../tests/sources/test_ocr.py#L84) |  |
 | `test_digital_reading_with_human_decision_produces_units` | test | `DigitalToUnitsTests.test_digital_reading_with_human_decision_produces_units` | [tests/core/test_structure.py:54](../../tests/core/test_structure.py#L54) |  |
-| `test_dirty_runtime_path_fails` | test | `ExportTests.test_dirty_runtime_path_fails` | [tests/update/test_release_scripts.py:134](../../tests/update/test_release_scripts.py#L134) |  |
+| `test_dirty_runtime_path_fails` | test | `ExportTests.test_dirty_runtime_path_fails` | [tests/update/test_release_scripts.py:143](../../tests/update/test_release_scripts.py#L143) |  |
 | `test_disabled_checks_and_reports_but_does_not_stage` | test | `UpdateDisabledTests.test_disabled_checks_and_reports_but_does_not_stage` | [tests/update/test_updater.py:199](../../tests/update/test_updater.py#L199) |  |
 | `test_disallowed_redirect_host_rejected` | test | `StagingTests.test_disallowed_redirect_host_rejected` | [tests/update/test_updater.py:139](../../tests/update/test_updater.py#L139) |  |
 | `test_disallowed_warning_code_rejected` | test | `ParseResponseTests.test_disallowed_warning_code_rejected` | [tests/learning/test_learning_generation.py:248](../../tests/learning/test_learning_generation.py#L248) |  |
-| `test_dist_checkout_inside_repo_refused` | test | `ExportTests.test_dist_checkout_inside_repo_refused` | [tests/update/test_release_scripts.py:146](../../tests/update/test_release_scripts.py#L146) |  |
-| `test_dist_template_stores_files_byte_for_byte` | test | `SetupExeSourceTests.test_dist_template_stores_files_byte_for_byte` | [tests/update/test_release_scripts.py:258](../../tests/update/test_release_scripts.py#L258) |  |
+| `test_dist_checkout_inside_repo_refused` | test | `ExportTests.test_dist_checkout_inside_repo_refused` | [tests/update/test_release_scripts.py:155](../../tests/update/test_release_scripts.py#L155) |  |
+| `test_dist_template_stores_files_byte_for_byte` | test | `SetupExeSourceTests.test_dist_template_stores_files_byte_for_byte` | [tests/update/test_release_scripts.py:267](../../tests/update/test_release_scripts.py#L267) |  |
 | `test_distinct_dependencies_are_distinct_identities` | test | `WorkJournalTests.test_distinct_dependencies_are_distinct_identities` | [tests/core/test_work_journal.py:104](../../tests/core/test_work_journal.py#L104) |  |
 | `test_distinct_hebrew_no_conflict` | test | `MergeTests.test_distinct_hebrew_no_conflict` | [tests/translate/test_name_table.py:196](../../tests/translate/test_name_table.py#L196) |  |
 | `test_distinct_kinds_classified_in_deterministic_order_without_loss` | test | `LogicalNodeCoverageTests.test_distinct_kinds_classified_in_deterministic_order_without_loss` | [tests/core/test_structure_v2.py:156](../../tests/core/test_structure_v2.py#L156) |  |
@@ -3071,6 +3110,7 @@
 | `test_estimate_model_cost_not_metered_on_malformed_usage` | test | `EstimateModelCostTests.test_estimate_model_cost_not_metered_on_malformed_usage` | [tests/ui/test_automation_1.py:132](../../tests/ui/test_automation_1.py#L132) |  |
 | `test_estimate_model_cost_widens_beyond_openai` | test | `EstimateModelCostTests.test_estimate_model_cost_widens_beyond_openai` | [tests/ui/test_automation_1.py:125](../../tests/ui/test_automation_1.py#L125) |  |
 | `test_estimate_tokens_uses_real_token_counting_upper_bound_not_a_word_heuristic` | test | `ChapterLookupTests.test_estimate_tokens_uses_real_token_counting_upper_bound_not_a_word_heuristic` | [tests/translate/test_context_strategy.py:181](../../tests/translate/test_context_strategy.py#L181) |  |
+| `test_estimates_follow_the_reader` | test | `ServiceTests.test_estimates_follow_the_reader` | [tests/comics/test_comic_service.py:152](../../tests/comics/test_comic_service.py#L152) |  |
 | `test_every_allowed_path_passes_manifest_path_rules` | test | `AllowListTests.test_every_allowed_path_passes_manifest_path_rules` | [tests/update/test_release_scripts.py:53](../../tests/update/test_release_scripts.py#L53) |  |
 | `test_every_answer_with_a_job_carries_what_the_page_shows` | test | `DocumentFlowHTTPTests.test_every_answer_with_a_job_carries_what_the_page_shows` | [tests/ui/test_web_ui.py:144](../../tests/ui/test_web_ui.py#L144) |  |
 | `test_every_block_is_translated_once_in_place` | test | `BlockWalkTests.test_every_block_is_translated_once_in_place` | [tests/export/test_export_epub.py:440](../../tests/export/test_export_epub.py#L440) |  |
@@ -3079,14 +3119,16 @@
 | `test_every_html_key_has_english` | test | `TableTests.test_every_html_key_has_english` | [tests/ui/test_ui_language.py:139](../../tests/ui/test_ui_language.py#L139) |  |
 | `test_every_invalid_budget_form_rejected_for_configured` | test | `MandatoryBudgetTests.test_every_invalid_budget_form_rejected_for_configured` | [tests/translate/test_lit_budget_prompts.py:34](../../tests/translate/test_lit_budget_prompts.py#L34) |  |
 | `test_every_library_id_used_by_js_exists_in_html` | test | `LibraryUiStaticTests.test_every_library_id_used_by_js_exists_in_html` | [tests/ui/test_library_ui.py:102](../../tests/ui/test_library_ui.py#L102) |  |
-| `test_every_library_render_rebuilds_the_shelf` | test | `ShelfTests.test_every_library_render_rebuilds_the_shelf` | [tests/ui/test_ui_redesign.py:83](../../tests/ui/test_ui_redesign.py#L83) |  |
+| `test_every_library_render_rebuilds_the_shelf` | test | `ShelfTests.test_every_library_render_rebuilds_the_shelf` | [tests/ui/test_ui_redesign.py:84](../../tests/ui/test_ui_redesign.py#L84) |  |
 | `test_every_outgoing_request_uses_it` | test | `TlsContextTests.test_every_outgoing_request_uses_it` | [tests/update/test_app_paths.py:28](../../tests/update/test_app_paths.py#L28) |  |
 | `test_every_page_has_the_mount_and_loads_the_assets` | test | `ProfileEverywhereTests.test_every_page_has_the_mount_and_loads_the_assets` | [tests/ui/test_profile_everywhere.py:37](../../tests/ui/test_profile_everywhere.py#L37) |  |
 | `test_every_part_is_exported_in_source_order` | test | `SplitBlockTests.test_every_part_is_exported_in_source_order` | [tests/export/test_export_epub.py:520](../../tests/export/test_export_epub.py#L520) |  |
 | `test_every_pinned_file_is_present_with_its_hash` | test | `BundleContentsTests.test_every_pinned_file_is_present_with_its_hash` | [tests/sources/test_bundled_tesseract.py:22](../../tests/sources/test_bundled_tesseract.py#L22) |  |
+| `test_every_reason_has_words_on_the_screen` | test | `RouteTests.test_every_reason_has_words_on_the_screen` | [tests/comics/test_comic_service.py:181](../../tests/comics/test_comic_service.py#L181) |  |
 | `test_every_runtime_adapter_build_passes_a_reasoning_level` | test | `AdapterTests.test_every_runtime_adapter_build_passes_a_reasoning_level` | [tests/models/test_reasoning_choice.py:119](../../tests/models/test_reasoning_choice.py#L119) |  |
 | `test_every_server_template_has_english` | test | `CoverageTests.test_every_server_template_has_english` | [tests/ui/test_server_text_en.py:155](../../tests/ui/test_server_text_en.py#L155) |  |
 | `test_every_template_token_exists_in_every_pack` | test | `PackTests.test_every_template_token_exists_in_every_pack` | [tests/core/test_target_languages.py:92](../../tests/core/test_target_languages.py#L92) |  |
+| `test_every_version_has_the_same_notes_in_both_languages` | test | `WhatsNewTests.test_every_version_has_the_same_notes_in_both_languages` | [tests/ui/test_ui_redesign.py:139](../../tests/ui/test_ui_redesign.py#L139) |  |
 | `test_everything_is_hidden_by_default` | test | `StaticUpdateUiTests.test_everything_is_hidden_by_default` | [tests/ui/test_update_ui.py:109](../../tests/ui/test_update_ui.py#L109) |  |
 | `test_everything_lettered_in_the_art_goes_to_the_editor` | test | `ArtTextSelectionTests.test_everything_lettered_in_the_art_goes_to_the_editor` | [tests/comics/test_comic_edit.py:175](../../tests/comics/test_comic_edit.py#L175) |  |
 | `test_exact_and_proportional` | test | `SplitAcrossBlocksTests.test_exact_and_proportional` | [tests/export/test_export_epub.py:540](../../tests/export/test_export_epub.py#L540) |  |
@@ -3096,7 +3138,7 @@
 | `test_exchange_form_and_status` | test | `ExchangeTests.test_exchange_form_and_status` | [tests/account/test_openai_auth.py:208](../../tests/account/test_openai_auth.py#L208) |  |
 | `test_excluded_prefix_has_no_calls_exposures_or_lesson_and_survives_restart` | test | `FrontmatterTests.test_excluded_prefix_has_no_calls_exposures_or_lesson_and_survives_restart` | [tests/learning/test_learning_frontmatter.py:34](../../tests/learning/test_learning_frontmatter.py#L34) |  |
 | `test_excludes_everything_not_runtime` | test | `AllowListTests.test_excludes_everything_not_runtime` | [tests/update/test_release_scripts.py:40](../../tests/update/test_release_scripts.py#L40) |  |
-| `test_execute_builds_setup_exe_embedding_the_zip` | test | `ExportTests.test_execute_builds_setup_exe_embedding_the_zip` | [tests/update/test_release_scripts.py:188](../../tests/update/test_release_scripts.py#L188) |  |
+| `test_execute_builds_setup_exe_embedding_the_zip` | test | `ExportTests.test_execute_builds_setup_exe_embedding_the_zip` | [tests/update/test_release_scripts.py:197](../../tests/update/test_release_scripts.py#L197) |  |
 | `test_execute_exports_allow_list_manifest_and_zip` | test | `ExportTests.test_execute_exports_allow_list_manifest_and_zip` | [tests/update/test_release_scripts.py:115](../../tests/update/test_release_scripts.py#L115) |  |
 | `test_exhausted_falls_back_counts_pauses_and_retries` | test | `PlanFirstTests.test_exhausted_falls_back_counts_pauses_and_retries` | [tests/models/test_chatgpt_plan.py:326](../../tests/models/test_chatgpt_plan.py#L326) |  |
 | `test_existing_book_is_prepared_then_reviewed_on_resume` | test | `NamesCrossQATests.test_existing_book_is_prepared_then_reviewed_on_resume` | [tests/translate/test_names_crossqa_integration.py:296](../../tests/translate/test_names_crossqa_integration.py#L296) |  |
@@ -3150,7 +3192,7 @@
 | `test_field_is_refused_when_not_enabled_and_contract_checks_usage` | test | `DictionaryParsingTests.test_field_is_refused_when_not_enabled_and_contract_checks_usage` | [tests/learning/test_learning_dictionary.py:67](../../tests/learning/test_learning_dictionary.py#L67) |  |
 | `test_fields_cover_the_chosen_models_and_are_not_wiped_while_typing` | test | `KeysLiveInTheKeyWindowTests.test_fields_cover_the_chosen_models_and_are_not_wiped_while_typing` | [tests/ui/test_keys_in_dialog.py:43](../../tests/ui/test_keys_in_dialog.py#L43) |  |
 | `test_file_exists_and_non_empty` | test | `LearningCssTests.test_file_exists_and_non_empty` | [tests/learning/test_learning_ui.py:137](../../tests/learning/test_learning_ui.py#L137) |  |
-| `test_file_version_is_four_numeric_parts` | test | `SetupExeSourceTests.test_file_version_is_four_numeric_parts` | [tests/update/test_release_scripts.py:264](../../tests/update/test_release_scripts.py#L264) |  |
+| `test_file_version_is_four_numeric_parts` | test | `SetupExeSourceTests.test_file_version_is_four_numeric_parts` | [tests/update/test_release_scripts.py:273](../../tests/update/test_release_scripts.py#L273) |  |
 | `test_filler_keeps_bytes_and_breaks_runs` | test | `PlannerFillerTests.test_filler_keeps_bytes_and_breaks_runs` | [tests/translate/test_planner_fillers.py:15](../../tests/translate/test_planner_fillers.py#L15) |  |
 | `test_find_marks_math_and_order` | test | `MarkTests.test_find_marks_math_and_order` | [tests/translate/test_article_notes.py:106](../../tests/translate/test_article_notes.py#L106) |  |
 | `test_find_python_probes_explicit_versions_first` | test | `InstallScriptTests.test_find_python_probes_explicit_versions_first` | [tests/ui/test_installer_scripts.py:99](../../tests/ui/test_installer_scripts.py#L99) |  |
@@ -3190,9 +3232,9 @@
 | `test_furniture_notes_references_heading_and_formula` | test | `LayoutTests.test_furniture_notes_references_heading_and_formula` | [tests/translate/test_article_notes.py:52](../../tests/translate/test_article_notes.py#L52) |  |
 | `test_garbage_keeper_output_degrades_with_visible_note` | test | `LitNotebookTests.test_garbage_keeper_output_degrades_with_visible_note` | [tests/translate/test_lit_notebook_integration.py:185](../../tests/translate/test_lit_notebook_integration.py#L185) |  |
 | `test_garbage_unparsed` | test | `BookNotebookTests.test_garbage_unparsed` | [tests/translate/test_book_notebook.py:96](../../tests/translate/test_book_notebook.py#L96) |  |
-| `test_generate_key_does_not_overwrite` | test | `SigningTests.test_generate_key_does_not_overwrite` | [tests/update/test_release_scripts.py:296](../../tests/update/test_release_scripts.py#L296) |  |
-| `test_generate_key_outside_repo_and_sign_roundtrip` | test | `SigningTests.test_generate_key_outside_repo_and_sign_roundtrip` | [tests/update/test_release_scripts.py:275](../../tests/update/test_release_scripts.py#L275) |  |
-| `test_generate_key_refuses_path_inside_repo` | test | `SigningTests.test_generate_key_refuses_path_inside_repo` | [tests/update/test_release_scripts.py:288](../../tests/update/test_release_scripts.py#L288) |  |
+| `test_generate_key_does_not_overwrite` | test | `SigningTests.test_generate_key_does_not_overwrite` | [tests/update/test_release_scripts.py:305](../../tests/update/test_release_scripts.py#L305) |  |
+| `test_generate_key_outside_repo_and_sign_roundtrip` | test | `SigningTests.test_generate_key_outside_repo_and_sign_roundtrip` | [tests/update/test_release_scripts.py:284](../../tests/update/test_release_scripts.py#L284) |  |
+| `test_generate_key_refuses_path_inside_repo` | test | `SigningTests.test_generate_key_refuses_path_inside_repo` | [tests/update/test_release_scripts.py:297](../../tests/update/test_release_scripts.py#L297) |  |
 | `test_geometry_from_quad_angle_and_upright` | test | `LocatedSignTests.test_geometry_from_quad_angle_and_upright` | [tests/comics/test_comic_edit.py:148](../../tests/comics/test_comic_edit.py#L148) |  |
 | `test_get_learner_creates_default_once` | test | `LearningTests.test_get_learner_creates_default_once` | [tests/learning/test_learning_store.py:94](../../tests/learning/test_learning_store.py#L94) |  |
 | `test_gives_up_after_bounded_attempts` | test | `RejectionRetryTests.test_gives_up_after_bounded_attempts` | [tests/translate/test_rejection_retry.py:67](../../tests/translate/test_rejection_retry.py#L67) |  |
@@ -3367,9 +3409,9 @@
 | `test_latin_citation_island_is_not_reversed_or_mirrored` | test | `BidiReorderTests.test_latin_citation_island_is_not_reversed_or_mirrored` | [tests/export/test_export_pdf.py:75](../../tests/export/test_export_pdf.py#L75) |  |
 | `test_launcher_rejects_tampering_after_staging` | test | `StagingTests.test_launcher_rejects_tampering_after_staging` | [tests/update/test_updater.py:183](../../tests/update/test_updater.py#L183) |  |
 | `test_launcher_rejects_wrong_key` | test | `StagingTests.test_launcher_rejects_wrong_key` | [tests/update/test_updater.py:192](../../tests/update/test_updater.py#L192) |  |
-| `test_launcher_runs_install_ps1_without_admin_rights` | test | `SetupExeSourceTests.test_launcher_runs_install_ps1_without_admin_rights` | [tests/update/test_release_scripts.py:249](../../tests/update/test_release_scripts.py#L249) |  |
+| `test_launcher_runs_install_ps1_without_admin_rights` | test | `SetupExeSourceTests.test_launcher_runs_install_ps1_without_admin_rights` | [tests/update/test_release_scripts.py:258](../../tests/update/test_release_scripts.py#L258) |  |
 | `test_learning_allowance_and_context_ignore_prefix` | test | `FrontmatterTests.test_learning_allowance_and_context_ignore_prefix` | [tests/learning/test_learning_frontmatter.py:64](../../tests/learning/test_learning_frontmatter.py#L64) |  |
-| `test_learning_window_shares_the_look_and_the_cat` | test | `LearningWindowTests.test_learning_window_shares_the_look_and_the_cat` | [tests/ui/test_ui_redesign.py:138](../../tests/ui/test_ui_redesign.py#L138) |  |
+| `test_learning_window_shares_the_look_and_the_cat` | test | `LearningWindowTests.test_learning_window_shares_the_look_and_the_cat` | [tests/ui/test_ui_redesign.py:152](../../tests/ui/test_ui_redesign.py#L152) |  |
 | `test_leaves_what_is_not_a_typing_matter` | test | `TypographyTests.test_leaves_what_is_not_a_typing_matter` | [tests/core/test_typography.py:18](../../tests/core/test_typography.py#L18) |  |
 | `test_left_to_right_quotation_keeps_both_indents` | test | `LayoutTests.test_left_to_right_quotation_keeps_both_indents` | [tests/export/test_pdf_typography.py:109](../../tests/export/test_pdf_typography.py#L109) |  |
 | `test_legacy_home_and_wordlists_still_available` | test | `LearningHttpTests.test_legacy_home_and_wordlists_still_available` | [tests/learning/test_learning_http.py:134](../../tests/learning/test_learning_http.py#L134) |  |
@@ -3413,7 +3455,7 @@
 | `test_local_ocr_bundle_is_valid_evidence` | test | `ScannedFlowTests.test_local_ocr_bundle_is_valid_evidence` | [tests/sources/test_scanned_ocr.py:203](../../tests/sources/test_scanned_ocr.py#L203) |  |
 | `test_located_lettering_is_repainted_inside_its_polygon_only` | test | `PreciseSignTests.test_located_lettering_is_repainted_inside_its_polygon_only` | [tests/comics/test_comic_edit.py:211](../../tests/comics/test_comic_edit.py#L211) |  |
 | `test_located_sign_is_cleaned_locally_and_lettered` | test | `LocatedSignTests.test_located_sign_is_cleaned_locally_and_lettered` | [tests/comics/test_comic_edit.py:154](../../tests/comics/test_comic_edit.py#L154) |  |
-| `test_logo_and_tab_icon` | test | `RedesignStaticTests.test_logo_and_tab_icon` | [tests/ui/test_ui_redesign.py:33](../../tests/ui/test_ui_redesign.py#L33) |  |
+| `test_logo_and_tab_icon` | test | `RedesignStaticTests.test_logo_and_tab_icon` | [tests/ui/test_ui_redesign.py:34](../../tests/ui/test_ui_redesign.py#L34) |  |
 | `test_long_body_starts_below_title_instead_of_leaving_empty_title_page` | test | `PdfFontSelectionTests.test_long_body_starts_below_title_instead_of_leaving_empty_title_page` | [tests/export/test_pdf_font_selection.py:85](../../tests/export/test_pdf_font_selection.py#L85) |  |
 | `test_long_book_translates_chapter_by_chapter` | test | `LongDocsIntegrationTests.test_long_book_translates_chapter_by_chapter` | [tests/translate/test_long_docs_integration.py:84](../../tests/translate/test_long_docs_integration.py#L84) |  |
 | `test_long_comic_pdf_holds_every_page` | test | `MockEndToEndTests.test_long_comic_pdf_holds_every_page` | [tests/comics/test_comic_pipeline.py:241](../../tests/comics/test_comic_pipeline.py#L241) |  |
@@ -3569,7 +3611,7 @@
 | `test_new_notebook_validates` | test | `BookNotebookTests.test_new_notebook_validates` | [tests/translate/test_book_notebook.py:27](../../tests/translate/test_book_notebook.py#L27) |  |
 | `test_new_post_routes_enforce_token_and_origin` | test | `SignedInTests.test_new_post_routes_enforce_token_and_origin` | [tests/ui/test_account_ui.py:253](../../tests/ui/test_account_ui.py#L253) |  |
 | `test_new_routes_require_token` | test | `Automation3HTTPTests.test_new_routes_require_token` | [tests/ui/test_automation_3.py:97](../../tests/ui/test_automation_3.py#L97) |  |
-| `test_new_static_files_are_served` | test | `RedesignRouteTests.test_new_static_files_are_served` | [tests/ui/test_ui_redesign.py:159](../../tests/ui/test_ui_redesign.py#L159) |  |
+| `test_new_static_files_are_served` | test | `RedesignRouteTests.test_new_static_files_are_served` | [tests/ui/test_ui_redesign.py:173](../../tests/ui/test_ui_redesign.py#L173) |  |
 | `test_new_store_is_empty_and_valid` | test | `DocumentStateShapeTests.test_new_store_is_empty_and_valid` | [tests/core/test_document_state.py:67](../../tests/core/test_document_state.py#L67) |  |
 | `test_new_valid` | test | `TableTests.test_new_valid` | [tests/translate/test_name_table.py:20](../../tests/translate/test_name_table.py#L20) |  |
 | `test_niqqud_kept_where_plain_forms_collide` | test | `NiqqudTests.test_niqqud_kept_where_plain_forms_collide` | [tests/translate/test_name_table.py:315](../../tests/translate/test_name_table.py#L315) |  |
@@ -3588,7 +3630,7 @@
 | `test_no_new_external_resources` | test | `LibraryUiStaticTests.test_no_new_external_resources` | [tests/ui/test_library_ui.py:117](../../tests/ui/test_library_ui.py#L117) |  |
 | `test_no_patch_where_it_would_show` | test | `RenderTests.test_no_patch_where_it_would_show` | [tests/comics/test_comic_logic.py:103](../../tests/comics/test_comic_logic.py#L103) |  |
 | `test_no_python39_candidate` | test | `RunUiScriptTests.test_no_python39_candidate` | [tests/ui/test_installer_scripts.py:145](../../tests/ui/test_installer_scripts.py#L145) |  |
-| `test_no_remote_resources` | test | `RedesignStaticTests.test_no_remote_resources` | [tests/ui/test_ui_redesign.py:49](../../tests/ui/test_ui_redesign.py#L49) |  |
+| `test_no_remote_resources` | test | `RedesignStaticTests.test_no_remote_resources` | [tests/ui/test_ui_redesign.py:50](../../tests/ui/test_ui_redesign.py#L50) |  |
 | `test_no_room_beside_the_others_finishes_one_chapter_alone` | test | `OverlappingChaptersTests.test_no_room_beside_the_others_finishes_one_chapter_alone` | [tests/translate/test_overlapping_chapters.py:164](../../tests/translate/test_overlapping_chapters.py#L164) |  |
 | `test_no_secret_text_in_pages_or_assets` | test | `ProfileEverywhereTests.test_no_secret_text_in_pages_or_assets` | [tests/ui/test_profile_everywhere.py:99](../../tests/ui/test_profile_everywhere.py#L99) |  |
 | `test_no_secrets_or_external_urls_in_ui_files` | test | `StaticAccountUiTests.test_no_secrets_or_external_urls_in_ui_files` | [tests/ui/test_account_ui.py:406](../../tests/ui/test_account_ui.py#L406) |  |
@@ -3665,40 +3707,7 @@
 | `test_opt_in_only_and_scholarly_pipeline_uses_it` | test | `AcademicTriggerTests.test_opt_in_only_and_scholarly_pipeline_uses_it` | [tests/translate/test_scholarly_math.py:132](../../tests/translate/test_scholarly_math.py#L132) |  |
 | `test_optional_notes_preserve_existing_anchor_and_avoid_nested_links` | test | `PreservedEpubTests.test_optional_notes_preserve_existing_anchor_and_avoid_nested_links` | [tests/learning/test_learning_epub_preserve.py:159](../../tests/learning/test_learning_epub_preserve.py#L159) |  |
 | `test_optional_review_versions_edits_without_approval_and_refuses_stale` | test | `DocumentDraftTests.test_optional_review_versions_edits_without_approval_and_refuses_stale` | [tests/translate/test_document_draft.py:225](../../tests/translate/test_document_draft.py#L225) |  |
-| `test_options_are_grouped_and_every_field_kept` | test | `StartScreenTests.test_options_are_grouped_and_every_field_kept` | [tests/ui/test_ui_redesign.py:111](../../tests/ui/test_ui_redesign.py#L111) |  |
+| `test_options_are_grouped_and_every_field_kept` | test | `StartScreenTests.test_options_are_grouped_and_every_field_kept` | [tests/ui/test_ui_redesign.py:112](../../tests/ui/test_ui_redesign.py#L112) |  |
 | `test_order_missing_or_tied_keeps_list_position` | test | `ParseRecognitionTests.test_order_missing_or_tied_keeps_list_position` | [tests/comics/test_comic_model.py:101](../../tests/comics/test_comic_model.py#L101) |  |
 | `test_ordinary_failures_are_failed_transport_without_message_leak` | test | `PlanAdapterTests.test_ordinary_failures_are_failed_transport_without_message_leak` | [tests/models/test_chatgpt_plan.py:214](../../tests/models/test_chatgpt_plan.py#L214) |  |
 | `test_original_epub2_package_is_copied_without_conversion` | test | `PreservedEpubTests.test_original_epub2_package_is_copied_without_conversion` | [tests/learning/test_learning_epub_preserve.py:294](../../tests/learning/test_learning_epub_preserve.py#L294) |  |
-| `test_origins_ids_order_and_unanswered_mark` | test | `ReconcileTests.test_origins_ids_order_and_unanswered_mark` | [tests/comics/test_comic_model.py:145](../../tests/comics/test_comic_model.py#L145) |  |
-| `test_orphan_slot_requires_explicit_budget_then_recovers` | test | `LearningIntegrationTests.test_orphan_slot_requires_explicit_budget_then_recovers` | [tests/learning/test_learning_integration.py:337](../../tests/learning/test_learning_integration.py#L337) |  |
-| `test_other_accent_characters_and_a_later_whole_word` | test | `OccursTests.test_other_accent_characters_and_a_later_whole_word` | [tests/translate/test_name_table.py:226](../../tests/translate/test_name_table.py#L226) |  |
-| `test_other_language_and_document_policy_does_not_invalidate` | test | `TerminologyContractRegressionTests.test_other_language_and_document_policy_does_not_invalidate` | [tests/translate/test_terminology.py:286](../../tests/translate/test_terminology.py#L286) |  |
-| `test_other_limits_use_full_window_and_reject_unsupported_output` | test | `Automation3HTTPTests.test_other_limits_use_full_window_and_reject_unsupported_output` | [tests/ui/test_automation_3.py:104](../../tests/ui/test_automation_3.py#L104) |  |
-| `test_other_pages_stay_as_extracted` | test | `TwoColumnPageTests.test_other_pages_stay_as_extracted` | [tests/sources/test_pdf_extract.py:47](../../tests/sources/test_pdf_extract.py#L47) |  |
-| `test_other_windows_and_returning_from_the_consent_page` | test | `AccountStateIsSharedTests.test_other_windows_and_returning_from_the_consent_page` | [tests/ui/test_account_sync.py:37](../../tests/ui/test_account_sync.py#L37) |  |
-| `test_out_of_range_span_rejected` | test | `ParseResponseTests.test_out_of_range_span_rejected` | [tests/learning/test_learning_generation.py:199](../../tests/learning/test_learning_generation.py#L199) |  |
-| `test_outlines_are_optional_and_bounded` | test | `OverlappingChaptersTests.test_outlines_are_optional_and_bounded` | [tests/translate/test_overlapping_chapters.py:180](../../tests/translate/test_overlapping_chapters.py#L180) |  |
-| `test_output_capacity_splits_instead_of_clamping_oversized_output` | test | `ChapterAutomationContractTests.test_output_capacity_splits_instead_of_clamping_oversized_output` | [tests/ui/test_automation_2_contract.py:41](../../tests/ui/test_automation_2_contract.py#L41) |  |
-| `test_output_root_derives_from_data_root` | test | `OutputRootTests.test_output_root_derives_from_data_root` | [tests/ui/test_account_ui.py:345](../../tests/ui/test_account_ui.py#L345) |  |
-| `test_output_token_cap_is_deterministic_and_monotonic` | test | `ChapterPipelineTests.test_output_token_cap_is_deterministic_and_monotonic` | [tests/translate/test_chapter_pipeline.py:239](../../tests/translate/test_chapter_pipeline.py#L239) |  |
-| `test_outputs_and_valid_comic` | test | `MockEndToEndTests.test_outputs_and_valid_comic` | [tests/comics/test_comic_pipeline.py:204](../../tests/comics/test_comic_pipeline.py#L204) |  |
-| `test_outputs_hold_one_woven_chapter_followed_by_its_lesson` | test | `LessonServiceTests.test_outputs_hold_one_woven_chapter_followed_by_its_lesson` | [tests/learning/test_learning_lesson.py:168](../../tests/learning/test_learning_lesson.py#L168) |  |
-| `test_overflow_reported_at_min_size` | test | `TypesetTests.test_overflow_reported_at_min_size` | [tests/comics/test_comic_typeset.py:87](../../tests/comics/test_comic_typeset.py#L87) |  |
-| `test_overflow_that_remains_is_reported` | test | `ConfiguredTests.test_overflow_that_remains_is_reported` | [tests/comics/test_comic_pipeline.py:392](../../tests/comics/test_comic_pipeline.py#L392) |  |
-| `test_overflow_triggers_exactly_one_shorten_call` | test | `ConfiguredTests.test_overflow_triggers_exactly_one_shorten_call` | [tests/comics/test_comic_pipeline.py:381](../../tests/comics/test_comic_pipeline.py#L381) |  |
-| `test_overlapping_edits_rejected` | test | `ParseResponseTests.test_overlapping_edits_rejected` | [tests/learning/test_learning_generation.py:191](../../tests/learning/test_learning_generation.py#L191) |  |
-| `test_oversized_chapter_sends_bounded_keeper_prompt` | test | `LitNotebookTests.test_oversized_chapter_sends_bounded_keeper_prompt` | [tests/translate/test_lit_notebook_integration.py:257](../../tests/translate/test_lit_notebook_integration.py#L257) |  |
-| `test_oversized_group_is_split_balanced_contiguous_at_headings` | test | `FitChapterGroupsTests.test_oversized_group_is_split_balanced_contiguous_at_headings` | [tests/translate/test_long_docs_planner.py:306](../../tests/translate/test_long_docs_planner.py#L306) |  |
-| `test_oversized_group_splits_at_strongest_internal_boundary` | test | `SemanticUnitBoundaryTests.test_oversized_group_splits_at_strongest_internal_boundary` | [tests/core/test_structure_v2.py:249](../../tests/core/test_structure_v2.py#L249) |  |
-| `test_oversized_local_state_fails_closed` | test | `TranslationProfileTests.test_oversized_local_state_fails_closed` | [tests/translate/test_translation.py:619](../../tests/translate/test_translation.py#L619) |  |
-| `test_oversized_prompt_rejected` | test | `BuildTranslationRequestTests.test_oversized_prompt_rejected` | [tests/translate/test_translation.py:227](../../tests/translate/test_translation.py#L227) |  |
-| `test_owner_commands_upload_exe_only_when_built` | test | `ExportTests.test_owner_commands_upload_exe_only_when_built` | [tests/update/test_release_scripts.py:178](../../tests/update/test_release_scripts.py#L178) |  |
-| `test_package_is_a_valid_zip_with_resolvable_spine_and_manifest` | test | `EpubExportPreservationTests.test_package_is_a_valid_zip_with_resolvable_spine_and_manifest` | [tests/export/test_export_epub.py:120](../../tests/export/test_export_epub.py#L120) |  |
-| `test_packages_left_by_a_rolled_back_version_are_replaced` | test | `SwitchAndRollbackTests.test_packages_left_by_a_rolled_back_version_are_replaced` | [tests/update/test_updater.py:267](../../tests/update/test_updater.py#L267) |  |
-| `test_page_candidates` | test | `ComicDetectTests.test_page_candidates` | [tests/comics/test_comic_detect.py:68](../../tests/comics/test_comic_detect.py#L68) |  |
-| `test_page_rejects_duplicate_segment_ids` | test | `RecordValidationTests.test_page_rejects_duplicate_segment_ids` | [tests/core/test_skeleton.py:110](../../tests/core/test_skeleton.py#L110) |  |
-| `test_page_rejects_mismatched_parent` | test | `RecordValidationTests.test_page_rejects_mismatched_parent` | [tests/core/test_skeleton.py:35](../../tests/core/test_skeleton.py#L35) |  |
-| `test_page_whose_lines_join_two_japanese_columns` | test | `NotAQuotationTests.test_page_whose_lines_join_two_japanese_columns` | [tests/core/test_indented_quotes.py:83](../../tests/core/test_indented_quotes.py#L83) |  |
-| `test_pages_exist` | test | `SiteStaticTests.test_pages_exist` | [tests/public_site/test_site_static.py:55](../../tests/public_site/test_site_static.py#L55) |  |
-| `test_pages_spec` | test | `InputTests.test_pages_spec` | [tests/comics/test_comic_pipeline.py:192](../../tests/comics/test_comic_pipeline.py#L192) |  |
-| `test_pages_subset_keeps_numbering` | test | `MockEndToEndTests.test_pages_subset_keeps_numbering` | [tests/comics/test_comic_pipeline.py:252](../../tests/comics/test_comic_pipeline.py#L252) |  |
