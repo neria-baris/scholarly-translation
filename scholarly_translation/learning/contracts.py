@@ -1,7 +1,6 @@
 """LEARN schema 1: pure contracts shared by independent learning components."""
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import math

@@ -131,7 +131,8 @@ def import_hebrew_epub(path_or_bytes, book_id=None, title=None):
     LearningError with a stable ``code`` for invalid, empty, damaged, DRM
     protected, unsupported or non-Hebrew-base input."""
     try:
-        document = epub_extract.extract_epub(path_or_bytes, language="he")
+        # walk=1: epub_preserve finds the blocks of the retained book in the same way.
+        document = epub_extract.extract_epub(path_or_bytes, language="he", walk=1)
     except epub_extract.EpubExtractionError as exc:
         raise LearningError(_EPUB_ERROR_CODES.get(exc.code, "invalid_epub"), str(exc)) from None
 

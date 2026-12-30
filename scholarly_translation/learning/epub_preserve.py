@@ -70,7 +70,7 @@ def _documents(archive, paths):
             continue
         validated = parse_xml(raw)
         parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
-        root = ET.fromstring(raw, parser=parser)
+        root = ET.fromstring(epub_archive.checked_xml(raw), parser=parser)
         original_nodes = [node for node in root.iter() if isinstance(node.tag, str)]
         checked_nodes = list(validated.iter())
         _mapping(len(original_nodes) == len(checked_nodes), 'xml_node_mapping')

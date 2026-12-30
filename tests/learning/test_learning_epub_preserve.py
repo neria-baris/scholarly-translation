@@ -186,6 +186,14 @@ class PreservedEpubTests(unittest.TestCase):
         actual = ''.join(chapter(payload).find('.//x:p[@id="long"]', NS).itertext())
         self.assertEqual(actual, text.replace('הילד', 'enfant').replace('היה', 'était'))
 
+    def test_an_imported_book_with_line_breaks_and_entities_keeps_its_layout(self):
+        raw = epub('<h1>פרק ראשון</h1><p id="one">הילד היה<br/>כאן.</p><div>טקסט&nbsp;חופשי</div>')
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            self.assertIn(b'<br/>', archive.read('OPS/chapter.xhtml'))
+        root = chapter(build_preserved_epub(raw, *records(raw), include_meanings=False))
+        self.assertEqual(''.join(root.find('.//x:p[@id="one"]', NS).itertext()), 'enfant étaitכאן.')
+        self.assertEqual(root.find('.//x:div', NS).text, 'טקסט\xa0חופשי')
+
     def test_translation_canonical_ids_exact_sequence_and_extra_front_matter(self):
         raw = epub('<h1>כותרת מקדימה</h1><p id="one">הילד היה כאן.</p><p id="two">טקסט נוסף בעברית.</p>')
         source = import_hebrew_epub(raw, book_id='from-translation')
