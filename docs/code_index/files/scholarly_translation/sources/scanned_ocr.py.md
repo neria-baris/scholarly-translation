@@ -53,7 +53,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 42, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 43, import)
 - [tests/sources/test_bundled_tesseract.py](../../tests/sources/test_bundled_tesseract.py.md) (line 11, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 21, import)
 

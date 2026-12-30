@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/ui/web_ui.py](../../../../../scholarly_translation/ui/web_ui.py)
 - Kind: python
-- Lines: 1524
+- Lines: 1531
 
 ## Module docstring
 
@@ -43,17 +43,17 @@
 - `from ..learning.contracts import LearningError` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 1010, via relative) (inside a function)
 - `from ..learning.importer import title_from_filename` -> [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 1021, via relative) (inside a function)
 - `from ..learning.contracts import LearningError` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 1072, via relative) (inside a function)
-- `from ..models.catalog import CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1270, via relative) (inside a function)
-- `from ..translate.book_notebook import render_markdown` -> [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 1337, via relative) (inside a function)
-- `from ..translate.name_table import render_markdown` -> [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 1338, via relative) (inside a function)
-- `from ..translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 1430, via relative) (inside a function)
-- `from ..translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 1436, via relative) (inside a function)
-- `from ..models.key_store import default_key_store` -> [scholarly_translation/models/key_store.py](../models/key_store.py.md) (line 1497, via relative) (inside a function)
-- `from ..update import updater` -> [scholarly_translation/update/updater.py](../update/updater.py.md) (line 1508, via relative) (inside a function)
+- `from ..models.catalog import CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1277, via relative) (inside a function)
+- `from ..translate.book_notebook import render_markdown` -> [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 1344, via relative) (inside a function)
+- `from ..translate.name_table import render_markdown` -> [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 1345, via relative) (inside a function)
+- `from ..translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 1437, via relative) (inside a function)
+- `from ..translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 1443, via relative) (inside a function)
+- `from ..models.key_store import default_key_store` -> [scholarly_translation/models/key_store.py](../models/key_store.py.md) (line 1504, via relative) (inside a function)
+- `from ..update import updater` -> [scholarly_translation/update/updater.py](../update/updater.py.md) (line 1515, via relative) (inside a function)
 
 ### External (third-party)
 
-- `reportlab` (lines 1351)
+- `reportlab` (lines 1358)
 
 ### Standard library
 
@@ -144,7 +144,7 @@
 - **function `local_library`** [L222-234]: `def local_library() -> list[dict]`
 - **function `_document_library`** [L240-286]: `def _document_library(document_jobs) -> list[dict]` - Completed document jobs, newest first, without source text or local
 - **function `_document_in_progress`** [L289-322]: `def _document_in_progress(document_jobs) -> list[dict]` - Unfinished automation jobs with saved work, newest first: progress, spend
-- **function `make_handler`** [L325-1469]: `def make_handler(token: str, model_config_path: str | None = None, *, learning_service=None, key_store=None, account_factory=None, drive_factory=None, openai_account_factory=None, plan_state=None)`
-- **function `running_instance_url`** [L1472-1478]: `def running_instance_url(folder: Path) -> str | None` - The address the live server recorded, if it is a local UI address.
-- **function `main`** [L1481-1520]: `def main() -> int`
+- **function `make_handler`** [L325-1476]: `def make_handler(token: str, model_config_path: str | None = None, *, learning_service=None, key_store=None, account_factory=None, drive_factory=None, openai_account_factory=None, plan_state=None)`
+- **function `running_instance_url`** [L1479-1485]: `def running_instance_url(folder: Path) -> str | None` - The address the live server recorded, if it is a local UI address.
+- **function `main`** [L1488-1527]: `def main() -> int`
 

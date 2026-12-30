@@ -52,13 +52,16 @@
 - [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 16, import)
 - [scholarly_translation/translate/book_notebook.py](book_notebook.py.md) (line 19, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 17, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1338, import)
+- [scholarly_translation/translate/term_correction.py](term_correction.py.md) (line 15, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1345, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 14, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 19, import)
 - [tests/translate/test_name_table.py](../../tests/translate/test_name_table.py.md) (line 6, import)
 - [tests/translate/test_prompt_fixes.py](../../tests/translate/test_prompt_fixes.py.md) (line 8, import)
 - [tests/translate/test_scholarly_math.py](../../tests/translate/test_scholarly_math.py.md) (line 18, import)
+- [tests/translate/test_term_correction.py](../../tests/translate/test_term_correction.py.md) (line 7, import)
 - [tests/translate/test_user_terms.py](../../tests/translate/test_user_terms.py.md) (line 14, import)
+- [tests/ui/test_job_blocks_http.py](../../tests/ui/test_job_blocks_http.py.md) (line 10, import)
 
 ## Top-level constants
 

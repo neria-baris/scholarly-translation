@@ -46,7 +46,7 @@
 
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 37, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 13, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 46, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 47, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 20, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 8, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 16, import)

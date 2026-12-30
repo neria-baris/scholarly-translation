@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 561 tracked files; 253 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 563 tracked files; 255 code files (linked to their pages).
 
 ## (repo root)
 
@@ -34,13 +34,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 122 lines | Current state - REVIEW-FIXES-1 and -2 done (Claude Code conductor, 2026-12-30) |
+| `current_state.md` | markdown | 131 lines | Current state - TRANSLATION-LOGIC A-D done; SPEED + QUALITY started (Claude Code conductor, 2026-12-30) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 718 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 724 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1308 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1314 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -695,12 +695,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 719 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2417 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2451 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 296 lines | Session D: semantic-unit, chapter-aware translation context selection. |
-| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1542 lines | Automated whole-document drafts, driven by the canonical translation |
+| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1574 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 300 lines | Versioned scholarly terminology glossary. |
 | [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 331 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
 | [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 517 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
+| [term_correction.py](files/scholarly_translation/translate/term_correction.py.md) | python | 217 lines | Correct one name or term inside a book that is being, or was, translated (TRANSLATION-LOGIC D). |
 | [translation.py](files/scholarly_translation/translate/translation.py.md) | python | 906 lines | Gate 7: smallest source-bound scholarly translation job. |
 | [translation_memory.py](files/scholarly_translation/translate/translation_memory.py.md) | python | 163 lines | Exact source-bound, human-approved translation memory. |
 | [translation_profiles.py](files/scholarly_translation/translate/translation_profiles.py.md) | python | 215 lines | Gate 12: versioned scholarly/literary translation profile prompts. |
@@ -715,7 +716,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | `cat.css` | css | 152 lines |  |
 | `cat.js` | js | 941 lines |  |
 | [gui.py](files/scholarly_translation/ui/gui.py.md) | python | 149 lines | Declarative command forms for the local browser UI. |
-| `help.html` | html | 331 lines |  |
+| `help.html` | html | 332 lines |  |
 | `keys_guide.html` | html | 118 lines |  |
 | `learning-theme.css` | css | 51 lines |  |
 | `learning.css` | css | 136 lines |  |
@@ -727,11 +728,11 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | `segments.js` | js | 63 lines |  |
 | `shelf.js` | js | 167 lines |  |
 | `ui-theme.css` | css | 334 lines |  |
-| `ui.css` | css | 74 lines |  |
-| `ui.html` | html | 169 lines |  |
-| `ui.js` | js | 1594 lines |  |
+| `ui.css` | css | 75 lines |  |
+| `ui.html` | html | 179 lines |  |
+| `ui.js` | js | 1631 lines |  |
 | [ui_decisions.py](files/scholarly_translation/ui/ui_decisions.py.md) | python | 145 lines | Validated action builders for local human source and glossary forms. |
-| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1524 lines | Local browser shell over the existing CLI. No runtime service beyond localhost. |
+| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1531 lines | Local browser shell over the existing CLI. No runtime service beyond localhost. |
 
 ## scholarly_translation/update/
 
@@ -963,12 +964,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | [test_long_docs_integration.py](files/tests/translate/test_long_docs_integration.py.md) | python | 148 lines | LONG-DOCS integration: structural chapters + size fitting + unit policy wired |
 | [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 410 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
 | [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 377 lines |  |
-| [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 439 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
-| [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 410 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
+| [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 459 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
+| [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 411 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |
 | [test_prompt_fixes.py](files/tests/translate/test_prompt_fixes.py.md) | python | 127 lines | PROMPT-FIXES (audit/contracts/prompt_fixes.md): contradictions removed from the runtime prompts. |
 | [test_rejection_retry.py](files/tests/translate/test_rejection_retry.py.md) | python | 125 lines | Automatic resend only after an explicit unprocessed provider rejection (HTTP 429/5xx |
 | [test_scholarly_math.py](files/tests/translate/test_scholarly_math.py.md) | python | 253 lines | SCHOLARLY-MATH (audit/contracts/scholarly_profile_and_math.md): profile-aware |
+| [test_term_correction.py](files/tests/translate/test_term_correction.py.md) | python | 121 lines | TRANSLATION-LOGIC D: correcting a name or a term inside a book (pure part, offline). |
 | [test_terminology.py](files/tests/translate/test_terminology.py.md) | python | 534 lines |  |
 | [test_translation.py](files/tests/translate/test_translation.py.md) | python | 788 lines |  |
 | [test_user_terms.py](files/tests/translate/test_user_terms.py.md) | python | 172 lines | USER-TERMS: the personal glossary, binding user terms in the notebook and the name table, |
@@ -986,7 +988,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | [test_automation_3.py](files/tests/ui/test_automation_3.py.md) | python | 313 lines | Focused HTTP/injected-client tests for the AUTOMATION-3/4 UI slice: |
 | [test_help_en.py](files/tests/ui/test_help_en.py.md) | python | 65 lines | Text-level checks for the bilingual help page. |
 | [test_installer_scripts.py](files/tests/ui/test_installer_scripts.py.md) | python | 178 lines | Static, offline checks of the Windows installer/launcher scripts. |
-| [test_job_blocks_http.py](files/tests/ui/test_job_blocks_http.py.md) | python | 116 lines | BLOCK-DECISIONS over HTTP: in-progress listing, partial download and decide. |
+| [test_job_blocks_http.py](files/tests/ui/test_job_blocks_http.py.md) | python | 139 lines | BLOCK-DECISIONS over HTTP: in-progress listing, partial download and decide. |
 | [test_job_polling.py](files/tests/ui/test_job_polling.py.md) | python | 84 lines | Node checks: polling through an automatic retry, and saving an empty key on the learning page. |
 | [test_keys_guide.py](files/tests/ui/test_keys_guide.py.md) | python | 70 lines | Static checks for the C4 bring-your-own-key guide. |
 | [test_keys_in_dialog.py](files/tests/ui/test_keys_in_dialog.py.md) | python | 56 lines | API keys are entered, remembered and deleted only in the key window (the key icon in the header); |

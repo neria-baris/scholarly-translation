@@ -46,7 +46,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 41, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 42, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 27, import)
 - [tests/review/test_review_salvage.py](../../tests/review/test_review_salvage.py.md) (line 13, import)
 

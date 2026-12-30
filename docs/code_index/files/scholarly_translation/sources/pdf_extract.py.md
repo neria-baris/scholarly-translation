@@ -46,7 +46,7 @@
 ## Imported by
 
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 173, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 49, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 50, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 19, import)
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 14, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 9, import)

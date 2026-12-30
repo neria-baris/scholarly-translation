@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_pipeline_recovery_contract.py](../../../../../tests/translate/test_pipeline_recovery_contract.py)
 - Kind: python
-- Lines: 410
+- Lines: 411
 
 ## Module docstring
 
@@ -63,7 +63,7 @@
 
 - **function `configuration`** [L26-36]: `def configuration(writer='writer', context=100000)`
 - **function `result`** [L39-40]: `def result(text, model)`
-- **class `PipelineRecoveryAcceptanceTests(unittest.TestCase)`** [L43-344]
+- **class `PipelineRecoveryAcceptanceTests(unittest.TestCase)`** [L43-345]
 - **method `PipelineRecoveryAcceptanceTests.setUp`** [L44-51]: `def setUp(self)`
 - **method `PipelineRecoveryAcceptanceTests.control`** [L53-61]: `def control(self, store, journal, factory, **overrides)`
 - **method `PipelineRecoveryAcceptanceTests.factory`** [L63-67]: `def factory(self, role, descriptor)`
@@ -84,16 +84,16 @@
 - **test `PipelineRecoveryAcceptanceTests.test_malformed_chapter_qa_is_visible_as_draft_with_exceptions`** [L296-301]: `def test_malformed_chapter_qa_is_visible_as_draft_with_exceptions(self)`
 - **test `PipelineRecoveryAcceptanceTests.test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions`** [L303-310]: `def test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions(self)`
 - **test `PipelineRecoveryAcceptanceTests.test_pause_after_translation_resumes_without_translator_resend`** [L312-322]: `def test_pause_after_translation_resumes_without_translator_resend(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_pause_after_correction_resumes_only_pending_recheck`** [L324-335]: `def test_pause_after_correction_resumes_only_pending_recheck(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_source_prefix_remains_stable_across_target_batches`** [L337-344]: `def test_source_prefix_remains_stable_across_target_batches(self)`
-- **class `FakeStream`** [L347-366]
-- **method `FakeStream.__init__`** [L348-351]: `def __init__(self, final)`
-- **method `FakeStream.__enter__`** [L353-354]: `def __enter__(self)`
-- **method `FakeStream.__exit__`** [L356-357]: `def __exit__(self, *_)`
-- **method `FakeStream.__iter__`** [L359-360]: `def __iter__(self)`
-- **method `FakeStream.get_final_response`** [L362-364]: `def get_final_response(self)`
-- **class `StreamingCapacityAcceptanceTests(unittest.TestCase)`** [L369-406]
-- **method `StreamingCapacityAcceptanceTests.clients`** [L370-384]: `def clients(self)`
-- **test `StreamingCapacityAcceptanceTests.test_large_generation_preserves_final_complete_text_and_cache_usage`** [L386-395]: `def test_large_generation_preserves_final_complete_text_and_cache_usage(self)`
-- **test `StreamingCapacityAcceptanceTests.test_stream_wall_deadline_closes_stream_and_marks_unknown_usage`** [L397-406]: `def test_stream_wall_deadline_closes_stream_and_marks_unknown_usage(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_pause_after_correction_resumes_only_pending_recheck`** [L324-336]: `def test_pause_after_correction_resumes_only_pending_recheck(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_source_prefix_remains_stable_across_target_batches`** [L338-345]: `def test_source_prefix_remains_stable_across_target_batches(self)`
+- **class `FakeStream`** [L348-367]
+- **method `FakeStream.__init__`** [L349-352]: `def __init__(self, final)`
+- **method `FakeStream.__enter__`** [L354-355]: `def __enter__(self)`
+- **method `FakeStream.__exit__`** [L357-358]: `def __exit__(self, *_)`
+- **method `FakeStream.__iter__`** [L360-361]: `def __iter__(self)`
+- **method `FakeStream.get_final_response`** [L363-365]: `def get_final_response(self)`
+- **class `StreamingCapacityAcceptanceTests(unittest.TestCase)`** [L370-407]
+- **method `StreamingCapacityAcceptanceTests.clients`** [L371-385]: `def clients(self)`
+- **test `StreamingCapacityAcceptanceTests.test_large_generation_preserves_final_complete_text_and_cache_usage`** [L387-396]: `def test_large_generation_preserves_final_complete_text_and_cache_usage(self)`
+- **test `StreamingCapacityAcceptanceTests.test_stream_wall_deadline_closes_stream_and_marks_unknown_usage`** [L398-407]: `def test_stream_wall_deadline_closes_stream_and_marks_unknown_usage(self)`
 
