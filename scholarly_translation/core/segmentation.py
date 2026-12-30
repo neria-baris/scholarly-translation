@@ -4,13 +4,11 @@ Never decides translation, terminology or scholarly meaning.
 """
 from __future__ import annotations
 
-import copy
 from typing import Optional
 
 from .records import Document
 from .source_reading import (
-    StructureError, build_readings, fingerprint, integer, nonempty, require, sha,
-    strings, validate_candidate, validate_decision,
+    StructureError, integer, nonempty, require, sha, strings, validate_candidate, validate_decision,
 )
 from .store import deterministic_id
 
@@ -26,19 +24,6 @@ _UNIT_FIELDS = {
     "document_id", "page_id", "language", "source_char_start", "source_char_end", "text",
     "anchors", "status", "warnings", "predecessor_unit_ids",
 }
-
-
-def _default_line_spans(text: str) -> list:
-    spans = []
-    start = 0
-    for idx, ch in enumerate(text):
-        if ch == "\n":
-            if idx > start:
-                spans.append((start, idx))
-            start = idx + 1
-    if start < len(text):
-        spans.append((start, len(text)))
-    return spans
 
 
 def _validate_boundaries(text: str, boundary_list) -> list:
@@ -69,10 +54,9 @@ def _intersecting_anchors(anchors: list, start: int, end: int) -> list:
 
 
 def _build_units_for_reading(
-    reading: dict, boundary_spans: Optional[list], previous_units: Optional[list], document_warnings: list,
+    reading: dict, spans: list, previous_units: Optional[list], document_warnings: list,
 ) -> list:
     text = reading["text"]
-    spans = boundary_spans if boundary_spans is not None else _default_line_spans(text)
     previous_units = previous_units or []
     previous_by_id = {pu["unit_id"]: pu for pu in previous_units}
     warnings = ["unreviewed_translation"] + list(reading.get("selected_warnings", [])) + list(document_warnings)
@@ -160,119 +144,6 @@ def check_continuity(reading: dict, units: list) -> list:
     return findings
 
 
-def _validate_previous_structure(previous: Optional[dict], document: Document) -> Optional[dict]:
-    if previous is None:
-        return None
-    if not isinstance(previous, dict):
-        raise StructureError("previous structure must be an object")
-    validate_structure(previous)
-    if previous.get("document_id") != document.document_id or previous.get("pdf_hash") != document.input_hash:
-        raise StructureError("previous structure does not match this document/PDF lineage")
-    return previous
-
-
-def _build_structure_v1(document: Document, ocr_bundle=None, decisions=None, boundaries=None, previous=None) -> dict:
-    previous = _validate_previous_structure(previous, document)
-
-    if boundaries is None:
-        boundaries = {}
-    if not isinstance(boundaries, dict):
-        raise StructureError("boundaries must be an object mapping page_id to spans")
-    known_page_ids = {p.page_id for p in document.pages}
-    for page_id in boundaries:
-        if page_id not in known_page_ids:
-            raise StructureError("boundaries reference an unknown page_id")
-
-    previous_readings = previous.get("readings") if previous else None
-    readings_raw = build_readings(
-        document, ocr_bundle=ocr_bundle, decisions=decisions, previous_readings=previous_readings,
-    )
-    input_hash = fingerprint({"document": document.to_dict(), "ocr": ocr_bundle,
-                              "decisions": decisions, "boundaries": boundaries})
-
-    for reading in readings_raw:
-        reading["language"] = document.language
-        selected_candidate = next(
-            (
-                c for c in reading["alternatives"]
-                if reading["selected"] is not None
-                and c["origin"] == reading["selected"]["origin"]
-                and c["candidate_hash"] == reading["selected"]["candidate_hash"]
-            ),
-            None,
-        )
-        reading["selected_anchors"] = selected_candidate["anchors"] if selected_candidate else []
-        reading["selected_warnings"] = selected_candidate["warnings"] if selected_candidate else []
-
-    previous_units_by_page = {}
-    if previous:
-        for u in previous.get("units", []):
-            previous_units_by_page.setdefault(u["page_id"], []).append(u)
-
-    all_units = []
-    continuity_findings = []
-    for reading in readings_raw:
-        if reading["status"] != "resolved" and reading["page_id"] in boundaries:
-            raise StructureError("boundaries require a resolved reading")
-        if reading["status"] != "resolved":
-            continue
-        page_boundary = boundaries.get(reading["page_id"])
-        boundary_spans = (
-            _validate_boundaries(reading["text"], page_boundary) if page_boundary is not None else None
-        )
-        units = _build_units_for_reading(
-            reading, boundary_spans, previous_units_by_page.get(reading["page_id"]), document.warnings,
-        )
-        all_units.extend(units)
-        findings = check_continuity(reading, units)
-        require(not findings, "boundary plan violates source continuity")
-        continuity_findings.extend(findings)
-
-    readings = []
-    for reading in readings_raw:
-        reading = dict(reading)
-        reading.pop("language", None)
-        reading.pop("selected_anchors", None)
-        reading.pop("selected_warnings", None)
-        readings.append(reading)
-
-    if previous is not None and previous["input_hash"] == input_hash:
-        return copy.deepcopy(previous)
-    parent_revision = previous["revision"]["id"] if previous else None
-    revision_id = deterministic_id("structure-revision", input_hash, parent_revision or "")
-
-    history = list(previous.get("history", [])) if previous else []
-    if previous is not None:
-        history = history + [{
-            "revision_id": previous["revision"]["id"],
-            "revision_number": previous["revision"]["number"],
-            "parent_revision": previous["revision"]["parent_revision"],
-            "input_hash": previous["input_hash"],
-            "readings": previous["readings"],
-            "units": previous["units"],
-            "continuity": previous["continuity"],
-        }]
-
-    result = {
-        "schema_version": SCHEMA_VERSION,
-        "stage": STAGE,
-        "document_id": document.document_id,
-        "document_version": document.document_version,
-        "pdf_hash": document.input_hash,
-        "source_uri": document.source_uri,
-        "language": document.language,
-        "input_hash": input_hash,
-        "revision": {"id": revision_id, "number": len(history) + 1, "parent_revision": parent_revision},
-        "readings": readings,
-        "units": all_units,
-        "continuity": continuity_findings,
-        "history": history,
-    }
-    validate_structure(result)
-    return copy.deepcopy(result)
-
-
-
 def _selected(reading):
     if reading['selected'] is None:
         return None
@@ -300,7 +171,8 @@ def _validate_reading(r, document_id, pdf_hash):
         box = (c['pdf_width'], c['pdf_height'])
         require(geometry is None or geometry == box, 'source alternatives geometry mismatch')
         geometry = box
-    require('digital' in origins, 'digital extraction evidence missing')
+    # PDF/OCR readings always carry a "digital" alternative, EPUB readings only "digital-text".
+    require('digital' in origins or 'digital-text' in origins, 'digital extraction evidence missing')
     if r['status'] == 'resolved':
         validate_decision(r['decision'])
         require(isinstance(r['selected'], dict) and set(r['selected']) == {'origin', 'candidate_hash'},
@@ -421,7 +293,7 @@ def validate_structure(data):
     if isinstance(data, dict) and data.get("schema_version") == 1:
         return _validate_structure_v1(data)
     from .document_structure import validate_structure_v2
-    return validate_structure_v2(data, validate_legacy=_validate_structure_v1)
+    return validate_structure_v2(data)
 
 
 def build_structure(document: Document, ocr_bundle=None, decisions=None, boundaries=None,

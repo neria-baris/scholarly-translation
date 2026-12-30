@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from scholarly_translation import __main__ as cli
 from scholarly_translation.sources.pdf_extract import (
@@ -16,7 +17,79 @@ from scholarly_translation.core.store import load_document, save_document
 from pdf_fixture import PAGE1_LINES, PAGE2_LINES, build_blank_page_fixture, build_two_page_fixture
 
 
+def _draw(path, rows, rules=()):
+    """One LETTER page: ``rows`` of (x, y from the top, text), ``rules`` of y from the top."""
+    from reportlab.pdfgen import canvas
+    pdf = canvas.Canvas(str(path), pagesize=(612, 792))
+    pdf.setFont("Helvetica", 10)
+    for x, top, text in rows:
+        pdf.drawString(x, 792 - top, text)
+    for top in rules:
+        pdf.line(60, 792 - top, 550, 792 - top)
+    pdf.save()
+
+
+class TwoColumnPageTests(unittest.TestCase):
+    LEFT = [(60, 140 + 14 * i, f"Left column line {i:02} of the running text") for i in range(20)]
+    RIGHT = [(320, 140 + 14 * i, f"Right column line {i:02} of the running text") for i in range(20)]
+    HEADING = (60, 90, "A heading that runs over the whole width of the page, above both of its columns")
+
+    def _texts(self, rows, rules=()):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "page.pdf"
+            _draw(path, rows, rules)
+            return [s.text for s in extract_pdf(path, language="en").pages[0].segments]
+
+    def test_columns_are_read_one_after_the_other(self):
+        rows = [self.HEADING, *self.LEFT, *self.RIGHT, (300, 740, "17")]
+        self.assertEqual(self._texts(rows), [text for _, _, text in rows])
+        lowered = [(x, top + 5, text) for x, top, text in self.RIGHT]       # baselines that differ
+        rows = [self.HEADING, *self.LEFT, *lowered, (300, 740, "17")]
+        self.assertEqual(self._texts(rows), [text for _, _, text in rows])
+
+    def test_other_pages_stay_as_extracted(self):
+        def joined(rows):
+            by_top = {}
+            for _, top, text in rows:
+                by_top.setdefault(top, []).append(text)
+            return [" ".join(texts) for _, texts in sorted(by_top.items())]
+        cases = {
+            "one column": [(60, 100 + 14 * i, f"Line {i} of a single column that fills the whole page width "
+                                              "with words, as in most books") for i in range(30)],
+            "table cells": [(x, 100 + 14 * i, f"cell {i}") for i in range(30) for x in (60, 200, 340, 480)],
+            "contents": [row for i in range(30) for row in ((60, 100 + 14 * i, f"Chapter {i} and its rather long title"),
+                                                            (520, 100 + 14 * i, str(i)))],
+            "short page": self.LEFT[:6] + self.RIGHT[:6],
+        }
+        for name, rows in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self._texts(rows), joined(rows))
+        rows = self.LEFT + self.RIGHT
+        self.assertEqual(self._texts(rows, rules=[130 + 28 * i for i in range(11)]), joined(rows))      # ruled table
+
+    def test_the_second_column_keeps_its_own_paragraphs(self):
+        from scholarly_translation.translate.document_draft import structure_from_document
+        rows = self.LEFT + self.RIGHT
+        rows[-5] = (320, rows[-5][1], "It ends here.")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "page.pdf"
+            _draw(path, rows)
+            nodes = structure_from_document(extract_pdf(path, language="en"))["nodes"]
+        self.assertEqual([n["text"].split("\n")[0] for n in nodes], [rows[0][2], rows[20][2], rows[-4][2]])
+
+
 class ExtractPdfTests(unittest.TestCase):
+    def test_each_page_is_released_before_the_next_is_read(self):
+        from pdfplumber.page import Page as PdfPage
+        from scholarly_translation.sources import pdf_extract
+        events, read = [], pdf_extract._extract_page_lines
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(PdfPage, "close", lambda page: events.append(("closed", page.page_number))), \
+                mock.patch.object(pdf_extract, "_extract_page_lines",
+                                  lambda page: events.append(("read", page.page_number)) or read(page)):
+            extract_pdf(self._fixture(Path(tmp)), language="en")
+        self.assertEqual(events[:4], [("read", 1), ("closed", 1), ("read", 2), ("closed", 2)])
+
     def test_schema_3_pdf_requires_geometry_and_source_text(self):
         with tempfile.TemporaryDirectory() as tmp:
             doc = extract_pdf(self._fixture(Path(tmp)), language="en").to_dict()

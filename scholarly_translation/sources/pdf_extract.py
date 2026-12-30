@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import statistics
 from pathlib import Path
 from typing import List
 
@@ -34,6 +35,77 @@ def _require_positive_int(value, name: str) -> None:
 def _extract_page_lines(page) -> List[dict]:
     lines = page.extract_text_lines(layout=False, strip=True) or []
     return sorted(lines, key=lambda ln: (round(ln["top"], 2), round(ln["x0"], 2)))
+
+
+# Two text columns side by side. Every bound errs towards leaving the page as it was extracted.
+GUTTER_WIDTH = 8.0          # points free of characters between the columns
+COLUMN_MIN_LINES = 8        # in each column
+COLUMN_MIN_CHARS = 15       # median line of each column: running text, not table cells
+COLUMN_MIN_WIDTH = 0.25     # ... and its width, as a share of the page
+MAX_FULL_WIDTH = 0.3        # share of the page's lines that may run across the gutter
+MAX_TABLE_RULES = 4         # horizontal rules across the gutter; more of them draw a table
+
+
+def _line_blocks(line: dict) -> list:
+    """The line's ``[x0, x1]`` stretches of characters, cut at gaps as wide as a gutter."""
+    blocks = []
+    for char in sorted((c for c in line["chars"] if c["text"].strip()), key=lambda c: c["x0"]):
+        if blocks and char["x0"] - blocks[-1][1] < GUTTER_WIDTH:
+            blocks[-1][1] = max(blocks[-1][1], char["x1"])
+        else:
+            blocks.append([char["x0"], char["x1"]])
+    return blocks
+
+
+def _crosses(blocks: list, x: float) -> bool:
+    return any(x0 < x + GUTTER_WIDTH and x1 > x for x0, x1 in blocks)
+
+
+def _characters(lines: list) -> list:
+    return sorted("".join("".join(line["text"].split()) for line in lines))
+
+
+def _in_reading_order(page, lines: List[dict]) -> List[dict]:
+    """The page's lines, column by column when a clear gutter parts it into two columns of running
+    text; any other page comes back unchanged. A line running across the gutter, or set apart at
+    the top or bottom (a running header, a page number), stays between what is above and below it."""
+    if len(lines) < COLUMN_MIN_LINES:
+        return lines
+    blocks = [_line_blocks(line) for line in lines]
+    middle = range(int(page.width * 0.35), int(page.width * 0.65), 2)
+    crossing = {x: sum(_crosses(row, x) for row in blocks) for x in middle}
+    fewest = min(crossing.values(), default=len(lines))
+    if fewest > MAX_FULL_WIDTH * len(lines):
+        return lines
+    clear = [x for x in middle if crossing[x] == fewest]
+    gutter = clear[len(clear) // 2]
+    if sum(edge["x0"] < gutter and edge["x1"] > gutter + GUTTER_WIDTH for edge in page.horizontal_edges) > MAX_TABLE_RULES:
+        return lines
+    full = [line for line, row in zip(lines, blocks) if _crosses(row, gutter)]
+    for line, neighbour in ((lines[0], lines[1]), (lines[-1], lines[-2])):
+        distance = max(neighbour["top"] - line["bottom"], line["top"] - neighbour["bottom"])
+        if line not in full and distance > line["bottom"] - line["top"]:
+            full.append(line)
+    taken = {(c["x0"], c["top"], c["text"]) for line in full for c in line["chars"]}
+    columns = []
+    for right in (False, True):
+        side = _extract_page_lines(page.filter(
+            lambda o: o["object_type"] == "char" and (o["x0"], o["top"], o["text"]) not in taken
+            and ((o["x0"] + o["x1"]) / 2 > gutter + GUTTER_WIDTH / 2) == right))
+        if (len(side) < COLUMN_MIN_LINES
+                or statistics.median(len(line["text"]) for line in side) < COLUMN_MIN_CHARS
+                or statistics.median(line["x1"] - line["x0"] for line in side) < COLUMN_MIN_WIDTH * page.width
+                or sum(len(_line_blocks(line)) > 1 for line in side) > len(side) / 3):
+            return lines
+        columns.append(side)
+    left, right = columns
+    beside = min(left[-1]["bottom"], right[-1]["bottom"]) - max(left[0]["top"], right[0]["top"])
+    if beside < 0.5 * min(side[-1]["bottom"] - side[0]["top"] for side in columns):
+        return lines
+    keyed = [((sum(f["top"] < line["top"] for f in full), number), line)
+             for number, side in ((0, left), (1, right), (2, full)) for line in side]
+    ordered = [line for _, line in sorted(keyed, key=lambda item: item[0])]
+    return ordered if _characters(ordered) == _characters(lines) else lines
 
 
 MIN_BOX_EXTENT = 0.01
@@ -89,8 +161,9 @@ def extract_pdf(path, language: str, document_version: int = 1) -> Document:
                 raise ExtractionError("PDF has no pages")
             for page_number, pdf_page in enumerate(pdf_pages, start=1):
                 page_id = deterministic_id(document_id, "page", str(page_number))
-                lines = _extract_page_lines(pdf_page)
+                lines = _in_reading_order(pdf_page, _extract_page_lines(pdf_page))
                 page_width, page_height = float(pdf_page.width), float(pdf_page.height)
+                pdf_page.close()        # drops the parsed page: a long book would fill the memory
 
                 source_text_parts = []
                 segments = []

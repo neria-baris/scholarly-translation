@@ -1,4 +1,6 @@
 import io
+import json
+import re
 import tempfile
 import unittest
 import zipfile
@@ -252,9 +254,9 @@ class EpubErrorHandlingTests(unittest.TestCase):
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr(
                 "META-INF/container.xml",
-                "<!DOCTYPE foo><container><rootfiles/></container>",
+                '<!DOCTYPE foo [<!ENTITY a "b">]><container><rootfiles/></container>',
             )
-        with self.assertRaises(ExportError):
+        with self.assertRaisesRegex(ExportError, "DOCTYPE"):
             extract_epub_structure(path)
 
     def test_encrypted_chapter_is_rejected(self):
@@ -287,6 +289,8 @@ def _auto_accept_decisions(document):
     for page in document.pages:
         reading = next(r for r in readings if r["page_id"] == page.page_id)
         candidate = reading["alternatives"][0]
+        if not candidate["usable"]:
+            continue        # a blank chapter
         decisions[page.page_id] = {
             "origin": candidate["origin"], "candidate_hash": candidate["candidate_hash"],
             "actor": "test", "actor_kind": "human", "reason": "auto-accepted for test",
@@ -294,8 +298,8 @@ def _auto_accept_decisions(document):
     return decisions
 
 
-def _canonical_epub_structure(path):
-    document = extract_epub(path, language="en")
+def _canonical_epub_structure(path, **options):
+    document = extract_epub(path, language="en", **options)
     return build_structure(document, decisions=_auto_accept_decisions(document))
 
 
@@ -413,6 +417,83 @@ class MergedUnitSpreadTests(unittest.TestCase):
         positions = [chapter0.index(line) for line in lines]
         self.assertEqual(positions, sorted(positions))
         self.assertNotIn("A plain paragraph with no inline markup.", chapter0)
+
+
+class BlockWalkTests(unittest.TestCase):
+    """Export finds the blocks extraction found, for new jobs and for jobs saved before walk 2."""
+
+    BODY = ("<h1>Title<br/>Second</h1><blockquote><p>Quote one.</p><p>Quote two.</p></blockquote>"
+            "<div>A div paragraph.</div><ul><li>Item <ul><li>Inner</li></ul></li></ul><p>Last.</p>")
+
+    def _export(self, epub, structure=None, text=None):
+        structure = structure or _canonical_epub_structure(epub)
+        translations = {u["unit_id"]: {"text": text(u) if text else u["text"].upper()} for u in structure["units"]}
+        result = export_epub_from_document_structure(io.BytesIO(epub), structure, translations)
+        with zipfile.ZipFile(io.BytesIO(result.content)) as archive:
+            chapters = [archive.read(n).decode("utf-8") for n in archive.namelist() if n.endswith("html")]
+        return result, [re.sub(r">\s+<", "><", c.split("<body", 1)[-1].split(">", 1)[-1]) for c in chapters]
+
+    def _epub(self, *bodies, **options):
+        from tests.sources.test_long_docs_input import XHTML, build_epub
+        return build_epub([(f"c{i}.xhtml", XHTML % b if b else "") for i, b in enumerate(bodies)], **options)
+
+    def test_every_block_is_translated_once_in_place(self):
+        _, (chapter,) = self._export(self._epub(self.BODY))
+        self.assertEqual(chapter.replace("<span>ITEM</span>", "ITEM"),
+                         "<h1>TITLE\nSECOND</h1><blockquote><p>QUOTE ONE.</p><p>QUOTE TWO.</p></blockquote>"
+                         "<div>A DIV PARAGRAPH.</div><ul><li>ITEM<ul><li>INNER</li></ul></li></ul><p>LAST.</p>"
+                         "</body></html>")
+
+    def test_a_job_saved_with_the_old_walk_still_exports(self):
+        epub = self._epub(self.BODY)
+        saved = json.loads(json.dumps(_canonical_epub_structure(epub, walk=1)))
+        stages = {c["provenance"]["stage"] for r in saved["readings"] for c in r["alternatives"]}
+        self.assertEqual(stages, {"digital-text-epub@1"})
+        self.assertNotEqual([n["text"] for n in saved["nodes"]],
+                            [n["text"] for n in _canonical_epub_structure(epub)["nodes"]])
+        _, (chapter,) = self._export(epub, saved)
+        self.assertIn("<h1>TITLESECOND</h1>", chapter)
+        self.assertIn("QUOTE ONE.QUOTE TWO.", chapter)
+        self.assertIn("<div>A div paragraph.</div>", chapter)       # the old walk never saw it
+        self.assertIn("<p>LAST.</p>", chapter)
+
+    def test_whatever_extraction_accepts_can_be_exported(self):
+        cases = {"blank chapter": self._epub("<p>one</p>", "", "<p>two</p>"),
+                 "empty spine": self._epub("<p>one</p>", "<p>two</p>", spine=False)}
+        for name, epub in cases.items():
+            with self.subTest(name):
+                _, chapters = self._export(epub)
+                self.assertEqual([c for c in chapters if c],
+                                 ["<p>ONE</p></body></html>", "<p>TWO</p></body></html>"])
+
+    def test_blocks_with_line_breaks_keep_their_own_lines(self):
+        result, (chapter,) = self._export(self._epub("<p>a<br/>b</p><p>c</p>"))
+        self.assertIn("<p>A\nB</p><p>C</p>", chapter)
+        self.assertEqual({lim["kind"] for lim in result.limitations}, {"inline_markup_flattened"})
+
+    def test_links_never_repeat_their_source_words(self):
+        cases = (
+            # the whole block is a link: the translation goes inside it
+            ('<a id="t"/><a href="x"><b id="n"/>Chapter One</a>', "פרק אחד",
+             '<a id="t" /><a href="x"><b id="n" />פרק אחד</a>', {"inline_markup_flattened"}),
+            ('<a href="x">Chapter One</a>', "פרק אחד", '<a href="x">פרק אחד</a>', set()),
+            # a note number, also after an equal number that is no link
+            ('In part 1 a note<a href="n"><sup>1</sup></a>.', "בחלק 1 הערה1.",
+             'בחלק 1 הערה<a href="n"><sup>1</sup></a>.', set()),
+            ('Section 1.1 ends.<a href="n">1</a>', "סעיף 1.1 נגמר.1",
+             'סעיף 1.1 נגמר.<a href="n">1</a>', set()),
+            # translated words: only an arrow is left of the link
+            ('See <a href="x">this site</a> now', "ראו אתר זה כעת",
+             'ראו אתר זה כעת <a href="x">\u2197</a>', {"inline_markup_flattened"}),
+            # links and formulas in one block
+            ('<math><mi>x</mi></math> and <a href="n">2</a>', "⟦x⟧ וגם 2",
+             '<math><mi>x</mi></math> וגם <a href="n">2</a>', set()),
+        )
+        for source, translation, expected, limitations in cases:
+            with self.subTest(source):
+                result, (chapter,) = self._export(self._epub(f"<p>{source}</p>"), text=lambda _: translation)
+                self.assertEqual(chapter, f"<p>{expected}</p></body></html>")
+                self.assertEqual({lim["kind"] for lim in result.limitations}, limitations)
 
 
 class SplitBlockTests(unittest.TestCase):

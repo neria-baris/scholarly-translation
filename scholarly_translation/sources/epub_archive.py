@@ -16,9 +16,12 @@ changes.
 from __future__ import annotations
 
 import posixpath
+import re
 import zipfile
+from html.entities import name2codepoint
 from urllib.parse import unquote
 from xml.etree import ElementTree as ET
+from xml.parsers import expat
 
 MAX_ENTRIES = 5000
 MAX_TOTAL_BYTES = 100 * 1024 * 1024
@@ -30,6 +33,19 @@ HEADING_TAGS = {f"h{i}": i for i in range(1, 7)}
 BLOCK_TAGS = {"p", "li", "blockquote"} | set(HEADING_TAGS)
 MEDIA_TAGS = {"img", "svg", "table", "audio", "video", "object", "picture"}
 INLINE_LINK_TAG = "a"
+
+# How :func:`text_blocks` finds a chapter's blocks. Recorded in every structure as the
+# extraction stage version (digital-text-epub@N): a saved job is exported with the walk
+# that produced its units. Walk 1 took every p/li/blockquote/heading, nested ones twice,
+# and nothing outside them.
+WALK_VERSION = 2
+_BLOCK_LEVEL_TAGS = BLOCK_TAGS | {
+    "address", "article", "aside", "body", "caption", "center", "dd", "details", "div", "dl", "dt",
+    "figcaption", "figure", "footer", "header", "hr", "main", "nav", "ol", "pre", "section", "summary",
+    "table", "tbody", "td", "tfoot", "th", "thead", "tr", "ul",
+}
+# Never reading text: ruby readings repeat the characters they stand over.
+_SILENT_TAGS = {"audio", "head", "rp", "rt", "script", "style", "svg", "video"}
 
 # Keep re-serialized XHTML/OPF close to idiomatic EPUB markup (default
 # xmlns on <html>, a short "opf"/"dc" prefix) instead of ElementTree's
@@ -55,10 +71,36 @@ def local_tag(tag: str) -> str:
     return tag.rsplit("}", 1)[-1] if "}" in tag else tag
 
 
-def parse_xml(content: bytes):
-    upper = content.upper()
-    if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:
+def _reject_internal_subset(_name, _system_id, _public_id, has_internal_subset):
+    if has_internal_subset:
         raise EpubArchiveError("EPUB contains an unsupported XML structure (DOCTYPE/ENTITY)")
+
+
+def _numeric_entity(match) -> bytes:
+    code = name2codepoint.get(match.group(1).decode("ascii"))
+    return match.group(0) if code is None or chr(code) in "&<>\"" else b"&#%d;" % code
+
+
+def checked_xml(content: bytes) -> bytes:
+    """``content`` with HTML's named entities (``&nbsp;``) as numeric ones, once it is known to
+    declare no entities of its own. A plain DOCTYPE is standard in EPUB and harmless (an external
+    DTD is never read); entities can only be declared in an internal subset, which is refused."""
+    try:
+        if content[:2] in (b"\xff\xfe", b"\xfe\xff") or b"\0" in content[:4]:
+            text = content.decode("utf-16-be" if content[:1] == b"\0" else "utf-16")
+            content = re.sub(r"^\ufeff?\s*<\?xml[^>]*\?>", "", text).encode("utf-8")
+        content = re.sub(rb"&([A-Za-z][A-Za-z0-9]*);", _numeric_entity, content)
+        # The parser itself reports the DOCTYPE, so no encoding can hide it.
+        parser = expat.ParserCreate()
+        parser.StartDoctypeDeclHandler = _reject_internal_subset
+        parser.Parse(content, True)
+    except (expat.ExpatError, UnicodeError) as exc:
+        raise EpubArchiveError(f"EPUB contains malformed XML: {exc}") from None
+    return content
+
+
+def parse_xml(content: bytes):
+    content = checked_xml(content)
     try:
         return ET.fromstring(content)
     except ET.ParseError as exc:
@@ -159,24 +201,100 @@ def math_text(el) -> str:
     return text.replace(MATH_OPEN, "").replace(MATH_CLOSE, "") or "math"
 
 
-def block_text(el) -> str:
+def block_text(el, walk: int = 1) -> str:
     """Block text with every inline MathML element replaced by ⟦readable form⟧,
-    so formulas travel through translation as protected tokens."""
+    so formulas travel through translation as protected tokens. From walk 2 on a
+    ``<br>`` is a line break and ruby readings are left out."""
     parts = []
 
-    def walk(node):
+    def visit(node):
         if node.text:
             parts.append(node.text)
         for child in node:
-            if local_tag(child.tag) == "math":
+            tag, tail = local_tag(child.tag), child.tail
+            if tag == "math":
                 parts.append(MATH_OPEN + math_text(child) + MATH_CLOSE)
-            else:
-                walk(child)
-            if child.tail:
-                parts.append(child.tail)
+            elif walk > 1 and tag == "br":
+                parts.append("\n")
+                tail = (tail or "").lstrip(" \t\r\n")
+            elif walk == 1 or tag not in _SILENT_TAGS:
+                visit(child)
+            if tail:
+                parts.append(tail)
 
-    walk(el)
+    visit(el)
     return "".join(parts).strip()
+
+
+def chapter_body(content: bytes) -> tuple:
+    """``(root, body)`` of a chapter file; ``(None, None)`` for a blank one, which holds no text."""
+    if not content.strip():
+        return None, None
+    root = parse_xml(content)
+    return root, next((e for e in root.iter() if local_tag(e.tag) == "body"), root)
+
+
+def text_blocks(body, walk: int = WALK_VERSION) -> list:
+    """The chapter's nonempty text blocks in reading order: ``[(element, tag, text)]``, where
+    ``tag`` (p, li, blockquote or h1-h6) says what kind of block it is. Extraction and export
+    both use this list, so the Kth block of one is the Kth of the other.
+
+    A block is the innermost block-level element holding text, whatever its tag. Text standing
+    directly beside child blocks gets a ``<span>`` of its own, so nothing is taken twice or lost."""
+    if body is None:
+        return []
+    if walk == 1:
+        found = ((el, local_tag(el.tag), block_text(el)) for el in body.iter() if local_tag(el.tag) in BLOCK_TAGS)
+        return [block for block in found if block[2]]
+    blocks = []
+
+    def visit(el, kind):
+        tag = local_tag(el.tag)
+        if tag in _SILENT_TAGS:
+            return
+        if tag != "p" and tag in BLOCK_TAGS:
+            kind = tag      # a paragraph inside a quotation or a list item belongs to it
+        if any(_holds_block(child) for child in el):
+            _wrap_loose_text(el)
+            for child in el:
+                visit(child, kind)
+            return
+        text = block_text(el, walk)
+        if text:
+            blocks.append((el, kind, text))
+
+    visit(body, "p")
+    return blocks
+
+
+def _holds_block(el) -> bool:
+    return any(local_tag(e.tag) in _BLOCK_LEVEL_TAGS for e in el.iter())
+
+
+def _wrap_loose_text(el) -> None:
+    """Move each run of text and inline elements between the child blocks of ``el`` into a
+    ``<span>``; runs without text stay as they are."""
+    span_tag = el.tag[:-len(local_tag(el.tag))] + "span"
+    children, run, before = [], [], None      # before: the block the run follows
+    for child in [*el, None]:
+        if child is not None and not _holds_block(child):
+            run.append(child)
+            continue
+        span = ET.Element(span_tag)
+        span.text = el.text if before is None else before.tail
+        span.extend(run)
+        if block_text(span, WALK_VERSION):
+            if before is None:
+                el.text = None
+            else:
+                before.tail = None
+            children.append(span)
+        else:
+            children.extend(run)
+        if child is not None:
+            children.append(child)
+        before, run = child, []
+    el[:] = children
 
 
 def resolve_spine(archive: zipfile.ZipFile, package, base: str) -> list:

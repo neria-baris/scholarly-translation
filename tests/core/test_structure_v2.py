@@ -8,9 +8,8 @@ from reportlab.pdfgen import canvas
 
 from scholarly_translation.sources.pdf_extract import extract_pdf
 from scholarly_translation.core.document_structure import classify_line, _split_oversized, _word_count
-from scholarly_translation.core.segmentation import (
-    _build_structure_v1, build_structure, check_continuity, validate_structure,
-)
+from scholarly_translation.core.article_layout import find_marks, line_geometry, strip_note_label
+from scholarly_translation.core.segmentation import build_structure, check_continuity, validate_structure
 from scholarly_translation.core.source_reading import StructureError
 
 
@@ -296,8 +295,11 @@ class LegacySchemaAcceptanceTests(unittest.TestCase):
             "[1] Footnote body text.",
         ])
         with tmp:
-            legacy = _build_structure_v1(document, decisions=decisions)
-            self.assertEqual(legacy["schema_version"], 1)
+            built = build_structure(document, decisions=decisions)
+            legacy = {key: built[key] for key in (
+                "document_id", "document_version", "pdf_hash", "source_uri", "language", "input_hash",
+                "revision", "readings", "units", "continuity", "history")}
+            legacy.update(schema_version=1, stage="structure@1")
             validate_structure(legacy)
 
             upgraded = build_structure(document, decisions=decisions, previous=legacy)
@@ -308,6 +310,31 @@ class LegacySchemaAcceptanceTests(unittest.TestCase):
             self.assertTrue(all(u["predecessor_unit_ids"] == [] for u in upgraded["units"]))
             self.assertTrue(all(n["predecessor_node_ids"] == [] for n in upgraded["nodes"]))
             validate_structure(upgraded)
+
+
+class NoteMarkTests(unittest.TestCase):
+    def test_a_decimal_ratio_or_page_reference_is_no_mark(self):
+        for number in ("section 2.3", "a ratio of 5:3", "see p.3", "pp.3", "vol.3"):
+            text = number + " as planned.3"
+            with self.subTest(number=number):
+                self.assertEqual(find_marks(text, ["3"]), [(len(text) - 1, len(text), "3")])
+        text = "It ended in 1931.3 Later"       # a mark after a year that ends its sentence
+        self.assertEqual([m[2] for m in find_marks(text, ["3"])], ["3"])
+
+    def test_only_the_whole_label_is_stripped_from_a_note(self):
+        self.assertEqual(strip_note_label("1968 was the year", "1"), "1968 was the year")
+        self.assertEqual(strip_note_label("1.5 million", "1"), "1.5 million")
+        self.assertEqual(strip_note_label("1. A note", "1"), "A note")
+        self.assertEqual(strip_note_label("*1968 was the year", "*"), "1968 was the year")
+
+    def test_a_word_changed_by_the_vision_review_leaves_its_line_in_place(self):
+        def word(start, end, box, confidence):
+            return {"kind": "word", "source_char_start": start, "source_char_end": end,
+                    "confidence": confidence, "pdf_bbox": box}
+        rows = line_geometry("one two\nthree", [
+            word(0, 3, [10, 10, 40, 20], 90.0), word(4, 7, [0, 0, 600, 800], 0.0),
+            word(8, 13, [10, 30, 50, 40], 90.0)])
+        self.assertEqual([(r["top"], r["bottom"], r["x1"]) for r in rows], [(10, 20, 40), (30, 40, 50)])
 
 
 class PdfPathUnaffectedByEpubSchemaExtensionTests(unittest.TestCase):

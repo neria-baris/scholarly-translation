@@ -114,13 +114,14 @@ def run_local_ocr(pdf_path, document, folder, progress=None):
             try:
                 result = json.loads(cached.read_text(encoding="utf-8"))
                 image_ok = result.get("image_uri") is None or Path(_uri_path(result["image_uri"])).is_file()
-                if result.get("page_id") == page.page_id and image_ok:
+                if result.get("page_id") == page.page_id and image_ok and result["error"] is None:
                     return result
-            except (OSError, ValueError):
+            except (OSError, ValueError, KeyError):
                 pass
         result = ocr_module._ocr_page(Path(pdf_path), page, tess_language, tesseract, tessdata,
                                       OCR_PAGE_TIMEOUT_SECONDS, cache_dir, forced_page_review=False)
-        cached.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        if result["error"] is None:     # a failure may be temporary: the next run tries again
+            cached.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
         return result
 
     workers = max(1, min(4, (os.cpu_count() or 2) // 2))

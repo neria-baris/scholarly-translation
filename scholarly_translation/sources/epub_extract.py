@@ -6,8 +6,8 @@ pattern for the new non-geometric "digital-text" source-evidence origin
 EPUB text is already digital and already encodes its own block structure
 unambiguously in XHTML markup (h1-h6/p/li/blockquote); unlike PDF, there is
 no page geometry (no bbox) and no OCR path. Each discovered HTML block
-becomes one Segment carrying an explicit node_kind/node_level (from the
-small TAG_NODE_KIND table below) instead of PDF line geometry, so
+(epub_archive.text_blocks) becomes one Segment carrying an explicit
+node_kind/node_level (from the small TAG_NODE_KIND table below) instead of PDF line geometry, so
 document_structure.py can build logical nodes directly from that known
 structure rather than re-deriving it heuristically from flattened text.
 
@@ -24,14 +24,14 @@ from pathlib import Path
 from typing import List
 
 from .epub_archive import (
-    BLOCK_TAGS, EpubArchiveError, archive_path, block_text, encrypted_paths,
-    local_tag, open_validated_archive, parse_xml, resolve_package, resolve_reading_order,
+    WALK_VERSION, EpubArchiveError, chapter_body, open_validated_archive, resolve_package,
+    resolve_reading_order, text_blocks,
 )
 from ..core.records import Document, Page, Segment
 from ..core.store import deterministic_id
 
 STAGE_ID = "digital-text-epub"
-STAGE_VERSION = 1
+STAGE_VERSION = WALK_VERSION
 SOURCE_KIND = "epub"
 
 # Small, explicit tag -> (node_kind, node_level) table. node_kind values are
@@ -92,11 +92,12 @@ def _source_uri(path_or_bytes, file_hash: str) -> str:
     return Path(path_or_bytes).resolve().as_uri()
 
 
-def extract_epub(path_or_bytes, language: str, document_version: int = 1) -> Document:
+def extract_epub(path_or_bytes, language: str, document_version: int = 1, walk: int = STAGE_VERSION) -> Document:
     """Extract an EPUB's own spine/XHTML block structure into a schema-3
     Document (source_kind == "epub"). Raises EpubExtractionError on
     invalid, empty, encrypted or malformed input; never carries page
-    content in the error message.
+    content in the error message. ``walk=1`` gives the blocks (and unit ids)
+    of documents extracted before epub_archive.WALK_VERSION 2.
     """
     _require_positive_int(document_version, "document_version")
     if not isinstance(language, str) or not language.strip():
@@ -118,27 +119,14 @@ def extract_epub(path_or_bytes, language: str, document_version: int = 1) -> Doc
             blank_chapters = 0
 
             for page_number, chapter_path in enumerate(spine_paths, start=1):
-                chapter_bytes = archive.read(chapter_path)
-                if not chapter_bytes.strip():
-                    blank_chapters += 1
-                    root = None
-                else:
-                    root = parse_xml(chapter_bytes)
-                body = next((e for e in root.iter() if local_tag(e.tag) == "body"), root) if root is not None else None
+                _, body = chapter_body(archive.read(chapter_path))
+                blank_chapters += body is None
 
                 page_id = deterministic_id(document_id, "page", str(page_number))
                 source_text_parts: List[str] = []
                 segments: List[Segment] = []
                 offset = 0
-                order = 0
-                for el in (body.iter() if body is not None else ()):
-                    tag = local_tag(el.tag)
-                    if tag not in BLOCK_TAGS:
-                        continue
-                    text = block_text(el)
-                    if not text:
-                        continue
-                    order += 1
+                for order, (_, tag, text) in enumerate(text_blocks(body, walk), start=1):
                     if order > 1:
                         source_text_parts.append("\n")
                         offset += 1
@@ -182,7 +170,7 @@ def extract_epub(path_or_bytes, language: str, document_version: int = 1) -> Doc
         source_uri=_source_uri(path_or_bytes, file_hash),
         pages=pages,
         stage_id=STAGE_ID,
-        stage_version=STAGE_VERSION,
+        stage_version=walk,
         input_hash=file_hash,
         status="needs_human",
         warnings=warnings,

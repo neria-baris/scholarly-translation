@@ -297,6 +297,15 @@ def substitute_missing_glyphs(text: str, font_name: str) -> str:
                    and not any(ord(ch) in m for m in maps) else ch for ch in text)
 
 
+def missing_glyphs(text: str, font_name: str) -> set:
+    """The characters of ``text`` that neither ``font_name`` nor a fallback can draw."""
+    primary = _glyph_map(font_name)
+    if primary is None:
+        return set()
+    maps = [primary] + [m for m in (_glyph_map(name) for name in fallback_fonts()) if m is not None]
+    return {ch for ch in set(text) if not ch.isspace() and not any(ord(ch) in m for m in maps)}
+
+
 def mixed_string_width(text: str, font_name: str, font_size: float) -> float:
     from reportlab.pdfbase import pdfmetrics
     return sum(pdfmetrics.stringWidth(part, name, font_size) for name, part in font_runs(text, font_name))
@@ -478,15 +487,27 @@ def _mirror_reverse(text: str) -> str:
     return "".join(_MIRROR_PAIRS.get(ch, ch) for ch in reversed(text))
 
 
+def _break_word(word: str, font_name: str, font_size: float, max_width: float) -> list:
+    """``word`` in pieces that fit ``max_width`` (a long URL, Japanese text); a combining mark
+    stays with its letter."""
+    pieces, width = [""], 0.0
+    for ch in word:
+        advance = mixed_string_width(ch, font_name, font_size)
+        if pieces[-1] and width + advance > max_width and not unicodedata.combining(ch):
+            pieces.append("")
+            width = 0.0
+        pieces[-1] += ch
+        width += advance
+    return pieces
+
+
 def wrap_logical_lines(text: str, font_name: str, font_size: float, max_width: float) -> list:
     """Greedily word-wrap ``text`` (in its original, logical reading order)
     to fit ``max_width`` at ``font_name``/``font_size``, preserving explicit
-    ``\\n`` as hard breaks. Wrapping is direction-neutral (it only measures
+    ``\\n`` as hard breaks; only a word wider than the line is broken. Wrapping is direction-neutral (it only measures
     pixel widths of whitespace-delimited words in reading order); apply
     :func:`reorder_bidi_line` to each returned line before drawing it.
     """
-    from reportlab.pdfbase import pdfmetrics
-
     out_lines = []
     for hard_line in text.split("\n"):
         words = hard_line.split()
@@ -497,8 +518,11 @@ def wrap_logical_lines(text: str, font_name: str, font_size: float, max_width: f
         for word in words:
             candidate = " ".join(current + [word])
             width = mixed_string_width(candidate, font_name, font_size)
-            if current and width > max_width:
-                out_lines.append(" ".join(current))
+            if width > max_width:
+                if current:
+                    out_lines.append(" ".join(current))
+                *full, word = _break_word(word, font_name, font_size, max_width)
+                out_lines += full
                 current = [word]
             else:
                 current.append(word)

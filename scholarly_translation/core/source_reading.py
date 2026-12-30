@@ -169,7 +169,8 @@ def validate_candidate(c):
         require(set(p) == {"base_extraction_hash", "stage"} and p["stage"] == "digital-pdf@1"
                 and c["image"] is None and c["error"] is None, "invalid digital provenance")
     elif c["origin"] == "digital-text":
-        require(set(p) == {"base_extraction_hash", "stage"} and p["stage"] == "digital-text-epub@1"
+        require(set(p) == {"base_extraction_hash", "stage"}
+                and p["stage"] in ("digital-text-epub@1", "digital-text-epub@2")
                 and c["image"] is None and c["error"] is None, "invalid digital-text provenance")
     else:
         ocr_keys = {"base_extraction_hash", "stage", "language", "engine_version", "model_file_hash"}

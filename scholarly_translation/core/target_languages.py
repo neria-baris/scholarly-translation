@@ -147,10 +147,6 @@ def current():
     return load(_ACTIVE.get())
 
 
-def current_code():
-    return _ACTIVE.get()
-
-
 @contextlib.contextmanager
 def use(code):
     """Make ``code`` the active target language inside the block."""

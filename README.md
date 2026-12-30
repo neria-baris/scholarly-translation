@@ -729,12 +729,13 @@ past the configured cap.
 
 `export/pdf.py` reflows the canonical schema-2 structure into a fresh,
 Hebrew-RTL A4 PDF, preserving node-kind hierarchy as visual style (title >
-heading > body > note) -- not the original page layout/pagination. Notes/
-footnotes render inline near their source position, not pinned to the
-original page bottom. Images embed only when the caller separately supplies
-raw bytes keyed by node id (the canonical schema itself carries no image
-payload); tables/formulas have no dedicated layout and render as plain
-text. Treat PDF output as a readable, structurally faithful re-typeset, not
+heading > body > note) -- not the original page layout/pagination. A
+footnote whose mark is found in the text is printed at the bottom of the
+page its mark is on; any other note stays where it stood. Images are not
+exported; tables/formulas have no dedicated layout and render as plain
+text. Characters that no available font can draw (Chinese and Japanese) are
+recorded as a `missing_glyphs` limitation.
+Treat PDF output as a readable, structurally faithful re-typeset, not
 a reproduction of the source document's pagination.
 
 `export/epub.py` preserves the original EPUB archive byte-for-byte (package
@@ -745,19 +746,25 @@ canonical schema-2 structure (previously it only had its own, disconnected
 `epub-structure@1` extraction, see `audit/current_state.md`'s prior
 checkpoints): a unit spanning more than one original EPUB block --
 segmentation.py only ever merges consecutive plain `paragraph` nodes, never
-headings/lists/quotations -- has its translated text placed in the first
-block only, recorded as a `units_merged_multiple_blocks` limitation, rather
-than duplicating text or guessing a split. A block containing an image/
-table/audio/video is left in its original language untouched rather than
+headings/lists/quotations -- has its translated lines put back into those
+blocks one by one; when their number differs they are spread by position,
+recorded as a `units_merged_multiple_blocks` limitation. Extraction and
+export find the blocks with one function (`epub_archive.text_blocks`); the
+structure records its version, so a saved job is exported with the version
+that extracted it.
+A block with an image/audio/video inside it is left in its original
+language untouched rather than
 risk losing the embedded media.
 
 Both exporters are exercised by representative automated tests (synthetic
 fixtures, mock/fake adapters) but have not yet been visually inspected
 against real, complex scholarly/literary source documents -- in particular
-real footnote/endnote layouts, multi-column or table-heavy pages, embedded
+real footnote/endnote layouts, table-heavy pages, embedded
 formulas, and mixed Hebrew-Latin running text. Treat current output as
 software-construction evidence, not a visual-acceptance proof, until that
-review happens on real documents. OCR (`scholarly_translation ocr-pdf`) is
-a separate local CLI component (Gate 3, requires a local Tesseract
-install); the simple document UI does not offer OCR -- a scanned PDF with
-no extractable digital text is refused there with a clear message.
+review happens on real documents. A PDF page with a clear gutter between two
+columns of running text is read column by column; any other multi-column
+page is read line by line across the page. The simple document UI reads
+scanned PDF pages with the bundled Tesseract engine (Windows; elsewhere an
+installed one), with an optional model review of each page;
+`scholarly_translation ocr-pdf` is the separate CLI component (Gate 3).

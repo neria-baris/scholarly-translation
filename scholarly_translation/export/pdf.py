@@ -11,10 +11,9 @@ Pixel-identical reproduction of the source PDF is explicitly out of scope
 (see audit/contracts/session_x_export.md); this module reflows translated
 text into a fresh, readable, multi-page document using a standard page
 size, preserving node kind/level hierarchy as visual style (title >
-heading > body > note) and recording any structural element it cannot
-faithfully represent (e.g. an image it cannot embed, or a node kind with
-no renderable mapping) in an explicit ``limitations`` list rather than
-dropping or mis-rendering it silently.
+heading > body > note) and recording what it cannot faithfully represent
+(e.g. characters no available font can draw) in an explicit
+``limitations`` list rather than dropping or mis-rendering it silently.
 """
 from __future__ import annotations
 
@@ -24,14 +23,13 @@ from dataclasses import dataclass, field
 
 from reportlab.pdfbase import pdfmetrics
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas as rl_canvas
 
 from ..core.article_layout import MARK_TOKEN_RE, display_marks, footnotes
 from .common import (
-    ExportError, display_math, font_runs, mixed_string_width, ordered_render_units, reorder_bidi_line,
-    require_translation, resolve_hebrew_font, substitute_missing_glyphs, validate_translations_mapping,
-    wrap_logical_lines,
+    ExportError, display_math, font_runs, missing_glyphs, mixed_string_width, ordered_render_units,
+    reorder_bidi_line, require_translation, resolve_hebrew_font, substitute_missing_glyphs,
+    validate_translations_mapping, wrap_logical_lines,
 )
 from ..core.segmentation import validate_structure
 from ..core.source_reading import StructureError
@@ -115,6 +113,7 @@ class _PdfWriter:
         self.page_count = 1
         self.foot = []       # wrapped footnote lines of this page, in order
         self.carry = []      # footnote lines that continue on the next page
+        self.missing = set()  # characters no available font can draw
 
     # -- footnotes ---------------------------------------------------------
     def _note_line_height(self):
@@ -129,6 +128,7 @@ class _PdfWriter:
     def _note_lines(self, label, text):
         """The note's wrapped lines as ``(line, ends_paragraph, rtl_paragraph)``."""
         text = substitute_missing_glyphs(label + " " + text, self.font_name)
+        self.missing |= missing_glyphs(text, self.font_name)
         rtl = target_languages.current().rtl and bool(_HEBREW_RE.search(text))
         return [(line, ends, rtl) for line, ends in
                 _paragraph_lines(text, self.font_name, FOOTNOTE_STYLE["size"], self.max_width) or [(label, True)]]
@@ -195,15 +195,20 @@ class _PdfWriter:
         max_width = self.max_width - indent - indent_end
         word_labels = [MARK_TOKEN_RE.findall(word) for word in text.split()]
         text = substitute_missing_glyphs(display_marks(text), font)
+        self.missing |= missing_glyphs(text, font)
         lines = _paragraph_lines(text, font, size, max_width) or [("", True)]
         logical_lines = [line for line, _ in lines]
         line_height = size * LINE_LEADING
         par_gap = style.get("par_gap", 0)
-        line_labels, cursor = [], 0
+        # A long word may be broken over lines, so a word's marks are found by its last character.
+        line_labels, words, room = [], list(zip(text.split(), word_labels))[::-1], 0
         for logical_line in logical_lines:
-            count = len(logical_line.split())
-            line_labels.append([label for labels in word_labels[cursor:cursor + count] for label in labels])
-            cursor += count
+            room += len("".join(logical_line.split()))
+            line_labels.append([])
+            while words and len(words[-1][0]) <= room:
+                word, labels = words.pop()
+                room -= len(word)
+                line_labels[-1] += labels
         notes = dict(notes or {})
         breaks = sum(ends for _, ends in lines[:-1])
         needed = (style.get("before", 0) + len(logical_lines) * line_height + breaks * par_gap
@@ -282,18 +287,6 @@ class _PdfWriter:
             self.canvas.drawString(x, self.y, part)
             x += pdfmetrics.stringWidth(part, name, size)
 
-    def draw_image(self, image_bytes, caption_width_ratio=0.8):
-        reader = ImageReader(io.BytesIO(image_bytes))
-        iw, ih = reader.getSize()
-        max_w = self.max_width * caption_width_ratio
-        max_h = self.page_height - 2 * MARGIN
-        scale = min(max_w / iw, max_h / ih, 1.0)
-        w, h = iw * scale, ih * scale
-        self._ensure_room(h + 10)
-        x = (self.left_x + self.right_x) / 2 - w / 2
-        self.canvas.drawImage(reader, x, self.y - h, width=w, height=h, mask="auto")
-        self.y -= h + 10
-
     def finish(self) -> bytes:
         while self.carry:
             self._new_page()
@@ -303,7 +296,7 @@ class _PdfWriter:
         return self.buf.getvalue()
 
 
-def export_pdf(structure, translations, *, images=None, title=None, font_id=None) -> PdfExportResult:
+def export_pdf(structure, translations, *, title=None, font_id=None) -> PdfExportResult:
     """Render a translated, reflowed, RTL-correct Hebrew PDF.
 
     ``structure`` must be a schema-2 ``document_structure`` dict (as
@@ -311,11 +304,7 @@ def export_pdf(structure, translations, *, images=None, title=None, font_id=None
     ``unit_id -> {"text": ..., "approved": bool, "status": ...}``; a unit
     with no entry falls back to rendering its original source text and
     records a ``missing_translation`` limitation (never silently dropped,
-    never a crash). ``images`` optionally maps a node_id (typically of a
-    ``caption`` node) to raw PNG/JPEG bytes to embed near that caption --
-    the canonical node schema carries no image payload of its own, so this
-    is an explicit, additive side channel documented in the delivery
-    report, not a change to ``core/document_structure.py``.
+    never a crash).
 
     Raises :class:`ExportError` (never a raw internal traceback) for an
     invalid structure, malformed translation mapping or unknown/unavailable
@@ -331,7 +320,6 @@ def export_pdf(structure, translations, *, images=None, title=None, font_id=None
         raise ExportError("PDF export requires a schema-2 document_structure with nodes")
 
     translations = validate_translations_mapping(translations)
-    images = images or {}
 
     render_units = ordered_render_units(structure)
     font_name, bold_font_name, font_limitation = resolve_hebrew_font(font_id)
@@ -391,19 +379,6 @@ def export_pdf(structure, translations, *, images=None, title=None, font_id=None
                               "rendered": False, "reason": "blank_unsupported_line_omitted"})
             continue
 
-        image_note = None
-        if kind == "caption":
-            image_bytes = next((images[nid] for nid in node_ids if nid in images), None)
-            if image_bytes is not None:
-                try:
-                    writer.draw_image(image_bytes)
-                except Exception:
-                    image_note = "image_not_embedded"
-                    limitations.append({"kind": "image_not_embedded", "unit_id": unit_id,
-                                         "node_ids": node_ids,
-                                         "detail": "supplied image bytes could not be decoded/embedded; "
-                                                   "caption text rendered without its figure"})
-
         style = _STYLE_BY_KIND.get(kind, _DEFAULT_STYLE)
         if style.get("align") == "right" and (not target_languages.current().rtl or not _HEBREW_RE.search(text)):
             style = dict(style, align="left")     # a reference entry or other text kept in its original
@@ -416,9 +391,13 @@ def export_pdf(structure, translations, *, images=None, title=None, font_id=None
             "unit_id": unit_id, "node_ids": node_ids, "kind": kind,
             "rendered": True, "approved": approved, "status": status,
             "fell_back_to_source": fell_back,
-            **({"image_limitation": image_note} if image_note else {}),
         })
 
     content = writer.finish()
+    if writer.missing:
+        shown = "".join(sorted(writer.missing)[:20])
+        limitations.append({"kind": "missing_glyphs", "characters": len(writer.missing), "detail":
+                             f"{len(writer.missing)} different characters have no glyph in any available "
+                             f"font and print as empty boxes, e.g. {shown}"})
     return PdfExportResult(content=content, manifest=manifest, limitations=limitations,
                             page_count=writer.page_count, font_id=font_id)
