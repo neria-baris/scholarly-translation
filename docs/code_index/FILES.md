@@ -34,13 +34,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 141 lines | Current state - REVIEW-FIXES-3 done, release 1.0.2 being prepared (Claude Code conductor, 2026-12-30) |
+| `current_state.md` | markdown | 142 lines | Current state - REVIEW-FIXES-3 done, release 1.0.2 published (Claude Code conductor, 2026-12-30) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 733 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 736 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1323 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1326 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 

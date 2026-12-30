@@ -6658,9 +6658,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 141,
-   "purpose": "Current state - REVIEW-FIXES-3 done, release 1.0.2 being prepared (Claude Code conductor, 2026-12-30)",
-   "sha256": "8f4a389d76ec86eb45f7ba73d9f860110372e18c081fb0c010d743d43e602b03"
+   "lines": 142,
+   "purpose": "Current state - REVIEW-FIXES-3 done, release 1.0.2 published (Claude Code conductor, 2026-12-30)",
+   "sha256": "23d6b9139e1d05918c30ee3505b26e6efd9891b0c1ed24a0967192babc7e5f45"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6682,9 +6682,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 733,
+   "lines": 736,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "ae07ae0a9722f7f1ea651dc18ed76ce781cce224076571a4ca4efbdbffa4fa5c"
+   "sha256": "5f1841e7e3a8a372908d1192b0d794c22a8b81846033632843170109756acff9"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6724,9 +6724,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1323,
+   "lines": 1326,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "8ecad983b95d6695b9a389e60286a91e066d60f34bd9f09d52db7d5deee37342"
+   "sha256": "2ddcb85403191762c7fd07df2ce5efd53f24ed0e6a500f954c349a34bebb3438"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -104658,5 +104658,5 @@
    "invokes": []
   }
  },
- "sources_digest": "4477ead0cf7e0503a6dd8f43b4959e25dc32df18ab2c4ca9b7181f95200c1fbd"
+ "sources_digest": "3955534e16dfb7bcf811d13dde7e10e52344e45288a1224cb185459cd590b4d7"
 }
