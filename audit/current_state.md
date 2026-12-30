@@ -1,3 +1,10 @@
+# Current state - live trial of the comics window done; defects found, nothing changed (Claude Code conductor, 2026-12-31)
+The key in the OPENAI_API_KEY environment variable works; the key saved in the app is refused (401), and the app prefers the saved one. Torrezno pages 3,37-40 were translated with Luna for 0.0283 USD. Side-by-side pages: outputs/comics/trial-window/compare (ignored by Git).
+Defects, by weight: source letters left inside balloons; text lost when one balloon is read as two or two as one; missing glyphs; some misread words; speakers carried over from the previous scene. Details: audit/gate_history.md, "COMICS-SCREEN live trial".
+User decisions: fix these before 1.0.3 or release as is; replace or forget the key saved in the app; whether to merge `thorough` into `checked`; 23 old upload folders.
+Next action: if the user agrees, fix the balloon erasing and the lost text first, using the saved pages without new calls.
+
+---
 # Current state - QUEUE and REFUSED-KEY done, not yet released (Claude Code conductor, 2026-12-30)
 Contract audit/contracts/queue_and_refused_key.md. Documents and comics started while another one runs wait in line; several files can be chosen together. A refused key or an empty account stops the job at once.
 The approved paid try (Torrezno pages 3,37-40, Luna, ceiling 0.50 USD) did not translate anything: OpenAI refuses the saved key (401). Its folder is outputs/comics/trial-window (ignored by Git).

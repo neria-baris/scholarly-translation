@@ -1336,3 +1336,6 @@ Contract audit/contracts/comics_screen.md. Conductor: Claude Code. Commits d69b7
 
 ## 2026-12-30T20:15:22Z | QUEUE and REFUSED-KEY
 Contract audit/contracts/queue_and_refused_key.md. Conductor: Claude Code. The user approved a paid try of the comics window on five pages (ceiling 0.50 USD): the provider refused the saved key (401), so no page was translated and no usage was reported. The refusal was handled as a lost connection; corrected. Queue added to documents and comics. Review levels compared from saved jobs only.
+
+## 2026-12-30T22:44:57Z | COMICS-SCREEN live trial
+User approved the retry with the key in OPENAI_API_KEY (ceiling 0.50 USD). Torrezno pages 3,37-40, gpt-6-luna, own reading, through the real comics routes with no saved-key store: 5 of 5 pages done in about 2.5 minutes, 0.0283 USD at list prices (the job shows 0.0734 because 0.0451 stays held for the four calls refused earlier).

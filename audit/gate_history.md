@@ -746,3 +746,6 @@ One test per logic fix (tests/comics/test_comic_logic.py), service and route tes
 
 ## 2026-12-30T20:15:22Z | QUEUE and REFUSED-KEY | software acceptance PASS
 Tests: refused key (401, 403, insufficient_quota) in tests/translate/test_rejection_retry.py, and the real SDK against a local server; the documents' line in tests/translate/test_document_draft.py; the comics' line in tests/comics/test_comic_service.py. Browser, offline: three PDFs and two comics in line, refusal message, continuing joins the line. Not covered: a live translated page through the window.
+
+## 2026-12-30T22:44:57Z | COMICS-SCREEN live trial | software acceptance PASS
+Compared by eye with the source. Dialogue is readable and in the right order. Defects: source letters left in about ten balloons (the erased area is only part of the balloon); page 39: two balloons read as one, so one is empty; page 37: one balloon read as two, the second translation was skipped (overlapping_region) and the first cut to a fragment by comic-shorten; missing glyphs for the copyright sign and a kanji; ACERTIJOS misread as ACIERTOS; the speaker of the previous scene carried over to pages 39-40. No code changed. Japanese not tested.
