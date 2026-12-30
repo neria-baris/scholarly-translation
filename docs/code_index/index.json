@@ -1905,13 +1905,13 @@
    "scholarly_translation/translate/context_strategy.py",
    "scholarly_translation/budget/token_counting.py",
    "import",
-   30
+   25
   ],
   [
    "scholarly_translation/translate/context_strategy.py",
    "scholarly_translation/core/source_reading.py",
    "import",
-   31
+   26
   ],
   [
    "scholarly_translation/translate/document_draft.py",
@@ -6658,9 +6658,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 132,
-   "purpose": "Current state - TRANSLATION-LOGIC A-D, SPEED-1, CLEAN-TEXT-1 done (Claude Code conductor, 2026-12-30)",
-   "sha256": "058d27264a26a2f0c5d59c771add756ee47b390069e470948b1cae3670fb9872"
+   "lines": 141,
+   "purpose": "Current state - REVIEW-FIXES-3 done, release 1.0.2 being prepared (Claude Code conductor, 2026-12-30)",
+   "sha256": "8f4a389d76ec86eb45f7ba73d9f860110372e18c081fb0c010d743d43e602b03"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6682,9 +6682,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 730,
+   "lines": 733,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "d3d527fc96e4b2fde31257612dfb70a467b6dee578ecbf4135ed036341e8402f"
+   "sha256": "ae07ae0a9722f7f1ea651dc18ed76ce781cce224076571a4ca4efbdbffa4fa5c"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6724,9 +6724,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1320,
+   "lines": 1323,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "1f3dbc53dccf5fcd2e90aec8df799672305bb43a51e23f67229c06515459dba1"
+   "sha256": "8ecad983b95d6695b9a389e60286a91e066d60f34bd9f09d52db7d5deee37342"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -8266,9 +8266,9 @@
   },
   "scholarly_translation/translate/context_strategy.py": {
    "kind": "python",
-   "lines": 304,
+   "lines": 299,
    "purpose": "Session D: semantic-unit, chapter-aware translation context selection.",
-   "sha256": "d75b8dabc791bac66f2bf954039586461ff87499e2d76b066fe4757d10243e8b"
+   "sha256": "f67d1e2225686afebeae8e0da09868f56420e0a84c1adc9e4457eb3c4c52604b"
   },
   "scholarly_translation/translate/document_draft.py": {
    "kind": "python",
@@ -38656,7 +38656,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 28,
+     "line": 23,
      "module": "__future__",
      "names": [
       "annotations"
@@ -38671,7 +38671,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 30,
+     "line": 25,
      "module": "budget",
      "names": [
       "token_counting"
@@ -38688,7 +38688,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 31,
+     "line": 26,
      "module": "core.source_reading",
      "names": [
       "text_hash"
@@ -38704,122 +38704,122 @@
     {
      "decorators": [],
      "doc": "Conservative, deterministic token estimate for budget-fit checks.",
-     "end": 55,
+     "end": 50,
      "kind": "function",
      "name": "estimate_tokens",
      "qual": "estimate_tokens",
      "sig": "def estimate_tokens(text: str) -> int",
-     "start": 45
+     "start": 40
     },
     {
      "decorators": [],
      "doc": "Usable input budget left for chapter/context source text.",
-     "end": 70,
+     "end": 65,
      "kind": "function",
      "name": "available_chapter_token_budget",
      "qual": "available_chapter_token_budget",
      "sig": "def available_chapter_token_budget(capabilities, headroom_fraction=DEFAULT_HEADROOM_FRACTION) -> int",
-     "start": 58
+     "start": 53
     },
     {
      "decorators": [],
      "doc": "``(unit_id -> its link, node_id -> node)``, for many lookups in one structure.",
-     "end": 78,
+     "end": 73,
      "kind": "function",
      "name": "structure_index",
      "qual": "structure_index",
      "sig": "def structure_index(structure)",
-     "start": 73
+     "start": 68
     },
     {
      "decorators": [],
      "doc": "Nearest ``chapter``/``part`` ancestor node of ``unit``.",
-     "end": 102,
+     "end": 97,
      "kind": "function",
      "name": "find_enclosing_chapter_node",
      "qual": "find_enclosing_chapter_node",
      "sig": "def find_enclosing_chapter_node(structure, unit, index=None)",
-     "start": 81
+     "start": 76
     },
     {
      "decorators": [],
      "doc": "Ordered nodes making up ``chapter_node``'s own extent.",
-     "end": 122,
+     "end": 117,
      "kind": "function",
      "name": "chapter_node_span",
      "qual": "chapter_node_span",
      "sig": "def chapter_node_span(structure, chapter_node)",
-     "start": 105
+     "start": 100
     },
     {
      "decorators": [],
      "doc": "Real translation unit ids intersecting ``chapter_nodes``, in document order.",
-     "end": 131,
+     "end": 126,
      "kind": "function",
      "name": "chapter_unit_ids",
      "qual": "chapter_unit_ids",
      "sig": "def chapter_unit_ids(structure, chapter_nodes)",
-     "start": 125
+     "start": 120
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 138,
+     "end": 133,
      "kind": "function",
      "name": "_unit_segment",
      "qual": "_unit_segment",
      "sig": "def _unit_segment(unit, role)",
-     "start": 134
+     "start": 129
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 146,
+     "end": 141,
      "kind": "function",
      "name": "_node_segment",
      "qual": "_node_segment",
      "sig": "def _node_segment(nodes, role)",
-     "start": 141
+     "start": 136
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 175,
+     "end": 170,
      "kind": "function",
      "name": "_whole_chapter_segments",
      "qual": "_whole_chapter_segments",
      "sig": "def _whole_chapter_segments(structure, unit, span_nodes)",
-     "start": 155
+     "start": 150
     },
     {
      "decorators": [],
      "doc": "Target unit plus as much adjacent original source as fits.",
-     "end": 236,
+     "end": 231,
      "kind": "function",
      "name": "_bounded_fallback_segments",
      "qual": "_bounded_fallback_segments",
      "sig": "def _bounded_fallback_segments(structure, unit, limit_tokens=None, chapter_unit_ids_pool=None)",
-     "start": 178
+     "start": 173
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 249,
+     "end": 244,
      "kind": "function",
      "name": "_segment_page_ids",
      "qual": "_segment_page_ids",
      "sig": "def _segment_page_ids(structure, segments)",
-     "start": 239
+     "start": 234
     },
     {
      "decorators": [],
      "doc": "Resolve the Session D context decision and segments for ``unit``.",
-     "end": 304,
+     "end": 299,
      "kind": "function",
      "name": "plan_context",
      "qual": "plan_context",
      "sig": "def plan_context(structure, unit, capabilities=None, headroom_fraction=None)",
-     "start": 252
+     "start": 247
     }
    ],
    "syspath": []
@@ -104663,5 +104663,5 @@
    "invokes": []
   }
  },
- "sources_digest": "c3450a7e21e846f3793efc6c71344bb150073e482e2056aca468f8f2fd8ef994"
+ "sources_digest": "da3a1ed21793ae25d3b746ce23ebb43c4ffb5cb130fc273483c3d581a2c9abd3"
 }

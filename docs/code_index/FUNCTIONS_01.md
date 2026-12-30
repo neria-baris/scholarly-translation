@@ -179,7 +179,7 @@
 | `_book` | method | `BookNotebookTests._book` | [tests/translate/test_book_notebook.py:212](../../tests/translate/test_book_notebook.py#L212) |  |
 | `_book_context` | function | `_book_context` | [scholarly_translation/translate/chapter_pipeline.py:917](../../scholarly_translation/translate/chapter_pipeline.py#L917) | Rendered translation context for chapter ``index``: notebook excerpt plus a bounded |
 | `_bottom` | method | `_PdfWriter._bottom` | [scholarly_translation/export/pdf.py:125](../../scholarly_translation/export/pdf.py#L125) |  |
-| `_bounded_fallback_segments` | function | `_bounded_fallback_segments` | [scholarly_translation/translate/context_strategy.py:178](../../scholarly_translation/translate/context_strategy.py#L178) | Target unit plus as much adjacent original source as fits. |
+| `_bounded_fallback_segments` | function | `_bounded_fallback_segments` | [scholarly_translation/translate/context_strategy.py:173](../../scholarly_translation/translate/context_strategy.py#L173) | Target unit plus as much adjacent original source as fits. |
 | `_bounded_keeper_prompt` | function | `_bounded_keeper_prompt` | [scholarly_translation/translate/chapter_pipeline.py:849](../../scholarly_translation/translate/chapter_pipeline.py#L849) | Keeper prompt that fits the keeper role; the middle of the chapter source and |
 | `_bounds` | function | `_bounds` | [scholarly_translation/comics/typeset.py:167](../../scholarly_translation/comics/typeset.py#L167) |  |
 | `_break_word` | function | `_break_word` | [scholarly_translation/export/common.py:490](../../scholarly_translation/export/common.py#L490) | ``word`` in pieces that fit ``max_width`` (a long URL, Japanese text); a combining mark |
@@ -615,7 +615,7 @@
 | `_new_words_used` | method | `LearningService._new_words_used` | [scholarly_translation/learning/service.py:731](../../scholarly_translation/learning/service.py#L731) | New foreign words spent so far in this book: persisted per job; for older |
 | `_nfc` | function | `_nfc` | [scholarly_translation/translate/name_table.py:61](../../scholarly_translation/translate/name_table.py#L61) |  |
 | `_node` | function | `_node` | [tests/ui/test_job_polling.py:11](../../tests/ui/test_job_polling.py#L11) |  |
-| `_node_segment` | function | `_node_segment` | [scholarly_translation/translate/context_strategy.py:141](../../scholarly_translation/translate/context_strategy.py#L141) |  |
+| `_node_segment` | function | `_node_segment` | [scholarly_translation/translate/context_strategy.py:136](../../scholarly_translation/translate/context_strategy.py#L136) |  |
 | `_nodes` | function | `_nodes` | [tests/core/test_cjk_structure.py:37](../../tests/core/test_cjk_structure.py#L37) |  |
 | `_nonempty` | function | `_nonempty` | [scholarly_translation/review/evaluation.py:63](../../scholarly_translation/review/evaluation.py#L63) |  |
 | `_nonneg` | function | `_nonneg` | [scholarly_translation/review/evaluation.py:71](../../scholarly_translation/review/evaluation.py#L71) |  |
@@ -870,7 +870,7 @@
 | `_section` | function | `_section` | [tests/ui/test_keys_in_dialog.py:10](../../tests/ui/test_keys_in_dialog.py#L10) |  |
 | `_section_text` | function | `_section_text` | [scholarly_translation/learning/generation.py:57](../../scholarly_translation/learning/generation.py#L57) | One ``## `` section of a prompt asset: from ``heading`` up to the next ``## `` heading. |
 | `_seed_user_terms` | function | `_seed_user_terms` | [scholarly_translation/translate/chapter_pipeline.py:1087](../../scholarly_translation/translate/chapter_pipeline.py#L1087) | USER-TERMS: the personal-glossary terms of the job's snapshot that occur in the document |
-| `_segment_page_ids` | function | `_segment_page_ids` | [scholarly_translation/translate/context_strategy.py:239](../../scholarly_translation/translate/context_strategy.py#L239) |  |
+| `_segment_page_ids` | function | `_segment_page_ids` | [scholarly_translation/translate/context_strategy.py:234](../../scholarly_translation/translate/context_strategy.py#L234) |  |
 | `_select_items` | function | `_select_items` | [scholarly_translation/learning/planner.py:46](../../scholarly_translation/learning/planner.py#L46) | Common-first/prerequisite-respecting selection; stable tie-break by item_id. |
 | `_select_pages` | function | `_select_pages` | [scholarly_translation/sources/ocr.py:52](../../scholarly_translation/sources/ocr.py#L52) | Return (selected pages in document order, set of page numbers forced by explicit selection). |
 | `_selected` | function | `_selected` | [scholarly_translation/core/segmentation.py:147](../../scholarly_translation/core/segmentation.py#L147) |  |
@@ -987,7 +987,7 @@
 | `_unit_record` | function | `_unit_record` | [scholarly_translation/translate/chapter_pipeline.py:1860](../../scholarly_translation/translate/chapter_pipeline.py#L1860) | A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit |
 | `_unit_review_cap` | function | `_unit_review_cap` | [scholarly_translation/translate/chapter_pipeline.py:493](../../scholarly_translation/translate/chapter_pipeline.py#L493) |  |
 | `_unit_review_is_risky` | function | `_unit_review_is_risky` | [scholarly_translation/review/review_qa.py:266](../../scholarly_translation/review/review_qa.py#L266) |  |
-| `_unit_segment` | function | `_unit_segment` | [scholarly_translation/translate/context_strategy.py:134](../../scholarly_translation/translate/context_strategy.py#L134) |  |
+| `_unit_segment` | function | `_unit_segment` | [scholarly_translation/translate/context_strategy.py:129](../../scholarly_translation/translate/context_strategy.py#L129) |  |
 | `_units_and_kinds` | function | `_units_and_kinds` | [scholarly_translation/core/article_layout.py:373](../../scholarly_translation/core/article_layout.py#L373) |  |
 | `_units_by_id` | function | `_units_by_id` | [scholarly_translation/translate/chapter_pipeline.py:296](../../scholarly_translation/translate/chapter_pipeline.py#L296) |  |
 | `_units_by_id` | function | `_units_by_id` | [tests/_chapter_pipeline_reference.py:41](../../tests/_chapter_pipeline_reference.py#L41) |  |
@@ -1039,7 +1039,7 @@
 | `_wait` | function | `_wait` | [tests/export/test_library_html.py:33](../../tests/export/test_library_html.py#L33) |  |
 | `_walk_of` | function | `_walk_of` | [scholarly_translation/export/epub.py:377](../../scholarly_translation/export/epub.py#L377) | The block walk that produced ``structure``: a job saved before walk 2 keeps its own. |
 | `_was_truncated` | method | `_Context._was_truncated` | [scholarly_translation/comics/pipeline.py:348](../../scholarly_translation/comics/pipeline.py#L348) |  |
-| `_whole_chapter_segments` | function | `_whole_chapter_segments` | [scholarly_translation/translate/context_strategy.py:155](../../scholarly_translation/translate/context_strategy.py#L155) |  |
+| `_whole_chapter_segments` | function | `_whole_chapter_segments` | [scholarly_translation/translate/context_strategy.py:150](../../scholarly_translation/translate/context_strategy.py#L150) |  |
 | `_whole_chapter_token_budget` | function | `_whole_chapter_token_budget` | [tests/translate/test_context_strategy.py:103](../../tests/translate/test_context_strategy.py#L103) | Exact real-token-counted size of ``target``'s enclosing chapter span. |
 | `_whole_word` | function | `_whole_word` | [scholarly_translation/learning/generation.py:190](../../scholarly_translation/learning/generation.py#L190) |  |
 | `_whole_word_re` | function | `_whole_word_re` | [scholarly_translation/review/cross_chapter_qa.py:169](../../scholarly_translation/review/cross_chapter_qa.py#L169) | ``span`` as a whole word, after up to three Hebrew prefix letters. |
@@ -1125,7 +1125,7 @@
 | `AutomationFoundationContractTests` | class | `AutomationFoundationContractTests` | [tests/ui/test_automation_1_contract.py:21](../../tests/ui/test_automation_1_contract.py#L21) |  |
 | `AutoRetryPollingTests` | class | `AutoRetryPollingTests` | [tests/ui/test_job_polling.py:19](../../tests/ui/test_job_polling.py#L19) |  |
 | `available` | function | `available` | [scholarly_translation/core/target_languages.py:137](../../scholarly_translation/core/target_languages.py#L137) | Codes of the installed packs, Hebrew first. |
-| `available_chapter_token_budget` | function | `available_chapter_token_budget` | [scholarly_translation/translate/context_strategy.py:58](../../scholarly_translation/translate/context_strategy.py#L58) | Usable input budget left for chapter/context source text. |
+| `available_chapter_token_budget` | function | `available_chapter_token_budget` | [scholarly_translation/translate/context_strategy.py:53](../../scholarly_translation/translate/context_strategy.py#L53) | Usable input budget left for chapter/context source text. |
 | `Base` | class | `Base` | [tests/account/test_openai_auth.py:74](../../tests/account/test_openai_auth.py#L74) |  |
 | `Base` | class | `Base` | [tests/update/test_updater.py:34](../../tests/update/test_updater.py#L34) |  |
 | `base64_data` | method | `ImagePrompt.base64_data` | [scholarly_translation/models/adapter.py:544](../../scholarly_translation/models/adapter.py#L544) |  |
@@ -1224,8 +1224,8 @@
 | `chapter` | function | `chapter` | [tests/translate/test_names_crossqa_integration.py:33](../../tests/translate/test_names_crossqa_integration.py#L33) |  |
 | `chapter_body` | function | `chapter_body` | [scholarly_translation/sources/epub_archive.py:229](../../scholarly_translation/sources/epub_archive.py#L229) | ``(root, body)`` of a chapter file; ``(None, None)`` for a blank one, which holds no text. |
 | `chapter_groups` | function | `chapter_groups` | [scholarly_translation/translate/document_draft.py:158](../../scholarly_translation/translate/document_draft.py#L158) | Pure partition of ``units`` (document order) into contiguous groups. |
-| `chapter_node_span` | function | `chapter_node_span` | [scholarly_translation/translate/context_strategy.py:105](../../scholarly_translation/translate/context_strategy.py#L105) | Ordered nodes making up ``chapter_node``'s own extent. |
-| `chapter_unit_ids` | function | `chapter_unit_ids` | [scholarly_translation/translate/context_strategy.py:125](../../scholarly_translation/translate/context_strategy.py#L125) | Real translation unit ids intersecting ``chapter_nodes``, in document order. |
+| `chapter_node_span` | function | `chapter_node_span` | [scholarly_translation/translate/context_strategy.py:100](../../scholarly_translation/translate/context_strategy.py#L100) | Ordered nodes making up ``chapter_node``'s own extent. |
+| `chapter_unit_ids` | function | `chapter_unit_ids` | [scholarly_translation/translate/context_strategy.py:120](../../scholarly_translation/translate/context_strategy.py#L120) | Real translation unit ids intersecting ``chapter_nodes``, in document order. |
 | `chapter_units` | method | `NamesCrossQATests.chapter_units` | [tests/translate/test_names_crossqa_integration.py:126](../../tests/translate/test_names_crossqa_integration.py#L126) |  |
 | `ChapterAutomationContractTests` | class | `ChapterAutomationContractTests` | [tests/ui/test_automation_2_contract.py:26](../../tests/ui/test_automation_2_contract.py#L26) |  |
 | `ChapterGroupTests` | class | `ChapterGroupTests` | [tests/sources/test_long_docs_input.py:157](../../tests/sources/test_long_docs_input.py#L157) |  |
@@ -1462,7 +1462,7 @@
 | `estimate_output_token_cap` | function | `estimate_output_token_cap` | [tests/_chapter_pipeline_reference.py:38](../../tests/_chapter_pipeline_reference.py#L38) |  |
 | `estimate_preview` | function | `estimate_preview` | [scholarly_translation/translate/chapter_pipeline.py:1585](../../scholarly_translation/translate/chapter_pipeline.py#L1585) |  |
 | `estimate_preview` | function | `estimate_preview` | [tests/_chapter_pipeline_reference.py:269](../../tests/_chapter_pipeline_reference.py#L269) |  |
-| `estimate_tokens` | function | `estimate_tokens` | [scholarly_translation/translate/context_strategy.py:45](../../scholarly_translation/translate/context_strategy.py#L45) | Conservative, deterministic token estimate for budget-fit checks. |
+| `estimate_tokens` | function | `estimate_tokens` | [scholarly_translation/translate/context_strategy.py:40](../../scholarly_translation/translate/context_strategy.py#L40) | Conservative, deterministic token estimate for budget-fit checks. |
 | `EstimateModelCostTests` | class | `EstimateModelCostTests` | [tests/ui/test_automation_1.py:124](../../tests/ui/test_automation_1.py#L124) |  |
 | `EvaluatePilotCliTests` | class | `EvaluatePilotCliTests` | [tests/review/test_evaluation.py:361](../../tests/review/test_evaluation.py#L361) |  |
 | `EvaluationError` | class | `EvaluationError` | [scholarly_translation/review/evaluation.py:54](../../scholarly_translation/review/evaluation.py#L54) | Invalid pilot manifest input; messages contain no private source/reference text. |
@@ -1556,7 +1556,7 @@
 | `find_7zip` | function | `find_7zip` | [scripts/release/tesseract/build_bundle.py:39](../../scripts/release/tesseract/build_bundle.py#L39) |  |
 | `find_conflicts` | function | `find_conflicts` | [scholarly_translation/core/document_state.py:156](../../scholarly_translation/core/document_state.py#L156) | Deterministic contradiction detection against the current latest |
 | `find_csc` | function | `find_csc` | [scripts/release/build_release.py:151](../../scripts/release/build_release.py#L151) |  |
-| `find_enclosing_chapter_node` | function | `find_enclosing_chapter_node` | [scholarly_translation/translate/context_strategy.py:81](../../scholarly_translation/translate/context_strategy.py#L81) | Nearest ``chapter``/``part`` ancestor node of ``unit``. |
+| `find_enclosing_chapter_node` | function | `find_enclosing_chapter_node` | [scholarly_translation/translate/context_strategy.py:76](../../scholarly_translation/translate/context_strategy.py#L76) | Nearest ``chapter``/``part`` ancestor node of ``unit``. |
 | `find_marks` | function | `find_marks` | [scholarly_translation/core/article_layout.py:353](../../scholarly_translation/core/article_layout.py#L353) | Marks for ``labels`` (in order, each at most once) in ``text``: ``[(start, end, label)]``. |
 | `find_tesseract` | function | `find_tesseract` | [scholarly_translation/sources/scanned_ocr.py:48](../../scholarly_translation/sources/scanned_ocr.py#L48) | Path of a usable Tesseract executable, or None. |
 | `fingerprint` | function | `fingerprint` | [scholarly_translation/core/source_reading.py:40](../../scholarly_translation/core/source_reading.py#L40) |  |
@@ -2077,7 +2077,7 @@
 | `plan_book` | function | `plan_book` | [scholarly_translation/learning/planner.py:123](../../scholarly_translation/learning/planner.py#L123) | Freeze chunk boundaries and provisional candidates for every chapter. |
 | `plan_chapter` | function | `plan_chapter` | [scholarly_translation/translate/chapter_pipeline.py:1414](../../scholarly_translation/translate/chapter_pipeline.py#L1414) |  |
 | `plan_chapter` | function | `plan_chapter` | [tests/_chapter_pipeline_reference.py:164](../../tests/_chapter_pipeline_reference.py#L164) |  |
-| `plan_context` | function | `plan_context` | [scholarly_translation/translate/context_strategy.py:252](../../scholarly_translation/translate/context_strategy.py#L252) | Resolve the Session D context decision and segments for ``unit``. |
+| `plan_context` | function | `plan_context` | [scholarly_translation/translate/context_strategy.py:247](../../scholarly_translation/translate/context_strategy.py#L247) | Resolve the Session D context decision and segments for ``unit``. |
 | `plan_correction` | function | `plan_correction` | [scholarly_translation/translate/term_correction.py:106](../../scholarly_translation/translate/term_correction.py#L106) | What correcting ``source`` to ``target`` would change; raises TermCorrectionError. |
 | `plan_step` | method | `WorkJournal.plan_step` | [scholarly_translation/core/work_journal.py:142](../../scholarly_translation/core/work_journal.py#L142) | Idempotent: planning an identity that already exists returns its |
 | `PlanAdapterTests` | class | `PlanAdapterTests` | [tests/models/test_chatgpt_plan.py:104](../../tests/models/test_chatgpt_plan.py#L104) |  |
@@ -2619,7 +2619,7 @@
 | `StripError` | class | `StripError` | [scripts/release/tesseract/strip_pe.py:26](../../scripts/release/tesseract/strip_pe.py#L26) |  |
 | `structure_for` | function | `structure_for` | [tests/sources/test_long_docs_input.py:146](../../tests/sources/test_long_docs_input.py#L146) |  |
 | `structure_from_document` | function | `structure_from_document` | [scholarly_translation/translate/document_draft.py:286](../../scholarly_translation/translate/document_draft.py#L286) | Canonical structure from an extracted document (and its OCR bundle, if any). |
-| `structure_index` | function | `structure_index` | [scholarly_translation/translate/context_strategy.py:73](../../scholarly_translation/translate/context_strategy.py#L73) | ``(unit_id -> its link, node_id -> node)``, for many lookups in one structure. |
+| `structure_index` | function | `structure_index` | [scholarly_translation/translate/context_strategy.py:68](../../scholarly_translation/translate/context_strategy.py#L68) | ``(unit_id -> its link, node_id -> node)``, for many lookups in one structure. |
 | `StructureContractRegressionTests` | class | `StructureContractRegressionTests` | [tests/core/test_structure.py:464](../../tests/core/test_structure.py#L464) |  |
 | `StructureError` | class | `StructureError` | [scholarly_translation/core/source_reading.py:19](../../scholarly_translation/core/source_reading.py#L19) | Invalid contract input; messages contain no private input values. |
 | `stub_stages` | function | `stub_stages` | [tests/comics/test_comic_pipeline.py:39](../../tests/comics/test_comic_pipeline.py#L39) | Two fixed candidates per page, a capacity/fit that overflows beyond ``limit`` characters. |
