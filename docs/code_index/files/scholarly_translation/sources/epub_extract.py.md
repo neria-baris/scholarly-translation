@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/sources/epub_extract.py](../../../../../scholarly_translation/sources/epub_extract.py)
 - Kind: python
-- Lines: 189
+- Lines: 177
 
 ## Module docstring
 
@@ -15,7 +15,7 @@
 
 ### Internal (repo files)
 
-- `from .epub_archive import BLOCK_TAGS, EpubArchiveError, archive_path, block_text, encrypted_paths, local_tag, open_validated_archive, parse_xml, resolve_package, resolve_reading_order` -> [scholarly_translation/sources/epub_archive.py](epub_archive.py.md) (line 26, via relative)
+- `from .epub_archive import WALK_VERSION, EpubArchiveError, chapter_body, open_validated_archive, resolve_package, resolve_reading_order, text_blocks` -> [scholarly_translation/sources/epub_archive.py](epub_archive.py.md) (line 26, via relative)
 - `from ..core.records import Document, Page, Segment` -> [scholarly_translation/core/records.py](../core/records.py.md) (line 30, via relative)
 - `from ..core.store import deterministic_id` -> [scholarly_translation/core/store.py](../core/store.py.md) (line 31, via relative)
 
@@ -51,7 +51,7 @@
 
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 18, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 46, import)
-- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 8, import)
+- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 10, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 18, import)
 - [tests/sources/test_long_docs_input.py](../../tests/sources/test_long_docs_input.py.md) (line 14, import)
 
@@ -69,5 +69,5 @@
 - **function `_require_positive_int`** [L67-69]: `def _require_positive_int(value, name: str) -> None`
 - **function `_read_bytes`** [L72-86]: `def _read_bytes(path_or_bytes) -> bytes`
 - **function `_source_uri`** [L89-92]: `def _source_uri(path_or_bytes, file_hash: str) -> str`
-- **function `extract_epub`** [L95-189]: `def extract_epub(path_or_bytes, language: str, document_version: int = 1) -> Document` - Extract an EPUB's own spine/XHTML block structure into a schema-3
+- **function `extract_epub`** [L95-177]: `def extract_epub(path_or_bytes, language: str, document_version: int = 1, walk: int = STAGE_VERSION) -> Document` - Extract an EPUB's own spine/XHTML block structure into a schema-3
 

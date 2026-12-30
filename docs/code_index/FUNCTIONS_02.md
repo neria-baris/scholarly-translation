@@ -2,6 +2,36 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_mixed_script_lines_are_not_headings_and_paragraphs_follow_indents` | test | `JapaneseParagraphTests.test_mixed_script_lines_are_not_headings_and_paragraphs_follow_indents` | [tests/core/test_cjk_structure.py:78](../../tests/core/test_cjk_structure.py#L78) |  |
+| `test_mock_is_deterministic_placeholder_and_unbilled` | test | `MockAdapterTests.test_mock_is_deterministic_placeholder_and_unbilled` | [tests/models/test_model_adapter.py:89](../../tests/models/test_model_adapter.py#L89) |  |
+| `test_mock_output_is_marked_placeholder` | test | `ProviderTests.test_mock_output_is_marked_placeholder` | [tests/core/test_skeleton.py:186](../../tests/core/test_skeleton.py#L186) |  |
+| `test_mock_result_is_non_hebrew_placeholder_never_approved` | test | `RunTranslationMockTests.test_mock_result_is_non_hebrew_placeholder_never_approved` | [tests/translate/test_translation.py:326](../../tests/translate/test_translation.py#L326) |  |
+| `test_mock_round_trip` | test | `TranslateUnitCLITests.test_mock_round_trip` | [tests/translate/test_translation.py:703](../../tests/translate/test_translation.py#L703) |  |
+| `test_mock_round_trip_writes_not_triggered_review` | test | `SemanticReviewCLITests.test_mock_round_trip_writes_not_triggered_review` | [tests/review/test_semantic_review.py:360](../../tests/review/test_semantic_review.py#L360) |  |
+| `test_mock_round_trip_writes_result` | test | `ProbeProviderCLITests.test_mock_round_trip_writes_result` | [tests/models/test_model_adapter.py:233](../../tests/models/test_model_adapter.py#L233) |  |
+| `test_mock_takes_no_time` | test | `CallSecondsTests.test_mock_takes_no_time` | [tests/models/test_timing.py:27](../../tests/models/test_timing.py#L27) |  |
+| `test_model_actor_cannot_approve` | test | `GlossaryProposalAndReviewTests.test_model_actor_cannot_approve` | [tests/translate/test_terminology.py:105](../../tests/translate/test_terminology.py#L105) |  |
+| `test_model_actor_cannot_remember` | test | `TranslationMemoryTests.test_model_actor_cannot_remember` | [tests/translate/test_terminology.py:264](../../tests/translate/test_terminology.py#L264) |  |
+| `test_model_actor_cannot_resolve` | test | `DigitalToUnitsTests.test_model_actor_cannot_resolve` | [tests/core/test_structure.py:100](../../tests/core/test_structure.py#L100) |  |
+| `test_model_derived_item_can_be_likely_or_unresolved` | test | `CommitUpdateTests.test_model_derived_item_can_be_likely_or_unresolved` | [tests/core/test_document_state.py:129](../../tests/core/test_document_state.py#L129) |  |
+| `test_model_derived_item_cannot_be_established` | test | `CommitUpdateTests.test_model_derived_item_cannot_be_established` | [tests/core/test_document_state.py:118](../../tests/core/test_document_state.py#L118) |  |
+| `test_model_list_is_populated_from_a_supplied_model_config_file_not_hard_coded` | test | `DocumentFlowHTTPTests.test_model_list_is_populated_from_a_supplied_model_config_file_not_hard_coded` | [tests/ui/test_web_ui.py:116](../../tests/ui/test_web_ui.py#L116) |  |
+| `test_model_output_capacity_is_reported_without_trimming_source` | test | `LearningControlRecoveryTests.test_model_output_capacity_is_reported_without_trimming_source` | [tests/learning/test_learning_controls.py:99](../../tests/learning/test_learning_controls.py#L99) |  |
+| `test_more_lines_are_all_kept_in_order` | test | `MergedUnitSpreadTests.test_more_lines_are_all_kept_in_order` | [tests/export/test_export_epub.py:414](../../tests/export/test_export_epub.py#L414) |  |
+| `test_moved_region_takes_its_new_words` | test | `RecognizerAndPlacementTests.test_moved_region_takes_its_new_words` | [tests/comics/test_comic_pipeline.py:632](../../tests/comics/test_comic_pipeline.py#L632) |  |
+| `test_multi_short_consistency` | test | `LocateTests.test_multi_short_consistency` | [tests/review/test_cross_chapter_qa.py:111](../../tests/review/test_cross_chapter_qa.py#L111) |  |
+| `test_multipage_generation_and_readable_reflow` | test | `PdfExportStructureTests.test_multipage_generation_and_readable_reflow` | [tests/export/test_export_pdf.py:155](../../tests/export/test_export_pdf.py#L155) |  |
+| `test_multiple_learning_chapters_recaps_insert_at_their_boundaries` | test | `PreservedEpubTests.test_multiple_learning_chapters_recaps_insert_at_their_boundaries` | [tests/learning/test_learning_epub_preserve.py:216](../../tests/learning/test_learning_epub_preserve.py#L216) |  |
+| `test_name_is_corrected_inside_the_book` | test | `InProgressHttpTests.test_name_is_corrected_inside_the_book` | [tests/ui/test_job_blocks_http.py:49](../../tests/ui/test_job_blocks_http.py#L49) |  |
+| `test_name_table_accepts_person_and_work` | test | `ScholarlyParityTests.test_name_table_accepts_person_and_work` | [tests/translate/test_scholarly_math.py:97](../../tests/translate/test_scholarly_math.py#L97) |  |
+| `test_name_table_accepts_target_letters` | test | `ValidatorTests.test_name_table_accepts_target_letters` | [tests/core/test_target_languages.py:169](../../tests/core/test_target_languages.py#L169) |  |
+| `test_name_table_is_built_first_and_reaches_every_role` | test | `NamesCrossQATests.test_name_table_is_built_first_and_reaches_every_role` | [tests/translate/test_names_crossqa_integration.py:130](../../tests/translate/test_names_crossqa_integration.py#L130) |  |
+| `test_name_table_prompt_follows_profile` | test | `ScholarlyParityTests.test_name_table_prompt_follows_profile` | [tests/translate/test_scholarly_math.py:82](../../tests/translate/test_scholarly_math.py#L82) |  |
+| `test_name_table_reads_the_original_book_in_chunks` | test | `NamesCrossQATests.test_name_table_reads_the_original_book_in_chunks` | [tests/translate/test_names_crossqa_integration.py:315](../../tests/translate/test_names_crossqa_integration.py#L315) |  |
+| `test_name_table_skipped_becomes_pending_on_retry` | test | `JobBlocksTests.test_name_table_skipped_becomes_pending_on_retry` | [tests/translate/test_job_blocks.py:343](../../tests/translate/test_job_blocks.py#L343) |  |
+| `test_named_compatible_provider_dispatch` | test | `AdapterDispatchTests.test_named_compatible_provider_dispatch` | [tests/models/test_model_config.py:177](../../tests/models/test_model_config.py#L177) |  |
+| `test_named_openai_provider_can_cache_with_requested_identity` | test | `AdapterDispatchTests.test_named_openai_provider_can_cache_with_requested_identity` | [tests/models/test_model_config.py:233](../../tests/models/test_model_config.py#L233) |  |
+| `test_names_given` | test | `PromptTests.test_names_given` | [tests/review/test_cross_chapter_qa.py:48](../../tests/review/test_cross_chapter_qa.py#L48) |  |
 | `test_names_parsing_unchanged_by_voice` | test | `VoiceTests.test_names_parsing_unchanged_by_voice` | [tests/translate/test_name_table.py:370](../../tests/translate/test_name_table.py#L370) |  |
 | `test_names_table_placeholder` | test | `BookNotebookTests.test_names_table_placeholder` | [tests/translate/test_book_notebook.py:366](../../tests/translate/test_book_notebook.py#L366) |  |
 | `test_names_with_prefix_vav_and_niqqud` | test | `OutputCheckTests.test_names_with_prefix_vav_and_niqqud` | [tests/core/test_target_languages.py:213](../../tests/core/test_target_languages.py#L213) |  |
@@ -14,6 +44,7 @@
 | `test_negation_error_is_corrected_and_rechecked` | test | `CorrectionWorkflowTests.test_negation_error_is_corrected_and_rechecked` | [tests/review/test_semantic_review.py:144](../../tests/review/test_semantic_review.py#L144) |  |
 | `test_negative_field_not_metered` | test | `PricingEstimateTests.test_negative_field_not_metered` | [tests/models/test_model_adapter.py:115](../../tests/models/test_model_adapter.py#L115) |  |
 | `test_negative_persisted_contract_matrix` | test | `StructureContractRegressionTests.test_negative_persisted_contract_matrix` | [tests/core/test_structure.py:477](../../tests/core/test_structure.py#L477) |  |
+| `test_nested_blocks_are_taken_once` | test | `EpubTextBlockTests.test_nested_blocks_are_taken_once` | [tests/sources/test_epub_extract.py:138](../../tests/sources/test_epub_extract.py#L138) |  |
 | `test_nested_error_object_is_understood` | test | `RefreshTests.test_nested_error_object_is_understood` | [tests/account/test_openai_auth.py:357](../../tests/account/test_openai_auth.py#L357) |  |
 | `test_network_error_leaves_local_untouched` | test | `DriveLibraryTests.test_network_error_leaves_local_untouched` | [tests/account/test_drive_library.py:327](../../tests/account/test_drive_library.py#L327) |  |
 | `test_network_failure_is_reported_not_raised` | test | `UpdateDisabledTests.test_network_failure_is_reported_not_raised` | [tests/update/test_updater.py:231](../../tests/update/test_updater.py#L231) |  |
@@ -57,7 +88,7 @@
 | `test_no_unlisted_binaries` | test | `BundleContentsTests.test_no_unlisted_binaries` | [tests/sources/test_bundled_tesseract.py:32](../../tests/sources/test_bundled_tesseract.py#L32) |  |
 | `test_no_upper_bound` | test | `MandatoryBudgetTests.test_no_upper_bound` | [tests/translate/test_lit_budget_prompts.py:40](../../tests/translate/test_lit_budget_prompts.py#L40) |  |
 | `test_node_helpers` | test | `ProcessingRowsTests.test_node_helpers` | [tests/ui/test_ui_status.py:81](../../tests/ui/test_ui_status.py#L81) |  |
-| `test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess` | test | `EpubStructureNodeMappingTests.test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess` | [tests/sources/test_epub_extract.py:158](../../tests/sources/test_epub_extract.py#L158) |  |
+| `test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess` | test | `EpubStructureNodeMappingTests.test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess` | [tests/sources/test_epub_extract.py:217](../../tests/sources/test_epub_extract.py#L217) |  |
 | `test_non_ascii_local_reference_is_remapped` | test | `SpanResolutionTests.test_non_ascii_local_reference_is_remapped` | [tests/learning/test_learning_salvage.py:146](../../tests/learning/test_learning_salvage.py#L146) |  |
 | `test_non_bmp_text_span_is_handled_as_codepoints` | test | `ParseResponseTests.test_non_bmp_text_span_is_handled_as_codepoints` | [tests/learning/test_learning_generation.py:206](../../tests/learning/test_learning_generation.py#L206) |  |
 | `test_non_hebrew_completed_target_rejected` | test | `ImportTranslationJobTests.test_non_hebrew_completed_target_rejected` | [tests/learning/test_learning_import.py:133](../../tests/learning/test_learning_import.py#L133) |  |
@@ -73,10 +104,10 @@
 | `test_nonfinite_cost_rejected` | test | `ValidateManifestTests.test_nonfinite_cost_rejected` | [tests/review/test_evaluation.py:306](../../tests/review/test_evaluation.py#L306) |  |
 | `test_nonfinite_negative_and_outside_image_coordinates` | test | `ParseTsvTests.test_nonfinite_negative_and_outside_image_coordinates` | [tests/sources/test_ocr.py:36](../../tests/sources/test_ocr.py#L36) |  |
 | `test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions` | test | `PipelineRecoveryAcceptanceTests.test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions` | [tests/translate/test_pipeline_recovery_contract.py:334](../../tests/translate/test_pipeline_recovery_contract.py#L334) |  |
-| `test_nonpositive_and_nonfinite_geometry_rejected` | test | `ExtractPdfTests.test_nonpositive_and_nonfinite_geometry_rejected` | [tests/sources/test_pdf_extract.py:33](../../tests/sources/test_pdf_extract.py#L33) |  |
+| `test_nonpositive_and_nonfinite_geometry_rejected` | test | `ExtractPdfTests.test_nonpositive_and_nonfinite_geometry_rejected` | [tests/sources/test_pdf_extract.py:106](../../tests/sources/test_pdf_extract.py#L106) |  |
 | `test_normal_result_still_priced` | test | `PlanSettleTests.test_normal_result_still_priced` | [tests/budget/test_runtime_controls.py:488](../../tests/budget/test_runtime_controls.py#L488) |  |
 | `test_normal_spine_has_no_warning` | test | `EpubDiagnosisTests.test_normal_spine_has_no_warning` | [tests/sources/test_long_docs_input.py:87](../../tests/sources/test_long_docs_input.py#L87) |  |
-| `test_not_a_zip_file_raises_specific_clean_exception` | test | `EpubErrorHandlingTests.test_not_a_zip_file_raises_specific_clean_exception` | [tests/export/test_export_epub.py:243](../../tests/export/test_export_epub.py#L243) |  |
+| `test_not_a_zip_file_raises_specific_clean_exception` | test | `EpubErrorHandlingTests.test_not_a_zip_file_raises_specific_clean_exception` | [tests/export/test_export_epub.py:245](../../tests/export/test_export_epub.py#L245) |  |
 | `test_not_eligible_pauses_until_reset` | test | `PlanFirstTests.test_not_eligible_pauses_until_reset` | [tests/models/test_chatgpt_plan.py:404](../../tests/models/test_chatgpt_plan.py#L404) |  |
 | `test_not_eligible_without_fallback_raises_not_eligible` | test | `PlanFirstTests.test_not_eligible_without_fallback_raises_not_eligible` | [tests/models/test_chatgpt_plan.py:416](../../tests/models/test_chatgpt_plan.py#L416) |  |
 | `test_not_found` | test | `LocateTests.test_not_found` | [tests/review/test_cross_chapter_qa.py:148](../../tests/review/test_cross_chapter_qa.py#L148) |  |
@@ -99,8 +130,8 @@
 | `test_number_or_latin_word_glued_to_a_hebrew_prefix_is_not_reversed` | test | `BidiEdgePunctuationTests.test_number_or_latin_word_glued_to_a_hebrew_prefix_is_not_reversed` | [tests/export/test_pdf_typography.py:50](../../tests/export/test_pdf_typography.py#L50) |  |
 | `test_number_present_not_flagged` | test | `FormalChecksTests.test_number_present_not_flagged` | [tests/translate/test_translation.py:482](../../tests/translate/test_translation.py#L482) |  |
 | `test_number_substring_and_duplicate_do_not_count_as_preserved` | test | `FormalChecksTests.test_number_substring_and_duplicate_do_not_count_as_preserved` | [tests/translate/test_translation.py:486](../../tests/translate/test_translation.py#L486) |  |
-| `test_numbered_list_marker_keeps_its_number_whole` | test | `BidiReorderTests.test_numbered_list_marker_keeps_its_number_whole` | [tests/export/test_export_pdf.py:64](../../tests/export/test_export_pdf.py#L64) |  |
-| `test_ocr_bundle_rejected_for_epub_documents` | test | `DigitalTextCandidateShapeTests.test_ocr_bundle_rejected_for_epub_documents` | [tests/sources/test_epub_extract.py:146](../../tests/sources/test_epub_extract.py#L146) |  |
+| `test_numbered_list_marker_keeps_its_number_whole` | test | `BidiReorderTests.test_numbered_list_marker_keeps_its_number_whole` | [tests/export/test_export_pdf.py:63](../../tests/export/test_export_pdf.py#L63) |  |
+| `test_ocr_bundle_rejected_for_epub_documents` | test | `DigitalTextCandidateShapeTests.test_ocr_bundle_rejected_for_epub_documents` | [tests/sources/test_epub_extract.py:205](../../tests/sources/test_epub_extract.py#L205) |  |
 | `test_ocr_warning_bypasses_critic_to_human` | test | `RiskRoutingTests.test_ocr_warning_bypasses_critic_to_human` | [tests/review/test_semantic_review.py:130](../../tests/review/test_semantic_review.py#L130) |  |
 | `test_off_by_one_after_hebrew_quote_mark` | test | `SpanResolutionTests.test_off_by_one_after_hebrew_quote_mark` | [tests/learning/test_learning_salvage.py:74](../../tests/learning/test_learning_salvage.py#L74) |  |
 | `test_old_google_header_button_is_hidden_but_drive_actions_stay_reachable` | test | `ProfileEverywhereTests.test_old_google_header_button_is_hidden_but_drive_actions_stay_reachable` | [tests/ui/test_profile_everywhere.py:68](../../tests/ui/test_profile_everywhere.py#L68) |  |
@@ -118,6 +149,7 @@
 | `test_only_niqqud_issue_needs_no_revision` | test | `NiqqudFilterTests.test_only_niqqud_issue_needs_no_revision` | [tests/review/test_cross_chapter_qa.py:180](../../tests/review/test_cross_chapter_qa.py#L180) |  |
 | `test_only_real_changes_are_announced` | test | `AccountStateIsSharedTests.test_only_real_changes_are_announced` | [tests/ui/test_account_sync.py:32](../../tests/ui/test_account_sync.py#L32) |  |
 | `test_only_the_sign_changes_and_cache_prevents_a_second_call` | test | `SignEditTests.test_only_the_sign_changes_and_cache_prevents_a_second_call` | [tests/comics/test_comic_edit.py:63](../../tests/comics/test_comic_edit.py#L63) |  |
+| `test_only_the_whole_label_is_stripped_from_a_note` | test | `NoteMarkTests.test_only_the_whole_label_is_stripped_from_a_note` | [tests/core/test_structure_v2.py:324](../../tests/core/test_structure_v2.py#L324) |  |
 | `test_open_reuses_existing_poll` | test | `LibraryUiStaticTests.test_open_reuses_existing_poll` | [tests/ui/test_library_ui.py:97](../../tests/ui/test_library_ui.py#L97) |  |
 | `test_open_vocabulary_allows_the_dictionary_field` | test | `LearningPromptTests.test_open_vocabulary_allows_the_dictionary_field` | [tests/translate/test_prompt_fixes.py:119](../../tests/translate/test_prompt_fixes.py#L119) |  |
 | `test_openai_dispatch_uses_configured_model` | test | `AdapterDispatchTests.test_openai_dispatch_uses_configured_model` | [tests/models/test_model_config.py:149](../../tests/models/test_model_config.py#L149) |  |
@@ -136,6 +168,7 @@
 | `test_orphan_slot_requires_explicit_budget_then_recovers` | test | `LearningIntegrationTests.test_orphan_slot_requires_explicit_budget_then_recovers` | [tests/learning/test_learning_integration.py:337](../../tests/learning/test_learning_integration.py#L337) |  |
 | `test_other_language_and_document_policy_does_not_invalidate` | test | `TerminologyContractRegressionTests.test_other_language_and_document_policy_does_not_invalidate` | [tests/translate/test_terminology.py:515](../../tests/translate/test_terminology.py#L515) |  |
 | `test_other_limits_use_full_window_and_reject_unsupported_output` | test | `Automation3HTTPTests.test_other_limits_use_full_window_and_reject_unsupported_output` | [tests/ui/test_automation_3.py:104](../../tests/ui/test_automation_3.py#L104) |  |
+| `test_other_pages_stay_as_extracted` | test | `TwoColumnPageTests.test_other_pages_stay_as_extracted` | [tests/sources/test_pdf_extract.py:50](../../tests/sources/test_pdf_extract.py#L50) |  |
 | `test_other_windows_and_returning_from_the_consent_page` | test | `AccountStateIsSharedTests.test_other_windows_and_returning_from_the_consent_page` | [tests/ui/test_account_sync.py:37](../../tests/ui/test_account_sync.py#L37) |  |
 | `test_out_of_range_span_rejected` | test | `ParseResponseTests.test_out_of_range_span_rejected` | [tests/learning/test_learning_generation.py:199](../../tests/learning/test_learning_generation.py#L199) |  |
 | `test_output_capacity_splits_instead_of_clamping_oversized_output` | test | `ChapterAutomationContractTests.test_output_capacity_splits_instead_of_clamping_oversized_output` | [tests/ui/test_automation_2_contract.py:41](../../tests/ui/test_automation_2_contract.py#L41) |  |
@@ -149,12 +182,12 @@
 | `test_overlapping_edits_rejected` | test | `ParseResponseTests.test_overlapping_edits_rejected` | [tests/learning/test_learning_generation.py:191](../../tests/learning/test_learning_generation.py#L191) |  |
 | `test_oversized_chapter_sends_bounded_keeper_prompt` | test | `LitNotebookTests.test_oversized_chapter_sends_bounded_keeper_prompt` | [tests/translate/test_lit_notebook_integration.py:257](../../tests/translate/test_lit_notebook_integration.py#L257) |  |
 | `test_oversized_group_is_split_balanced_contiguous_at_headings` | test | `FitChapterGroupsTests.test_oversized_group_is_split_balanced_contiguous_at_headings` | [tests/translate/test_long_docs_planner.py:306](../../tests/translate/test_long_docs_planner.py#L306) |  |
-| `test_oversized_group_splits_at_strongest_internal_boundary` | test | `SemanticUnitBoundaryTests.test_oversized_group_splits_at_strongest_internal_boundary` | [tests/core/test_structure_v2.py:250](../../tests/core/test_structure_v2.py#L250) |  |
+| `test_oversized_group_splits_at_strongest_internal_boundary` | test | `SemanticUnitBoundaryTests.test_oversized_group_splits_at_strongest_internal_boundary` | [tests/core/test_structure_v2.py:249](../../tests/core/test_structure_v2.py#L249) |  |
 | `test_oversized_local_state_fails_closed` | test | `TranslationProfileTests.test_oversized_local_state_fails_closed` | [tests/translate/test_translation.py:632](../../tests/translate/test_translation.py#L632) |  |
 | `test_oversized_prompt_rejected` | test | `BuildTranslationRequestTests.test_oversized_prompt_rejected` | [tests/translate/test_translation.py:240](../../tests/translate/test_translation.py#L240) |  |
 | `test_oversized_text_rejected` | test | `DiagnosticRequestTests.test_oversized_text_rejected` | [tests/models/test_model_adapter.py:64](../../tests/models/test_model_adapter.py#L64) |  |
 | `test_owner_commands_upload_exe_only_when_built` | test | `ExportTests.test_owner_commands_upload_exe_only_when_built` | [tests/update/test_release_scripts.py:178](../../tests/update/test_release_scripts.py#L178) |  |
-| `test_package_is_a_valid_zip_with_resolvable_spine_and_manifest` | test | `EpubExportPreservationTests.test_package_is_a_valid_zip_with_resolvable_spine_and_manifest` | [tests/export/test_export_epub.py:118](../../tests/export/test_export_epub.py#L118) |  |
+| `test_package_is_a_valid_zip_with_resolvable_spine_and_manifest` | test | `EpubExportPreservationTests.test_package_is_a_valid_zip_with_resolvable_spine_and_manifest` | [tests/export/test_export_epub.py:120](../../tests/export/test_export_epub.py#L120) |  |
 | `test_packages_left_by_a_rolled_back_version_are_replaced` | test | `SwitchAndRollbackTests.test_packages_left_by_a_rolled_back_version_are_replaced` | [tests/update/test_updater.py:267](../../tests/update/test_updater.py#L267) |  |
 | `test_page_candidates` | test | `ComicDetectTests.test_page_candidates` | [tests/comics/test_comic_detect.py:68](../../tests/comics/test_comic_detect.py#L68) |  |
 | `test_page_rejects_duplicate_segment_ids` | test | `RecordValidationTests.test_page_rejects_duplicate_segment_ids` | [tests/core/test_skeleton.py:132](../../tests/core/test_skeleton.py#L132) |  |
@@ -209,11 +242,11 @@
 | `test_pause_resume_keeps_groups_and_never_resends` | test | `LongDocsIntegrationTests.test_pause_resume_keeps_groups_and_never_resends` | [tests/translate/test_long_docs_integration.py:101](../../tests/translate/test_long_docs_integration.py#L101) |  |
 | `test_paused_restart_resumes_only_body_and_recovers_pinned_prefix` | test | `FrontmatterTests.test_paused_restart_resumes_only_body_and_recovers_pinned_prefix` | [tests/learning/test_learning_frontmatter.py:131](../../tests/learning/test_learning_frontmatter.py#L131) |  |
 | `test_paused_sibling_resumes_after_completion_and_restart` | test | `ParallelLearningTests.test_paused_sibling_resumes_after_completion_and_restart` | [tests/learning/test_learning_parallel.py:115](../../tests/learning/test_learning_parallel.py#L115) |  |
-| `test_pdf_digital_candidate_shape_and_geometry_unchanged` | test | `PdfPathUnaffectedByEpubSchemaExtensionTests.test_pdf_digital_candidate_shape_and_geometry_unchanged` | [tests/core/test_structure_v2.py:319](../../tests/core/test_structure_v2.py#L319) |  |
+| `test_pdf_digital_candidate_shape_and_geometry_unchanged` | test | `PdfPathUnaffectedByEpubSchemaExtensionTests.test_pdf_digital_candidate_shape_and_geometry_unchanged` | [tests/core/test_structure_v2.py:346](../../tests/core/test_structure_v2.py#L346) |  |
 | `test_pdf_draws_math_with_fallback_fonts_and_hides_markers` | test | `MathExportTests.test_pdf_draws_math_with_fallback_fonts_and_hides_markers` | [tests/translate/test_scholarly_math.py:197](../../tests/translate/test_scholarly_math.py#L197) |  |
 | `test_pdf_fast_mode_auto_model_exports_valid_pdf_with_no_review_calls` | test | `DocumentDraftTests.test_pdf_fast_mode_auto_model_exports_valid_pdf_with_no_review_calls` | [tests/translate/test_document_draft.py:171](../../tests/translate/test_document_draft.py#L171) |  |
 | `test_pdf_font_select_uses_available_fonts_and_job_default` | test | `LibraryUiStaticTests.test_pdf_font_select_uses_available_fonts_and_job_default` | [tests/ui/test_library_ui.py:80](../../tests/ui/test_library_ui.py#L80) |  |
-| `test_pdf_input_structure_produces_pdf_bytes_by_default` | test | `InputFormatDeterminesOutputFormatTests.test_pdf_input_structure_produces_pdf_bytes_by_default` | [tests/export/test_export_pdf.py:208](../../tests/export/test_export_pdf.py#L208) |  |
+| `test_pdf_input_structure_produces_pdf_bytes_by_default` | test | `InputFormatDeterminesOutputFormatTests.test_pdf_input_structure_produces_pdf_bytes_by_default` | [tests/export/test_export_pdf.py:213](../../tests/export/test_export_pdf.py#L213) |  |
 | `test_pdf_like_flat_structure_single_group` | test | `ChapterGroupTests.test_pdf_like_flat_structure_single_group` | [tests/sources/test_long_docs_input.py:188](../../tests/sources/test_long_docs_input.py#L188) |  |
 | `test_pdf_pages_rendered` | test | `InputTests.test_pdf_pages_rendered` | [tests/comics/test_comic_pipeline.py:167](../../tests/comics/test_comic_pipeline.py#L167) |  |
 | `test_pending_sign_in_expires` | test | `RouteTests.test_pending_sign_in_expires` | [tests/ui/test_openai_account_ui.py:237](../../tests/ui/test_openai_account_ui.py#L237) |  |
@@ -222,7 +255,7 @@
 | `test_percent_stays_with_its_number` | test | `BidiEdgePunctuationTests.test_percent_stays_with_its_number` | [tests/export/test_pdf_typography.py:47](../../tests/export/test_pdf_typography.py#L47) |  |
 | `test_performance` | test | `BookNotebookTests.test_performance` | [tests/translate/test_book_notebook.py:377](../../tests/translate/test_book_notebook.py#L377) |  |
 | `test_permanent_delete_removes_the_uploaded_copies_too` | test | `DocumentDraftTests.test_permanent_delete_removes_the_uploaded_copies_too` | [tests/translate/test_document_draft.py:401](../../tests/translate/test_document_draft.py#L401) |  |
-| `test_persist_and_reload_roundtrip` | test | `ExtractPdfTests.test_persist_and_reload_roundtrip` | [tests/sources/test_pdf_extract.py:156](../../tests/sources/test_pdf_extract.py#L156) |  |
+| `test_persist_and_reload_roundtrip` | test | `ExtractPdfTests.test_persist_and_reload_roundtrip` | [tests/sources/test_pdf_extract.py:229](../../tests/sources/test_pdf_extract.py#L229) |  |
 | `test_persisted_groups_must_cover_the_units` | test | `LongDocsIntegrationTests.test_persisted_groups_must_cover_the_units` | [tests/translate/test_long_docs_integration.py:122](../../tests/translate/test_long_docs_integration.py#L122) |  |
 | `test_persisted_review_history_rejects_reordering_and_tampering` | test | `GlossaryProposalAndReviewTests.test_persisted_review_history_rejects_reordering_and_tampering` | [tests/translate/test_terminology.py:133](../../tests/translate/test_terminology.py#L133) |  |
 | `test_persistent_budget_call_limit_raises_translation_budget_error` | test | `TranslationIntegrationTests.test_persistent_budget_call_limit_raises_translation_budget_error` | [tests/budget/test_runtime_controls.py:397](../../tests/budget/test_runtime_controls.py#L397) |  |
@@ -281,7 +314,7 @@
 | `test_privacy_content` | test | `SiteStaticTests.test_privacy_content` | [tests/public_site/test_site_static.py:113](../../tests/public_site/test_site_static.py#L113) |  |
 | `test_processing_panel_padding_is_compact` | test | `UiFitTests.test_processing_panel_padding_is_compact` | [tests/ui/test_ui_fit.py:30](../../tests/ui/test_ui_fit.py#L30) |  |
 | `test_producer_consumer_source_and_metadata` | test | `DataSpineTests.test_producer_consumer_source_and_metadata` | [tests/core/test_data_spine.py:16](../../tests/core/test_data_spine.py#L16) |  |
-| `test_produces_a_valid_zip_epub_with_translated_text` | test | `ExportFromCanonicalDocumentStructureTests.test_produces_a_valid_zip_epub_with_translated_text` | [tests/export/test_export_epub.py:319](../../tests/export/test_export_epub.py#L319) |  |
+| `test_produces_a_valid_zip_epub_with_translated_text` | test | `ExportFromCanonicalDocumentStructureTests.test_produces_a_valid_zip_epub_with_translated_text` | [tests/export/test_export_epub.py:323](../../tests/export/test_export_epub.py#L323) |  |
 | `test_profiles_preserve_runtime_pack_context_and_uncertainty_rules` | test | `TranslationProfileTests.test_profiles_preserve_runtime_pack_context_and_uncertainty_rules` | [tests/translate/test_translation.py:574](../../tests/translate/test_translation.py#L574) |  |
 | `test_progress_dictionary_and_archive_cover_each_active_book` | test | `ParallelLearningTests.test_progress_dictionary_and_archive_cover_each_active_book` | [tests/learning/test_learning_parallel.py:80](../../tests/learning/test_learning_parallel.py#L80) |  |
 | `test_progress_includes_each_active_book` | test | `LearningJsTests.test_progress_includes_each_active_book` | [tests/learning/test_learning_ui.py:120](../../tests/learning/test_learning_ui.py#L120) |  |
@@ -312,7 +345,7 @@
 | `test_public_cli_accepts_literary_profile` | test | `TranslateUnitCLITests.test_public_cli_accepts_literary_profile` | [tests/translate/test_translation.py:716](../../tests/translate/test_translation.py#L716) |  |
 | `test_public_status_is_read_only_and_missing_store_not_created` | test | `DurableBoundaryRegressionTests.test_public_status_is_read_only_and_missing_store_not_created` | [tests/budget/test_runtime_controls.py:793](../../tests/budget/test_runtime_controls.py#L793) |  |
 | `test_punctuation_slips_around_complete_items_are_tolerated` | test | `ChapterPipelineTests.test_punctuation_slips_around_complete_items_are_tolerated` | [tests/translate/test_chapter_pipeline.py:176](../../tests/translate/test_chapter_pipeline.py#L176) |  |
-| `test_pure_hebrew_word_is_character_reversed` | test | `BidiReorderTests.test_pure_hebrew_word_is_character_reversed` | [tests/export/test_export_pdf.py:61](../../tests/export/test_export_pdf.py#L61) |  |
+| `test_pure_hebrew_word_is_character_reversed` | test | `BidiReorderTests.test_pure_hebrew_word_is_character_reversed` | [tests/export/test_export_pdf.py:60](../../tests/export/test_export_pdf.py#L60) |  |
 | `test_python_org_fallback_https_quiet_per_user` | test | `InstallScriptTests.test_python_org_fallback_https_quiet_per_user` | [tests/ui/test_installer_scripts.py:71](../../tests/ui/test_installer_scripts.py#L71) |  |
 | `test_qa_context_also_bounds_the_chapter` | test | `FitChapterGroupsTests.test_qa_context_also_bounds_the_chapter` | [tests/translate/test_long_docs_planner.py:349](../../tests/translate/test_long_docs_planner.py#L349) |  |
 | `test_qa_corrects_automatically_only_consistency_and_continuity` | test | `LitNotebookTests.test_qa_corrects_automatically_only_consistency_and_continuity` | [tests/translate/test_lit_notebook_integration.py:335](../../tests/translate/test_lit_notebook_integration.py#L335) |  |
@@ -333,7 +366,7 @@
 | `test_reader_uses_context_even_for_legacy_support` | test | `CumulativeServiceTests.test_reader_uses_context_even_for_legacy_support` | [tests/learning/test_learning_cumulative.py:149](../../tests/learning/test_learning_cumulative.py#L149) |  |
 | `test_reads_an_english_page` | test | `BundledEngineRunsTests.test_reads_an_english_page` | [tests/sources/test_bundled_tesseract.py:75](../../tests/sources/test_bundled_tesseract.py#L75) |  |
 | `test_ready_uses_plan` | test | `PlanFirstTests.test_ready_uses_plan` | [tests/models/test_chatgpt_plan.py:318](../../tests/models/test_chatgpt_plan.py#L318) |  |
-| `test_real_headings_are_kept` | test | `MultilingualHeuristicTests.test_real_headings_are_kept` | [tests/core/test_structure_v2.py:137](../../tests/core/test_structure_v2.py#L137) |  |
+| `test_real_headings_are_kept` | test | `MultilingualHeuristicTests.test_real_headings_are_kept` | [tests/core/test_structure_v2.py:136](../../tests/core/test_structure_v2.py#L136) |  |
 | `test_real_import_prepare_preserve_export_keeps_assets_and_state` | test | `LearningExportServiceTests.test_real_import_prepare_preserve_export_keeps_assets_and_state` | [tests/learning/test_learning_export_service.py:80](../../tests/learning/test_learning_export_service.py#L80) |  |
 | `test_real_key_is_sent` | test | `LearningKeyTests.test_real_key_is_sent` | [tests/ui/test_job_polling.py:129](../../tests/ui/test_job_polling.py#L129) |  |
 | `test_real_ocr_producer_then_human_decision_produces_units` | test | `OcrToUnitsTests.test_real_ocr_producer_then_human_decision_produces_units` | [tests/core/test_structure.py:129](../../tests/core/test_structure.py#L129) |  |
@@ -398,7 +431,7 @@
 | `test_render_erases_source_and_keeps_outside` | test | `TypesetTests.test_render_erases_source_and_keeps_outside` | [tests/comics/test_comic_typeset.py:121](../../tests/comics/test_comic_typeset.py#L121) |  |
 | `test_render_error_is_retained_and_never_selectable` | test | `OcrEvidenceRegressionTests.test_render_error_is_retained_and_never_selectable` | [tests/core/test_structure.py:605](../../tests/core/test_structure.py#L605) |  |
 | `test_render_flips_art_and_keeps_sfx_readable` | test | `MirrorTests.test_render_flips_art_and_keeps_sfx_readable` | [tests/comics/test_comic_pipeline.py:577](../../tests/comics/test_comic_pipeline.py#L577) |  |
-| `test_render_pages_and_comparison_html` | test | `ExtractPdfTests.test_render_pages_and_comparison_html` | [tests/sources/test_pdf_extract.py:263](../../tests/sources/test_pdf_extract.py#L263) |  |
+| `test_render_pages_and_comparison_html` | test | `ExtractPdfTests.test_render_pages_and_comparison_html` | [tests/sources/test_pdf_extract.py:336](../../tests/sources/test_pdf_extract.py#L336) |  |
 | `test_render_replaces_the_source_lettering` | test | `ChainTests.test_render_replaces_the_source_lettering` | [tests/comics/test_comic_chain.py:50](../../tests/comics/test_comic_chain.py#L50) |  |
 | `test_rendered_for_translation` | test | `VoiceEntriesTests.test_rendered_for_translation` | [tests/translate/test_book_notebook.py:414](../../tests/translate/test_book_notebook.py#L414) |  |
 | `test_renders_escaped_fragment_with_occurrence_id` | test | `RenderChunkTests.test_renders_escaped_fragment_with_occurrence_id` | [tests/learning/test_learning_render.py:41](../../tests/learning/test_learning_render.py#L41) |  |
@@ -423,7 +456,7 @@
 | `test_requirements_change_is_flagged` | test | `StagingTests.test_requirements_change_is_flagged` | [tests/update/test_updater.py:171](../../tests/update/test_updater.py#L171) |  |
 | `test_requirements_hash_must_match_file` | test | `SignatureTests.test_requirements_hash_must_match_file` | [tests/update/test_manifest.py:46](../../tests/update/test_manifest.py#L46) |  |
 | `test_requirements_unchanged_not_flagged` | test | `StagingTests.test_requirements_unchanged_not_flagged` | [tests/update/test_updater.py:179](../../tests/update/test_updater.py#L179) |  |
-| `test_requires_schema_2_structure` | test | `ExportFromCanonicalDocumentStructureTests.test_requires_schema_2_structure` | [tests/export/test_export_epub.py:364](../../tests/export/test_export_epub.py#L364) |  |
+| `test_requires_schema_2_structure` | test | `ExportFromCanonicalDocumentStructureTests.test_requires_schema_2_structure` | [tests/export/test_export_epub.py:368](../../tests/export/test_export_epub.py#L368) |  |
 | `test_requires_two_or_three_candidates` | test | `CandidateComparisonTests.test_requires_two_or_three_candidates` | [tests/review/test_review_qa.py:276](../../tests/review/test_review_qa.py#L276) |  |
 | `test_rerun_makes_no_new_calls` | test | `ConfiguredTests.test_rerun_makes_no_new_calls` | [tests/comics/test_comic_pipeline.py:371](../../tests/comics/test_comic_pipeline.py#L371) |  |
 | `test_rerun_with_a_higher_budget_raises_the_ceiling` | test | `BudgetTests.test_rerun_with_a_higher_budget_raises_the_ceiling` | [tests/comics/test_comic_pipeline.py:547](../../tests/comics/test_comic_pipeline.py#L547) |  |
@@ -460,7 +493,7 @@
 | `test_review_metadata_and_external_view_change_do_not_invalidate` | test | `TerminologyContractRegressionTests.test_review_metadata_and_external_view_change_do_not_invalidate` | [tests/translate/test_terminology.py:470](../../tests/translate/test_terminology.py#L470) |  |
 | `test_review_notes_truncated_and_not_in_notice` | test | `ResultCardTests.test_review_notes_truncated_and_not_in_notice` | [tests/ui/test_ui_status.py:47](../../tests/ui/test_ui_status.py#L47) |  |
 | `test_review_of_a_unit_corrected_before_it_reads_the_new_text` | test | `NameTests.test_review_of_a_unit_corrected_before_it_reads_the_new_text` | [tests/translate/test_term_correction.py:82](../../tests/translate/test_term_correction.py#L82) |  |
-| `test_review_off_uses_tesseract_text_without_vision_calls` | test | `ScannedFlowTests.test_review_off_uses_tesseract_text_without_vision_calls` | [tests/sources/test_scanned_ocr.py:212](../../tests/sources/test_scanned_ocr.py#L212) |  |
+| `test_review_off_uses_tesseract_text_without_vision_calls` | test | `ScannedFlowTests.test_review_off_uses_tesseract_text_without_vision_calls` | [tests/sources/test_scanned_ocr.py:229](../../tests/sources/test_scanned_ocr.py#L229) |  |
 | `test_review_requests_and_formal_check_follow_the_pack` | test | `ValidatorTests.test_review_requests_and_formal_check_follow_the_pack` | [tests/core/test_target_languages.py:159](../../tests/core/test_target_languages.py#L159) |  |
 | `test_review_suggestions_rule` | test | `ConfiguredTests.test_review_suggestions_rule` | [tests/comics/test_comic_pipeline.py:331](../../tests/comics/test_comic_pipeline.py#L331) |  |
 | `test_review_suggestions_rule` | test | `CritiqueTests.test_review_suggestions_rule` | [tests/comics/test_comic_review.py:53](../../tests/comics/test_comic_review.py#L53) |  |
@@ -486,12 +519,12 @@
 | `test_routes_require_the_ui_token` | test | `RouteTests.test_routes_require_the_ui_token` | [tests/ui/test_openai_account_ui.py:171](../../tests/ui/test_openai_account_ui.py#L171) |  |
 | `test_routes_used_by_the_ui` | test | `StaticAccountUiTests.test_routes_used_by_the_ui` | [tests/ui/test_account_ui.py:392](../../tests/ui/test_account_ui.py#L392) |  |
 | `test_rtl_hebrew_page` | test | `LearningHtmlTests.test_rtl_hebrew_page` | [tests/learning/test_learning_ui.py:18](../../tests/learning/test_learning_ui.py#L18) |  |
-| `test_rtl_rendering_matches_reorder_function_on_the_physical_page` | test | `PdfExportStructureTests.test_rtl_rendering_matches_reorder_function_on_the_physical_page` | [tests/export/test_export_pdf.py:154](../../tests/export/test_export_pdf.py#L154) |  |
+| `test_rtl_rendering_matches_reorder_function_on_the_physical_page` | test | `PdfExportStructureTests.test_rtl_rendering_matches_reorder_function_on_the_physical_page` | [tests/export/test_export_pdf.py:168](../../tests/export/test_export_pdf.py#L168) |  |
 | `test_run_translation_round_trips_with_document_state` | test | `TranslationIntegrationTests.test_run_translation_round_trips_with_document_state` | [tests/core/test_document_state.py:355](../../tests/core/test_document_state.py#L355) |  |
 | `test_running_header_and_footer_in_the_margin_do_not_set_the_body_edge` | test | `NotAQuotationTests.test_running_header_and_footer_in_the_margin_do_not_set_the_body_edge` | [tests/core/test_indented_quotes.py:76](../../tests/core/test_indented_quotes.py#L76) |  |
 | `test_running_headers_and_contents_lines_are_not_chapters` | test | `ChapterGroupTests.test_running_headers_and_contents_lines_are_not_chapters` | [tests/sources/test_long_docs_input.py:199](../../tests/sources/test_long_docs_input.py#L199) |  |
 | `test_running_job_cannot_be_deleted` | test | `InProgressHttpTests.test_running_job_cannot_be_deleted` | [tests/ui/test_job_blocks_http.py:120](../../tests/ui/test_job_blocks_http.py#L120) |  |
-| `test_running_text_is_not_a_heading` | test | `MultilingualHeuristicTests.test_running_text_is_not_a_heading` | [tests/core/test_structure_v2.py:127](../../tests/core/test_structure_v2.py#L127) |  |
+| `test_running_text_is_not_a_heading` | test | `MultilingualHeuristicTests.test_running_text_is_not_a_heading` | [tests/core/test_structure_v2.py:126](../../tests/core/test_structure_v2.py#L126) |  |
 | `test_running_url_accepts_only_a_local_ui_address` | test | `SingleInstanceTests.test_running_url_accepts_only_a_local_ui_address` | [tests/ui/test_single_instance.py:32](../../tests/ui/test_single_instance.py#L32) |  |
 | `test_runs_together_and_applies_in_order` | test | `ParallelCallTests.test_runs_together_and_applies_in_order` | [tests/translate/test_parallel_calls.py:60](../../tests/translate/test_parallel_calls.py#L60) |  |
 | `test_same_decision_is_drawn_again_after_the_box_was_cleared` | test | `DecisionBoxTests.test_same_decision_is_drawn_again_after_the_box_was_cleared` | [tests/ui/test_job_polling.py:99](../../tests/ui/test_job_polling.py#L99) |  |
@@ -512,11 +545,11 @@
 | `test_saved_key_is_available_after_restart_and_never_echoed` | test | `RememberKeysHTTPTests.test_saved_key_is_available_after_restart_and_never_echoed` | [tests/models/test_key_store.py:73](../../tests/models/test_key_store.py#L73) |  |
 | `test_saved_plan_refresh_preserves_units_context_and_pause` | test | `ReasoningCapTests.test_saved_plan_refresh_preserves_units_context_and_pause` | [tests/budget/test_reasoning_caps.py:91](../../tests/budget/test_reasoning_caps.py#L91) |  |
 | `test_saving_rechecks_the_translation_and_the_resume_step` | test | `KeysLiveInTheKeyWindowTests.test_saving_rechecks_the_translation_and_the_resume_step` | [tests/ui/test_keys_in_dialog.py:48](../../tests/ui/test_keys_in_dialog.py#L48) |  |
-| `test_scanned_book_translates_with_vision_review` | test | `ScannedFlowTests.test_scanned_book_translates_with_vision_review` | [tests/sources/test_scanned_ocr.py:194](../../tests/sources/test_scanned_ocr.py#L194) |  |
-| `test_scanned_preview_estimates_vision_review` | test | `ScannedFlowTests.test_scanned_preview_estimates_vision_review` | [tests/sources/test_scanned_ocr.py:233](../../tests/sources/test_scanned_ocr.py#L233) |  |
+| `test_scanned_book_translates_with_vision_review` | test | `ScannedFlowTests.test_scanned_book_translates_with_vision_review` | [tests/sources/test_scanned_ocr.py:211](../../tests/sources/test_scanned_ocr.py#L211) |  |
+| `test_scanned_preview_estimates_vision_review` | test | `ScannedFlowTests.test_scanned_preview_estimates_vision_review` | [tests/sources/test_scanned_ocr.py:250](../../tests/sources/test_scanned_ocr.py#L250) |  |
 | `test_scene_redraw_is_rejected_then_cleaned_and_lettered_locally` | test | `SignEditTests.test_scene_redraw_is_rejected_then_cleaned_and_lettered_locally` | [tests/comics/test_comic_edit.py:77](../../tests/comics/test_comic_edit.py#L77) |  |
-| `test_schema1_structure_is_rejected_with_a_clear_message` | test | `PdfExportErrorHandlingTests.test_schema1_structure_is_rejected_with_a_clear_message` | [tests/export/test_export_pdf.py:179](../../tests/export/test_export_pdf.py#L179) |  |
-| `test_schema_3_pdf_requires_geometry_and_source_text` | test | `ExtractPdfTests.test_schema_3_pdf_requires_geometry_and_source_text` | [tests/sources/test_pdf_extract.py:20](../../tests/sources/test_pdf_extract.py#L20) |  |
+| `test_schema1_structure_is_rejected_with_a_clear_message` | test | `PdfExportErrorHandlingTests.test_schema1_structure_is_rejected_with_a_clear_message` | [tests/export/test_export_pdf.py:193](../../tests/export/test_export_pdf.py#L193) |  |
+| `test_schema_3_pdf_requires_geometry_and_source_text` | test | `ExtractPdfTests.test_schema_3_pdf_requires_geometry_and_source_text` | [tests/sources/test_pdf_extract.py:93](../../tests/sources/test_pdf_extract.py#L93) |  |
 | `test_scholarly_and_default_unchanged` | test | `LiteraryTriggerTests.test_scholarly_and_default_unchanged` | [tests/translate/test_lit_budget_prompts.py:176](../../tests/translate/test_lit_budget_prompts.py#L176) |  |
 | `test_scholarly_and_literary_prompts_are_distinct_and_carry_markers` | test | `TranslationProfileTests.test_scholarly_and_literary_prompts_are_distinct_and_carry_markers` | [tests/translate/test_translation.py:555](../../tests/translate/test_translation.py#L555) |  |
 | `test_scholarly_keeper_tracks_the_argument_and_terminology` | test | `KeeperProfileTests.test_scholarly_keeper_tracks_the_argument_and_terminology` | [tests/translate/test_scholarly_math.py:56](../../tests/translate/test_scholarly_math.py#L56) |  |
@@ -531,7 +564,7 @@
 | `test_self_contained_rtl_escaped_document` | test | `ExportHtmlTests.test_self_contained_rtl_escaped_document` | [tests/export/test_library_html.py:62](../../tests/export/test_library_html.py#L62) |  |
 | `test_sentence_count` | test | `OutputCheckTests.test_sentence_count` | [tests/core/test_target_languages.py:198](../../tests/core/test_target_languages.py#L198) |  |
 | `test_sentence_end_inside_a_latin_quotation_does_not_split_it` | test | `IndentedQuotationTests.test_sentence_end_inside_a_latin_quotation_does_not_split_it` | [tests/core/test_indented_quotes.py:32](../../tests/core/test_indented_quotes.py#L32) |  |
-| `test_sentence_final_line_does_not_merge_with_next_paragraph` | test | `ParagraphReconstructionTests.test_sentence_final_line_does_not_merge_with_next_paragraph` | [tests/core/test_structure_v2.py:90](../../tests/core/test_structure_v2.py#L90) |  |
+| `test_sentence_final_line_does_not_merge_with_next_paragraph` | test | `ParagraphReconstructionTests.test_sentence_final_line_does_not_merge_with_next_paragraph` | [tests/core/test_structure_v2.py:89](../../tests/core/test_structure_v2.py#L89) |  |
 | `test_sentence_initial_common_word_dropped` | test | `CandidateTests.test_sentence_initial_common_word_dropped` | [tests/translate/test_name_table.py:60](../../tests/translate/test_name_table.py#L60) |  |
 | `test_sentence_initial_kept_without_lowercase_form` | test | `CandidateTests.test_sentence_initial_kept_without_lowercase_form` | [tests/translate/test_name_table.py:64](../../tests/translate/test_name_table.py#L64) |  |
 | `test_separate_window_link_present` | test | `UiHtmlLearningLinkTests.test_separate_window_link_present` | [tests/learning/test_learning_ui.py:150](../../tests/learning/test_learning_ui.py#L150) |  |
@@ -595,9 +628,9 @@
 | `test_source_text_outside_edit_rendered_verbatim` | test | `RenderChunkTests.test_source_text_outside_edit_rendered_verbatim` | [tests/learning/test_learning_render.py:49](../../tests/learning/test_learning_render.py#L49) |  |
 | `test_source_text_outside_replacement_untouched` | test | `ParseResponseTests.test_source_text_outside_replacement_untouched` | [tests/learning/test_learning_generation.py:163](../../tests/learning/test_learning_generation.py#L163) |  |
 | `test_span_found_is_replaced_without_a_call_then_rechecked` | test | `ConfiguredTests.test_span_found_is_replaced_without_a_call_then_rechecked` | [tests/comics/test_comic_pipeline.py:310](../../tests/comics/test_comic_pipeline.py#L310) |  |
-| `test_spans_and_bboxes` | test | `ExtractPdfTests.test_spans_and_bboxes` | [tests/sources/test_pdf_extract.py:87](../../tests/sources/test_pdf_extract.py#L87) |  |
+| `test_spans_and_bboxes` | test | `ExtractPdfTests.test_spans_and_bboxes` | [tests/sources/test_pdf_extract.py:160](../../tests/sources/test_pdf_extract.py#L160) |  |
 | `test_stable_ids_grounded_recap_and_definition_hash` | test | `OpenVocabularyTests.test_stable_ids_grounded_recap_and_definition_hash` | [tests/learning/test_learning_open_vocabulary.py:31](../../tests/learning/test_learning_open_vocabulary.py#L31) |  |
-| `test_stable_ids_on_repeat_and_relocation` | test | `ExtractPdfTests.test_stable_ids_on_repeat_and_relocation` | [tests/sources/test_pdf_extract.py:106](../../tests/sources/test_pdf_extract.py#L106) |  |
+| `test_stable_ids_on_repeat_and_relocation` | test | `ExtractPdfTests.test_stable_ids_on_repeat_and_relocation` | [tests/sources/test_pdf_extract.py:179](../../tests/sources/test_pdf_extract.py#L179) |  |
 | `test_stage_label_function_and_cross_window_pattern` | test | `TableTests.test_stage_label_function_and_cross_window_pattern` | [tests/ui/test_ui_language.py:181](../../tests/ui/test_ui_language.py#L181) |  |
 | `test_staged_update_flow_order` | test | `RunUiUpdateTests.test_staged_update_flow_order` | [tests/update/test_launcher_scripts.py:29](../../tests/update/test_launcher_scripts.py#L29) |  |
 | `test_stages_new_version_and_reuses_unchanged_files` | test | `StagingTests.test_stages_new_version_and_reuses_unchanged_files` | [tests/update/test_updater.py:65](../../tests/update/test_updater.py#L65) |  |
@@ -630,7 +663,7 @@
 | `test_stream_failure_after_output_started_is_not_resent` | test | `RejectionRetryTests.test_stream_failure_after_output_started_is_not_resent` | [tests/translate/test_rejection_retry.py:91](../../tests/translate/test_rejection_retry.py#L91) |  |
 | `test_stream_wall_deadline_closes_stream_and_marks_unknown_usage` | test | `StreamingCapacityAcceptanceTests.test_stream_wall_deadline_closes_stream_and_marks_unknown_usage` | [tests/translate/test_pipeline_recovery_contract.py:429](../../tests/translate/test_pipeline_recovery_contract.py#L429) |  |
 | `test_streamed_deltas_used_when_output_text_missing` | test | `PlanAdapterTests.test_streamed_deltas_used_when_output_text_missing` | [tests/models/test_chatgpt_plan.py:148](../../tests/models/test_chatgpt_plan.py#L148) |  |
-| `test_structural_boundary_preferred_over_word_target` | test | `SemanticUnitBoundaryTests.test_structural_boundary_preferred_over_word_target` | [tests/core/test_structure_v2.py:227](../../tests/core/test_structure_v2.py#L227) |  |
+| `test_structural_boundary_preferred_over_word_target` | test | `SemanticUnitBoundaryTests.test_structural_boundary_preferred_over_word_target` | [tests/core/test_structure_v2.py:226](../../tests/core/test_structure_v2.py#L226) |  |
 | `test_structural_errors_reject_the_whole_answer` | test | `LessonParsingTests.test_structural_errors_reject_the_whole_answer` | [tests/learning/test_learning_lesson.py:87](../../tests/learning/test_learning_lesson.py#L87) |  |
 | `test_structural_problems_still_reject` | test | `SpanResolutionTests.test_structural_problems_still_reject` | [tests/learning/test_learning_salvage.py:164](../../tests/learning/test_learning_salvage.py#L164) |  |
 | `test_structured_completed_result_exposes_translation_text_and_null_note` | test | `TranslationProfileTests.test_structured_completed_result_exposes_translation_text_and_null_note` | [tests/translate/test_translation.py:646](../../tests/translate/test_translation.py#L646) |  |
@@ -677,12 +710,15 @@
 | `test_text_filter_whole_word_case_sensitive` | test | `RenderTests.test_text_filter_whole_word_case_sensitive` | [tests/translate/test_name_table.py:245](../../tests/translate/test_name_table.py#L245) |  |
 | `test_text_form_round_trip` | test | `UserGlossaryTests.test_text_form_round_trip` | [tests/translate/test_user_terms.py:23](../../tests/translate/test_user_terms.py#L23) |  |
 | `test_text_is_cleaned_and_a_typing_defect_is_sent_for_correction` | test | `NamesCrossQATests.test_text_is_cleaned_and_a_typing_defect_is_sent_for_correction` | [tests/translate/test_names_crossqa_integration.py:251](../../tests/translate/test_names_crossqa_integration.py#L251) |  |
+| `test_text_outside_paragraph_tags` | test | `EpubTextBlockTests.test_text_outside_paragraph_tags` | [tests/sources/test_epub_extract.py:131](../../tests/sources/test_epub_extract.py#L131) |  |
 | `test_text_sits_inside_its_container` | test | `FixtureTests.test_text_sits_inside_its_container` | [tests/comics/test_comic_records.py:68](../../tests/comics/test_comic_records.py#L68) |  |
 | `test_the_certificate_and_host_are_always_verified` | test | `TlsContextTests.test_the_certificate_and_host_are_always_verified` | [tests/update/test_app_paths.py:20](../../tests/update/test_app_paths.py#L20) |  |
 | `test_the_footer_says_what_is_known_about_an_update` | test | `AutoRetryPollingTests.test_the_footer_says_what_is_known_about_an_update` | [tests/ui/test_job_polling.py:65](../../tests/ui/test_job_polling.py#L65) |  |
 | `test_the_journal_keeps_who_served_the_call` | test | `PipelineRecoveryAcceptanceTests.test_the_journal_keeps_who_served_the_call` | [tests/translate/test_pipeline_recovery_contract.py:90](../../tests/translate/test_pipeline_recovery_contract.py#L90) |  |
 | `test_the_key_window_holds_entry_remember_save_and_delete` | test | `KeysLiveInTheKeyWindowTests.test_the_key_window_holds_entry_remember_save_and_delete` | [tests/ui/test_keys_in_dialog.py:24](../../tests/ui/test_keys_in_dialog.py#L24) |  |
 | `test_the_learning_page_keeps_polling_after_one_failed_answer` | test | `AutoRetryPollingTests.test_the_learning_page_keeps_polling_after_one_failed_answer` | [tests/ui/test_job_polling.py:78](../../tests/ui/test_job_polling.py#L78) |  |
+| `test_the_old_walk_is_still_available` | test | `EpubTextBlockTests.test_the_old_walk_is_still_available` | [tests/sources/test_epub_extract.py:145](../../tests/sources/test_epub_extract.py#L145) |  |
+| `test_the_second_column_keeps_its_own_paragraphs` | test | `TwoColumnPageTests.test_the_second_column_keeps_its_own_paragraphs` | [tests/sources/test_pdf_extract.py:70](../../tests/sources/test_pdf_extract.py#L70) |  |
 | `test_the_token_config_is_injected_before_the_script` | test | `ProfileEverywhereTests.test_the_token_config_is_injected_before_the_script` | [tests/ui/test_profile_everywhere.py:48](../../tests/ui/test_profile_everywhere.py#L48) |  |
 | `test_theme_and_cat_load_after_the_base_styles_and_before_the_app` | test | `RedesignStaticTests.test_theme_and_cat_load_after_the_base_styles_and_before_the_app` | [tests/ui/test_ui_redesign.py:28](../../tests/ui/test_ui_redesign.py#L28) |  |
 | `test_three_candidates_are_allowed` | test | `CandidateComparisonTests.test_three_candidates_are_allowed` | [tests/review/test_review_qa.py:284](../../tests/review/test_review_qa.py#L284) |  |
@@ -703,7 +739,7 @@
 | `test_transfer_action_wired_without_source_text_in_url` | test | `UiJsLibraryHandoffTests.test_transfer_action_wired_without_source_text_in_url` | [tests/learning/test_learning_ui.py:165](../../tests/learning/test_learning_ui.py#L165) |  |
 | `test_transient_failure_keeps_session` | test | `TokenTests.test_transient_failure_keeps_session` | [tests/account/test_google_auth.py:213](../../tests/account/test_google_auth.py#L213) |  |
 | `test_transient_windows_save_lock_retries_and_persistent_lock_keeps_previous` | test | `LearningAssetTests.test_transient_windows_save_lock_retries_and_persistent_lock_keeps_previous` | [tests/learning/test_learning_assets.py:66](../../tests/learning/test_learning_assets.py#L66) |  |
-| `test_translated_text_is_substituted_into_existing_block_elements` | test | `EpubExportPreservationTests.test_translated_text_is_substituted_into_existing_block_elements` | [tests/export/test_export_epub.py:163](../../tests/export/test_export_epub.py#L163) |  |
+| `test_translated_text_is_substituted_into_existing_block_elements` | test | `EpubExportPreservationTests.test_translated_text_is_substituted_into_existing_block_elements` | [tests/export/test_export_epub.py:165](../../tests/export/test_export_epub.py#L165) |  |
 | `test_translation_canonical_ids_exact_sequence_and_extra_front_matter` | test | `PreservedEpubTests.test_translation_canonical_ids_exact_sequence_and_extra_front_matter` | [tests/learning/test_learning_epub_preserve.py:189](../../tests/learning/test_learning_epub_preserve.py#L189) |  |
 | `test_translation_options_have_no_key_entry` | test | `KeysLiveInTheKeyWindowTests.test_translation_options_have_no_key_entry` | [tests/ui/test_keys_in_dialog.py:29](../../tests/ui/test_keys_in_dialog.py#L29) |  |
 | `test_translation_options_only_summarise_the_account` | test | `StaticTests.test_translation_options_only_summarise_the_account` | [tests/ui/test_openai_account_ui.py:380](../../tests/ui/test_openai_account_ui.py#L380) |  |
@@ -736,7 +772,6 @@
 | `test_uncertain_corpus_token_is_retained_but_not_taught_as_a_french_word` | test | `ExpandedCatalogTests.test_uncertain_corpus_token_is_retained_but_not_taught_as_a_french_word` | [tests/learning/test_learning_catalog_v2.py:42](../../tests/learning/test_learning_catalog_v2.py#L42) |  |
 | `test_unchanged_dictionary_is_not_rewritten` | test | `PersonalArchiveTests.test_unchanged_dictionary_is_not_rewritten` | [tests/learning/test_learning_archive.py:79](../../tests/learning/test_learning_archive.py#L79) |  |
 | `test_unconfirmed_flag_keeps_report_preliminary` | test | `BuildReportTests.test_unconfirmed_flag_keeps_report_preliminary` | [tests/review/test_evaluation.py:148](../../tests/review/test_evaluation.py#L148) |  |
-| `test_undecodable_image_degrades_gracefully_without_crashing_export` | test | `PdfExportErrorHandlingTests.test_undecodable_image_degrades_gracefully_without_crashing_export` | [tests/export/test_export_pdf.py:197](../../tests/export/test_export_pdf.py#L197) |  |
 | `test_unexpected_adapter_error_is_one_failed_attempt` | test | `ConfiguredTests.test_unexpected_adapter_error_is_one_failed_attempt` | [tests/comics/test_comic_pipeline.py:458](../../tests/comics/test_comic_pipeline.py#L458) |  |
 | `test_unexpected_field_including_actor_kind_is_refused` | test | `DecisionValidationTests.test_unexpected_field_including_actor_kind_is_refused` | [tests/review/test_human_review.py:234](../../tests/review/test_human_review.py#L234) |  |
 | `test_unexpected_manifest_field_rejected` | test | `ValidateManifestTests.test_unexpected_manifest_field_rejected` | [tests/review/test_evaluation.py:332](../../tests/review/test_evaluation.py#L332) |  |
@@ -752,7 +787,7 @@
 | `test_unit_dicts_are_split_as_dicts` | test | `FitChapterGroupsTests.test_unit_dicts_are_split_as_dicts` | [tests/translate/test_long_docs_planner.py:330](../../tests/translate/test_long_docs_planner.py#L330) |  |
 | `test_unit_findings_feed_the_review_trigger` | test | `OutputCheckTests.test_unit_findings_feed_the_review_trigger` | [tests/core/test_target_languages.py:244](../../tests/core/test_target_languages.py#L244) |  |
 | `test_unit_image_and_prompt` | test | `UnitTests.test_unit_image_and_prompt` | [tests/comics/test_comic_review.py:77](../../tests/comics/test_comic_review.py#L77) |  |
-| `test_unit_node_links_are_one_to_one_and_traceable` | test | `EpubStructureExtractionTests.test_unit_node_links_are_one_to_one_and_traceable` | [tests/export/test_export_epub.py:94](../../tests/export/test_export_epub.py#L94) |  |
+| `test_unit_node_links_are_one_to_one_and_traceable` | test | `EpubStructureExtractionTests.test_unit_node_links_are_one_to_one_and_traceable` | [tests/export/test_export_epub.py:96](../../tests/export/test_export_epub.py#L96) |  |
 | `test_unit_order_and_kinds_match_pdf_export` | test | `ExportHtmlTests.test_unit_order_and_kinds_match_pdf_export` | [tests/export/test_library_html.py:79](../../tests/export/test_library_html.py#L79) |  |
 | `test_unit_policy_none_identical_and_narrow_smaller` | test | `LongBookTests.test_unit_policy_none_identical_and_narrow_smaller` | [tests/sources/test_long_docs_input.py:248](../../tests/sources/test_long_docs_input.py#L248) |  |
 | `test_unit_review_builds_its_adapter_with_the_role_level` | test | `AdapterTests.test_unit_review_builds_its_adapter_with_the_role_level` | [tests/models/test_reasoning_choice.py:102](../../tests/models/test_reasoning_choice.py#L102) |  |
@@ -760,7 +795,7 @@
 | `test_unit_review_issue_belongs_to_the_reviewed_unit` | test | `LitNotebookTests.test_unit_review_issue_belongs_to_the_reviewed_unit` | [tests/translate/test_lit_notebook_integration.py:344](../../tests/translate/test_lit_notebook_integration.py#L344) |  |
 | `test_unit_review_resolves_semantic_reviewer_and_records_capabilities` | test | `SessionCRoleIntegrationTests.test_unit_review_resolves_semantic_reviewer_and_records_capabilities` | [tests/models/test_model_config.py:247](../../tests/models/test_model_config.py#L247) |  |
 | `test_unit_without_arms_rejected` | test | `ValidateManifestTests.test_unit_without_arms_rejected` | [tests/review/test_evaluation.py:355](../../tests/review/test_evaluation.py#L355) |  |
-| `test_units_and_unit_node_links_are_valid_schema2` | test | `EpubStructureNodeMappingTests.test_units_and_unit_node_links_are_valid_schema2` | [tests/sources/test_epub_extract.py:173](../../tests/sources/test_epub_extract.py#L173) |  |
+| `test_units_and_unit_node_links_are_valid_schema2` | test | `EpubStructureNodeMappingTests.test_units_and_unit_node_links_are_valid_schema2` | [tests/sources/test_epub_extract.py:232](../../tests/sources/test_epub_extract.py#L232) |  |
 | `test_unknown_chunk_id_rejected` | test | `BuildChapterRecapTests.test_unknown_chunk_id_rejected` | [tests/learning/test_learning_generation.py:297](../../tests/learning/test_learning_generation.py#L297) |  |
 | `test_unknown_config_field_errors_do_not_echo_submitted_secret` | test | `Automation3HTTPTests.test_unknown_config_field_errors_do_not_echo_submitted_secret` | [tests/ui/test_automation_3.py:139](../../tests/ui/test_automation_3.py#L139) |  |
 | `test_unknown_dispatch_blocks_same_and_different_new_steps` | test | `PipelineRecoveryAcceptanceTests.test_unknown_dispatch_blocks_same_and_different_new_steps` | [tests/translate/test_pipeline_recovery_contract.py:127](../../tests/translate/test_pipeline_recovery_contract.py#L127) |  |
@@ -783,7 +818,7 @@
 | `test_unknown_provider_rejected` | test | `ProviderTests.test_unknown_provider_rejected` | [tests/core/test_skeleton.py:178](../../tests/core/test_skeleton.py#L178) |  |
 | `test_unknown_schema_version_fails_closed` | test | `ControlStoreBasicsTests.test_unknown_schema_version_fails_closed` | [tests/budget/test_runtime_controls.py:211](../../tests/budget/test_runtime_controls.py#L211) |  |
 | `test_unknown_selected_item_rejected` | test | `BuildRequestTests.test_unknown_selected_item_rejected` | [tests/learning/test_learning_generation.py:80](../../tests/learning/test_learning_generation.py#L80) |  |
-| `test_unknown_source_kind_still_rejected` | test | `PdfPathUnaffectedByEpubSchemaExtensionTests.test_unknown_source_kind_still_rejected` | [tests/core/test_structure_v2.py:341](../../tests/core/test_structure_v2.py#L341) |  |
+| `test_unknown_source_kind_still_rejected` | test | `PdfPathUnaffectedByEpubSchemaExtensionTests.test_unknown_source_kind_still_rejected` | [tests/core/test_structure_v2.py:368](../../tests/core/test_structure_v2.py#L368) |  |
 | `test_unknown_task_id_in_status_rejected` | test | `ControlStoreBasicsTests.test_unknown_task_id_in_status_rejected` | [tests/budget/test_runtime_controls.py:227](../../tests/budget/test_runtime_controls.py#L227) |  |
 | `test_unknown_unit_id_rejected` | test | `ParseResponseTests.test_unknown_unit_id_rejected` | [tests/learning/test_learning_generation.py:170](../../tests/learning/test_learning_generation.py#L170) |  |
 | `test_unknown_unit_id_returns_nonzero_without_traceback` | test | `TranslateUnitCLITests.test_unknown_unit_id_returns_nonzero_without_traceback` | [tests/translate/test_translation.py:769](../../tests/translate/test_translation.py#L769) |  |
@@ -794,11 +829,11 @@
 | `test_unmetered_and_failed_edits_count_against_the_ceiling` | test | `SignEditTests.test_unmetered_and_failed_edits_count_against_the_ceiling` | [tests/comics/test_comic_edit.py:95](../../tests/comics/test_comic_edit.py#L95) |  |
 | `test_unmetered_plan_result_is_not_cached_but_not_an_error` | test | `PlanSettleTests.test_unmetered_plan_result_is_not_cached_but_not_an_error` | [tests/budget/test_runtime_controls.py:496](../../tests/budget/test_runtime_controls.py#L496) |  |
 | `test_unoffered_option_and_unblocked_job_are_refused` | test | `JobBlocksTests.test_unoffered_option_and_unblocked_job_are_refused` | [tests/translate/test_job_blocks.py:384](../../tests/translate/test_job_blocks.py#L384) |  |
-| `test_unrecognized_node_kind_raises_structure_error_not_silently_accepted` | test | `InvalidNodeKindRejectionTests.test_unrecognized_node_kind_raises_structure_error_not_silently_accepted` | [tests/sources/test_epub_extract.py:186](../../tests/sources/test_epub_extract.py#L186) |  |
+| `test_unrecognized_node_kind_raises_structure_error_not_silently_accepted` | test | `InvalidNodeKindRejectionTests.test_unrecognized_node_kind_raises_structure_error_not_silently_accepted` | [tests/sources/test_epub_extract.py:245](../../tests/sources/test_epub_extract.py#L245) |  |
 | `test_unrelated_chapter_text_elsewhere_does_not_invalidate_cache` | test | `CacheProvenanceCompatibilityTests.test_unrelated_chapter_text_elsewhere_does_not_invalidate_cache` | [tests/translate/test_context_strategy.py:510](../../tests/translate/test_context_strategy.py#L510) | Session D invalidation rule: a unit's cache key depends only on the |
 | `test_unrelated_glossary_scope_does_not_change_cache_key` | test | `BuildTranslationRequestTests.test_unrelated_glossary_scope_does_not_change_cache_key` | [tests/translate/test_translation.py:277](../../tests/translate/test_translation.py#L277) |  |
 | `test_unrelated_proposal_and_scoped_rule_revision_preserve_other_unit` | test | `TranslationMemoryTests.test_unrelated_proposal_and_scoped_rule_revision_preserve_other_unit` | [tests/translate/test_terminology.py:235](../../tests/translate/test_terminology.py#L235) |  |
-| `test_unresolved_reading_has_no_nodes_or_units` | test | `UnresolvedReadingTests.test_unresolved_reading_has_no_nodes_or_units` | [tests/core/test_structure_v2.py:282](../../tests/core/test_structure_v2.py#L282) |  |
+| `test_unresolved_reading_has_no_nodes_or_units` | test | `UnresolvedReadingTests.test_unresolved_reading_has_no_nodes_or_units` | [tests/core/test_structure_v2.py:281](../../tests/core/test_structure_v2.py#L281) |  |
 | `test_unresolved_unit_rejected` | test | `GlossaryProposalAndReviewTests.test_unresolved_unit_rejected` | [tests/translate/test_terminology.py:182](../../tests/translate/test_terminology.py#L182) |  |
 | `test_unreviewed_arm_leaves_critical_rate_unknown` | test | `BuildReportTests.test_unreviewed_arm_leaves_critical_rate_unknown` | [tests/review/test_evaluation.py:166](../../tests/review/test_evaluation.py#L166) |  |
 | `test_unsafe_job_id_rejected` | test | `DriveLibraryTests.test_unsafe_job_id_rejected` | [tests/account/test_drive_library.py:269](../../tests/account/test_drive_library.py#L269) |  |
@@ -838,7 +873,7 @@
 | `test_valid_hebrew_epub_produces_ordered_source` | test | `ImportHebrewEpubTests.test_valid_hebrew_epub_produces_ordered_source` | [tests/learning/test_learning_import.py:69](../../tests/learning/test_learning_import.py#L69) |  |
 | `test_valid_manifest_is_preliminary_below_threshold` | test | `BuildReportTests.test_valid_manifest_is_preliminary_below_threshold` | [tests/review/test_evaluation.py:75](../../tests/review/test_evaluation.py#L75) |  |
 | `test_valid_manifest_loads` | test | `SignatureTests.test_valid_manifest_loads` | [tests/update/test_manifest.py:19](../../tests/update/test_manifest.py#L19) |  |
-| `test_valid_node_kinds_from_full_vocabulary_are_accepted` | test | `InvalidNodeKindRejectionTests.test_valid_node_kinds_from_full_vocabulary_are_accepted` | [tests/sources/test_epub_extract.py:192](../../tests/sources/test_epub_extract.py#L192) |  |
+| `test_valid_node_kinds_from_full_vocabulary_are_accepted` | test | `InvalidNodeKindRejectionTests.test_valid_node_kinds_from_full_vocabulary_are_accepted` | [tests/sources/test_epub_extract.py:251](../../tests/sources/test_epub_extract.py#L251) |  |
 | `test_valid_request_constructs` | test | `DiagnosticRequestTests.test_valid_request_constructs` | [tests/models/test_model_adapter.py:44](../../tests/models/test_model_adapter.py#L44) |  |
 | `test_valid_usage_computes_expected_cost` | test | `PricingEstimateTests.test_valid_usage_computes_expected_cost` | [tests/models/test_model_adapter.py:124](../../tests/models/test_model_adapter.py#L124) |  |
 | `test_valid_word_edit_and_recap` | test | `ParseResponseTests.test_valid_word_edit_and_recap` | [tests/learning/test_learning_generation.py:156](../../tests/learning/test_learning_generation.py#L156) |  |
@@ -851,12 +886,13 @@
 | `test_verify_list_matches_requirements` | test | `InstallScriptTests.test_verify_list_matches_requirements` | [tests/ui/test_installer_scripts.py:136](../../tests/ui/test_installer_scripts.py#L136) |  |
 | `test_version_validated` | test | `InstallUpdateTests.test_version_validated` | [tests/update/test_launcher_scripts.py:97](../../tests/update/test_launcher_scripts.py#L97) |  |
 | `test_view_merges_first_entry_and_woven_examples` | test | `DictionaryParsingTests.test_view_merges_first_entry_and_woven_examples` | [tests/learning/test_learning_dictionary.py:77](../../tests/learning/test_learning_dictionary.py#L77) |  |
-| `test_vision_text_validator` | test | `UnitTests.test_vision_text_validator` | [tests/sources/test_scanned_ocr.py:122](../../tests/sources/test_scanned_ocr.py#L122) |  |
+| `test_vision_text_validator` | test | `UnitTests.test_vision_text_validator` | [tests/sources/test_scanned_ocr.py:139](../../tests/sources/test_scanned_ocr.py#L139) |  |
 | `test_vocabulary_distinguishes_saved_from_current_book` | test | `LearningJsTests.test_vocabulary_distinguishes_saved_from_current_book` | [tests/learning/test_learning_ui.py:101](../../tests/learning/test_learning_ui.py#L101) |  |
 | `test_vocabulary_distinguishes_words_and_grammar_and_is_searchable` | test | `LearningJsTests.test_vocabulary_distinguishes_words_and_grammar_and_is_searchable` | [tests/learning/test_learning_ui.py:96](../../tests/learning/test_learning_ui.py#L96) |  |
 | `test_vocalized_form_rendered_plain` | test | `NiqqudTests.test_vocalized_form_rendered_plain` | [tests/translate/test_name_table.py:299](../../tests/translate/test_name_table.py#L299) |  |
 | `test_voice_step_states_output_shape` | test | `NotebookAndNamesPromptTests.test_voice_step_states_output_shape` | [tests/translate/test_prompt_fixes.py:101](../../tests/translate/test_prompt_fixes.py#L101) |  |
 | `test_waiting_for_an_automatic_retry_keeps_polling` | test | `AutoRetryPollingTests.test_waiting_for_an_automatic_retry_keeps_polling` | [tests/ui/test_job_polling.py:33](../../tests/ui/test_job_polling.py#L33) |  |
+| `test_whatever_extraction_accepts_can_be_exported` | test | `BlockWalkTests.test_whatever_extraction_accepts_can_be_exported` | [tests/export/test_export_epub.py:460](../../tests/export/test_export_epub.py#L460) |  |
 | `test_which_issues_apply_automatically` | test | `ReviewSuggestionTests.test_which_issues_apply_automatically` | [tests/review/test_review_suggestions.py:97](../../tests/review/test_review_suggestions.py#L97) |  |
 | `test_whole_book_as_one_chapter_is_bounded_too` | test | `PlannerSpeedTests.test_whole_book_as_one_chapter_is_bounded_too` | [tests/translate/test_long_docs_planner.py:278](../../tests/translate/test_long_docs_planner.py#L278) |  |
 | `test_whole_chapter_context_crosses_a_pdf_page_boundary` | test | `PageBoundaryContextTests.test_whole_chapter_context_crosses_a_pdf_page_boundary` | [tests/translate/test_context_strategy.py:435](../../tests/translate/test_context_strategy.py#L435) |  |
@@ -883,7 +919,7 @@
 | `test_words_need_words` | test | `WordlessTranslationTests.test_words_need_words` | [tests/comics/test_comic_model.py:231](../../tests/comics/test_comic_model.py#L231) |  |
 | `test_workspace_does_not_force_tall_page` | test | `UiFitTests.test_workspace_does_not_force_tall_page` | [tests/ui/test_ui_fit.py:25](../../tests/ui/test_ui_fit.py#L25) |  |
 | `test_wrapped_citation_tail_follows_the_paragraph_direction` | test | `BidiEdgePunctuationTests.test_wrapped_citation_tail_follows_the_paragraph_direction` | [tests/export/test_pdf_typography.py:43](../../tests/export/test_pdf_typography.py#L43) |  |
-| `test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span` | test | `ParagraphReconstructionTests.test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span` | [tests/core/test_structure_v2.py:73](../../tests/core/test_structure_v2.py#L73) |  |
+| `test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span` | test | `ParagraphReconstructionTests.test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span` | [tests/core/test_structure_v2.py:72](../../tests/core/test_structure_v2.py#L72) |  |
 | `test_wrong_base_extraction_hash_rejected` | test | `OcrBundleRejectionTests.test_wrong_base_extraction_hash_rejected` | [tests/core/test_structure.py:203](../../tests/core/test_structure.py#L203) |  |
 | `test_wrong_document_id_rejected` | test | `OcrBundleRejectionTests.test_wrong_document_id_rejected` | [tests/core/test_structure.py:195](../../tests/core/test_structure.py#L195) |  |
 | `test_wrong_image_hash_format_rejected` | test | `OcrBundleRejectionTests.test_wrong_image_hash_format_rejected` | [tests/core/test_structure.py:211](../../tests/core/test_structure.py#L211) |  |
@@ -898,6 +934,7 @@
 | `test_yiddish_direction_and_combining_marks_preserved` | test | `RenderChunkTests.test_yiddish_direction_and_combining_marks_preserved` | [tests/learning/test_learning_render.py:28](../../tests/learning/test_learning_render.py#L28) |  |
 | `test_zero_extractable_text_raises_clear_error` | test | `DocumentDraftTests.test_zero_extractable_text_raises_clear_error` | [tests/translate/test_document_draft.py:181](../../tests/translate/test_document_draft.py#L181) |  |
 | `test_zip_layout_steps` | test | `InstallUpdateTests.test_zip_layout_steps` | [tests/update/test_launcher_scripts.py:75](../../tests/update/test_launcher_scripts.py#L75) |  |
+| `text_blocks` | function | `text_blocks` | [scholarly_translation/sources/epub_archive.py:237](../../scholarly_translation/sources/epub_archive.py#L237) | The chapter's nonempty text blocks in reading order: ``[(element, tag, text)]``, where |
 | `text_hash` | function | `text_hash` | [scholarly_translation/core/source_reading.py:49](../../scholarly_translation/core/source_reading.py#L49) |  |
 | `text_hash` | function | `text_hash` | [scholarly_translation/learning/contracts.py:47](../../scholarly_translation/learning/contracts.py#L47) |  |
 | `TextGenerationAdapter` | class | `TextGenerationAdapter` | [scholarly_translation/models/adapter.py:433](../../scholarly_translation/models/adapter.py#L433) | Shared adapter contract: mock and OpenAI return the same result shape. |
@@ -943,7 +980,7 @@
 | `TranslationProfileTests` | class | `TranslationProfileTests` | [tests/translate/test_translation.py:535](../../tests/translate/test_translation.py#L535) |  |
 | `TranslationPromptTests` | class | `TranslationPromptTests` | [tests/comics/test_comic_model.py:238](../../tests/comics/test_comic_model.py#L238) |  |
 | `TranslationRequest` | class | `TranslationRequest` | [scholarly_translation/translate/translation.py:339](../../scholarly_translation/translate/translation.py#L339) | Resolved, provider-independent translation job. Not yet a result. |
-| `TranslationRequestAcceptanceTests` | class | `TranslationRequestAcceptanceTests` | [tests/sources/test_epub_extract.py:201](../../tests/sources/test_epub_extract.py#L201) | The concrete proof that the original blocking error -- every reading |
+| `TranslationRequestAcceptanceTests` | class | `TranslationRequestAcceptanceTests` | [tests/sources/test_epub_extract.py:260](../../tests/sources/test_epub_extract.py#L260) | The concrete proof that the original blocking error -- every reading |
 | `TranslationRequestError` | class | `TranslationRequestError` | [scholarly_translation/translate/translation.py:84](../../scholarly_translation/translate/translation.py#L84) | Invalid or unresolved translation job input; never includes source text. |
 | `translations` | method | `ExportTests.translations` | [tests/translate/test_article_notes.py:275](../../tests/translate/test_article_notes.py#L275) |  |
 | `transport_v2` | method | `Base.transport_v2` | [tests/update/test_updater.py:55](../../tests/update/test_updater.py#L55) |  |
@@ -951,6 +988,7 @@
 | `TrimToInkTests` | class | `TrimToInkTests` | [tests/comics/test_comic_typeset.py:229](../../tests/comics/test_comic_typeset.py#L229) |  |
 | `Truth` | class | `Truth` | [tests/comic_fixtures.py:24](../../tests/comic_fixtures.py#L24) |  |
 | `truth` | method | `FixturePage.truth` | [tests/comic_fixtures.py:42](../../tests/comic_fixtures.py#L42) |  |
+| `TwoColumnPageTests` | class | `TwoColumnPageTests` | [tests/sources/test_pdf_extract.py:32](../../tests/sources/test_pdf_extract.py#L32) |  |
 | `types` | method | `AcademicTriggerTests.types` | [tests/translate/test_scholarly_math.py:124](../../tests/translate/test_scholarly_math.py#L124) |  |
 | `types` | method | `OutputCheckTests.types` | [tests/core/test_target_languages.py:185](../../tests/core/test_target_languages.py#L185) |  |
 | `TypesetTests` | class | `TypesetTests` | [tests/comics/test_comic_typeset.py:39](../../tests/comics/test_comic_typeset.py#L39) |  |
@@ -978,7 +1016,7 @@
 | `UnitTests` | class | `UnitTests` | [tests/comics/test_comic_review.py:66](../../tests/comics/test_comic_review.py#L66) |  |
 | `UnitTests` | class | `UnitTests` | [tests/sources/test_scanned_ocr.py:95](../../tests/sources/test_scanned_ocr.py#L95) |  |
 | `unknown_model_pricing` | function | `unknown_model_pricing` | [scholarly_translation/models/catalog.py:141](../../scholarly_translation/models/catalog.py#L141) | Explicit conservative assumption for a model with no catalogue entry and |
-| `UnresolvedReadingTests` | class | `UnresolvedReadingTests` | [tests/core/test_structure_v2.py:281](../../tests/core/test_structure_v2.py#L281) |  |
+| `UnresolvedReadingTests` | class | `UnresolvedReadingTests` | [tests/core/test_structure_v2.py:280](../../tests/core/test_structure_v2.py#L280) |  |
 | `UnsupportedProviderError` | class | `UnsupportedProviderError` | [scholarly_translation/models/provider.py:17](../../scholarly_translation/models/provider.py#L17) |  |
 | `unwrap_json_fence` | function | `unwrap_json_fence` | [scholarly_translation/learning/contracts.py:30](../../scholarly_translation/learning/contracts.py#L30) | A reply that is exactly one fenced JSON block (common for models without |
 | `Update-SessionPath` | function | `Update-SessionPath` | [install.ps1:168](../../install.ps1#L168) |  |
@@ -1004,7 +1042,7 @@
 | `usable` | method | `PlanState.usable` | [scholarly_translation/models/chatgpt_plan.py:94](../../scholarly_translation/models/chatgpt_plan.py#L94) | True when a plan call should be tried now (ready, or exhausted and the pause is over). |
 | `usage` | function | `usage` | [tests/models/test_chatgpt_plan.py:23](../../tests/models/test_chatgpt_plan.py#L23) |  |
 | `UsageEvent` | class | `UsageEvent` | [scholarly_translation/budget/usage.py:16](../../scholarly_translation/budget/usage.py#L16) |  |
-| `use` | function | `use` | [scholarly_translation/core/target_languages.py:155](../../scholarly_translation/core/target_languages.py#L155) | Make ``code`` the active target language inside the block. |
+| `use` | function | `use` | [scholarly_translation/core/target_languages.py:151](../../scholarly_translation/core/target_languages.py#L151) | Make ``code`` the active target language inside the block. |
 | `user_evict_cache` | method | `ControlStore.user_evict_cache` | [scholarly_translation/budget/runtime_controls.py:426](../../scholarly_translation/budget/runtime_controls.py#L426) | User asked to send a step again after its saved response failed validation: |
 | `user_raise_limits` | method | `ControlStore.user_raise_limits` | [scholarly_translation/budget/runtime_controls.py:447](../../scholarly_translation/budget/runtime_controls.py#L447) | User raises the task's call count and/or list-price ceiling (never lowers). |
 | `user_resume` | method | `ControlStore.user_resume` | [scholarly_translation/budget/runtime_controls.py:417](../../scholarly_translation/budget/runtime_controls.py#L417) | User releases the stop flag; refused while any call is still uncertain. |
@@ -1022,7 +1060,7 @@
 | `validate_catalog` | function | `validate_catalog` | [scholarly_translation/learning/contracts.py:115](../../scholarly_translation/learning/contracts.py#L115) |  |
 | `validate_comic` | function | `validate_comic` | [scholarly_translation/comics/records.py:233](../../scholarly_translation/comics/records.py#L233) |  |
 | `validate_custom_pricing` | function | `validate_custom_pricing` | [scholarly_translation/models/catalog.py:116](../../scholarly_translation/models/catalog.py#L116) | Validate an explicit custom-rate mapping. |
-| `validate_decision` | function | `validate_decision` | [scholarly_translation/core/source_reading.py:276](../../scholarly_translation/core/source_reading.py#L276) |  |
+| `validate_decision` | function | `validate_decision` | [scholarly_translation/core/source_reading.py:277](../../scholarly_translation/core/source_reading.py#L277) |  |
 | `validate_document_state` | function | `validate_document_state` | [scholarly_translation/core/document_state.py:103](../../scholarly_translation/core/document_state.py#L103) |  |
 | `validate_entries` | function | `validate_entries` | [scholarly_translation/learning/dictionary.py:89](../../scholarly_translation/learning/dictionary.py#L89) |  |
 | `validate_generated` | function | `validate_generated` | [scholarly_translation/learning/contracts.py:299](../../scholarly_translation/learning/contracts.py#L299) |  |
@@ -1037,7 +1075,7 @@
 | `validate_memory` | function | `validate_memory` | [scholarly_translation/translate/translation_memory.py:39](../../scholarly_translation/translate/translation_memory.py#L39) |  |
 | `validate_notebook` | function | `validate_notebook` | [scholarly_translation/comics/records.py:210](../../scholarly_translation/comics/records.py#L210) |  |
 | `validate_notebook` | function | `validate_notebook` | [scholarly_translation/translate/book_notebook.py:140](../../scholarly_translation/translate/book_notebook.py#L140) | Return True, or raise NotebookError if ``nb`` is not a well-formed book-notebook@1. |
-| `validate_ocr_bundle` | function | `validate_ocr_bundle` | [scholarly_translation/core/source_reading.py:228](../../scholarly_translation/core/source_reading.py#L228) | Gate 3 consumer; validates declared evidence, never opens image files. |
+| `validate_ocr_bundle` | function | `validate_ocr_bundle` | [scholarly_translation/core/source_reading.py:229](../../scholarly_translation/core/source_reading.py#L229) | Gate 3 consumer; validates declared evidence, never opens image files. |
 | `validate_options` | function | `validate_options` | [scholarly_translation/learning/controls.py:7](../../scholarly_translation/learning/controls.py#L7) |  |
 | `validate_page` | function | `validate_page` | [scholarly_translation/comics/records.py:183](../../scholarly_translation/comics/records.py#L183) |  |
 | `validate_plan` | function | `validate_plan` | [scholarly_translation/learning/contracts.py:256](../../scholarly_translation/learning/contracts.py#L256) |  |
@@ -1052,8 +1090,8 @@
 | `validate_source_context` | function | `validate_source_context` | [scholarly_translation/translate/translation_profiles.py:167](../../scholarly_translation/translate/translation_profiles.py#L167) |  |
 | `validate_source_ref` | function | `validate_source_ref` | [scholarly_translation/core/document_state.py:65](../../scholarly_translation/core/document_state.py#L65) |  |
 | `validate_store_path` | function | `validate_store_path` | [scholarly_translation/budget/runtime_controls.py:79](../../scholarly_translation/budget/runtime_controls.py#L79) |  |
-| `validate_structure` | function | `validate_structure` | [scholarly_translation/core/segmentation.py:416](../../scholarly_translation/core/segmentation.py#L416) | Validate either a historical line-oriented schema-1 artifact or the |
-| `validate_structure_v2` | function | `validate_structure_v2` | [scholarly_translation/core/document_structure.py:940](../../scholarly_translation/core/document_structure.py#L940) | Validate a current or historical schema-2 logical-structure snapshot. |
+| `validate_structure` | function | `validate_structure` | [scholarly_translation/core/segmentation.py:288](../../scholarly_translation/core/segmentation.py#L288) | Validate either a historical line-oriented schema-1 artifact or the |
+| `validate_structure_v2` | function | `validate_structure_v2` | [scholarly_translation/core/document_structure.py:891](../../scholarly_translation/core/document_structure.py#L891) | Validate a current or historical schema-2 logical-structure snapshot. |
 | `validate_table` | function | `validate_table` | [scholarly_translation/translate/name_table.py:109](../../scholarly_translation/translate/name_table.py#L109) |  |
 | `validate_translations_mapping` | function | `validate_translations_mapping` | [scholarly_translation/export/common.py:68](../../scholarly_translation/export/common.py#L68) | Validate the caller-supplied ``unit_id -> translation`` mapping. |
 | `validate_vocabulary` | function | `validate_vocabulary` | [scholarly_translation/learning/vocabulary.py:50](../../scholarly_translation/learning/vocabulary.py#L50) |  |
@@ -1067,11 +1105,11 @@
 | `version_dirs` | function | `version_dirs` | [scholarly_translation/update/updater.py:175](../../scholarly_translation/update/updater.py#L175) |  |
 | `VersionAndUrlTests` | class | `VersionAndUrlTests` | [tests/update/test_manifest.py:77](../../tests/update/test_manifest.py#L77) |  |
 | `visible` | function | `visible` | [tests/learning/test_learning_lesson.py:20](../../tests/learning/test_learning_lesson.py#L20) |  |
-| `vision_output_cap` | function | `vision_output_cap` | [scholarly_translation/sources/scanned_ocr.py:180](../../scholarly_translation/sources/scanned_ocr.py#L180) | Generous output bound: the page text plus room for repairs and formulas. |
-| `vision_prompt` | function | `vision_prompt` | [scholarly_translation/sources/scanned_ocr.py:173](../../scholarly_translation/sources/scanned_ocr.py#L173) |  |
+| `vision_output_cap` | function | `vision_output_cap` | [scholarly_translation/sources/scanned_ocr.py:181](../../scholarly_translation/sources/scanned_ocr.py#L181) | Generous output bound: the page text plus room for repairs and formulas. |
+| `vision_prompt` | function | `vision_prompt` | [scholarly_translation/sources/scanned_ocr.py:174](../../scholarly_translation/sources/scanned_ocr.py#L174) |  |
 | `VoiceEntriesTests` | class | `VoiceEntriesTests` | [tests/translate/test_book_notebook.py:395](../../tests/translate/test_book_notebook.py#L395) | BOOK-VOICE: register and key words become ordinary global notebook entries. |
 | `VoiceTests` | class | `VoiceTests` | [tests/translate/test_name_table.py:327](../../tests/translate/test_name_table.py#L327) | BOOK-VOICE: the first source-pass step also asks for register and key words. |
-| `wait` | method | `ScannedFlowTests.wait` | [tests/sources/test_scanned_ocr.py:176](../../tests/sources/test_scanned_ocr.py#L176) |  |
+| `wait` | method | `ScannedFlowTests.wait` | [tests/sources/test_scanned_ocr.py:193](../../tests/sources/test_scanned_ocr.py#L193) |  |
 | `wait_job` | method | `UIAutomationContractTests.wait_job` | [tests/ui/test_ui_automation_contract.py:86](../../tests/ui/test_ui_automation_contract.py#L86) |  |
 | `wait_sync` | method | `AccountServerCase.wait_sync` | [tests/ui/test_account_ui.py:141](../../tests/ui/test_account_ui.py#L141) |  |
 | `WholeChapterTranslationModeTests` | class | `WholeChapterTranslationModeTests` | [tests/translate/test_context_strategy.py:365](../../tests/translate/test_context_strategy.py#L365) |  |
@@ -1091,11 +1129,11 @@
 | `WorkJournalError` | class | `WorkJournalError` | [scholarly_translation/core/work_journal.py:38](../../scholarly_translation/core/work_journal.py#L38) | Sanitized, fail-closed journal error. |
 | `WorkJournalTests` | class | `WorkJournalTests` | [tests/core/test_work_journal.py:13](../../tests/core/test_work_journal.py#L13) |  |
 | `woven_sentence` | function | `woven_sentence` | [scholarly_translation/learning/dictionary.py:101](../../scholarly_translation/learning/dictionary.py#L101) | The Hebrew sentence around an edit, with the foreign replacement in place. |
-| `wrap_logical_lines` | function | `wrap_logical_lines` | [scholarly_translation/export/common.py:481](../../scholarly_translation/export/common.py#L481) | Greedily word-wrap ``text`` (in its original, logical reading order) |
+| `wrap_logical_lines` | function | `wrap_logical_lines` | [scholarly_translation/export/common.py:504](../../scholarly_translation/export/common.py#L504) | Greedily word-wrap ``text`` (in its original, logical reading order) |
 | `Write-AtomicText` | function | `Write-AtomicText` | [install.ps1:345](../../install.ps1#L345) |  |
 | `Write-Log` | function | `Write-Log` | [install.ps1:101](../../install.ps1#L101) |  |
 | `write_cache` | method | `CacheTests.write_cache` | [tests/budget/test_runtime_controls.py:244](../../tests/budget/test_runtime_controls.py#L244) |  |
-| `write_comparison_html` | function | `write_comparison_html` | [scholarly_translation/sources/pdf_extract.py:172](../../scholarly_translation/sources/pdf_extract.py#L172) | Write a static, escaped HTML page comparing rendered PDF pages to extracted source_text. |
+| `write_comparison_html` | function | `write_comparison_html` | [scholarly_translation/sources/pdf_extract.py:245](../../scholarly_translation/sources/pdf_extract.py#L245) | Write a static, escaped HTML page comparing rendered PDF pages to extracted source_text. |
 | `write_fake_tesseract` | function | `write_fake_tesseract` | [tests/ocr_fixture.py:89](../../tests/ocr_fixture.py#L89) | Write a tiny local fake engine implementing (image, 'stdout', '-l', lang, 'tsv') -> stdout/exit. |
 | `write_heartbeat` | function | `write_heartbeat` | [scholarly_translation/app_paths.py:141](../../scholarly_translation/app_paths.py#L141) | Record that the app is up. Call once from web_ui main after the server |
 | `write_json` | function | `write_json` | [audit/support/prepare_gate10_candidates.py:36](../../audit/support/prepare_gate10_candidates.py#L36) |  |

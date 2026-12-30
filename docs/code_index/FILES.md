@@ -13,7 +13,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | `AGENTS.md` | markdown | 22 lines | Repository execution contract |
 | `CLAUDE.md` | markdown | 36 lines | Claude Code in this repository |
 | `Install.bat` | bat | 32 lines |  |
-| `README.md` | markdown | 763 lines | Scholarly translation |
+| `README.md` | markdown | 770 lines | Scholarly translation |
 | `Run Scholarly Translation.vbs` | vbs | 23 lines |  |
 | `config.example.json` | json | 5 lines |  |
 | [install.ps1](files/install.ps1.md) | powershell | 491 lines |  |
@@ -548,17 +548,17 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 
 | File | Kind | Size | Purpose |
 |---|---|---|---|
-| `STRUCTURE_SCHEMA.md` | markdown | 116 lines | Document structure schema: logical nodes and semantic units |
+| `STRUCTURE_SCHEMA.md` | markdown | 118 lines | Document structure schema: logical nodes and semantic units |
 | [__init__.py](files/scholarly_translation/core/__init__.py.md) | python | 0 lines |  |
-| [article_layout.py](files/scholarly_translation/core/article_layout.py.md) | python | 500 lines | Article layout (ARTICLE-NOTES): footnotes, note marks, page furniture and reference lists. |
+| [article_layout.py](files/scholarly_translation/core/article_layout.py.md) | python | 513 lines | Article layout (ARTICLE-NOTES): footnotes, note marks, page furniture and reference lists. |
 | [document_state.py](files/scholarly_translation/core/document_state.py.md) | python | 257 lines | Session D extension: small, versioned, source-backed persistent document |
-| [document_structure.py](files/scholarly_translation/core/document_structure.py.md) | python | 1044 lines | Logical document structure (schema 2): hierarchical nodes plus bounded |
+| [document_structure.py](files/scholarly_translation/core/document_structure.py.md) | python | 995 lines | Logical document structure (schema 2): hierarchical nodes plus bounded |
 | [formal_checks.py](files/scholarly_translation/core/formal_checks.py.md) | python | 159 lines | Gate 7: pure, deterministic formal checks over a source unit and its draft. |
 | [records.py](files/scholarly_translation/core/records.py.md) | python | 328 lines | Validated record types for documents, pages and segments. |
-| [segmentation.py](files/scholarly_translation/core/segmentation.py.md) | python | 446 lines | Segmentation: turn a resolved source reading into versioned, source-linked |
-| [source_reading.py](files/scholarly_translation/core/source_reading.py.md) | python | 322 lines | Pure evidence validation and explicit human source selection. |
+| [segmentation.py](files/scholarly_translation/core/segmentation.py.md) | python | 318 lines | Segmentation: turn a resolved source reading into versioned, source-linked |
+| [source_reading.py](files/scholarly_translation/core/source_reading.py.md) | python | 323 lines | Pure evidence validation and explicit human source selection. |
 | [store.py](files/scholarly_translation/core/store.py.md) | python | 43 lines | Atomic JSON persistence for Document records. |
-| [target_languages.py](files/scholarly_translation/core/target_languages.py.md) | python | 180 lines | Target-language packs (audit/contracts/target_languages.md). |
+| [target_languages.py](files/scholarly_translation/core/target_languages.py.md) | python | 176 lines | Target-language packs (audit/contracts/target_languages.md). |
 | [typography.py](files/scholarly_translation/core/typography.py.md) | python | 45 lines | Mechanical clean-up of a translated unit (audit/contracts/clean_text.md): one form for each mark, |
 | [work_journal.py](files/scholarly_translation/core/work_journal.py.md) | python | 318 lines | Durable per-job step journal for resumable automated chapter processing. |
 
@@ -574,10 +574,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/export/__init__.py.md) | python | 0 lines |  |
-| [common.py](files/scholarly_translation/export/common.py.md) | python | 519 lines | Shared helpers for the Session X format-preserving export path |
-| [epub.py](files/scholarly_translation/export/epub.py.md) | python | 500 lines | Translated EPUB export (Session X). |
+| [common.py](files/scholarly_translation/export/common.py.md) | python | 543 lines | Shared helpers for the Session X format-preserving export path |
+| [epub.py](files/scholarly_translation/export/epub.py.md) | python | 532 lines | Translated EPUB export (Session X). |
 | [html.py](files/scholarly_translation/export/html.py.md) | python | 178 lines | Translated HTML export (LIBRARY-HTML-INSTALLER B1). |
-| [pdf.py](files/scholarly_translation/export/pdf.py.md) | python | 424 lines | Translated PDF export (Session X). |
+| [pdf.py](files/scholarly_translation/export/pdf.py.md) | python | 403 lines | Translated PDF export (Session X). |
 
 ## scholarly_translation/learning/
 
@@ -686,11 +686,11 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/sources/__init__.py.md) | python | 0 lines |  |
-| [epub_archive.py](files/scholarly_translation/sources/epub_archive.py.md) | python | 308 lines | Shared, defensive EPUB-archive-reading primitives. |
-| [epub_extract.py](files/scholarly_translation/sources/epub_extract.py.md) | python | 189 lines | Digital-text EPUB extraction: pure archive/XHTML-block extraction into |
+| [epub_archive.py](files/scholarly_translation/sources/epub_archive.py.md) | python | 426 lines | Shared, defensive EPUB-archive-reading primitives. |
+| [epub_extract.py](files/scholarly_translation/sources/epub_extract.py.md) | python | 177 lines | Digital-text EPUB extraction: pure archive/XHTML-block extraction into |
 | [ocr.py](files/scholarly_translation/sources/ocr.py.md) | python | 388 lines | Local Tesseract OCR fallback for image-only or failed-text pages. |
-| [pdf_extract.py](files/scholarly_translation/sources/pdf_extract.py.md) | python | 194 lines | Digital PDF extraction: pdfplumber-based text and geometry extraction into Document records. |
-| [scanned_ocr.py](files/scholarly_translation/sources/scanned_ocr.py.md) | python | 256 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDF pages in the |
+| [pdf_extract.py](files/scholarly_translation/sources/pdf_extract.py.md) | python | 267 lines | Digital PDF extraction: pdfplumber-based text and geometry extraction into Document records. |
+| [scanned_ocr.py](files/scholarly_translation/sources/scanned_ocr.py.md) | python | 257 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDF pages in the |
 
 ## scholarly_translation/translate/
 
@@ -856,7 +856,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [test_indented_quotes.py](files/tests/core/test_indented_quotes.py.md) | python | 105 lines | INDENTED-QUOTES: block quotations set off by indentation alone become ``quotation`` nodes. |
 | [test_skeleton.py](files/tests/core/test_skeleton.py.md) | python | 396 lines |  |
 | [test_structure.py](files/tests/core/test_structure.py.md) | python | 623 lines |  |
-| [test_structure_v2.py](files/tests/core/test_structure_v2.py.md) | python | 392 lines |  |
+| [test_structure_v2.py](files/tests/core/test_structure_v2.py.md) | python | 419 lines |  |
 | [test_target_languages.py](files/tests/core/test_target_languages.py.md) | python | 360 lines | TARGET-LANGUAGES (audit/contracts/target_languages.md): packs, localized prompts, validators, |
 | [test_typography.py](files/tests/core/test_typography.py.md) | python | 34 lines | CLEAN-TEXT-1: mechanical clean-up of a translated unit. |
 | [test_work_journal.py](files/tests/core/test_work_journal.py.md) | python | 133 lines |  |
@@ -866,8 +866,8 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/tests/export/__init__.py.md) | python | 0 lines |  |
-| [test_export_epub.py](files/tests/export/test_export_epub.py.md) | python | 485 lines |  |
-| [test_export_pdf.py](files/tests/export/test_export_pdf.py.md) | python | 221 lines |  |
+| [test_export_epub.py](files/tests/export/test_export_epub.py.md) | python | 566 lines |  |
+| [test_export_pdf.py](files/tests/export/test_export_pdf.py.md) | python | 226 lines |  |
 | [test_library_html.py](files/tests/export/test_library_html.py.md) | python | 305 lines | LIBRARY-HTML-INSTALLER B1: HTML export, html render_download, the |
 | [test_pdf_font_selection.py](files/tests/export/test_pdf_font_selection.py.md) | python | 106 lines | Public export contract: selecting/rerendering fonts never translates text. |
 | [test_pdf_typography.py](files/tests/export/test_pdf_typography.py.md) | python | 127 lines | PDF-TYPOGRAPHY: justified body text, two-sided quotation indents, paragraph |
@@ -944,11 +944,11 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 |---|---|---|---|
 | [__init__.py](files/tests/sources/__init__.py.md) | python | 0 lines |  |
 | [test_bundled_tesseract.py](files/tests/sources/test_bundled_tesseract.py.md) | python | 94 lines | The bundled Tesseract engine: pinned files, licenses, lookup order and a real run. |
-| [test_epub_extract.py](files/tests/sources/test_epub_extract.py.md) | python | 236 lines | Tests for the "digital-text" EPUB source-evidence schema extension |
+| [test_epub_extract.py](files/tests/sources/test_epub_extract.py.md) | python | 295 lines | Tests for the "digital-text" EPUB source-evidence schema extension |
 | [test_long_docs_input.py](files/tests/sources/test_long_docs_input.py.md) | python | 270 lines | LONG-DOCS layers 1, 2, 4 (plumbing) and 5: EPUB diagnosis/fallbacks, |
 | [test_ocr.py](files/tests/sources/test_ocr.py.md) | python | 291 lines |  |
-| [test_pdf_extract.py](files/tests/sources/test_pdf_extract.py.md) | python | 301 lines |  |
-| [test_scanned_ocr.py](files/tests/sources/test_scanned_ocr.py.md) | python | 245 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDFs in the simple |
+| [test_pdf_extract.py](files/tests/sources/test_pdf_extract.py.md) | python | 374 lines |  |
+| [test_scanned_ocr.py](files/tests/sources/test_scanned_ocr.py.md) | python | 262 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDFs in the simple |
 
 ## tests/translate/
 

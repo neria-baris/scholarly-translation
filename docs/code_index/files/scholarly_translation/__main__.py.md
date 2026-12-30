@@ -109,7 +109,7 @@
 - [tests/review/test_human_review.py](../tests/review/test_human_review.py.md) (line 396, import)
 - [tests/review/test_semantic_review.py](../tests/review/test_semantic_review.py.md) (line 11, import)
 - [tests/sources/test_ocr.py](../tests/sources/test_ocr.py.md) (line 8, import)
-- [tests/sources/test_pdf_extract.py](../tests/sources/test_pdf_extract.py.md) (line 5, import)
+- [tests/sources/test_pdf_extract.py](../tests/sources/test_pdf_extract.py.md) (line 6, import)
 - [tests/translate/test_terminology.py](../tests/translate/test_terminology.py.md) (line 11, import)
 - [tests/translate/test_translation.py](../tests/translate/test_translation.py.md) (line 14, import)
 

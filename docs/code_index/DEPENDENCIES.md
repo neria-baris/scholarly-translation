@@ -107,7 +107,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `scholarly_translation/core/article_layout.py`
 - -> scholarly_translation/core/document_structure.py, scholarly_translation/core/formal_checks.py
-- <- scholarly_translation/core/document_structure.py, scholarly_translation/export/html.py, scholarly_translation/export/pdf.py, scholarly_translation/translate/chapter_pipeline.py, tests/core/test_cjk_structure.py, tests/translate/test_article_notes.py
+- <- scholarly_translation/core/document_structure.py, scholarly_translation/export/html.py, scholarly_translation/export/pdf.py, scholarly_translation/translate/chapter_pipeline.py, tests/core/test_cjk_structure.py, tests/core/test_structure_v2.py, tests/translate/test_article_notes.py
 ### `scholarly_translation/core/document_state.py`
 - -> scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py
 - <- scholarly_translation/review/review_qa.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/translation.py, tests/_chapter_pipeline_reference.py, tests/core/test_document_state.py, tests/translate/test_lit_notebook_integration.py
@@ -269,7 +269,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `scholarly_translation/sources/epub_archive.py`
 - -> none
-- <- scholarly_translation/export/epub.py, scholarly_translation/learning/epub_preserve.py, scholarly_translation/sources/epub_extract.py, scholarly_translation/translate/chapter_pipeline.py, tests/learning/test_learning_epub_preserve.py, tests/translate/test_scholarly_math.py
+- <- scholarly_translation/export/epub.py, scholarly_translation/learning/epub_preserve.py, scholarly_translation/sources/epub_extract.py, scholarly_translation/translate/chapter_pipeline.py, tests/learning/test_learning_epub_preserve.py, tests/sources/test_epub_extract.py, tests/translate/test_scholarly_math.py
 ### `scholarly_translation/sources/epub_extract.py`
 - -> scholarly_translation/core/records.py, scholarly_translation/core/store.py, scholarly_translation/sources/epub_archive.py
 - <- scholarly_translation/learning/importer.py, scholarly_translation/translate/document_draft.py, tests/export/test_export_epub.py, tests/sources/test_epub_extract.py, tests/sources/test_long_docs_input.py
@@ -296,7 +296,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, tests/_chapter_pipeline_reference.py, tests/sources/test_long_docs_input.py, tests/translate/test_context_strategy.py
 ### `scholarly_translation/translate/document_draft.py`
 - -> scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/document_structure.py, scholarly_translation/core/formal_checks.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/target_languages.py, scholarly_translation/core/work_journal.py, scholarly_translation/export/common.py, scholarly_translation/export/epub.py, scholarly_translation/export/html.py, scholarly_translation/export/pdf.py, scholarly_translation/models/adapter.py, scholarly_translation/models/catalog.py, scholarly_translation/models/config.py, scholarly_translation/models/timing.py, scholarly_translation/review/review_salvage.py, scholarly_translation/sources/epub_extract.py, scholarly_translation/sources/pdf_extract.py, scholarly_translation/sources/scanned_ocr.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/job_blocks.py, scholarly_translation/translate/term_correction.py, scholarly_translation/translate/translation.py, scholarly_translation/translate/translation_profiles.py, scholarly_translation/translate/user_glossary.py
-- <- scholarly_translation/learning/importer.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/ui/web_ui.py, tests/_chapter_pipeline_reference.py, tests/core/test_target_languages.py, tests/export/test_library_html.py, tests/review/test_cross_review_action.py, tests/review/test_review_salvage.py, tests/review/test_review_suggestions.py, tests/sources/test_long_docs_input.py, tests/sources/test_scanned_ocr.py, tests/translate/test_article_notes.py, tests/translate/test_chapter_pipeline.py, tests/translate/test_document_draft.py, tests/translate/test_lit_budget_prompts.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_long_docs_integration.py, tests/translate/test_names_crossqa_integration.py, tests/translate/test_pipeline_recovery_contract.py, tests/ui/test_automation_1_contract.py, tests/ui/test_automation_2_contract.py, tests/ui/test_job_blocks_http.py
+- <- scholarly_translation/learning/importer.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/ui/web_ui.py, tests/_chapter_pipeline_reference.py, tests/core/test_target_languages.py, tests/export/test_library_html.py, tests/review/test_cross_review_action.py, tests/review/test_review_salvage.py, tests/review/test_review_suggestions.py, tests/sources/test_long_docs_input.py, tests/sources/test_pdf_extract.py, tests/sources/test_scanned_ocr.py, tests/translate/test_article_notes.py, tests/translate/test_chapter_pipeline.py, tests/translate/test_document_draft.py, tests/translate/test_lit_budget_prompts.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_long_docs_integration.py, tests/translate/test_names_crossqa_integration.py, tests/translate/test_pipeline_recovery_contract.py, tests/ui/test_automation_1_contract.py, tests/ui/test_automation_2_contract.py, tests/ui/test_job_blocks_http.py
 ### `scholarly_translation/translate/glossary.py`
 - -> scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py
 - <- scholarly_translation/__main__.py, scholarly_translation/review/human_review.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, scholarly_translation/translate/translation_memory.py, tests/_chapter_pipeline_reference.py, tests/budget/test_reasoning_caps.py, tests/budget/test_runtime_controls.py, tests/core/test_document_state.py, tests/core/test_target_languages.py, tests/models/test_timing.py, tests/review/test_human_review.py, tests/review/test_review_salvage.py, tests/review/test_review_suggestions.py, tests/review/test_semantic_review.py, tests/sources/test_epub_extract.py, tests/translate/test_article_notes.py, tests/translate/test_chapter_pipeline.py, tests/translate/test_context_strategy.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_long_docs_integration.py, tests/translate/test_long_docs_planner.py, tests/translate/test_names_crossqa_integration.py, tests/translate/test_pipeline_recovery_contract.py, tests/translate/test_terminology.py, tests/translate/test_translation.py, tests/ui/test_automation_1_contract.py, tests/ui/test_automation_2_contract.py
@@ -436,7 +436,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> scholarly_translation/__main__.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py, scholarly_translation/sources/ocr.py, scholarly_translation/sources/pdf_extract.py, tests/ocr_fixture.py
 - <- none
 ### `tests/core/test_structure_v2.py`
-- -> scholarly_translation/core/document_structure.py, scholarly_translation/core/records.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/sources/pdf_extract.py
+- -> scholarly_translation/core/article_layout.py, scholarly_translation/core/document_structure.py, scholarly_translation/core/records.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/sources/pdf_extract.py
 - <- none
 ### `tests/core/test_target_languages.py`
 - -> scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/formal_checks.py, scholarly_translation/core/target_languages.py, scholarly_translation/export/epub.py, scholarly_translation/models/adapter.py, scholarly_translation/models/config.py, scholarly_translation/review/cross_chapter_qa.py, scholarly_translation/review/output_checks.py, scholarly_translation/review/review_qa.py, scholarly_translation/translate/book_notebook.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/name_table.py, scholarly_translation/translate/translation_profiles.py
@@ -616,7 +616,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> scholarly_translation/sources/scanned_ocr.py
 - <- none
 ### `tests/sources/test_epub_extract.py`
-- -> scholarly_translation/core/document_structure.py, scholarly_translation/core/records.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py, scholarly_translation/sources/epub_extract.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/translation.py
+- -> scholarly_translation/core/document_structure.py, scholarly_translation/core/records.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py, scholarly_translation/sources/epub_archive.py, scholarly_translation/sources/epub_extract.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/translation.py
 - <- none
 ### `tests/sources/test_long_docs_input.py`
 - -> scholarly_translation/sources/epub_extract.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/document_draft.py
@@ -625,7 +625,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> scholarly_translation/__main__.py, scholarly_translation/core/store.py, scholarly_translation/sources/ocr.py, scholarly_translation/sources/pdf_extract.py, tests/ocr_fixture.py
 - <- none
 ### `tests/sources/test_pdf_extract.py`
-- -> scholarly_translation/__main__.py, scholarly_translation/core/records.py, scholarly_translation/core/store.py, scholarly_translation/sources/pdf_extract.py, tests/pdf_fixture.py
+- -> scholarly_translation/__main__.py, scholarly_translation/core/records.py, scholarly_translation/core/store.py, scholarly_translation/sources/pdf_extract.py, scholarly_translation/translate/document_draft.py, tests/pdf_fixture.py
 - <- none
 ### `tests/sources/test_scanned_ocr.py`
 - -> scholarly_translation/core/source_reading.py, scholarly_translation/models/adapter.py, scholarly_translation/models/config.py, scholarly_translation/sources/pdf_extract.py, scholarly_translation/sources/scanned_ocr.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/job_blocks.py
@@ -1914,6 +1914,7 @@ tests/core/test_structure.py
     scholarly_translation/sources/pdf_extract.py (see above)
     tests/ocr_fixture.py
 tests/core/test_structure_v2.py
+    scholarly_translation/core/article_layout.py (see above)
     scholarly_translation/core/document_structure.py (see above)
     scholarly_translation/core/records.py (see above)
     scholarly_translation/core/segmentation.py (see above)
@@ -3366,10 +3367,11 @@ tests/sources/test_epub_extract.py
     scholarly_translation/core/segmentation.py (see above)
     scholarly_translation/core/source_reading.py (see above)
     scholarly_translation/core/store.py (see above)
+    scholarly_translation/sources/epub_archive.py
     scholarly_translation/sources/epub_extract.py
         scholarly_translation/core/records.py (see above)
         scholarly_translation/core/store.py (see above)
-        scholarly_translation/sources/epub_archive.py
+        scholarly_translation/sources/epub_archive.py (see above)
     scholarly_translation/translate/glossary.py
         scholarly_translation/core/segmentation.py (see above)
         scholarly_translation/core/source_reading.py (see above)
@@ -3558,6 +3560,7 @@ tests/sources/test_pdf_extract.py
     scholarly_translation/core/records.py (see above)
     scholarly_translation/core/store.py (see above)
     scholarly_translation/sources/pdf_extract.py (see above)
+    scholarly_translation/translate/document_draft.py (see above)
     tests/pdf_fixture.py
 tests/sources/test_scanned_ocr.py
     scholarly_translation/core/source_reading.py (see above)

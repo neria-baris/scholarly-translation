@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/core/source_reading.py](../../../../../scholarly_translation/core/source_reading.py)
 - Kind: python
-- Lines: 322
+- Lines: 323
 
 ## Module docstring
 
@@ -60,11 +60,11 @@
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 1110, import)
 - [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 20, import)
 - [scholarly_translation/core/document_state.py](document_state.py.md) (line 25, import)
-- [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 20, import)
-- [scholarly_translation/core/segmentation.py](segmentation.py.md) (line 11, import)
+- [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 22, import)
+- [scholarly_translation/core/segmentation.py](segmentation.py.md) (line 10, import)
 - [scholarly_translation/core/work_journal.py](work_journal.py.md) (line 27, import)
 - [scholarly_translation/export/html.py](../export/html.py.md) (line 29, import)
-- [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 37, import)
+- [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 35, import)
 - [scholarly_translation/review/evaluation.py](../review/evaluation.py.md) (line 16, import)
 - [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 30, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 39, import)
@@ -88,12 +88,12 @@
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 563, import)
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 591, import)
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 606, import)
-- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 14, import)
-- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 28, import)
-- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 104, import)
-- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 355, import)
-- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 14, import)
-- [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 16, import)
+- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 13, import)
+- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 27, import)
+- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 103, import)
+- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 382, import)
+- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 16, import)
+- [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 15, import)
 - [tests/review/test_evaluation.py](../../tests/review/test_evaluation.py.md) (line 14, import)
 - [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 24, import)
 - [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 28, import)
@@ -130,11 +130,11 @@
 - **function `validate_image`** [L68-80]: `def validate_image(image, absent_allowed=False)`
 - **function `validate_box`** [L83-88]: `def validate_box(box, width, height)`
 - **function `validate_anchors`** [L91-142]: `def validate_anchors(text, anchors, origin, width, height, image)`
-- **function `validate_candidate`** [L154-192]: `def validate_candidate(c)`
-- **function `_candidate`** [L195-203]: `def _candidate(document, page, origin, text, anchors, warnings, image, error, provenance)`
-- **function `_digital_candidate`** [L206-212]: `def _digital_candidate(document, page, document_hash)`
-- **function `_digital_text_candidate`** [L215-225]: `def _digital_text_candidate(document, page, document_hash)` - Non-geometric EPUB source evidence: one 'block' anchor per discovered
-- **function `validate_ocr_bundle`** [L228-270]: `def validate_ocr_bundle(document, bundle)` - Gate 3 consumer; validates declared evidence, never opens image files.
-- **function `validate_decision`** [L276-280]: `def validate_decision(decision)`
-- **function `build_readings`** [L283-322]: `def build_readings(document: Document, ocr_bundle=None, decisions=None, previous_readings=None)`
+- **function `validate_candidate`** [L154-193]: `def validate_candidate(c)`
+- **function `_candidate`** [L196-204]: `def _candidate(document, page, origin, text, anchors, warnings, image, error, provenance)`
+- **function `_digital_candidate`** [L207-213]: `def _digital_candidate(document, page, document_hash)`
+- **function `_digital_text_candidate`** [L216-226]: `def _digital_text_candidate(document, page, document_hash)` - Non-geometric EPUB source evidence: one 'block' anchor per discovered
+- **function `validate_ocr_bundle`** [L229-271]: `def validate_ocr_bundle(document, bundle)` - Gate 3 consumer; validates declared evidence, never opens image files.
+- **function `validate_decision`** [L277-281]: `def validate_decision(decision)`
+- **function `build_readings`** [L284-323]: `def build_readings(document: Document, ocr_bundle=None, decisions=None, previous_readings=None)`
 

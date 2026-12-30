@@ -40,7 +40,7 @@
 
 ## Imported by
 
-- [tests/sources/test_pdf_extract.py](sources/test_pdf_extract.py.md) (line 16, import)
+- [tests/sources/test_pdf_extract.py](sources/test_pdf_extract.py.md) (line 17, import)
 - [tests/translate/test_document_draft.py](translate/test_document_draft.py.md) (line 19, import)
 
 ## Top-level constants

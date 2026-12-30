@@ -46,13 +46,13 @@
 
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 14, import)
 - [scholarly_translation/core/document_state.py](document_state.py.md) (line 26, import)
-- [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 26, import)
-- [scholarly_translation/core/segmentation.py](segmentation.py.md) (line 15, import)
+- [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 27, import)
+- [scholarly_translation/core/segmentation.py](segmentation.py.md) (line 13, import)
 - [scholarly_translation/core/source_reading.py](source_reading.py.md) (line 16, import)
 - [scholarly_translation/export/epub.py](../export/epub.py.md) (line 55, import)
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 23, import)
 - [scholarly_translation/sources/epub_extract.py](../sources/epub_extract.py.md) (line 31, import)
-- [scholarly_translation/sources/pdf_extract.py](../sources/pdf_extract.py.md) (line 17, import)
+- [scholarly_translation/sources/pdf_extract.py](../sources/pdf_extract.py.md) (line 18, import)
 - [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 13, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 36, import)
 - [scholarly_translation/translate/translation_memory.py](../translate/translation_memory.py.md) (line 13, import)
@@ -62,7 +62,7 @@
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 17, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 23, import)
 - [tests/sources/test_ocr.py](../../tests/sources/test_ocr.py.md) (line 16, import)
-- [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 14, import)
+- [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 15, import)
 - [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 30, import)
 
 ## Top-level constants

@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/export/common.py](../../../../../scholarly_translation/export/common.py)
 - Kind: python
-- Lines: 519
+- Lines: 543
 
 ## Module docstring
 
@@ -23,7 +23,7 @@
 
 ### External (third-party)
 
-- `reportlab` (lines 201, 202, 238, 239, 259, 301, 319, 320, 488)
+- `reportlab` (lines 201, 202, 238, 239, 259, 310, 328, 329)
 
 ### Standard library
 
@@ -56,12 +56,13 @@
 - [scholarly_translation/comics/typeset.py](../comics/typeset.py.md) (line 20, import)
 - [scholarly_translation/export/epub.py](epub.py.md) (line 54, import)
 - [scholarly_translation/export/html.py](html.py.md) (line 24, import)
-- [scholarly_translation/export/pdf.py](pdf.py.md) (line 31, import)
+- [scholarly_translation/export/pdf.py](pdf.py.md) (line 29, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 51, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 325, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 223, import)
-- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 9, import)
-- [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 12, import)
+- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 11, import)
+- [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 11, import)
+- [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 136, import)
 - [tests/export/test_library_html.py](../../tests/export/test_library_html.py.md) (line 18, import)
 - [tests/export/test_library_html.py](../../tests/export/test_library_html.py.md) (line 21, import)
 - [tests/export/test_pdf_font_selection.py](../../tests/export/test_pdf_font_selection.py.md) (line 14, import)
@@ -96,16 +97,18 @@
 - **function `_glyph_map`** [L258-261]: `def _glyph_map(font_name)`
 - **function `font_runs`** [L264-284]: `def font_runs(text: str, font_name: str, fallbacks=None) -> list` - Split ``text`` into ``[(font, substring)]`` runs: each character uses
 - **function `substitute_missing_glyphs`** [L287-297]: `def substitute_missing_glyphs(text: str, font_name: str) -> str` - Replace punctuation no available font can draw with a close stand-in
-- **function `mixed_string_width`** [L300-302]: `def mixed_string_width(text: str, font_name: str, font_size: float) -> float`
-- **function `resolve_hebrew_font`** [L305-346]: `def resolve_hebrew_font(font_id=None)` - Register and return ``(regular_font_name, bold_font_name, limitation)``.
-- **function `_is_hebrew_token`** [L349-350]: `def _is_hebrew_token(token: str) -> bool`
-- **function `_reverse_hebrew_token`** [L359-365]: `def _reverse_hebrew_token(token: str) -> str` - Reverse one Hebrew token for drawing, mirroring brackets; a number, Latin word or
-- **function `reorder_bidi_line`** [L368-408]: `def reorder_bidi_line(text: str, rtl_paragraph: bool = False) -> str` - Return a left-to-right-drawable "visual order" rendering of one
-- **function `_reorder_bidi_single_line`** [L411-442]: `def _reorder_bidi_single_line(line: str, rtl_paragraph: bool = False) -> str`
-- **function `_is_edge_punctuation`** [L448-449]: `def _is_edge_punctuation(ch: str) -> bool`
-- **function `_split_edge_punctuation`** [L452-474]: `def _split_edge_punctuation(run: str)`
-- **function `_mirror_reverse`** [L477-478]: `def _mirror_reverse(text: str) -> str`
-- **function `wrap_logical_lines`** [L481-507]: `def wrap_logical_lines(text: str, font_name: str, font_size: float, max_width: float) -> list` - Greedily word-wrap ``text`` (in its original, logical reading order)
-- **function `display_math`** [L510-513]: `def display_math(text: str) -> str` - Show protected EPUB formula tokens as their readable form: drop the
-- **function `normalize_nfc`** [L516-519]: `def normalize_nfc(text: str) -> str` - Normalize to NFC so precomposed/decomposed Hebrew niqqud or presentation
+- **function `missing_glyphs`** [L300-306]: `def missing_glyphs(text: str, font_name: str) -> set` - The characters of ``text`` that neither ``font_name`` nor a fallback can draw.
+- **function `mixed_string_width`** [L309-311]: `def mixed_string_width(text: str, font_name: str, font_size: float) -> float`
+- **function `resolve_hebrew_font`** [L314-355]: `def resolve_hebrew_font(font_id=None)` - Register and return ``(regular_font_name, bold_font_name, limitation)``.
+- **function `_is_hebrew_token`** [L358-359]: `def _is_hebrew_token(token: str) -> bool`
+- **function `_reverse_hebrew_token`** [L368-374]: `def _reverse_hebrew_token(token: str) -> str` - Reverse one Hebrew token for drawing, mirroring brackets; a number, Latin word or
+- **function `reorder_bidi_line`** [L377-417]: `def reorder_bidi_line(text: str, rtl_paragraph: bool = False) -> str` - Return a left-to-right-drawable "visual order" rendering of one
+- **function `_reorder_bidi_single_line`** [L420-451]: `def _reorder_bidi_single_line(line: str, rtl_paragraph: bool = False) -> str`
+- **function `_is_edge_punctuation`** [L457-458]: `def _is_edge_punctuation(ch: str) -> bool`
+- **function `_split_edge_punctuation`** [L461-483]: `def _split_edge_punctuation(run: str)`
+- **function `_mirror_reverse`** [L486-487]: `def _mirror_reverse(text: str) -> str`
+- **function `_break_word`** [L490-501]: `def _break_word(word: str, font_name: str, font_size: float, max_width: float) -> list` - ``word`` in pieces that fit ``max_width`` (a long URL, Japanese text); a combining mark
+- **function `wrap_logical_lines`** [L504-531]: `def wrap_logical_lines(text: str, font_name: str, font_size: float, max_width: float) -> list` - Greedily word-wrap ``text`` (in its original, logical reading order)
+- **function `display_math`** [L534-537]: `def display_math(text: str) -> str` - Show protected EPUB formula tokens as their readable form: drop the
+- **function `normalize_nfc`** [L540-543]: `def normalize_nfc(text: str) -> str` - Normalize to NFC so precomposed/decomposed Hebrew niqqud or presentation
 

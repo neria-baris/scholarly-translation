@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/core/target_languages.py](../../../../../scholarly_translation/core/target_languages.py)
 - Kind: python
-- Lines: 180
+- Lines: 176
 
 ## Module docstring
 
@@ -53,7 +53,7 @@
 - [scholarly_translation/core/typography.py](typography.py.md) (line 7, import)
 - [scholarly_translation/export/epub.py](../export/epub.py.md) (line 56, import)
 - [scholarly_translation/export/html.py](../export/html.py.md) (line 30, import)
-- [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 38, import)
+- [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 36, import)
 - [scholarly_translation/review/cross_chapter_qa.py](../review/cross_chapter_qa.py.md) (line 10, import)
 - [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 15, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 40, import)
@@ -103,8 +103,7 @@
 - **function `_compiled`** [L129-134]: `def _compiled(code, key='script')`
 - **function `available`** [L137-140]: `def available()` - Codes of the installed packs, Hebrew first.
 - **function `current`** [L146-147]: `def current()`
-- **function `current_code`** [L150-151]: `def current_code()`
-- **function `use`** [L155-162]: `def use(code)` decorators: @contextlib.contextmanager - Make ``code`` the active target language inside the block.
-- **function `localize`** [L165-175]: `def localize(text, pack=None)` - ``text`` (a prompt template, never book data) with its ``{{T:KEY}}`` tokens filled.
-- **function `settings_code`** [L178-180]: `def settings_code(settings)` - The target language of a job's settings (jobs saved before packs are Hebrew).
+- **function `use`** [L151-158]: `def use(code)` decorators: @contextlib.contextmanager - Make ``code`` the active target language inside the block.
+- **function `localize`** [L161-171]: `def localize(text, pack=None)` - ``text`` (a prompt template, never book data) with its ``{{T:KEY}}`` tokens filled.
+- **function `settings_code`** [L174-176]: `def settings_code(settings)` - The target language of a job's settings (jobs saved before packs are Hebrew).
 

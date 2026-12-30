@@ -1,19 +1,19 @@
 {
  "counts": {
-  "classes": 571,
+  "classes": 575,
   "code files": 256,
   "dynamic imports, dynamic expression or unresolved": 1,
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 566,
-  "functions and methods (incl. tests)": 4234,
+  "functions and methods (incl. tests)": 4268,
   "import cycles (strongly connected components)": 4,
-  "import statements, external": 146,
+  "import statements, external": 147,
   "import statements, internal ambiguous": 40,
-  "import statements, internal resolved": 987,
+  "import statements, internal resolved": 993,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 1328,
-  "internal edges (file to file, with kind and line)": 998,
+  "import statements, standard library": 1335,
+  "internal edges (file to file, with kind and line)": 1004,
   "python files": 253
  },
  "cycles": [
@@ -717,13 +717,13 @@
    "scholarly_translation/core/article_layout.py",
    "scholarly_translation/core/document_structure.py",
    "import",
-   191
+   193
   ],
   [
    "scholarly_translation/core/article_layout.py",
    "scholarly_translation/core/formal_checks.py",
    "import",
-   388
+   399
   ],
   [
    "scholarly_translation/core/document_state.py",
@@ -741,13 +741,13 @@
    "scholarly_translation/core/document_structure.py",
    "scholarly_translation/core/article_layout.py",
    "import",
-   24
+   25
   ],
   [
    "scholarly_translation/core/document_structure.py",
    "scholarly_translation/core/formal_checks.py",
    "import",
-   25
+   26
   ],
   [
    "scholarly_translation/core/document_structure.py",
@@ -759,19 +759,19 @@
    "scholarly_translation/core/document_structure.py",
    "scholarly_translation/core/segmentation.py",
    "import",
-   947
+   898
   ],
   [
    "scholarly_translation/core/document_structure.py",
    "scholarly_translation/core/source_reading.py",
    "import",
-   20
+   22
   ],
   [
    "scholarly_translation/core/document_structure.py",
    "scholarly_translation/core/store.py",
    "import",
-   26
+   27
   ],
   [
    "scholarly_translation/core/formal_checks.py",
@@ -783,31 +783,31 @@
    "scholarly_translation/core/segmentation.py",
    "scholarly_translation/core/document_structure.py",
    "import",
-   423
+   295
   ],
   [
    "scholarly_translation/core/segmentation.py",
    "scholarly_translation/core/document_structure.py",
    "import",
-   435
+   307
   ],
   [
    "scholarly_translation/core/segmentation.py",
    "scholarly_translation/core/records.py",
    "import",
-   10
+   9
   ],
   [
    "scholarly_translation/core/segmentation.py",
    "scholarly_translation/core/source_reading.py",
    "import",
-   11
+   10
   ],
   [
    "scholarly_translation/core/segmentation.py",
    "scholarly_translation/core/store.py",
    "import",
-   15
+   13
   ],
   [
    "scholarly_translation/core/source_reading.py",
@@ -861,7 +861,7 @@
    "scholarly_translation/export/epub.py",
    "scholarly_translation/sources/epub_archive.py",
    "import",
-   36
+   37
   ],
   [
    "scholarly_translation/export/html.py",
@@ -897,31 +897,31 @@
    "scholarly_translation/export/pdf.py",
    "scholarly_translation/core/article_layout.py",
    "import",
-   30
+   28
   ],
   [
    "scholarly_translation/export/pdf.py",
    "scholarly_translation/core/segmentation.py",
    "import",
-   36
+   34
   ],
   [
    "scholarly_translation/export/pdf.py",
    "scholarly_translation/core/source_reading.py",
    "import",
-   37
+   35
   ],
   [
    "scholarly_translation/export/pdf.py",
    "scholarly_translation/core/target_languages.py",
    "import",
-   38
+   36
   ],
   [
    "scholarly_translation/export/pdf.py",
    "scholarly_translation/export/common.py",
    "import",
-   31
+   29
   ],
   [
    "scholarly_translation/learning/archive.py",
@@ -1677,13 +1677,13 @@
    "scholarly_translation/sources/pdf_extract.py",
    "scholarly_translation/core/records.py",
    "import",
-   16
+   17
   ],
   [
    "scholarly_translation/sources/pdf_extract.py",
    "scholarly_translation/core/store.py",
    "import",
-   17
+   18
   ],
   [
    "scholarly_translation/sources/scanned_ocr.py",
@@ -3259,6 +3259,12 @@
   ],
   [
    "tests/core/test_structure_v2.py",
+   "scholarly_translation/core/article_layout.py",
+   "import",
+   11
+  ],
+  [
+   "tests/core/test_structure_v2.py",
    "scholarly_translation/core/document_structure.py",
    "import",
    10
@@ -3267,37 +3273,37 @@
    "tests/core/test_structure_v2.py",
    "scholarly_translation/core/records.py",
    "import",
-   342
+   369
   ],
   [
    "tests/core/test_structure_v2.py",
    "scholarly_translation/core/segmentation.py",
    "import",
-   11
+   12
   ],
   [
    "tests/core/test_structure_v2.py",
    "scholarly_translation/core/source_reading.py",
    "import",
-   14
+   13
   ],
   [
    "tests/core/test_structure_v2.py",
    "scholarly_translation/core/source_reading.py",
    "import",
-   28
+   27
   ],
   [
    "tests/core/test_structure_v2.py",
    "scholarly_translation/core/source_reading.py",
    "import",
-   104
+   103
   ],
   [
    "tests/core/test_structure_v2.py",
    "scholarly_translation/core/source_reading.py",
    "import",
-   355
+   382
   ],
   [
    "tests/core/test_structure_v2.py",
@@ -3417,53 +3423,65 @@
    "tests/export/test_export_epub.py",
    "scholarly_translation/core/segmentation.py",
    "import",
-   13
-  ],
-  [
-   "tests/export/test_export_epub.py",
-   "scholarly_translation/core/source_reading.py",
-   "import",
-   14
-  ],
-  [
-   "tests/export/test_export_epub.py",
-   "scholarly_translation/export/common.py",
-   "import",
-   9
-  ],
-  [
-   "tests/export/test_export_epub.py",
-   "scholarly_translation/export/epub.py",
-   "import",
-   10
-  ],
-  [
-   "tests/export/test_export_epub.py",
-   "scholarly_translation/export/epub.py",
-   "import",
-   460
-  ],
-  [
-   "tests/export/test_export_epub.py",
-   "scholarly_translation/sources/epub_extract.py",
-   "import",
-   8
-  ],
-  [
-   "tests/export/test_export_pdf.py",
-   "scholarly_translation/core/segmentation.py",
-   "import",
    15
   ],
   [
-   "tests/export/test_export_pdf.py",
+   "tests/export/test_export_epub.py",
    "scholarly_translation/core/source_reading.py",
    "import",
    16
   ],
   [
+   "tests/export/test_export_epub.py",
+   "scholarly_translation/export/common.py",
+   "import",
+   11
+  ],
+  [
+   "tests/export/test_export_epub.py",
+   "scholarly_translation/export/epub.py",
+   "import",
+   12
+  ],
+  [
+   "tests/export/test_export_epub.py",
+   "scholarly_translation/export/epub.py",
+   "import",
+   541
+  ],
+  [
+   "tests/export/test_export_epub.py",
+   "scholarly_translation/sources/epub_extract.py",
+   "import",
+   10
+  ],
+  [
+   "tests/export/test_export_pdf.py",
+   "scholarly_translation/core/segmentation.py",
+   "import",
+   14
+  ],
+  [
+   "tests/export/test_export_pdf.py",
+   "scholarly_translation/core/source_reading.py",
+   "import",
+   15
+  ],
+  [
    "tests/export/test_export_pdf.py",
    "scholarly_translation/export/common.py",
+   "import",
+   11
+  ],
+  [
+   "tests/export/test_export_pdf.py",
+   "scholarly_translation/export/common.py",
+   "import",
+   136
+  ],
+  [
+   "tests/export/test_export_pdf.py",
+   "scholarly_translation/export/pdf.py",
    "import",
    12
   ],
@@ -3471,13 +3489,13 @@
    "tests/export/test_export_pdf.py",
    "scholarly_translation/export/pdf.py",
    "import",
-   13
+   137
   ],
   [
    "tests/export/test_export_pdf.py",
    "scholarly_translation/sources/pdf_extract.py",
    "import",
-   14
+   13
   ],
   [
    "tests/export/test_library_html.py",
@@ -4627,6 +4645,12 @@
   ],
   [
    "tests/sources/test_epub_extract.py",
+   "scholarly_translation/sources/epub_archive.py",
+   "import",
+   158
+  ],
+  [
+   "tests/sources/test_epub_extract.py",
    "scholarly_translation/sources/epub_extract.py",
    "import",
    18
@@ -4695,31 +4719,43 @@
    "tests/sources/test_pdf_extract.py",
    "scholarly_translation/__main__.py",
    "import",
-   5
+   6
   ],
   [
    "tests/sources/test_pdf_extract.py",
    "scholarly_translation/core/records.py",
    "import",
-   13
+   14
   ],
   [
    "tests/sources/test_pdf_extract.py",
    "scholarly_translation/core/store.py",
    "import",
-   14
+   15
   ],
   [
    "tests/sources/test_pdf_extract.py",
    "scholarly_translation/sources/pdf_extract.py",
    "import",
-   6
+   7
+  ],
+  [
+   "tests/sources/test_pdf_extract.py",
+   "scholarly_translation/sources/pdf_extract.py",
+   "import",
+   84
+  ],
+  [
+   "tests/sources/test_pdf_extract.py",
+   "scholarly_translation/translate/document_draft.py",
+   "import",
+   71
   ],
   [
    "tests/sources/test_pdf_extract.py",
    "tests/pdf_fixture.py",
    "import",
-   16
+   17
   ],
   [
    "tests/sources/test_scanned_ocr.py",
@@ -6076,9 +6112,9 @@
   },
   "README.md": {
    "kind": "markdown",
-   "lines": 763,
+   "lines": 770,
    "purpose": "Scholarly translation",
-   "sha256": "ace2a2126c9b38c189c8908f767aea01fc4218e6d5412083fcef6cfe2ce6dc64"
+   "sha256": "12bbcb70dd2e043aeb5fd07dcd6d0459378680c273c94278b77723086da0ba3c"
   },
   "Run Scholarly Translation.vbs": {
    "kind": "vbs",
@@ -7654,9 +7690,9 @@
   },
   "scholarly_translation/core/STRUCTURE_SCHEMA.md": {
    "kind": "markdown",
-   "lines": 116,
+   "lines": 118,
    "purpose": "Document structure schema: logical nodes and semantic units",
-   "sha256": "2b01c92a7425e25864772a01da025b240e38294da0da6ef19f9e7d7714aa6705"
+   "sha256": "a316852ab7c4e495cf4a62bddcfb97ab713f4d5948839fd641ba2430349445c5"
   },
   "scholarly_translation/core/__init__.py": {
    "kind": "python",
@@ -7666,9 +7702,9 @@
   },
   "scholarly_translation/core/article_layout.py": {
    "kind": "python",
-   "lines": 500,
+   "lines": 513,
    "purpose": "Article layout (ARTICLE-NOTES): footnotes, note marks, page furniture and reference lists.",
-   "sha256": "819e5533ff92bf58593f1b675dae9948763f74d23c604b33dc8363386dece3f3"
+   "sha256": "59ac0981769fbdb694a84bc1d75525ed44da667bb74931e78dd0acc2117a5081"
   },
   "scholarly_translation/core/document_state.py": {
    "kind": "python",
@@ -7678,9 +7714,9 @@
   },
   "scholarly_translation/core/document_structure.py": {
    "kind": "python",
-   "lines": 1044,
+   "lines": 995,
    "purpose": "Logical document structure (schema 2): hierarchical nodes plus bounded",
-   "sha256": "5c83f513157efe90ef66c65f755bef199b827aaa243520115b776e1e00dd33c5"
+   "sha256": "3cb39dc5273fd2980131484940bf88bdbd15092898b8bb3c49026b8200e216e4"
   },
   "scholarly_translation/core/formal_checks.py": {
    "kind": "python",
@@ -7696,15 +7732,15 @@
   },
   "scholarly_translation/core/segmentation.py": {
    "kind": "python",
-   "lines": 446,
+   "lines": 318,
    "purpose": "Segmentation: turn a resolved source reading into versioned, source-linked",
-   "sha256": "ae01d5017ccb5e59ccc56858c91f7d4e49da857d5e9821ea27aa6e220582f014"
+   "sha256": "63503957c1b0c0f083104436c764e32214b281feeecadf819085c01d1913c5a9"
   },
   "scholarly_translation/core/source_reading.py": {
    "kind": "python",
-   "lines": 322,
+   "lines": 323,
    "purpose": "Pure evidence validation and explicit human source selection.",
-   "sha256": "953cfb334a013493153beeefe6ef8dab255df1bf28b418a960a790366c7bbfa9"
+   "sha256": "672e608a2a4b12f86c1ea624c2984635922612999c0826e2a73c694bdc6832ba"
   },
   "scholarly_translation/core/store.py": {
    "kind": "python",
@@ -7714,9 +7750,9 @@
   },
   "scholarly_translation/core/target_languages.py": {
    "kind": "python",
-   "lines": 180,
+   "lines": 176,
    "purpose": "Target-language packs (audit/contracts/target_languages.md).",
-   "sha256": "9865c27203e9a12ff03fbabdd73b213cee28bfda7256c2cc35e4d46c90c26c39"
+   "sha256": "85892dbc05d3370e77c6e858fc7c5aa3bc4a36c7b479f3ae40dc072c7712bc72"
   },
   "scholarly_translation/core/target_languages/en.md": {
    "kind": "markdown",
@@ -7750,15 +7786,15 @@
   },
   "scholarly_translation/export/common.py": {
    "kind": "python",
-   "lines": 519,
+   "lines": 543,
    "purpose": "Shared helpers for the Session X format-preserving export path",
-   "sha256": "f231c63f2f4616e0c89961d35982caebacf4b30aa3ff06c06c31c51756d6e104"
+   "sha256": "e46de9feec87f08cd7177ff66a8541418fecf7388f41aeb0de3c075494db0165"
   },
   "scholarly_translation/export/epub.py": {
    "kind": "python",
-   "lines": 500,
+   "lines": 532,
    "purpose": "Translated EPUB export (Session X).",
-   "sha256": "861867493001d89df3c5134810e099aed883c0f49f2bc3aafaab5841d019179b"
+   "sha256": "23e38b9d380925bf95c0f30bbf8b5272aeb2b154dc4461f4eadd0e7a445fa150"
   },
   "scholarly_translation/export/html.py": {
    "kind": "python",
@@ -7768,9 +7804,9 @@
   },
   "scholarly_translation/export/pdf.py": {
    "kind": "python",
-   "lines": 424,
+   "lines": 403,
    "purpose": "Translated PDF export (Session X).",
-   "sha256": "ad5b28ba10606c963dec3c637100a0e12b8a7faff5e14ec82cb5fe6bff6ffc00"
+   "sha256": "70771c8d73b59e0c71194884851e40391d35842a4ad2dc1d9ac90083e90d98da"
   },
   "scholarly_translation/learning/__init__.py": {
    "kind": "python",
@@ -8182,15 +8218,15 @@
   },
   "scholarly_translation/sources/epub_archive.py": {
    "kind": "python",
-   "lines": 308,
+   "lines": 426,
    "purpose": "Shared, defensive EPUB-archive-reading primitives.",
-   "sha256": "896d8614ed2762f6cbd03b5d1bd4bf8fdfc5f8810d3f2c4788d422e8d2f691b6"
+   "sha256": "9156854395118cac4a702ee2673916f6c957db5b8182d270291fd1ba20b3f6b0"
   },
   "scholarly_translation/sources/epub_extract.py": {
    "kind": "python",
-   "lines": 189,
+   "lines": 177,
    "purpose": "Digital-text EPUB extraction: pure archive/XHTML-block extraction into",
-   "sha256": "afbed8d110f833778b68de778afea26eb4280c273d5409d2712cb24d745cdac6"
+   "sha256": "cc523b4aed7c54f3d5e882308d1420d5e64681963e915e002dc82a22e58cf749"
   },
   "scholarly_translation/sources/ocr.py": {
    "kind": "python",
@@ -8200,15 +8236,15 @@
   },
   "scholarly_translation/sources/pdf_extract.py": {
    "kind": "python",
-   "lines": 194,
+   "lines": 267,
    "purpose": "Digital PDF extraction: pdfplumber-based text and geometry extraction into Document records.",
-   "sha256": "05d8b94295ce18c14acac6ac7d6957d45d90d3b9cff4e8c30b142862152ba17e"
+   "sha256": "4408f7d3f6d541172096306cf262d05d5894e3ee43b80e80984247aa4649d17c"
   },
   "scholarly_translation/sources/scanned_ocr.py": {
    "kind": "python",
-   "lines": 256,
+   "lines": 257,
    "purpose": "SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDF pages in the",
-   "sha256": "dfb5069405424cfb77daabe5ed1bf7d1e6bb185d8dc40c164d8e1c9bff93a3ca"
+   "sha256": "3a8b5f1fdfb9166619c54c465f6ee4ebb0ccec0edad466484dc0247952801e86"
   },
   "scholarly_translation/translate/__init__.py": {
    "kind": "python",
@@ -8704,15 +8740,15 @@
   },
   "tests/core/test_structure_v2.py": {
    "kind": "python",
-   "lines": 392,
+   "lines": 419,
    "purpose": "",
-   "sha256": "39343a5ed0b303cb16afdab1f971780a56c518242976aa082729269799502e8b"
+   "sha256": "e06a8d41d481f31a117e293e456316d8849955accb6849cc90b1fc1338900c72"
   },
   "tests/core/test_target_languages.py": {
    "kind": "python",
    "lines": 360,
    "purpose": "TARGET-LANGUAGES (audit/contracts/target_languages.md): packs, localized prompts, validators,",
-   "sha256": "76370fc7a4ada6c188d3dcea03442153432c54b9d679794919cddb0189a7de22"
+   "sha256": "4af07357b2ea6ca4b7ee730652cf879a37ffe21c13f0e002a094e1a4adf4dc2d"
   },
   "tests/core/test_typography.py": {
    "kind": "python",
@@ -8734,15 +8770,15 @@
   },
   "tests/export/test_export_epub.py": {
    "kind": "python",
-   "lines": 485,
+   "lines": 566,
    "purpose": "",
-   "sha256": "5fdc449d409a99da81c2a886a11ee26bf8ef0bcb8583e4e6cc1cb1cba2345694"
+   "sha256": "3c7d62d8021873ff82dbc134ab6dd94b7f57660e7f129c61bf43968a6f3cdf11"
   },
   "tests/export/test_export_pdf.py": {
    "kind": "python",
-   "lines": 221,
+   "lines": 226,
    "purpose": "",
-   "sha256": "b30f2c272732947e16fcd209217e16dfab506c4b5ceeede310f8bd3a3d44926b"
+   "sha256": "0cd21f62dd6343c485de19bf060a43b3195881fd3c6544a22a186f40d8161ac9"
   },
   "tests/export/test_library_html.py": {
    "kind": "python",
@@ -9064,9 +9100,9 @@
   },
   "tests/sources/test_epub_extract.py": {
    "kind": "python",
-   "lines": 236,
+   "lines": 295,
    "purpose": "Tests for the \"digital-text\" EPUB source-evidence schema extension",
-   "sha256": "002d36c031a94a2cdd8e6465c340571d5173e3901b4759a5dd02bff18753d062"
+   "sha256": "2f0d08925d0624491e6c3181254e7d69ed705b6b324fcf8174fc7a4c56e4c986"
   },
   "tests/sources/test_long_docs_input.py": {
    "kind": "python",
@@ -9082,15 +9118,15 @@
   },
   "tests/sources/test_pdf_extract.py": {
    "kind": "python",
-   "lines": 301,
+   "lines": 374,
    "purpose": "",
-   "sha256": "1489e1863f9ce081483715178d7e793f0c7c22ec5fcece9d83cffad5b9578491"
+   "sha256": "eafbdef42cd4419dd562d799bed00e9774a372070928a425de9db3e81f5caa1b"
   },
   "tests/sources/test_scanned_ocr.py": {
    "kind": "python",
-   "lines": 245,
+   "lines": 262,
    "purpose": "SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDFs in the simple",
-   "sha256": "591e09273884f82bc02854802b5cf02a05d6ea605f802aee65977f7bdc28a7ce"
+   "sha256": "1df477aee2847a17efaac0d2bf327a28fa34832d24821629ebc42cb3bd257974"
   },
   "tests/test_learning_ui_compat.js": {
    "kind": "js",
@@ -19755,11 +19791,13 @@
     "_MARK_RE",
     "_MATH_CHARS",
     "_NOTES_HEADING_RE",
+    "_NUMBER_BEFORE_RE",
     "_PAGE_NUMBER_RE",
     "_PAREN_MARK_RE",
     "_REFERENCES_RE",
     "_STRUCTURAL_KINDS",
-    "_SUPERSCRIPT_DIGITS"
+    "_SUPERSCRIPT_DIGITS",
+    "_YEAR_BEFORE_RE"
    ],
    "doc": "Article layout (ARTICLE-NOTES): footnotes, note marks, page furniture and reference lists.",
    "doc1": "Article layout (ARTICLE-NOTES): footnotes, note marks, page furniture and reference lists.",
@@ -19817,7 +19855,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 191,
+     "line": 193,
      "module": "document_structure",
      "names": [
       "classify_line"
@@ -19834,7 +19872,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 388,
+     "line": 399,
      "module": "formal_checks",
      "names": [
       "has_translatable_words"
@@ -19859,8 +19897,8 @@
     },
     {
      "decorators": [],
-     "doc": "",
-     "end": 79,
+     "doc": "The anchor's box, or None. A word the vision review of a scan changed carries the box of",
+     "end": 81,
      "kind": "function",
      "name": "_anchor_box",
      "qual": "_anchor_box",
@@ -19870,202 +19908,202 @@
     {
      "decorators": [],
      "doc": "``[{start, end, text, top, bottom, x0, x1, height}]`` for each text line; geometry",
-     "end": 97,
+     "end": 99,
      "kind": "function",
      "name": "line_geometry",
      "qual": "line_geometry",
      "sig": "def line_geometry(text, anchors)",
-     "start": 82
+     "start": 84
     },
     {
      "decorators": [],
      "doc": "The note label at the start of ``text`` ('12', '*') or None.",
-     "end": 105,
+     "end": 107,
      "kind": "function",
      "name": "note_label",
      "qual": "note_label",
      "sig": "def note_label(text)",
-     "start": 100
+     "start": 102
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 109,
+     "end": 111,
      "kind": "function",
      "name": "_normalise_edge",
      "qual": "_normalise_edge",
      "sig": "def _normalise_edge(text)",
-     "start": 108
+     "start": 110
     },
     {
      "decorators": [],
      "doc": "Line height comparable across scripts (see MIXED_SCRIPT_HEIGHT).",
-     "end": 125,
+     "end": 127,
      "kind": "function",
      "name": "_effective_height",
      "qual": "_effective_height",
      "sig": "def _effective_height(ln)",
-     "start": 120
+     "start": 122
     },
     {
      "decorators": [],
      "doc": "A line long enough to show the body type size: four spaced words, or ten",
-     "end": 131,
+     "end": 133,
      "kind": "function",
      "name": "_body_sized",
      "qual": "_body_sized",
      "sig": "def _body_sized(text)",
-     "start": 128
+     "start": 130
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 136,
+     "end": 138,
      "kind": "function",
      "name": "_column_width",
      "qual": "_column_width",
      "sig": "def _column_width(lines)",
-     "start": 134
+     "start": 136
     },
     {
      "decorators": [],
      "doc": "Document-wide normal gap between consecutive lines (gaps under two body heights).",
-     "end": 145,
+     "end": 147,
      "kind": "function",
      "name": "_line_gap",
      "qual": "_line_gap",
      "sig": "def _line_gap(pages, body)",
-     "start": 139
+     "start": 141
     },
     {
      "decorators": [],
      "doc": "Top and bottom blocks of at most EDGE_LINES lines set apart from the rest of the page",
-     "end": 165,
+     "end": 167,
      "kind": "function",
      "name": "_edge_lines",
      "qual": "_edge_lines",
      "sig": "def _edge_lines(lines, gap, body)",
-     "start": 148
+     "start": 150
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 173,
+     "end": 175,
      "kind": "function",
      "name": "_selected_anchors",
      "qual": "_selected_anchors",
      "sig": "def _selected_anchors(reading)",
-     "start": 168
+     "start": 170
     },
     {
      "decorators": [],
      "doc": "Per-page overrides ``{page_id: {line_start: (kind, level, group_start)}}``.",
-     "end": 322,
+     "end": 324,
      "kind": "function",
      "name": "analyze_readings",
      "qual": "analyze_readings",
      "sig": "def analyze_readings(readings)",
-     "start": 176
+     "start": 178
     },
     {
      "decorators": [],
-     "doc": "True when the digits at ``pos`` follow mathematics rather than a word or punctuation.",
-     "end": 339,
+     "doc": "True when the digits at ``pos`` follow mathematics or are part of a number or a page",
+     "end": 350,
      "kind": "function",
      "name": "_math_context",
      "qual": "_math_context",
      "sig": "def _math_context(text, pos)",
-     "start": 327
+     "start": 335
     },
     {
      "decorators": [],
      "doc": "Marks for ``labels`` (in order, each at most once) in ``text``: ``[(start, end, label)]``.",
-     "end": 355,
+     "end": 366,
      "kind": "function",
      "name": "find_marks",
      "qual": "find_marks",
      "sig": "def find_marks(text, labels)",
-     "start": 342
+     "start": 353
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 359,
+     "end": 370,
      "kind": "function",
      "name": "mark_token",
      "qual": "mark_token",
      "sig": "def mark_token(label)",
-     "start": 358
+     "start": 369
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 372,
+     "end": 383,
      "kind": "function",
      "name": "_units_and_kinds",
      "qual": "_units_and_kinds",
      "sig": "def _units_and_kinds(structure)",
-     "start": 362
+     "start": 373
     },
     {
      "decorators": [],
      "doc": "``{\"notes\": {unit_id: {\"label\", \"page_id\", \"continues\"}}, \"marks\": {unit_id: [(s, e, label)]},",
-     "end": 425,
+     "end": 436,
      "kind": "function",
      "name": "note_index",
      "qual": "note_index",
      "sig": "def note_index(structure)",
-     "start": 378
+     "start": 389
     },
     {
      "decorators": [],
      "doc": "Unit text with its note marks shown as ``[^n]`` (unchanged without marks).",
-     "end": 433,
+     "end": 444,
      "kind": "function",
      "name": "marked_text",
      "qual": "marked_text",
      "sig": "def marked_text(structure, unit)",
-     "start": 428
+     "start": 439
     },
     {
      "decorators": [],
      "doc": "Make ``target`` hold exactly the marks of ``source`` (each once). Returns",
-     "end": 457,
+     "end": 468,
      "kind": "function",
      "name": "repair_marks",
      "qual": "repair_marks",
      "sig": "def repair_marks(source, target)",
-     "start": 436
+     "start": 447
     },
     {
      "decorators": [],
      "doc": "``[^12]`` -> superscript ¹² for plain-text displays.",
-     "end": 463,
+     "end": 474,
      "kind": "function",
      "name": "display_marks",
      "qual": "display_marks",
      "sig": "def display_marks(text)",
-     "start": 460
+     "start": 471
     },
     {
      "decorators": [],
      "doc": "Hebrew note text without its leading number (the export prints the label itself).",
-     "end": 471,
+     "end": 484,
      "kind": "function",
      "name": "strip_note_label",
      "qual": "strip_note_label",
      "sig": "def strip_note_label(text, label)",
-     "start": 466
+     "start": 477
     },
     {
      "decorators": [],
      "doc": "Notes that have a mark in the body, joined with their continuations.",
-     "end": 500,
+     "end": 513,
      "kind": "function",
      "name": "footnotes",
      "qual": "footnotes",
      "sig": "def footnotes(structure, text_of)",
-     "start": 474
+     "start": 487
     }
    ],
    "syspath": []
@@ -20330,7 +20368,6 @@
     "_PAGE_FURNITURE_RE",
     "_QUOTE_NEIGHBOUR_SKIP",
     "_QUOTE_PAIRS",
-    "_READING_FIELDS",
     "_SCENE_BREAK_RE",
     "_SENTENCE_END_RE",
     "_SENTENCE_SPLIT_RE",
@@ -20412,7 +20449,9 @@
      "names": [
       "_build_units_for_reading",
       "_intersecting_anchors",
-      "_UNIT_FIELDS"
+      "_selected",
+      "_UNIT_FIELDS",
+      "_validate_reading"
      ],
      "status": "internal",
      "targets": [
@@ -20426,7 +20465,7 @@
      "how": "relative",
      "lazy": false,
      "level": 1,
-     "line": 20,
+     "line": 22,
      "module": "source_reading",
      "names": [
       "StructureError",
@@ -20436,9 +20475,7 @@
       "nonempty",
       "require",
       "sha",
-      "strings",
-      "validate_candidate",
-      "validate_decision"
+      "strings"
      ],
      "status": "internal",
      "targets": [
@@ -20452,7 +20489,7 @@
      "how": "relative",
      "lazy": false,
      "level": 1,
-     "line": 24,
+     "line": 25,
      "module": "",
      "names": [
       "article_layout"
@@ -20469,7 +20506,7 @@
      "how": "relative",
      "lazy": false,
      "level": 1,
-     "line": 25,
+     "line": 26,
      "module": "formal_checks",
      "names": [
       "has_translatable_words"
@@ -20486,7 +20523,7 @@
      "how": "relative",
      "lazy": false,
      "level": 1,
-     "line": 26,
+     "line": 27,
      "module": "store",
      "names": [
       "deterministic_id"
@@ -20503,7 +20540,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 947,
+     "line": 898,
      "module": "segmentation",
      "names": [
       "check_continuity"
@@ -20519,332 +20556,312 @@
     {
      "decorators": [],
      "doc": "\"Chapter 3\", \"Part II: The War\", \"Section Methods\" -- not a sentence that merely starts",
-     "end": 96,
+     "end": 92,
      "kind": "function",
      "name": "_is_word_heading",
      "qual": "_is_word_heading",
      "sig": "def _is_word_heading(stripped, word)",
-     "start": 85
+     "start": 81
     },
     {
      "decorators": [],
      "doc": "The section number of a numbered heading, or None: the title must not start in lower case.",
-     "end": 105,
+     "end": 101,
      "kind": "function",
      "name": "_numbered_heading",
      "qual": "_numbered_heading",
      "sig": "def _numbered_heading(stripped)",
-     "start": 99
+     "start": 95
     },
     {
      "decorators": [],
      "doc": "Return ``(kind, level)`` for one raw visual line using bounded,",
-     "end": 165,
+     "end": 161,
      "kind": "function",
      "name": "classify_line",
      "qual": "classify_line",
      "sig": "def classify_line(line: str)",
-     "start": 108
+     "start": 104
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 180,
+     "end": 176,
      "kind": "function",
      "name": "_classified_lines",
      "qual": "_classified_lines",
      "sig": "def _classified_lines(text: str) -> list",
-     "start": 168
+     "start": 164
     },
     {
      "decorators": [],
      "doc": "Line geometry of one page for paragraph reconstruction: per-line boxes by line start,",
-     "end": 200,
+     "end": 196,
      "kind": "function",
      "name": "_page_layout",
      "qual": "_page_layout",
      "sig": "def _page_layout(text: str, anchors) -> dict | None",
-     "start": 183
+     "start": 179
     },
     {
      "decorators": [],
      "doc": "Whether the page's extracted lines join two text columns side by side: Japanese",
-     "end": 211,
+     "end": 207,
      "kind": "function",
      "name": "_merged_columns",
      "qual": "_merged_columns",
      "sig": "def _merged_columns(rows) -> bool",
-     "start": 206
+     "start": 202
     },
     {
      "decorators": [],
      "doc": "The text column's left edge: the leftmost start shared by a real share of the wide",
-     "end": 229,
+     "end": 225,
      "kind": "function",
      "name": "_body_left",
      "qual": "_body_left",
      "sig": "def _body_left(wide, height)",
-     "start": 214
+     "start": 210
     },
     {
      "decorators": [],
      "doc": "Located rows of the visual lines in ``text[start:end]`` that are lines of their own:",
-     "end": 250,
+     "end": 246,
      "kind": "function",
      "name": "_own_rows",
      "qual": "_own_rows",
      "sig": "def _own_rows(text: str, start: int, end: int, layout) -> list",
-     "start": 242
+     "start": 238
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 255,
+     "end": 251,
      "kind": "function",
      "name": "_quote_indent",
      "qual": "_quote_indent",
      "sig": "def _quote_indent(row, layout) -> bool",
-     "start": 253
+     "start": 249
     },
     {
      "decorators": [],
      "doc": "``(edge, strong)`` when paragraph lines ``rows`` are an indented block: at least two",
-     "end": 272,
+     "end": 268,
      "kind": "function",
      "name": "_indented_block",
      "qual": "_indented_block",
      "sig": "def _indented_block(rows, layout)",
-     "start": 258
+     "start": 254
     },
     {
      "decorators": [],
      "doc": "Whether something stands left of the block within its vertical span (a drop",
-     "end": 282,
+     "end": 278,
      "kind": "function",
      "name": "_beside_block",
      "qual": "_beside_block",
      "sig": "def _beside_block(rows, edge, layout) -> bool",
-     "start": 275
+     "start": 271
     },
     {
      "decorators": [],
      "doc": "Whether ``edge`` starts a text column rather than an indent: on a multi-column page",
-     "end": 292,
+     "end": 288,
      "kind": "function",
      "name": "_column_edge",
      "qual": "_column_edge",
      "sig": "def _column_edge(edge, layout) -> bool",
-     "start": 285
+     "start": 281
     },
     {
      "decorators": [],
      "doc": "Whether the block ``group`` has extra space above or below it, beyond the normal",
-     "end": 310,
+     "end": 306,
      "kind": "function",
      "name": "_set_off",
      "qual": "_set_off",
      "sig": "def _set_off(text: str, group, layout) -> bool",
-     "start": 298
+     "start": 294
     },
     {
      "decorators": [],
      "doc": "Retype paragraph groups that are indented block quotations as ``quotation``.",
-     "end": 339,
+     "end": 335,
      "kind": "function",
      "name": "_mark_indented_quotations",
      "qual": "_mark_indented_quotations",
      "sig": "def _mark_indented_quotations(text: str, groups: list, layout) -> list",
-     "start": 313
+     "start": 309
     },
     {
      "decorators": [],
      "doc": "Whether ``row`` overlaps ``prev`` vertically: a fragment of the same visual line",
-     "end": 345,
+     "end": 343,
      "kind": "function",
      "name": "_overlaps_previous",
      "qual": "_overlaps_previous",
      "sig": "def _overlaps_previous(prev, row) -> bool",
-     "start": 342
+     "start": 338
     },
     {
      "decorators": [],
      "doc": "Whether the visual line ``nxt`` continues the paragraph whose current line is",
-     "end": 381,
+     "end": 379,
      "kind": "function",
      "name": "_continues_paragraph",
      "qual": "_continues_paragraph",
      "sig": "def _continues_paragraph(segment: str, cur, nxt, layout, prev=None) -> bool",
-     "start": 348
+     "start": 346
     },
     {
      "decorators": [],
      "doc": "Reconstruct wrapped visual lines into one paragraph node when the next",
-     "end": 419,
+     "end": 417,
      "kind": "function",
      "name": "_merge_paragraph_lines",
      "qual": "_merge_paragraph_lines",
      "sig": "def _merge_paragraph_lines(text: str, raw: list, layout=None) -> list",
-     "start": 384
+     "start": 382
     },
     {
      "decorators": [],
      "doc": "Build nodes directly from the selected \"digital-text\" (EPUB) candidate's",
-     "end": 461,
+     "end": 459,
      "kind": "function",
      "name": "_build_nodes_for_digital_text_reading",
      "qual": "_build_nodes_for_digital_text_reading",
      "sig": "def _build_nodes_for_digital_text_reading(reading: dict, previous_nodes) -> list",
-     "start": 422
+     "start": 420
     },
     {
      "decorators": [],
      "doc": "Classified lines with ARTICLE-NOTES layout overrides applied: an overridden line takes",
-     "end": 498,
+     "end": 496,
      "kind": "function",
      "name": "_apply_layout_overrides",
      "qual": "_apply_layout_overrides",
      "sig": "def _apply_layout_overrides(text: str, overrides: dict, layout=None) -> list",
-     "start": 464
+     "start": 462
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 536,
+     "end": 534,
      "kind": "function",
      "name": "_build_nodes_for_reading",
      "qual": "_build_nodes_for_reading",
      "sig": "def _build_nodes_for_reading(reading: dict, previous_nodes, overrides=None) -> list",
-     "start": 501
+     "start": 499
     },
     {
      "decorators": [],
      "doc": "Assign deterministic document order and nearest structural parent.",
-     "end": 572,
+     "end": 570,
      "kind": "function",
      "name": "_finalize_hierarchy",
      "qual": "_finalize_hierarchy",
      "sig": "def _finalize_hierarchy(nodes: list, previous_nodes: list) -> None",
-     "start": 539
+     "start": 537
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 587,
+     "end": 585,
      "kind": "function",
      "name": "_build_unit_node_links",
      "qual": "_build_unit_node_links",
      "sig": "def _build_unit_node_links(units: list, nodes: list) -> list",
-     "start": 575
+     "start": 573
     },
     {
      "decorators": [],
      "doc": "Deterministic size heuristic for spaced languages and Japanese.",
-     "end": 599,
+     "end": 597,
      "kind": "function",
      "name": "_word_count",
      "qual": "_word_count",
      "sig": "def _word_count(text: str) -> int",
-     "start": 590
+     "start": 588
     },
     {
      "decorators": [],
      "doc": "Split one span at the strongest available internal boundary (sentence",
-     "end": 619,
+     "end": 617,
      "kind": "function",
      "name": "_split_oversized",
      "qual": "_split_oversized",
      "sig": "def _split_oversized(text: str, start: int, end: int, max_words: int) -> list",
-     "start": 602
+     "start": 600
     },
     {
      "decorators": [],
      "doc": "Group adjacent paragraph nodes toward the word-count target; any other",
-     "end": 646,
+     "end": 644,
      "kind": "function",
      "name": "_group_spans_from_nodes",
      "qual": "_group_spans_from_nodes",
      "sig": "def _group_spans_from_nodes(text: str, nodes: list, max_unit_words: int) -> list",
-     "start": 622
+     "start": 620
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 656,
+     "end": 654,
      "kind": "function",
      "name": "_validate_unit_policy",
      "qual": "_validate_unit_policy",
      "sig": "def _validate_unit_policy(unit_policy)",
-     "start": 649
+     "start": 647
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 790,
+     "end": 788,
      "kind": "function",
      "name": "build_structure_v2",
      "qual": "build_structure_v2",
      "sig": "def build_structure_v2(document, ocr_bundle=None, decisions=None, boundaries=None, previous=None, unit_policy=None, validate_any=None, validate_boundaries=None, continuity_check=None)",
-     "start": 659
+     "start": 657
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 797,
-     "kind": "function",
-     "name": "_selected",
-     "qual": "_selected",
-     "sig": "def _selected(reading)",
-     "start": 793
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 839,
-     "kind": "function",
-     "name": "_validate_reading",
-     "qual": "_validate_reading",
-     "sig": "def _validate_reading(r, document_id, pdf_hash)",
-     "start": 800
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 861,
+     "end": 810,
      "kind": "function",
      "name": "_validate_node",
      "qual": "_validate_node",
      "sig": "def _validate_node(n, index_readings, data)",
-     "start": 842
+     "start": 791
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 884,
+     "end": 833,
      "kind": "function",
      "name": "_validate_unit",
      "qual": "_validate_unit",
      "sig": "def _validate_unit(u, index_readings, data)",
-     "start": 864
+     "start": 813
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 937,
+     "end": 888,
      "kind": "function",
      "name": "_validate_snapshot",
      "qual": "_validate_snapshot",
      "sig": "def _validate_snapshot(readings, nodes, units, unit_node_links, continuity, data, continuity_check)",
-     "start": 885
+     "start": 836
     },
     {
      "decorators": [],
      "doc": "Validate a current or historical schema-2 logical-structure snapshot.",
-     "end": 1044,
+     "end": 995,
      "kind": "function",
      "name": "validate_structure_v2",
      "qual": "validate_structure_v2",
-     "sig": "def validate_structure_v2(data, validate_legacy=None)",
-     "start": 940
+     "sig": "def validate_structure_v2(data)",
+     "start": 891
     }
    ],
    "syspath": []
@@ -21326,26 +21343,11 @@
     },
     {
      "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 7,
-     "module": "",
-     "names": [
-      "copy"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "copy"
-    },
-    {
-     "candidates": [],
      "form": "from",
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 8,
+     "line": 7,
      "module": "typing",
      "names": [
       "Optional"
@@ -21360,7 +21362,7 @@
      "how": "relative",
      "lazy": false,
      "level": 1,
-     "line": 10,
+     "line": 9,
      "module": "records",
      "names": [
       "Document"
@@ -21377,12 +21379,10 @@
      "how": "relative",
      "lazy": false,
      "level": 1,
-     "line": 11,
+     "line": 10,
      "module": "source_reading",
      "names": [
       "StructureError",
-      "build_readings",
-      "fingerprint",
       "integer",
       "nonempty",
       "require",
@@ -21403,7 +21403,7 @@
      "how": "relative",
      "lazy": false,
      "level": 1,
-     "line": 15,
+     "line": 13,
      "module": "store",
      "names": [
       "deterministic_id"
@@ -21420,7 +21420,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 423,
+     "line": 295,
      "module": "document_structure",
      "names": [
       "validate_structure_v2"
@@ -21437,7 +21437,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 435,
+     "line": 307,
      "module": "document_structure",
      "names": [
       "build_structure_v2"
@@ -21453,132 +21453,102 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 41,
-     "kind": "function",
-     "name": "_default_line_spans",
-     "qual": "_default_line_spans",
-     "sig": "def _default_line_spans(text: str) -> list",
-     "start": 31
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 64,
+     "end": 49,
      "kind": "function",
      "name": "_validate_boundaries",
      "qual": "_validate_boundaries",
      "sig": "def _validate_boundaries(text: str, boundary_list) -> list",
-     "start": 44
+     "start": 29
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 68,
+     "end": 53,
      "kind": "function",
      "name": "_intersecting_anchors",
      "qual": "_intersecting_anchors",
      "sig": "def _intersecting_anchors(anchors: list, start: int, end: int) -> list",
-     "start": 67
+     "start": 52
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 113,
+     "end": 97,
      "kind": "function",
      "name": "_build_units_for_reading",
      "qual": "_build_units_for_reading",
-     "sig": "def _build_units_for_reading(reading: dict, boundary_spans: Optional[list], previous_units: Optional[list], document_warnings: list) -> list",
-     "start": 71
+     "sig": "def _build_units_for_reading(reading: dict, spans: list, previous_units: Optional[list], document_warnings: list) -> list",
+     "start": 56
     },
     {
      "decorators": [],
      "doc": "Deterministic typed findings: gaps, overlaps, duplicate coverage, mismatched",
-     "end": 160,
+     "end": 144,
      "kind": "function",
      "name": "check_continuity",
      "qual": "check_continuity",
      "sig": "def check_continuity(reading: dict, units: list) -> list",
-     "start": 116
+     "start": 100
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 171,
-     "kind": "function",
-     "name": "_validate_previous_structure",
-     "qual": "_validate_previous_structure",
-     "sig": "def _validate_previous_structure(previous: Optional[dict], document: Document) -> Optional[dict]",
-     "start": 163
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 272,
-     "kind": "function",
-     "name": "_build_structure_v1",
-     "qual": "_build_structure_v1",
-     "sig": "def _build_structure_v1(document: Document, ocr_bundle=None, decisions=None, boundaries=None, previous=None) -> dict",
-     "start": 174
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 280,
+     "end": 151,
      "kind": "function",
      "name": "_selected",
      "qual": "_selected",
      "sig": "def _selected(reading)",
-     "start": 276
+     "start": 147
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 317,
+     "end": 189,
      "kind": "function",
      "name": "_validate_reading",
      "qual": "_validate_reading",
      "sig": "def _validate_reading(r, document_id, pdf_hash)",
-     "start": 283
+     "start": 154
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 357,
+     "end": 229,
      "kind": "function",
      "name": "_validate_snapshot",
      "qual": "_validate_snapshot",
      "sig": "def _validate_snapshot(readings, units, continuity, data)",
-     "start": 320
+     "start": 192
     },
     {
      "decorators": [],
      "doc": "Validate current and historical snapshots with the same evidence checks.",
-     "end": 413,
+     "end": 285,
      "kind": "function",
      "name": "_validate_structure_v1",
      "qual": "_validate_structure_v1",
      "sig": "def _validate_structure_v1(data)",
-     "start": 360
+     "start": 232
     },
     {
      "decorators": [],
      "doc": "Validate either a historical line-oriented schema-1 artifact or the",
-     "end": 424,
+     "end": 296,
      "kind": "function",
      "name": "validate_structure",
      "qual": "validate_structure",
      "sig": "def validate_structure(data)",
-     "start": 416
+     "start": 288
     },
     {
      "decorators": [],
      "doc": "Build logical nodes and semantic units (schema 2).",
-     "end": 446,
+     "end": 318,
      "kind": "function",
      "name": "build_structure",
      "qual": "build_structure",
      "sig": "def build_structure(document: Document, ocr_bundle=None, decisions=None, boundaries=None, previous=None, unit_policy=None) -> dict",
-     "start": 427
+     "start": 299
     }
    ],
    "syspath": []
@@ -21870,7 +21840,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 192,
+     "end": 193,
      "kind": "function",
      "name": "validate_candidate",
      "qual": "validate_candidate",
@@ -21880,62 +21850,62 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 203,
+     "end": 204,
      "kind": "function",
      "name": "_candidate",
      "qual": "_candidate",
      "sig": "def _candidate(document, page, origin, text, anchors, warnings, image, error, provenance)",
-     "start": 195
+     "start": 196
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 212,
+     "end": 213,
      "kind": "function",
      "name": "_digital_candidate",
      "qual": "_digital_candidate",
      "sig": "def _digital_candidate(document, page, document_hash)",
-     "start": 206
+     "start": 207
     },
     {
      "decorators": [],
      "doc": "Non-geometric EPUB source evidence: one 'block' anchor per discovered",
-     "end": 225,
+     "end": 226,
      "kind": "function",
      "name": "_digital_text_candidate",
      "qual": "_digital_text_candidate",
      "sig": "def _digital_text_candidate(document, page, document_hash)",
-     "start": 215
+     "start": 216
     },
     {
      "decorators": [],
      "doc": "Gate 3 consumer; validates declared evidence, never opens image files.",
-     "end": 270,
+     "end": 271,
      "kind": "function",
      "name": "validate_ocr_bundle",
      "qual": "validate_ocr_bundle",
      "sig": "def validate_ocr_bundle(document, bundle)",
-     "start": 228
+     "start": 229
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 280,
+     "end": 281,
      "kind": "function",
      "name": "validate_decision",
      "qual": "validate_decision",
      "sig": "def validate_decision(decision)",
-     "start": 276
+     "start": 277
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 322,
+     "end": 323,
      "kind": "function",
      "name": "build_readings",
      "qual": "build_readings",
      "sig": "def build_readings(document: Document, ocr_bundle=None, decisions=None, previous_readings=None)",
-     "start": 283
+     "start": 284
     }
    ],
    "syspath": []
@@ -22386,46 +22356,36 @@
      "start": 146
     },
     {
-     "decorators": [],
-     "doc": "",
-     "end": 151,
-     "kind": "function",
-     "name": "current_code",
-     "qual": "current_code",
-     "sig": "def current_code()",
-     "start": 150
-    },
-    {
      "decorators": [
       "contextlib.contextmanager"
      ],
      "doc": "Make ``code`` the active target language inside the block.",
-     "end": 162,
+     "end": 158,
      "kind": "function",
      "name": "use",
      "qual": "use",
      "sig": "def use(code)",
-     "start": 155
+     "start": 151
     },
     {
      "decorators": [],
      "doc": "``text`` (a prompt template, never book data) with its ``{{T:KEY}}`` tokens filled.",
-     "end": 175,
+     "end": 171,
      "kind": "function",
      "name": "localize",
      "qual": "localize",
      "sig": "def localize(text, pack=None)",
-     "start": 165
+     "start": 161
     },
     {
      "decorators": [],
      "doc": "The target language of a job's settings (jobs saved before packs are Hebrew).",
-     "end": 180,
+     "end": 176,
      "kind": "function",
      "name": "settings_code",
      "qual": "settings_code",
      "sig": "def settings_code(settings)",
-     "start": 178
+     "start": 174
     }
    ],
    "syspath": []
@@ -23200,7 +23160,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 301,
+     "line": 310,
      "module": "reportlab.pdfbase",
      "names": [
       "pdfmetrics"
@@ -23215,7 +23175,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 319,
+     "line": 328,
      "module": "reportlab.pdfbase",
      "names": [
       "pdfmetrics"
@@ -23230,25 +23190,10 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 320,
+     "line": 329,
      "module": "reportlab.pdfbase.ttfonts",
      "names": [
       "TTFont"
-     ],
-     "status": "external",
-     "targets": [],
-     "top": "reportlab"
-    },
-    {
-     "candidates": [],
-     "form": "from",
-     "how": "",
-     "lazy": true,
-     "level": 0,
-     "line": 488,
-     "module": "reportlab.pdfbase",
-     "names": [
-      "pdfmetrics"
      ],
      "status": "external",
      "targets": [],
@@ -23360,123 +23305,143 @@
     },
     {
      "decorators": [],
-     "doc": "",
-     "end": 302,
+     "doc": "The characters of ``text`` that neither ``font_name`` nor a fallback can draw.",
+     "end": 306,
      "kind": "function",
-     "name": "mixed_string_width",
-     "qual": "mixed_string_width",
-     "sig": "def mixed_string_width(text: str, font_name: str, font_size: float) -> float",
+     "name": "missing_glyphs",
+     "qual": "missing_glyphs",
+     "sig": "def missing_glyphs(text: str, font_name: str) -> set",
      "start": 300
     },
     {
      "decorators": [],
+     "doc": "",
+     "end": 311,
+     "kind": "function",
+     "name": "mixed_string_width",
+     "qual": "mixed_string_width",
+     "sig": "def mixed_string_width(text: str, font_name: str, font_size: float) -> float",
+     "start": 309
+    },
+    {
+     "decorators": [],
      "doc": "Register and return ``(regular_font_name, bold_font_name, limitation)``.",
-     "end": 346,
+     "end": 355,
      "kind": "function",
      "name": "resolve_hebrew_font",
      "qual": "resolve_hebrew_font",
      "sig": "def resolve_hebrew_font(font_id=None)",
-     "start": 305
+     "start": 314
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 350,
+     "end": 359,
      "kind": "function",
      "name": "_is_hebrew_token",
      "qual": "_is_hebrew_token",
      "sig": "def _is_hebrew_token(token: str) -> bool",
-     "start": 349
+     "start": 358
     },
     {
      "decorators": [],
      "doc": "Reverse one Hebrew token for drawing, mirroring brackets; a number, Latin word or",
-     "end": 365,
+     "end": 374,
      "kind": "function",
      "name": "_reverse_hebrew_token",
      "qual": "_reverse_hebrew_token",
      "sig": "def _reverse_hebrew_token(token: str) -> str",
-     "start": 359
-    },
-    {
-     "decorators": [],
-     "doc": "Return a left-to-right-drawable \"visual order\" rendering of one",
-     "end": 408,
-     "kind": "function",
-     "name": "reorder_bidi_line",
-     "qual": "reorder_bidi_line",
-     "sig": "def reorder_bidi_line(text: str, rtl_paragraph: bool = False) -> str",
      "start": 368
     },
     {
      "decorators": [],
+     "doc": "Return a left-to-right-drawable \"visual order\" rendering of one",
+     "end": 417,
+     "kind": "function",
+     "name": "reorder_bidi_line",
+     "qual": "reorder_bidi_line",
+     "sig": "def reorder_bidi_line(text: str, rtl_paragraph: bool = False) -> str",
+     "start": 377
+    },
+    {
+     "decorators": [],
      "doc": "",
-     "end": 442,
+     "end": 451,
      "kind": "function",
      "name": "_reorder_bidi_single_line",
      "qual": "_reorder_bidi_single_line",
      "sig": "def _reorder_bidi_single_line(line: str, rtl_paragraph: bool = False) -> str",
-     "start": 411
+     "start": 420
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 449,
+     "end": 458,
      "kind": "function",
      "name": "_is_edge_punctuation",
      "qual": "_is_edge_punctuation",
      "sig": "def _is_edge_punctuation(ch: str) -> bool",
-     "start": 448
+     "start": 457
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 474,
+     "end": 483,
      "kind": "function",
      "name": "_split_edge_punctuation",
      "qual": "_split_edge_punctuation",
      "sig": "def _split_edge_punctuation(run: str)",
-     "start": 452
+     "start": 461
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 478,
+     "end": 487,
      "kind": "function",
      "name": "_mirror_reverse",
      "qual": "_mirror_reverse",
      "sig": "def _mirror_reverse(text: str) -> str",
-     "start": 477
+     "start": 486
+    },
+    {
+     "decorators": [],
+     "doc": "``word`` in pieces that fit ``max_width`` (a long URL, Japanese text); a combining mark",
+     "end": 501,
+     "kind": "function",
+     "name": "_break_word",
+     "qual": "_break_word",
+     "sig": "def _break_word(word: str, font_name: str, font_size: float, max_width: float) -> list",
+     "start": 490
     },
     {
      "decorators": [],
      "doc": "Greedily word-wrap ``text`` (in its original, logical reading order)",
-     "end": 507,
+     "end": 531,
      "kind": "function",
      "name": "wrap_logical_lines",
      "qual": "wrap_logical_lines",
      "sig": "def wrap_logical_lines(text: str, font_name: str, font_size: float, max_width: float) -> list",
-     "start": 481
+     "start": 504
     },
     {
      "decorators": [],
      "doc": "Show protected EPUB formula tokens as their readable form: drop the",
-     "end": 513,
+     "end": 537,
      "kind": "function",
      "name": "display_math",
      "qual": "display_math",
      "sig": "def display_math(text: str) -> str",
-     "start": 510
+     "start": 534
     },
     {
      "decorators": [],
      "doc": "Normalize to NFC so precomposed/decomposed Hebrew niqqud or presentation",
-     "end": 519,
+     "end": 543,
      "kind": "function",
      "name": "normalize_nfc",
      "qual": "normalize_nfc",
      "sig": "def normalize_nfc(text: str) -> str",
-     "start": 516
+     "start": 540
     }
    ],
    "syspath": []
@@ -23484,7 +23449,8 @@
   "scholarly_translation/export/epub.py": {
    "constants": [
     "SCHEMA",
-    "_MATH_TOKEN_RE"
+    "_MATH_TOKEN_RE",
+    "_MOVED_LINK_TEXT"
    ],
    "doc": "Translated EPUB export (Session X).",
    "doc1": "Translated EPUB export (Session X).",
@@ -23545,6 +23511,21 @@
      "line": 31,
      "module": "",
      "names": [
+      "itertools"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "itertools"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 32,
+     "module": "",
+     "names": [
       "re"
      ],
      "status": "stdlib",
@@ -23557,7 +23538,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 32,
+     "line": 33,
      "module": "",
      "names": [
       "zipfile"
@@ -23572,7 +23553,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 33,
+     "line": 34,
      "module": "dataclasses",
      "names": [
       "dataclass",
@@ -23588,7 +23569,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 34,
+     "line": 35,
      "module": "xml.etree",
      "names": [
       "ElementTree"
@@ -23603,25 +23584,24 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 36,
+     "line": 37,
      "module": "sources.epub_archive",
      "names": [
-      "BLOCK_TAGS",
       "EpubArchiveError",
       "HEADING_TAGS",
       "INLINE_LINK_TAG",
       "MATH_CLOSE",
       "MATH_OPEN",
       "MEDIA_TAGS",
-      "XHTML_MEDIA_TYPES",
-      "archive_path",
+      "WALK_VERSION",
       "block_text",
-      "encrypted_paths",
+      "chapter_body",
       "local_tag",
       "open_validated_archive",
       "parse_xml",
       "resolve_package",
-      "resolve_spine"
+      "resolve_reading_order",
+      "text_blocks"
      ],
      "status": "internal",
      "targets": [
@@ -23686,11 +23666,11 @@
     {
      "decorators": [],
      "doc": "Discover translatable blocks directly from an EPUB's own spine",
-     "end": 127,
+     "end": 119,
      "kind": "function",
      "name": "extract_epub_structure",
      "qual": "extract_epub_structure",
-     "sig": "def extract_epub_structure(path_or_bytes) -> dict",
+     "sig": "def extract_epub_structure(path_or_bytes, walk: int = WALK_VERSION) -> dict",
      "start": 61
     },
     {
@@ -23699,101 +23679,131 @@
       "dataclass"
      ],
      "doc": "",
-     "end": 134,
+     "end": 126,
      "kind": "class",
      "name": "EpubExportResult",
      "qual": "EpubExportResult",
-     "start": 131
+     "start": 123
     },
     {
      "decorators": [],
      "doc": "Direction and language of the active target-language pack (Hebrew: rtl/he).",
-     "end": 145,
+     "end": 137,
      "kind": "function",
      "name": "_set_rtl_attributes",
      "qual": "_set_rtl_attributes",
      "sig": "def _set_rtl_attributes(root) -> None",
-     "start": 137
+     "start": 129
     },
     {
      "decorators": [],
-     "doc": "Replace each ⟦formula⟧ token of the translation, in order, with the",
-     "end": 171,
+     "doc": "Make ``el`` hold ``text`` with each ``(start, end, child)`` standing for ``text[start:end]``.",
+     "end": 155,
      "kind": "function",
-     "name": "_reinsert_math",
-     "qual": "_reinsert_math",
-     "sig": "def _reinsert_math(el, translated_text, maths, node, unit_id, limitations)",
-     "start": 151
+     "name": "_fill",
+     "qual": "_fill",
+     "sig": "def _fill(el, text, inserts) -> None",
+     "start": 144
+    },
+    {
+     "decorators": [],
+     "doc": "The elements inside ``link`` that other links may point to, emptied, as inserts for :func:`_fill`.",
+     "end": 163,
+     "kind": "function",
+     "name": "_targets",
+     "qual": "_targets",
+     "sig": "def _targets(link) -> list",
+     "start": 158
+    },
+    {
+     "decorators": [],
+     "doc": "Where ``link``'s own words stand in the translation (a note number, an unchanged name), or",
+     "end": 182,
+     "kind": "function",
+     "name": "_link_span",
+     "qual": "_link_span",
+     "sig": "def _link_span(el, link, translated_text)",
+     "start": 166
     },
     {
      "decorators": [],
      "doc": "Substitute ``el``'s content with ``translated_text``.",
-     "end": 220,
+     "end": 249,
      "kind": "function",
      "name": "_apply_translation_to_element",
      "qual": "_apply_translation_to_element",
      "sig": "def _apply_translation_to_element(el, translated_text: str, node: dict, unit_id: str, limitations: list) -> None",
-     "start": 174
+     "start": 185
     },
     {
      "decorators": [],
      "doc": "Rebuild the EPUB at ``path_or_bytes`` with translated Hebrew text",
-     "end": 275,
+     "end": 304,
      "kind": "function",
      "name": "export_epub",
      "qual": "export_epub",
      "sig": "def export_epub(path_or_bytes, epub_structure, translations, emptied=()) -> EpubExportResult",
-     "start": 223
+     "start": 252
     },
     {
      "decorators": [],
      "doc": "Positionally match the canonical schema-2 ``document_structure``'s",
-     "end": 346,
+     "end": 374,
      "kind": "function",
      "name": "_map_canonical_units_to_epub_units",
      "qual": "_map_canonical_units_to_epub_units",
      "sig": "def _map_canonical_units_to_epub_units(structure: dict, epub_structure: dict)",
-     "start": 278
+     "start": 307
+    },
+    {
+     "decorators": [],
+     "doc": "The block walk that produced ``structure``: a job saved before walk 2 keeps its own.",
+     "end": 381,
+     "kind": "function",
+     "name": "_walk_of",
+     "qual": "_walk_of",
+     "sig": "def _walk_of(structure: dict) -> int",
+     "start": 377
     },
     {
      "decorators": [],
      "doc": "Export a translated EPUB from the *canonical* schema-2",
-     "end": 410,
+     "end": 445,
      "kind": "function",
      "name": "export_epub_from_document_structure",
      "qual": "export_epub_from_document_structure",
      "sig": "def export_epub_from_document_structure(path_or_bytes, structure, translations) -> EpubExportResult",
-     "start": 349
+     "start": 384
     },
     {
      "decorators": [],
      "doc": "Spread a merged unit's translation over its EPUB blocks: ``(parts, exact)``.",
-     "end": 439,
+     "end": 480,
      "kind": "function",
      "name": "_split_across_blocks",
      "qual": "_split_across_blocks",
      "sig": "def _split_across_blocks(text, block_texts)",
-     "start": 413
+     "start": 448
     },
     {
      "decorators": [],
      "doc": "Set ``dc:language`` to ``he`` in the package document, since the",
-     "end": 455,
+     "end": 496,
      "kind": "function",
      "name": "_rewrite_package_language",
      "qual": "_rewrite_package_language",
      "sig": "def _rewrite_package_language(raw: bytes) -> bytes",
-     "start": 442
+     "start": 483
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 500,
+     "end": 532,
      "kind": "function",
      "name": "_rewrite_chapter",
      "qual": "_rewrite_chapter",
-     "sig": "def _rewrite_chapter(raw: bytes, nodes: list, units_by_node_id: dict, translations: dict, limitations: list, emptied=frozenset())",
-     "start": 458
+     "sig": "def _rewrite_chapter(raw: bytes, nodes: list, units_by_node_id: dict, translations: dict, limitations: list, walk: int, emptied=frozenset())",
+     "start": 499
     }
    ],
    "syspath": []
@@ -24030,7 +24040,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 19,
+     "line": 18,
      "module": "__future__",
      "names": [
       "annotations"
@@ -24045,7 +24055,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 21,
+     "line": 20,
      "module": "",
      "names": [
       "io"
@@ -24060,7 +24070,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 22,
+     "line": 21,
      "module": "",
      "names": [
       "re"
@@ -24075,7 +24085,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 23,
+     "line": 22,
      "module": "dataclasses",
      "names": [
       "dataclass",
@@ -24091,7 +24101,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 25,
+     "line": 24,
      "module": "reportlab.pdfbase",
      "names": [
       "pdfmetrics"
@@ -24106,7 +24116,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 26,
+     "line": 25,
      "module": "reportlab.lib.pagesizes",
      "names": [
       "A4"
@@ -24121,22 +24131,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 27,
-     "module": "reportlab.lib.utils",
-     "names": [
-      "ImageReader"
-     ],
-     "status": "external",
-     "targets": [],
-     "top": "reportlab"
-    },
-    {
-     "candidates": [],
-     "form": "from",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 28,
+     "line": 26,
      "module": "reportlab.pdfgen",
      "names": [
       "canvas"
@@ -24151,7 +24146,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 30,
+     "line": 28,
      "module": "core.article_layout",
      "names": [
       "MARK_TOKEN_RE",
@@ -24170,12 +24165,13 @@
      "how": "relative",
      "lazy": false,
      "level": 1,
-     "line": 31,
+     "line": 29,
      "module": "common",
      "names": [
       "ExportError",
       "display_math",
       "font_runs",
+      "missing_glyphs",
       "mixed_string_width",
       "ordered_render_units",
       "reorder_bidi_line",
@@ -24197,7 +24193,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 36,
+     "line": 34,
      "module": "core.segmentation",
      "names": [
       "validate_structure"
@@ -24214,7 +24210,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 37,
+     "line": 35,
      "module": "core.source_reading",
      "names": [
       "StructureError"
@@ -24231,7 +24227,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 38,
+     "line": 36,
      "module": "core",
      "names": [
       "target_languages"
@@ -24247,12 +24243,12 @@
     {
      "decorators": [],
      "doc": "Wrap ``text`` into ``(logical_line, ends_paragraph)`` pairs: each explicit",
-     "end": 86,
+     "end": 84,
      "kind": "function",
      "name": "_paragraph_lines",
      "qual": "_paragraph_lines",
      "sig": "def _paragraph_lines(text, font, size, max_width)",
-     "start": 79
+     "start": 77
     },
     {
      "bases": [],
@@ -24260,61 +24256,61 @@
       "dataclass"
      ],
      "doc": "",
-     "end": 95,
+     "end": 93,
      "kind": "class",
      "name": "PdfExportResult",
      "qual": "PdfExportResult",
-     "start": 90
+     "start": 88
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 303,
+     "end": 296,
      "kind": "class",
      "name": "_PdfWriter",
      "qual": "_PdfWriter",
-     "start": 104
+     "start": 102
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 117,
+     "end": 116,
      "kind": "method",
      "name": "__init__",
      "qual": "_PdfWriter.__init__",
      "sig": "def __init__(self, font_name, bold_font_name)",
-     "start": 105
+     "start": 103
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 121,
+     "end": 120,
      "kind": "method",
      "name": "_note_line_height",
      "qual": "_PdfWriter._note_line_height",
      "sig": "def _note_line_height(self)",
-     "start": 120
+     "start": 119
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 124,
+     "end": 123,
      "kind": "method",
      "name": "_foot_height",
      "qual": "_PdfWriter._foot_height",
      "sig": "def _foot_height(self, lines)",
-     "start": 123
+     "start": 122
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 127,
+     "end": 126,
      "kind": "method",
      "name": "_bottom",
      "qual": "_PdfWriter._bottom",
      "sig": "def _bottom(self)",
-     "start": 126
+     "start": 125
     },
     {
      "decorators": [],
@@ -24324,7 +24320,7 @@
      "name": "_note_lines",
      "qual": "_PdfWriter._note_lines",
      "sig": "def _note_lines(self, label, text)",
-     "start": 129
+     "start": 128
     },
     {
      "decorators": [],
@@ -24369,7 +24365,7 @@
     {
      "decorators": [],
      "doc": "``notes`` maps a mark label to its note text; the block's ``[^n]`` marks are drawn",
-     "end": 244,
+     "end": 249,
      "kind": "method",
      "name": "draw_text_block",
      "qual": "_PdfWriter.draw_text_block",
@@ -24379,52 +24375,42 @@
     {
      "decorators": [],
      "doc": "Draw one visual-order line, switching to a glyph-fallback font for",
-     "end": 277,
+     "end": 282,
      "kind": "method",
      "name": "_draw_line",
      "qual": "_PdfWriter._draw_line",
      "sig": "def _draw_line(self, visual_line, font, size, align, indent=0, indent_end=0, justify=False)",
-     "start": 246
+     "start": 251
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 283,
+     "end": 288,
      "kind": "method",
      "name": "_draw_runs",
      "qual": "_PdfWriter._draw_runs",
      "sig": "def _draw_runs(self, text, font, size, x)",
-     "start": 279
+     "start": 284
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 295,
-     "kind": "method",
-     "name": "draw_image",
-     "qual": "_PdfWriter.draw_image",
-     "sig": "def draw_image(self, image_bytes, caption_width_ratio=0.8)",
-     "start": 285
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 303,
+     "end": 296,
      "kind": "method",
      "name": "finish",
      "qual": "_PdfWriter.finish",
      "sig": "def finish(self) -> bytes",
-     "start": 297
+     "start": 290
     },
     {
      "decorators": [],
      "doc": "Render a translated, reflowed, RTL-correct Hebrew PDF.",
-     "end": 424,
+     "end": 403,
      "kind": "function",
      "name": "export_pdf",
      "qual": "export_pdf",
-     "sig": "def export_pdf(structure, translations, *, images=None, title=None, font_id=None) -> PdfExportResult",
-     "start": 306
+     "sig": "def export_pdf(structure, translations, *, title=None, font_id=None) -> PdfExportResult",
+     "start": 299
     }
    ],
    "syspath": []
@@ -34512,8 +34498,11 @@
     "MAX_TOTAL_BYTES",
     "MEDIA_TAGS",
     "NCX_MEDIA_TYPE",
+    "WALK_VERSION",
     "XHTML_MEDIA_TYPES",
+    "_BLOCK_LEVEL_TAGS",
     "_OPS_TYPE",
+    "_SILENT_TAGS",
     "_SUBSCRIPT",
     "_SUPERSCRIPT"
    ],
@@ -34561,6 +34550,21 @@
      "line": 19,
      "module": "",
      "names": [
+      "re"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "re"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 20,
+     "module": "",
+     "names": [
       "zipfile"
      ],
      "status": "stdlib",
@@ -34573,7 +34577,22 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 20,
+     "line": 21,
+     "module": "html.entities",
+     "names": [
+      "name2codepoint"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "html"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 22,
      "module": "urllib.parse",
      "names": [
       "unquote"
@@ -34588,10 +34607,25 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 21,
+     "line": 23,
      "module": "xml.etree",
      "names": [
       "ElementTree"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "xml"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 24,
+     "module": "xml.parsers",
+     "names": [
+      "expat"
      ],
      "status": "stdlib",
      "targets": [],
@@ -34605,151 +34639,221 @@
      ],
      "decorators": [],
      "doc": "Raised for any invalid, encrypted, oversized or malformed EPUB",
-     "end": 51,
+     "end": 67,
      "kind": "class",
      "name": "EpubArchiveError",
      "qual": "EpubArchiveError",
-     "start": 43
+     "start": 59
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 51,
+     "end": 67,
      "kind": "method",
      "name": "__init__",
      "qual": "EpubArchiveError.__init__",
      "sig": "def __init__(self, message: str, code=None)",
-     "start": 49
+     "start": 65
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 55,
+     "end": 71,
      "kind": "function",
      "name": "local_tag",
      "qual": "local_tag",
      "sig": "def local_tag(tag: str) -> str",
-     "start": 54
+     "start": 70
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 65,
+     "end": 76,
+     "kind": "function",
+     "name": "_reject_internal_subset",
+     "qual": "_reject_internal_subset",
+     "sig": "def _reject_internal_subset(_name, _system_id, _public_id, has_internal_subset)",
+     "start": 74
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 81,
+     "kind": "function",
+     "name": "_numeric_entity",
+     "qual": "_numeric_entity",
+     "sig": "def _numeric_entity(match) -> bytes",
+     "start": 79
+    },
+    {
+     "decorators": [],
+     "doc": "``content`` with HTML's named entities (``&nbsp;``) as numeric ones, once it is known to",
+     "end": 99,
+     "kind": "function",
+     "name": "checked_xml",
+     "qual": "checked_xml",
+     "sig": "def checked_xml(content: bytes) -> bytes",
+     "start": 84
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 107,
      "kind": "function",
      "name": "parse_xml",
      "qual": "parse_xml",
      "sig": "def parse_xml(content: bytes)",
-     "start": 58
+     "start": 102
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 75,
+     "end": 117,
      "kind": "function",
      "name": "archive_path",
      "qual": "archive_path",
      "sig": "def archive_path(base: str, reference: str) -> str",
-     "start": 68
+     "start": 110
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 89,
+     "end": 131,
      "kind": "function",
      "name": "open_validated_archive",
      "qual": "open_validated_archive",
      "sig": "def open_validated_archive(path_or_bytes) -> zipfile.ZipFile",
-     "start": 78
+     "start": 120
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 108,
+     "end": 150,
      "kind": "function",
      "name": "resolve_package",
      "qual": "resolve_package",
      "sig": "def resolve_package(archive: zipfile.ZipFile)",
-     "start": 92
+     "start": 134
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 115,
+     "end": 157,
      "kind": "function",
      "name": "encrypted_paths",
      "qual": "encrypted_paths",
      "sig": "def encrypted_paths(archive: zipfile.ZipFile) -> set",
-     "start": 111
+     "start": 153
     },
     {
      "decorators": [],
      "doc": "Readable one-line Unicode form of a MathML element (alttext when given).",
-     "end": 159,
+     "end": 201,
      "kind": "function",
      "name": "math_text",
      "qual": "math_text",
      "sig": "def math_text(el) -> str",
-     "start": 125
+     "start": 167
     },
     {
      "decorators": [],
      "doc": "Block text with every inline MathML element replaced by ⟦readable form⟧,",
-     "end": 179,
+     "end": 226,
      "kind": "function",
      "name": "block_text",
      "qual": "block_text",
-     "sig": "def block_text(el) -> str",
-     "start": 162
+     "sig": "def block_text(el, walk: int = 1) -> str",
+     "start": 204
     },
     {
      "decorators": [],
-     "doc": "Return ordered, validated chapter archive paths for the package's",
-     "end": 199,
+     "doc": "``(root, body)`` of a chapter file; ``(None, None)`` for a blank one, which holds no text.",
+     "end": 234,
      "kind": "function",
-     "name": "resolve_spine",
-     "qual": "resolve_spine",
-     "sig": "def resolve_spine(archive: zipfile.ZipFile, package, base: str) -> list",
-     "start": 182
+     "name": "chapter_body",
+     "qual": "chapter_body",
+     "sig": "def chapter_body(content: bytes) -> tuple",
+     "start": 229
     },
     {
      "decorators": [],
-     "doc": "Manifest XHTML items as (item, archive_path) in manifest order.",
-     "end": 215,
+     "doc": "The chapter's nonempty text blocks in reading order: ``[(element, tag, text)]``, where",
+     "end": 267,
      "kind": "function",
-     "name": "_manifest_xhtml",
-     "qual": "_manifest_xhtml",
-     "sig": "def _manifest_xhtml(package, base: str) -> list",
-     "start": 206
+     "name": "text_blocks",
+     "qual": "text_blocks",
+     "sig": "def text_blocks(body, walk: int = WALK_VERSION) -> list",
+     "start": 237
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 242,
+     "end": 271,
+     "kind": "function",
+     "name": "_holds_block",
+     "qual": "_holds_block",
+     "sig": "def _holds_block(el) -> bool",
+     "start": 270
+    },
+    {
+     "decorators": [],
+     "doc": "Move each run of text and inline elements between the child blocks of ``el`` into a",
+     "end": 297,
+     "kind": "function",
+     "name": "_wrap_loose_text",
+     "qual": "_wrap_loose_text",
+     "sig": "def _wrap_loose_text(el) -> None",
+     "start": 274
+    },
+    {
+     "decorators": [],
+     "doc": "Return ordered, validated chapter archive paths for the package's",
+     "end": 317,
+     "kind": "function",
+     "name": "resolve_spine",
+     "qual": "resolve_spine",
+     "sig": "def resolve_spine(archive: zipfile.ZipFile, package, base: str) -> list",
+     "start": 300
+    },
+    {
+     "decorators": [],
+     "doc": "Manifest XHTML items as (item, archive_path) in manifest order.",
+     "end": 333,
+     "kind": "function",
+     "name": "_manifest_xhtml",
+     "qual": "_manifest_xhtml",
+     "sig": "def _manifest_xhtml(package, base: str) -> list",
+     "start": 324
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 360,
      "kind": "function",
      "name": "_ncx_order",
      "qual": "_ncx_order",
      "sig": "def _ncx_order(archive, package, base: str) -> list",
-     "start": 218
+     "start": 336
     },
     {
      "decorators": [],
      "doc": "Return (ordered toc link paths, nav document path or None).",
-     "end": 268,
+     "end": 386,
      "kind": "function",
      "name": "_nav_order",
      "qual": "_nav_order",
      "sig": "def _nav_order(archive, package, base: str) -> tuple",
-     "start": 245
+     "start": 363
     },
     {
      "decorators": [],
      "doc": "Return ``(chapter_paths, fallback)``. ``fallback`` is ``None`` when the",
-     "end": 308,
+     "end": 426,
      "kind": "function",
      "name": "resolve_reading_order",
      "qual": "resolve_reading_order",
      "sig": "def resolve_reading_order(archive: zipfile.ZipFile, package, base: str) -> tuple",
-     "start": 271
+     "start": 389
     }
    ],
    "syspath": []
@@ -34850,16 +34954,13 @@
      "line": 26,
      "module": "epub_archive",
      "names": [
-      "BLOCK_TAGS",
+      "WALK_VERSION",
       "EpubArchiveError",
-      "archive_path",
-      "block_text",
-      "encrypted_paths",
-      "local_tag",
+      "chapter_body",
       "open_validated_archive",
-      "parse_xml",
       "resolve_package",
-      "resolve_reading_order"
+      "resolve_reading_order",
+      "text_blocks"
      ],
      "status": "internal",
      "targets": [
@@ -34960,11 +35061,11 @@
     {
      "decorators": [],
      "doc": "Extract an EPUB's own spine/XHTML block structure into a schema-3",
-     "end": 189,
+     "end": 177,
      "kind": "function",
      "name": "extract_epub",
      "qual": "extract_epub",
-     "sig": "def extract_epub(path_or_bytes, language: str, document_version: int = 1) -> Document",
+     "sig": "def extract_epub(path_or_bytes, language: str, document_version: int = 1, walk: int = STAGE_VERSION) -> Document",
      "start": 95
     }
    ],
@@ -35287,6 +35388,12 @@
   },
   "scholarly_translation/sources/pdf_extract.py": {
    "constants": [
+    "COLUMN_MIN_CHARS",
+    "COLUMN_MIN_LINES",
+    "COLUMN_MIN_WIDTH",
+    "GUTTER_WIDTH",
+    "MAX_FULL_WIDTH",
+    "MAX_TABLE_RULES",
     "MIN_BOX_EXTENT",
     "RENDER_DPI",
     "SOURCE_KIND",
@@ -35345,11 +35452,26 @@
     },
     {
      "candidates": [],
-     "form": "from",
+     "form": "import",
      "how": "",
      "lazy": false,
      "level": 0,
      "line": 11,
+     "module": "",
+     "names": [
+      "statistics"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "statistics"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
      "module": "pathlib",
      "names": [
       "Path"
@@ -35364,7 +35486,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 12,
+     "line": 13,
      "module": "typing",
      "names": [
       "List"
@@ -35379,7 +35501,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 15,
      "module": "",
      "names": [
       "pdfplumber"
@@ -35394,7 +35516,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 16,
+     "line": 17,
      "module": "core.records",
      "names": [
       "Document",
@@ -35413,7 +35535,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 17,
+     "line": 18,
      "module": "core.store",
      "names": [
       "deterministic_id"
@@ -35432,81 +35554,121 @@
      ],
      "decorators": [],
      "doc": "Raised for invalid, empty, encrypted or missing PDF input. Never carries page content.",
-     "end": 26,
+     "end": 27,
      "kind": "class",
      "name": "ExtractionError",
      "qual": "ExtractionError",
-     "start": 25
+     "start": 26
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 31,
+     "end": 32,
      "kind": "function",
      "name": "_require_positive_int",
      "qual": "_require_positive_int",
      "sig": "def _require_positive_int(value, name: str) -> None",
-     "start": 29
+     "start": 30
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 36,
+     "end": 37,
      "kind": "function",
      "name": "_extract_page_lines",
      "qual": "_extract_page_lines",
      "sig": "def _extract_page_lines(page) -> List[dict]",
-     "start": 34
+     "start": 35
     },
     {
      "decorators": [],
-     "doc": "Clamp a 1-D extent into [0, limit] and give it a positive length.",
-     "end": 55,
+     "doc": "The line's ``[x0, x1]`` stretches of characters, cut at gaps as wide as a gutter.",
+     "end": 57,
      "kind": "function",
-     "name": "_span",
-     "qual": "_span",
-     "sig": "def _span(low: float, high: float, limit: float) -> tuple",
-     "start": 42
+     "name": "_line_blocks",
+     "qual": "_line_blocks",
+     "sig": "def _line_blocks(line: dict) -> list",
+     "start": 49
     },
     {
      "decorators": [],
      "doc": "",
      "end": 61,
      "kind": "function",
-     "name": "_line_box",
-     "qual": "_line_box",
-     "sig": "def _line_box(line: dict, width: float, height: float) -> tuple",
-     "start": 58
+     "name": "_crosses",
+     "qual": "_crosses",
+     "sig": "def _crosses(blocks: list, x: float) -> bool",
+     "start": 60
     },
     {
      "decorators": [],
-     "doc": "Extract a digital PDF into a Document. Raises ExtractionError on invalid input.",
-     "end": 152,
+     "doc": "",
+     "end": 65,
      "kind": "function",
-     "name": "extract_pdf",
-     "qual": "extract_pdf",
-     "sig": "def extract_pdf(path, language: str, document_version: int = 1) -> Document",
+     "name": "_characters",
+     "qual": "_characters",
+     "sig": "def _characters(lines: list) -> list",
      "start": 64
     },
     {
      "decorators": [],
+     "doc": "The page's lines, column by column when a clear gutter parts it into two columns of running",
+     "end": 108,
+     "kind": "function",
+     "name": "_in_reading_order",
+     "qual": "_in_reading_order",
+     "sig": "def _in_reading_order(page, lines: List[dict]) -> List[dict]",
+     "start": 68
+    },
+    {
+     "decorators": [],
+     "doc": "Clamp a 1-D extent into [0, limit] and give it a positive length.",
+     "end": 127,
+     "kind": "function",
+     "name": "_span",
+     "qual": "_span",
+     "sig": "def _span(low: float, high: float, limit: float) -> tuple",
+     "start": 114
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 133,
+     "kind": "function",
+     "name": "_line_box",
+     "qual": "_line_box",
+     "sig": "def _line_box(line: dict, width: float, height: float) -> tuple",
+     "start": 130
+    },
+    {
+     "decorators": [],
+     "doc": "Extract a digital PDF into a Document. Raises ExtractionError on invalid input.",
+     "end": 225,
+     "kind": "function",
+     "name": "extract_pdf",
+     "qual": "extract_pdf",
+     "sig": "def extract_pdf(path, language: str, document_version: int = 1) -> Document",
+     "start": 136
+    },
+    {
+     "decorators": [],
      "doc": "Render each PDF page to a PNG at RENDER_DPI for visual comparison. No network.",
-     "end": 169,
+     "end": 242,
      "kind": "function",
      "name": "render_pages",
      "qual": "render_pages",
      "sig": "def render_pages(path, output_dir) -> List[Path]",
-     "start": 155
+     "start": 228
     },
     {
      "decorators": [],
      "doc": "Write a static, escaped HTML page comparing rendered PDF pages to extracted source_text.",
-     "end": 194,
+     "end": 267,
      "kind": "function",
      "name": "write_comparison_html",
      "qual": "write_comparison_html",
      "sig": "def write_comparison_html(document: Document, image_paths: List[Path], output_path) -> None",
-     "start": 172
+     "start": 245
     }
    ],
    "syspath": []
@@ -35752,7 +35914,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 154,
+     "line": 155,
      "module": "urllib.parse",
      "names": [
       "unquote",
@@ -35819,7 +35981,7 @@
     {
      "decorators": [],
      "doc": "Tesseract every scanned page (cached per page) and return a ``local-ocr@1`` bundle.",
-     "end": 150,
+     "end": 151,
      "kind": "function",
      "name": "run_local_ocr",
      "qual": "run_local_ocr",
@@ -35829,82 +35991,82 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 157,
+     "end": 158,
      "kind": "function",
      "name": "_uri_path",
      "qual": "_uri_path",
      "sig": "def _uri_path(uri)",
-     "start": 153
+     "start": 154
     },
     {
      "decorators": [],
      "doc": "Deterministic JPEG of the page (long edge <= VISION_IMAGE_LONG_EDGE).",
-     "end": 170,
+     "end": 171,
      "kind": "function",
      "name": "page_image_for_model",
      "qual": "page_image_for_model",
      "sig": "def page_image_for_model(entry)",
-     "start": 160
+     "start": 161
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 177,
+     "end": 178,
      "kind": "function",
      "name": "vision_prompt",
      "qual": "vision_prompt",
      "sig": "def vision_prompt(entry, language)",
-     "start": 173
+     "start": 174
     },
     {
      "decorators": [],
      "doc": "Generous output bound: the page text plus room for repairs and formulas.",
-     "end": 183,
+     "end": 184,
      "kind": "function",
      "name": "vision_output_cap",
      "qual": "vision_output_cap",
      "sig": "def vision_output_cap(entry, max_output_tokens)",
-     "start": 180
+     "start": 181
     },
     {
      "decorators": [],
      "doc": "Validator for the reviewer's answer: non-empty source-language page text.",
-     "end": 196,
+     "end": 197,
      "kind": "function",
      "name": "parse_vision_text",
      "qual": "parse_vision_text",
      "sig": "def parse_vision_text(raw_text)",
-     "start": 186
+     "start": 187
     },
     {
      "decorators": [],
      "doc": "OCR page entry carrying the reviewed text. Words that match the Tesseract",
-     "end": 227,
+     "end": 228,
      "kind": "function",
      "name": "merge_reviewed_entry",
      "qual": "merge_reviewed_entry",
      "sig": "def merge_reviewed_entry(entry, reviewed_text)",
-     "start": 199
+     "start": 200
     },
     {
      "decorators": [],
      "doc": "Vision-review every readable OCR page via ``run_call(entry, prompt)`` (which",
-     "end": 244,
+     "end": 245,
      "kind": "function",
      "name": "review_with_vision",
      "qual": "review_with_vision",
      "sig": "def review_with_vision(bundle, language, run_call, vision_model, progress=None)",
-     "start": 230
+     "start": 231
     },
     {
      "decorators": [],
      "doc": "Small per-job report: pages, errors, low agreement pages.",
-     "end": 256,
+     "end": 257,
      "kind": "function",
      "name": "ocr_summary",
      "qual": "ocr_summary",
      "sig": "def ocr_summary(bundle)",
-     "start": 247
+     "start": 248
     }
    ],
    "syspath": []
@@ -56818,9 +56980,27 @@
      "lazy": false,
      "level": 0,
      "line": 11,
+     "module": "scholarly_translation.core.article_layout",
+     "names": [
+      "find_marks",
+      "line_geometry",
+      "strip_note_label"
+     ],
+     "status": "internal",
+     "targets": [
+      "scholarly_translation/core/article_layout.py"
+     ],
+     "top": "scholarly_translation"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
      "module": "scholarly_translation.core.segmentation",
      "names": [
-      "_build_structure_v1",
       "build_structure",
       "check_continuity",
       "validate_structure"
@@ -56837,7 +57017,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 13,
      "module": "scholarly_translation.core.source_reading",
      "names": [
       "StructureError"
@@ -56854,7 +57034,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 28,
+     "line": 27,
      "module": "scholarly_translation.core.source_reading",
      "names": [
       "build_readings"
@@ -56871,7 +57051,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 103,
+     "line": 102,
      "module": "unittest",
      "names": [
       "mock"
@@ -56886,7 +57066,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 104,
+     "line": 103,
      "module": "scholarly_translation.core",
      "names": [
       "source_reading"
@@ -56903,7 +57083,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 342,
+     "line": 369,
      "module": "scholarly_translation.core.records",
      "names": [
       "Document",
@@ -56922,7 +57102,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 343,
+     "line": 370,
      "module": "",
      "names": [
       "hashlib"
@@ -56937,7 +57117,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 355,
+     "line": 382,
      "module": "scholarly_translation.core.source_reading",
      "names": [
       "build_readings"
@@ -56953,52 +57133,52 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 24,
+     "end": 23,
      "kind": "function",
      "name": "_human_decision",
      "qual": "_human_decision",
      "sig": "def _human_decision(candidate, reason='verified against page image') -> dict",
-     "start": 17
+     "start": 16
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 32,
+     "end": 31,
      "kind": "function",
      "name": "_digital_candidate_for",
      "qual": "_digital_candidate_for",
      "sig": "def _digital_candidate_for(document, page_id)",
-     "start": 27
+     "start": 26
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 44,
+     "end": 43,
      "kind": "function",
      "name": "_build_lines_fixture",
      "qual": "_build_lines_fixture",
      "sig": "def _build_lines_fixture(path, lines) -> None",
-     "start": 35
+     "start": 34
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 57,
+     "end": 56,
      "kind": "function",
      "name": "_build_pages_fixture",
      "qual": "_build_pages_fixture",
      "sig": "def _build_pages_fixture(path, pages) -> None",
-     "start": 47
+     "start": 46
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 69,
+     "end": 68,
      "kind": "function",
      "name": "_extract_and_resolve",
      "qual": "_extract_and_resolve",
      "sig": "def _extract_and_resolve(lines)",
-     "start": 60
+     "start": 59
     },
     {
      "bases": [
@@ -57006,31 +57186,31 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 98,
+     "end": 97,
      "kind": "class",
      "name": "ParagraphReconstructionTests",
      "qual": "ParagraphReconstructionTests",
+     "start": 71
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 87,
+     "kind": "test",
+     "name": "test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span",
+     "qual": "ParagraphReconstructionTests.test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span",
+     "sig": "def test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span(self)",
      "start": 72
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 88,
-     "kind": "test",
-     "name": "test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span",
-     "qual": "ParagraphReconstructionTests.test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span",
-     "sig": "def test_wrapped_lines_merge_into_one_paragraph_node_with_exact_span(self)",
-     "start": 73
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 98,
+     "end": 97,
      "kind": "test",
      "name": "test_sentence_final_line_does_not_merge_with_next_paragraph",
      "qual": "ParagraphReconstructionTests.test_sentence_final_line_does_not_merge_with_next_paragraph",
      "sig": "def test_sentence_final_line_does_not_merge_with_next_paragraph(self)",
-     "start": 90
+     "start": 89
     },
     {
      "bases": [
@@ -57038,21 +57218,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 116,
+     "end": 115,
      "kind": "class",
      "name": "ReadingCostTests",
      "qual": "ReadingCostTests",
-     "start": 101
+     "start": 100
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 116,
+     "end": 115,
      "kind": "test",
      "name": "test_document_is_hashed_once_not_once_per_page",
      "qual": "ReadingCostTests.test_document_is_hashed_once_not_once_per_page",
      "sig": "def test_document_is_hashed_once_not_once_per_page(self)",
-     "start": 102
+     "start": 101
     },
     {
      "bases": [
@@ -57060,51 +57240,51 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 153,
+     "end": 152,
      "kind": "class",
      "name": "MultilingualHeuristicTests",
      "qual": "MultilingualHeuristicTests",
+     "start": 118
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 124,
+     "kind": "test",
+     "name": "test_french_and_japanese_markers_are_conservative_structural_kinds",
+     "qual": "MultilingualHeuristicTests.test_french_and_japanese_markers_are_conservative_structural_kinds",
+     "sig": "def test_french_and_japanese_markers_are_conservative_structural_kinds(self)",
      "start": 119
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 125,
-     "kind": "test",
-     "name": "test_french_and_japanese_markers_are_conservative_structural_kinds",
-     "qual": "MultilingualHeuristicTests.test_french_and_japanese_markers_are_conservative_structural_kinds",
-     "sig": "def test_french_and_japanese_markers_are_conservative_structural_kinds(self)",
-     "start": 120
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 135,
+     "end": 134,
      "kind": "test",
      "name": "test_running_text_is_not_a_heading",
      "qual": "MultilingualHeuristicTests.test_running_text_is_not_a_heading",
      "sig": "def test_running_text_is_not_a_heading(self)",
-     "start": 127
+     "start": 126
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 146,
+     "end": 145,
      "kind": "test",
      "name": "test_real_headings_are_kept",
      "qual": "MultilingualHeuristicTests.test_real_headings_are_kept",
      "sig": "def test_real_headings_are_kept(self)",
-     "start": 137
+     "start": 136
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 153,
+     "end": 152,
      "kind": "test",
      "name": "test_japanese_size_heuristic_and_sentence_boundary_do_not_require_spaces",
      "qual": "MultilingualHeuristicTests.test_japanese_size_heuristic_and_sentence_boundary_do_not_require_spaces",
      "sig": "def test_japanese_size_heuristic_and_sentence_boundary_do_not_require_spaces(self)",
-     "start": 148
+     "start": 147
     },
     {
      "bases": [
@@ -57112,31 +57292,31 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 223,
+     "end": 222,
      "kind": "class",
      "name": "LogicalNodeCoverageTests",
      "qual": "LogicalNodeCoverageTests",
+     "start": 155
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 201,
+     "kind": "test",
+     "name": "test_distinct_kinds_classified_in_deterministic_order_without_loss",
+     "qual": "LogicalNodeCoverageTests.test_distinct_kinds_classified_in_deterministic_order_without_loss",
+     "sig": "def test_distinct_kinds_classified_in_deterministic_order_without_loss(self)",
      "start": 156
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 202,
-     "kind": "test",
-     "name": "test_distinct_kinds_classified_in_deterministic_order_without_loss",
-     "qual": "LogicalNodeCoverageTests.test_distinct_kinds_classified_in_deterministic_order_without_loss",
-     "sig": "def test_distinct_kinds_classified_in_deterministic_order_without_loss(self)",
-     "start": 157
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 223,
+     "end": 222,
      "kind": "test",
      "name": "test_document_reading_order_and_hierarchy_cross_pages",
      "qual": "LogicalNodeCoverageTests.test_document_reading_order_and_hierarchy_cross_pages",
      "sig": "def test_document_reading_order_and_hierarchy_cross_pages(self)",
-     "start": 204
+     "start": 203
     },
     {
      "bases": [
@@ -57144,41 +57324,41 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 278,
+     "end": 277,
      "kind": "class",
      "name": "SemanticUnitBoundaryTests",
      "qual": "SemanticUnitBoundaryTests",
+     "start": 225
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 247,
+     "kind": "test",
+     "name": "test_structural_boundary_preferred_over_word_target",
+     "qual": "SemanticUnitBoundaryTests.test_structural_boundary_preferred_over_word_target",
+     "sig": "def test_structural_boundary_preferred_over_word_target(self)",
      "start": 226
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 248,
-     "kind": "test",
-     "name": "test_structural_boundary_preferred_over_word_target",
-     "qual": "SemanticUnitBoundaryTests.test_structural_boundary_preferred_over_word_target",
-     "sig": "def test_structural_boundary_preferred_over_word_target(self)",
-     "start": 227
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 270,
+     "end": 269,
      "kind": "test",
      "name": "test_oversized_group_splits_at_strongest_internal_boundary",
      "qual": "SemanticUnitBoundaryTests.test_oversized_group_splits_at_strongest_internal_boundary",
      "sig": "def test_oversized_group_splits_at_strongest_internal_boundary(self)",
-     "start": 250
+     "start": 249
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 278,
+     "end": 277,
      "kind": "test",
      "name": "test_invalid_unit_policy_rejected",
      "qual": "SemanticUnitBoundaryTests.test_invalid_unit_policy_rejected",
      "sig": "def test_invalid_unit_policy_rejected(self)",
-     "start": 272
+     "start": 271
     },
     {
      "bases": [
@@ -57186,21 +57366,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 289,
+     "end": 288,
      "kind": "class",
      "name": "UnresolvedReadingTests",
      "qual": "UnresolvedReadingTests",
-     "start": 281
+     "start": 280
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 289,
+     "end": 288,
      "kind": "test",
      "name": "test_unresolved_reading_has_no_nodes_or_units",
      "qual": "UnresolvedReadingTests.test_unresolved_reading_has_no_nodes_or_units",
      "sig": "def test_unresolved_reading_has_no_nodes_or_units(self)",
-     "start": 282
+     "start": 281
     },
     {
      "bases": [
@@ -57208,21 +57388,63 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 310,
+     "end": 312,
      "kind": "class",
      "name": "LegacySchemaAcceptanceTests",
      "qual": "LegacySchemaAcceptanceTests",
-     "start": 292
+     "start": 291
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 310,
+     "end": 312,
      "kind": "test",
      "name": "test_legacy_schema1_artifact_validated_and_not_fabricated",
      "qual": "LegacySchemaAcceptanceTests.test_legacy_schema1_artifact_validated_and_not_fabricated",
      "sig": "def test_legacy_schema1_artifact_validated_and_not_fabricated(self)",
-     "start": 293
+     "start": 292
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 337,
+     "kind": "class",
+     "name": "NoteMarkTests",
+     "qual": "NoteMarkTests",
+     "start": 315
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 322,
+     "kind": "test",
+     "name": "test_a_decimal_ratio_or_page_reference_is_no_mark",
+     "qual": "NoteMarkTests.test_a_decimal_ratio_or_page_reference_is_no_mark",
+     "sig": "def test_a_decimal_ratio_or_page_reference_is_no_mark(self)",
+     "start": 316
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 328,
+     "kind": "test",
+     "name": "test_only_the_whole_label_is_stripped_from_a_note",
+     "qual": "NoteMarkTests.test_only_the_whole_label_is_stripped_from_a_note",
+     "sig": "def test_only_the_whole_label_is_stripped_from_a_note(self)",
+     "start": 324
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 337,
+     "kind": "test",
+     "name": "test_a_word_changed_by_the_vision_review_leaves_its_line_in_place",
+     "qual": "NoteMarkTests.test_a_word_changed_by_the_vision_review_leaves_its_line_in_place",
+     "sig": "def test_a_word_changed_by_the_vision_review_leaves_its_line_in_place(self)",
+     "start": 330
     },
     {
      "bases": [
@@ -57230,31 +57452,31 @@
      ],
      "decorators": [],
      "doc": "audit/contracts/session_epub_digital_text_schema.md acceptance check:",
-     "end": 357,
+     "end": 384,
      "kind": "class",
      "name": "PdfPathUnaffectedByEpubSchemaExtensionTests",
      "qual": "PdfPathUnaffectedByEpubSchemaExtensionTests",
-     "start": 313
+     "start": 340
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 339,
+     "end": 366,
      "kind": "test",
      "name": "test_pdf_digital_candidate_shape_and_geometry_unchanged",
      "qual": "PdfPathUnaffectedByEpubSchemaExtensionTests.test_pdf_digital_candidate_shape_and_geometry_unchanged",
      "sig": "def test_pdf_digital_candidate_shape_and_geometry_unchanged(self)",
-     "start": 319
+     "start": 346
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 357,
+     "end": 384,
      "kind": "test",
      "name": "test_unknown_source_kind_still_rejected",
      "qual": "PdfPathUnaffectedByEpubSchemaExtensionTests.test_unknown_source_kind_still_rejected",
      "sig": "def test_unknown_source_kind_still_rejected(self)",
-     "start": 341
+     "start": 368
     },
     {
      "bases": [
@@ -57262,21 +57484,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 388,
+     "end": 415,
      "kind": "class",
      "name": "PersistedSchema2ValidationTests",
      "qual": "PersistedSchema2ValidationTests",
-     "start": 360
+     "start": 387
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 388,
+     "end": 415,
      "kind": "test",
      "name": "test_hierarchy_policy_and_unit_node_link_tampering_is_rejected",
      "qual": "PersistedSchema2ValidationTests.test_hierarchy_policy_and_unit_node_link_tampering_is_rejected",
      "sig": "def test_hierarchy_policy_and_unit_node_link_tampering_is_rejected(self)",
-     "start": 361
+     "start": 388
     }
    ],
    "syspath": []
@@ -58415,6 +58637,36 @@
      "line": 2,
      "module": "",
      "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "re"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "re"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "",
+     "names": [
       "tempfile"
      ],
      "status": "stdlib",
@@ -58427,7 +58679,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 3,
+     "line": 5,
      "module": "",
      "names": [
       "unittest"
@@ -58442,7 +58694,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 4,
+     "line": 6,
      "module": "",
      "names": [
       "zipfile"
@@ -58457,7 +58709,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 5,
+     "line": 7,
      "module": "pathlib",
      "names": [
       "Path"
@@ -58472,7 +58724,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 6,
+     "line": 8,
      "module": "xml.etree",
      "names": [
       "ElementTree"
@@ -58487,7 +58739,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 8,
+     "line": 10,
      "module": "scholarly_translation.sources.epub_extract",
      "names": [
       "extract_epub"
@@ -58504,7 +58756,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 9,
+     "line": 11,
      "module": "scholarly_translation.export.common",
      "names": [
       "ExportError"
@@ -58521,7 +58773,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 10,
+     "line": 12,
      "module": "scholarly_translation.export.epub",
      "names": [
       "export_epub",
@@ -58540,7 +58792,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 13,
+     "line": 15,
      "module": "scholarly_translation.core.segmentation",
      "names": [
       "build_structure"
@@ -58557,7 +58809,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 16,
      "module": "scholarly_translation.core.source_reading",
      "names": [
       "build_readings"
@@ -58574,7 +58826,23 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 422,
+     "line": 437,
+     "module": "tests.sources.test_long_docs_input",
+     "names": [
+      "XHTML",
+      "build_epub"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "tests"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 503,
      "module": "tests.sources.test_long_docs_input",
      "names": [
       "XHTML",
@@ -58590,7 +58858,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 460,
+     "line": 541,
      "module": "scholarly_translation.export.epub",
      "names": [
       "_split_across_blocks"
@@ -58606,22 +58874,22 @@
     {
      "decorators": [],
      "doc": "A small, deterministic EPUB fixture mirroring the real structure",
-     "end": 71,
+     "end": 73,
      "kind": "function",
      "name": "make_epub",
      "qual": "make_epub",
      "sig": "def make_epub(path, extra_files=None)",
-     "start": 17
+     "start": 19
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 76,
+     "end": 78,
      "kind": "function",
      "name": "_translations_for",
      "qual": "_translations_for",
      "sig": "def _translations_for(structure, prefix='טקסט מתורגם')",
-     "start": 74
+     "start": 76
     },
     {
      "bases": [
@@ -58629,41 +58897,41 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 102,
+     "end": 104,
      "kind": "class",
      "name": "EpubStructureExtractionTests",
      "qual": "EpubStructureExtractionTests",
-     "start": 79
+     "start": 81
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 84,
+     "end": 86,
      "kind": "method",
      "name": "setUp",
      "qual": "EpubStructureExtractionTests.setUp",
      "sig": "def setUp(self)",
-     "start": 80
+     "start": 82
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 92,
+     "end": 94,
      "kind": "test",
      "name": "test_chapter_structure_and_heading_kinds_are_discovered_in_spine_order",
      "qual": "EpubStructureExtractionTests.test_chapter_structure_and_heading_kinds_are_discovered_in_spine_order",
      "sig": "def test_chapter_structure_and_heading_kinds_are_discovered_in_spine_order(self)",
-     "start": 86
+     "start": 88
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 102,
+     "end": 104,
      "kind": "test",
      "name": "test_unit_node_links_are_one_to_one_and_traceable",
      "qual": "EpubStructureExtractionTests.test_unit_node_links_are_one_to_one_and_traceable",
      "sig": "def test_unit_node_links_are_one_to_one_and_traceable(self)",
-     "start": 94
+     "start": 96
     },
     {
      "bases": [
@@ -58671,111 +58939,111 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 177,
+     "end": 179,
      "kind": "class",
      "name": "EpubExportPreservationTests",
      "qual": "EpubExportPreservationTests",
-     "start": 105
+     "start": 107
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 111,
+     "end": 113,
      "kind": "method",
      "name": "setUp",
      "qual": "EpubExportPreservationTests.setUp",
      "sig": "def setUp(self)",
-     "start": 106
+     "start": 108
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 116,
+     "end": 118,
      "kind": "method",
      "name": "_rebuild",
      "qual": "EpubExportPreservationTests._rebuild",
      "sig": "def _rebuild(self, translations=None)",
-     "start": 113
+     "start": 115
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 128,
+     "end": 130,
      "kind": "test",
      "name": "test_package_is_a_valid_zip_with_resolvable_spine_and_manifest",
      "qual": "EpubExportPreservationTests.test_package_is_a_valid_zip_with_resolvable_spine_and_manifest",
      "sig": "def test_package_is_a_valid_zip_with_resolvable_spine_and_manifest(self)",
-     "start": 118
+     "start": 120
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 134,
+     "end": 136,
      "kind": "test",
      "name": "test_css_is_retained_byte_identical_and_still_linked",
      "qual": "EpubExportPreservationTests.test_css_is_retained_byte_identical_and_still_linked",
      "sig": "def test_css_is_retained_byte_identical_and_still_linked(self)",
-     "start": 130
+     "start": 132
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 138,
+     "end": 140,
      "kind": "test",
      "name": "test_image_bytes_are_retained_byte_identical",
      "qual": "EpubExportPreservationTests.test_image_bytes_are_retained_byte_identical",
      "sig": "def test_image_bytes_are_retained_byte_identical(self)",
-     "start": 136
+     "start": 138
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 145,
+     "end": 147,
      "kind": "test",
      "name": "test_internal_link_target_and_id_survive_translation",
      "qual": "EpubExportPreservationTests.test_internal_link_target_and_id_survive_translation",
      "sig": "def test_internal_link_target_and_id_survive_translation(self)",
-     "start": 140
+     "start": 142
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 152,
+     "end": 154,
      "kind": "test",
      "name": "test_external_link_href_survives_inline_flattening",
      "qual": "EpubExportPreservationTests.test_external_link_href_survives_inline_flattening",
      "sig": "def test_external_link_href_survives_inline_flattening(self)",
-     "start": 147
+     "start": 149
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 161,
+     "end": 163,
      "kind": "test",
      "name": "test_hebrew_rtl_semantics_are_added_to_translated_chapters",
      "qual": "EpubExportPreservationTests.test_hebrew_rtl_semantics_are_added_to_translated_chapters",
      "sig": "def test_hebrew_rtl_semantics_are_added_to_translated_chapters(self)",
-     "start": 154
+     "start": 156
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 168,
+     "end": 170,
      "kind": "test",
      "name": "test_translated_text_is_substituted_into_existing_block_elements",
      "qual": "EpubExportPreservationTests.test_translated_text_is_substituted_into_existing_block_elements",
      "sig": "def test_translated_text_is_substituted_into_existing_block_elements(self)",
-     "start": 163
+     "start": 165
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 177,
+     "end": 179,
      "kind": "test",
      "name": "test_manifest_traces_every_rendered_unit_to_its_node",
      "qual": "EpubExportPreservationTests.test_manifest_traces_every_rendered_unit_to_its_node",
      "sig": "def test_manifest_traces_every_rendered_unit_to_its_node(self)",
-     "start": 170
+     "start": 172
     },
     {
      "bases": [
@@ -58783,41 +59051,41 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 235,
+     "end": 237,
      "kind": "class",
      "name": "EpubGracefulDegradationTests",
      "qual": "EpubGracefulDegradationTests",
-     "start": 180
+     "start": 182
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 186,
+     "end": 188,
      "kind": "method",
      "name": "setUp",
      "qual": "EpubGracefulDegradationTests.setUp",
      "sig": "def setUp(self)",
-     "start": 181
+     "start": 183
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 227,
+     "end": 229,
      "kind": "test",
      "name": "test_block_with_embedded_image_is_left_untranslated_not_dropped",
      "qual": "EpubGracefulDegradationTests.test_block_with_embedded_image_is_left_untranslated_not_dropped",
      "sig": "def test_block_with_embedded_image_is_left_untranslated_not_dropped(self)",
-     "start": 188
+     "start": 190
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 235,
+     "end": 237,
      "kind": "test",
      "name": "test_missing_translation_keeps_original_text_and_records_limitation",
      "qual": "EpubGracefulDegradationTests.test_missing_translation_keeps_original_text_and_records_limitation",
      "sig": "def test_missing_translation_keeps_original_text_and_records_limitation(self)",
-     "start": 229
+     "start": 231
     },
     {
      "bases": [
@@ -58825,91 +59093,91 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 281,
+     "end": 283,
      "kind": "class",
      "name": "EpubErrorHandlingTests",
      "qual": "EpubErrorHandlingTests",
-     "start": 238
+     "start": 240
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 241,
+     "end": 243,
      "kind": "method",
      "name": "setUp",
      "qual": "EpubErrorHandlingTests.setUp",
      "sig": "def setUp(self)",
-     "start": 239
+     "start": 241
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 248,
+     "end": 250,
      "kind": "test",
      "name": "test_not_a_zip_file_raises_specific_clean_exception",
      "qual": "EpubErrorHandlingTests.test_not_a_zip_file_raises_specific_clean_exception",
      "sig": "def test_not_a_zip_file_raises_specific_clean_exception(self)",
-     "start": 243
+     "start": 245
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 258,
+     "end": 260,
      "kind": "test",
      "name": "test_doctype_declaration_is_rejected",
      "qual": "EpubErrorHandlingTests.test_doctype_declaration_is_rejected",
      "sig": "def test_doctype_declaration_is_rejected(self)",
-     "start": 250
+     "start": 252
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 268,
+     "end": 270,
      "kind": "test",
      "name": "test_encrypted_chapter_is_rejected",
      "qual": "EpubErrorHandlingTests.test_encrypted_chapter_is_rejected",
      "sig": "def test_encrypted_chapter_is_rejected(self)",
-     "start": 260
+     "start": 262
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 274,
+     "end": 276,
      "kind": "test",
      "name": "test_export_requires_structure_from_extract_epub_structure",
      "qual": "EpubErrorHandlingTests.test_export_requires_structure_from_extract_epub_structure",
      "sig": "def test_export_requires_structure_from_extract_epub_structure(self)",
-     "start": 270
+     "start": 272
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 281,
+     "end": 283,
      "kind": "test",
      "name": "test_malformed_translations_mapping_is_rejected",
      "qual": "EpubErrorHandlingTests.test_malformed_translations_mapping_is_rejected",
      "sig": "def test_malformed_translations_mapping_is_rejected(self)",
-     "start": 276
+     "start": 278
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 294,
+     "end": 298,
      "kind": "function",
      "name": "_auto_accept_decisions",
      "qual": "_auto_accept_decisions",
      "sig": "def _auto_accept_decisions(document)",
-     "start": 284
+     "start": 286
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 299,
+     "end": 303,
      "kind": "function",
      "name": "_canonical_epub_structure",
      "qual": "_canonical_epub_structure",
-     "sig": "def _canonical_epub_structure(path)",
-     "start": 297
+     "sig": "def _canonical_epub_structure(path, **options)",
+     "start": 301
     },
     {
      "bases": [
@@ -58917,81 +59185,81 @@
      ],
      "decorators": [],
      "doc": "Session G: export_epub_from_document_structure bridges the",
-     "end": 366,
+     "end": 370,
      "kind": "class",
      "name": "ExportFromCanonicalDocumentStructureTests",
      "qual": "ExportFromCanonicalDocumentStructureTests",
-     "start": 302
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 313,
-     "kind": "method",
-     "name": "setUp",
-     "qual": "ExportFromCanonicalDocumentStructureTests.setUp",
-     "sig": "def setUp(self)",
-     "start": 308
+     "start": 306
     },
     {
      "decorators": [],
      "doc": "",
      "end": 317,
      "kind": "method",
-     "name": "_translations",
-     "qual": "ExportFromCanonicalDocumentStructureTests._translations",
-     "sig": "def _translations(self, prefix='טקסט מתורגם')",
-     "start": 315
+     "name": "setUp",
+     "qual": "ExportFromCanonicalDocumentStructureTests.setUp",
+     "sig": "def setUp(self)",
+     "start": 312
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 326,
-     "kind": "test",
-     "name": "test_produces_a_valid_zip_epub_with_translated_text",
-     "qual": "ExportFromCanonicalDocumentStructureTests.test_produces_a_valid_zip_epub_with_translated_text",
-     "sig": "def test_produces_a_valid_zip_epub_with_translated_text(self)",
+     "end": 321,
+     "kind": "method",
+     "name": "_translations",
+     "qual": "ExportFromCanonicalDocumentStructureTests._translations",
+     "sig": "def _translations(self, prefix='טקסט מתורגם')",
      "start": 319
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 338,
+     "end": 330,
+     "kind": "test",
+     "name": "test_produces_a_valid_zip_epub_with_translated_text",
+     "qual": "ExportFromCanonicalDocumentStructureTests.test_produces_a_valid_zip_epub_with_translated_text",
+     "sig": "def test_produces_a_valid_zip_epub_with_translated_text(self)",
+     "start": 323
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 342,
      "kind": "test",
      "name": "test_consecutive_paragraphs_merged_into_one_unit_record_a_limitation",
      "qual": "ExportFromCanonicalDocumentStructureTests.test_consecutive_paragraphs_merged_into_one_unit_record_a_limitation",
      "sig": "def test_consecutive_paragraphs_merged_into_one_unit_record_a_limitation(self)",
-     "start": 328
+     "start": 332
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 347,
+     "end": 351,
      "kind": "test",
      "name": "test_headings_list_and_quotation_are_never_merged_and_translate_1to1",
      "qual": "ExportFromCanonicalDocumentStructureTests.test_headings_list_and_quotation_are_never_merged_and_translate_1to1",
      "sig": "def test_headings_list_and_quotation_are_never_merged_and_translate_1to1(self)",
-     "start": 340
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 362,
-     "kind": "test",
-     "name": "test_mismatched_epub_raises_export_error_rather_than_mis_mapping",
-     "qual": "ExportFromCanonicalDocumentStructureTests.test_mismatched_epub_raises_export_error_rather_than_mis_mapping",
-     "sig": "def test_mismatched_epub_raises_export_error_rather_than_mis_mapping(self)",
-     "start": 349
+     "start": 344
     },
     {
      "decorators": [],
      "doc": "",
      "end": 366,
      "kind": "test",
+     "name": "test_mismatched_epub_raises_export_error_rather_than_mis_mapping",
+     "qual": "ExportFromCanonicalDocumentStructureTests.test_mismatched_epub_raises_export_error_rather_than_mis_mapping",
+     "sig": "def test_mismatched_epub_raises_export_error_rather_than_mis_mapping(self)",
+     "start": 353
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 370,
+     "kind": "test",
      "name": "test_requires_schema_2_structure",
      "qual": "ExportFromCanonicalDocumentStructureTests.test_requires_schema_2_structure",
      "sig": "def test_requires_schema_2_structure(self)",
-     "start": 364
+     "start": 368
     },
     {
      "bases": [
@@ -58999,61 +59267,143 @@
      ],
      "decorators": [],
      "doc": "EXPORT-NIQQUD: a unit covering several EPUB blocks never leaves original text behind.",
-     "end": 415,
+     "end": 419,
      "kind": "class",
      "name": "MergedUnitSpreadTests",
      "qual": "MergedUnitSpreadTests",
-     "start": 369
+     "start": 373
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 380,
+     "end": 384,
      "kind": "method",
      "name": "setUp",
      "qual": "MergedUnitSpreadTests.setUp",
      "sig": "def setUp(self)",
-     "start": 372
+     "start": 376
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 388,
+     "end": 392,
      "kind": "method",
      "name": "_export",
      "qual": "MergedUnitSpreadTests._export",
      "sig": "def _export(self, merged_text)",
-     "start": 382
+     "start": 386
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 399,
+     "end": 403,
      "kind": "test",
      "name": "test_line_per_block_when_counts_match",
      "qual": "MergedUnitSpreadTests.test_line_per_block_when_counts_match",
      "sig": "def test_line_per_block_when_counts_match(self)",
-     "start": 390
+     "start": 394
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 408,
+     "end": 412,
      "kind": "test",
      "name": "test_fewer_lines_empties_blocks_and_records_limitation",
      "qual": "MergedUnitSpreadTests.test_fewer_lines_empties_blocks_and_records_limitation",
      "sig": "def test_fewer_lines_empties_blocks_and_records_limitation(self)",
-     "start": 401
+     "start": 405
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 415,
+     "end": 419,
      "kind": "test",
      "name": "test_more_lines_are_all_kept_in_order",
      "qual": "MergedUnitSpreadTests.test_more_lines_are_all_kept_in_order",
      "sig": "def test_more_lines_are_all_kept_in_order(self)",
-     "start": 410
+     "start": 414
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "Export finds the blocks extraction found, for new jobs and for jobs saved before walk 2.",
+     "end": 496,
+     "kind": "class",
+     "name": "BlockWalkTests",
+     "qual": "BlockWalkTests",
+     "start": 422
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 434,
+     "kind": "method",
+     "name": "_export",
+     "qual": "BlockWalkTests._export",
+     "sig": "def _export(self, epub, structure=None, text=None)",
+     "start": 428
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 438,
+     "kind": "method",
+     "name": "_epub",
+     "qual": "BlockWalkTests._epub",
+     "sig": "def _epub(self, *bodies, **options)",
+     "start": 436
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 445,
+     "kind": "test",
+     "name": "test_every_block_is_translated_once_in_place",
+     "qual": "BlockWalkTests.test_every_block_is_translated_once_in_place",
+     "sig": "def test_every_block_is_translated_once_in_place(self)",
+     "start": 440
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 458,
+     "kind": "test",
+     "name": "test_a_job_saved_with_the_old_walk_still_exports",
+     "qual": "BlockWalkTests.test_a_job_saved_with_the_old_walk_still_exports",
+     "sig": "def test_a_job_saved_with_the_old_walk_still_exports(self)",
+     "start": 447
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 467,
+     "kind": "test",
+     "name": "test_whatever_extraction_accepts_can_be_exported",
+     "qual": "BlockWalkTests.test_whatever_extraction_accepts_can_be_exported",
+     "sig": "def test_whatever_extraction_accepts_can_be_exported(self)",
+     "start": 460
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 472,
+     "kind": "test",
+     "name": "test_blocks_with_line_breaks_keep_their_own_lines",
+     "qual": "BlockWalkTests.test_blocks_with_line_breaks_keep_their_own_lines",
+     "sig": "def test_blocks_with_line_breaks_keep_their_own_lines(self)",
+     "start": 469
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 496,
+     "kind": "test",
+     "name": "test_links_never_repeat_their_source_words",
+     "qual": "BlockWalkTests.test_links_never_repeat_their_source_words",
+     "sig": "def test_links_never_repeat_their_source_words(self)",
+     "start": 474
     },
     {
      "bases": [
@@ -59061,51 +59411,51 @@
      ],
      "decorators": [],
      "doc": "One long EPUB block cut into several units keeps the translation of all of them.",
-     "end": 455,
+     "end": 536,
      "kind": "class",
      "name": "SplitBlockTests",
      "qual": "SplitBlockTests",
-     "start": 418
+     "start": 499
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 432,
+     "end": 513,
      "kind": "method",
      "name": "setUp",
      "qual": "SplitBlockTests.setUp",
      "sig": "def setUp(self)",
-     "start": 421
+     "start": 502
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 437,
+     "end": 518,
      "kind": "method",
      "name": "_export",
      "qual": "SplitBlockTests._export",
      "sig": "def _export(self, translations)",
-     "start": 434
+     "start": 515
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 446,
+     "end": 527,
      "kind": "test",
      "name": "test_every_part_is_exported_in_source_order",
      "qual": "SplitBlockTests.test_every_part_is_exported_in_source_order",
      "sig": "def test_every_part_is_exported_in_source_order(self)",
-     "start": 439
+     "start": 520
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 455,
+     "end": 536,
      "kind": "test",
      "name": "test_missing_part_keeps_its_source_text_and_is_reported",
      "qual": "SplitBlockTests.test_missing_part_keeps_its_source_text_and_is_reported",
      "sig": "def test_missing_part_keeps_its_source_text_and_is_reported(self)",
-     "start": 448
+     "start": 529
     },
     {
      "bases": [
@@ -59113,21 +59463,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 465,
+     "end": 546,
      "kind": "class",
      "name": "SplitAcrossBlocksTests",
      "qual": "SplitAcrossBlocksTests",
-     "start": 458
+     "start": 539
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 465,
+     "end": 546,
      "kind": "test",
      "name": "test_exact_and_proportional",
      "qual": "SplitAcrossBlocksTests.test_exact_and_proportional",
      "sig": "def test_exact_and_proportional(self)",
-     "start": 459
+     "start": 540
     },
     {
      "bases": [
@@ -59135,21 +59485,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 481,
+     "end": 562,
      "kind": "class",
      "name": "InputFormatDeterminesEpubOutputFormatTests",
      "qual": "InputFormatDeterminesEpubOutputFormatTests",
-     "start": 468
+     "start": 549
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 481,
+     "end": 562,
      "kind": "test",
      "name": "test_epub_input_produces_a_valid_zip_epub_by_default",
      "qual": "InputFormatDeterminesEpubOutputFormatTests.test_epub_input_produces_a_valid_zip_epub_by_default",
      "sig": "def test_epub_input_produces_a_valid_zip_epub_by_default(self)",
-     "start": 469
+     "start": 550
     }
    ],
    "syspath": []
@@ -59228,21 +59578,6 @@
      "lazy": false,
      "level": 0,
      "line": 6,
-     "module": "PIL",
-     "names": [
-      "Image"
-     ],
-     "status": "external",
-     "targets": [],
-     "top": "PIL"
-    },
-    {
-     "candidates": [],
-     "form": "from",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 7,
      "module": "reportlab.lib.pagesizes",
      "names": [
       "LETTER"
@@ -59257,7 +59592,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 8,
+     "line": 7,
      "module": "reportlab.pdfgen",
      "names": [
       "canvas"
@@ -59272,7 +59607,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 10,
+     "line": 9,
      "module": "",
      "names": [
       "pdfplumber"
@@ -59287,7 +59622,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 12,
+     "line": 11,
      "module": "scholarly_translation.export.common",
      "names": [
       "ExportError",
@@ -59305,7 +59640,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 13,
+     "line": 12,
      "module": "scholarly_translation.export.pdf",
      "names": [
       "export_pdf"
@@ -59322,7 +59657,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 13,
      "module": "scholarly_translation.sources.pdf_extract",
      "names": [
       "extract_pdf"
@@ -59339,7 +59674,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 15,
+     "line": 14,
      "module": "scholarly_translation.core.segmentation",
      "names": [
       "build_structure"
@@ -59356,7 +59691,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 16,
+     "line": 15,
      "module": "scholarly_translation.core.source_reading",
      "names": [
       "build_readings"
@@ -59366,58 +59701,92 @@
       "scholarly_translation/core/source_reading.py"
      ],
      "top": "scholarly_translation"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": true,
+     "level": 0,
+     "line": 136,
+     "module": "scholarly_translation.export.common",
+     "names": [
+      "resolve_hebrew_font"
+     ],
+     "status": "internal",
+     "targets": [
+      "scholarly_translation/export/common.py"
+     ],
+     "top": "scholarly_translation"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": true,
+     "level": 0,
+     "line": 137,
+     "module": "scholarly_translation.export.pdf",
+     "names": [
+      "_PdfWriter"
+     ],
+     "status": "internal",
+     "targets": [
+      "scholarly_translation/export/pdf.py"
+     ],
+     "top": "scholarly_translation"
     }
    ],
    "symbols": [
     {
      "decorators": [],
      "doc": "",
-     "end": 23,
+     "end": 22,
      "kind": "function",
      "name": "_human_decision",
      "qual": "_human_decision",
      "sig": "def _human_decision(candidate, reason='verified against page image')",
-     "start": 19
+     "start": 18
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 33,
+     "end": 32,
      "kind": "function",
      "name": "_resolve_all_pages",
      "qual": "_resolve_all_pages",
      "sig": "def _resolve_all_pages(document)",
-     "start": 26
+     "start": 25
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 45,
+     "end": 44,
      "kind": "function",
      "name": "_draw_lines",
      "qual": "_draw_lines",
      "sig": "def _draw_lines(path, lines, pagesize=LETTER)",
-     "start": 36
+     "start": 35
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 52,
+     "end": 51,
      "kind": "function",
      "name": "_build_structure_from_lines",
      "qual": "_build_structure_from_lines",
      "sig": "def _build_structure_from_lines(path, lines, **unit_policy_kwargs)",
-     "start": 48
+     "start": 47
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 57,
+     "end": 56,
      "kind": "function",
      "name": "_hebrew_translations",
      "qual": "_hebrew_translations",
      "sig": "def _hebrew_translations(structure, text='טקסט מתורגם לעברית', approved=True)",
-     "start": 55
+     "start": 54
     },
     {
      "bases": [
@@ -59425,61 +59794,61 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 82,
+     "end": 81,
      "kind": "class",
      "name": "BidiReorderTests",
      "qual": "BidiReorderTests",
+     "start": 59
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 61,
+     "kind": "test",
+     "name": "test_pure_hebrew_word_is_character_reversed",
+     "qual": "BidiReorderTests.test_pure_hebrew_word_is_character_reversed",
+     "sig": "def test_pure_hebrew_word_is_character_reversed(self)",
      "start": 60
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 62,
-     "kind": "test",
-     "name": "test_pure_hebrew_word_is_character_reversed",
-     "qual": "BidiReorderTests.test_pure_hebrew_word_is_character_reversed",
-     "sig": "def test_pure_hebrew_word_is_character_reversed(self)",
-     "start": 61
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 69,
+     "end": 68,
      "kind": "test",
      "name": "test_numbered_list_marker_keeps_its_number_whole",
      "qual": "BidiReorderTests.test_numbered_list_marker_keeps_its_number_whole",
      "sig": "def test_numbered_list_marker_keeps_its_number_whole(self)",
-     "start": 64
+     "start": 63
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 74,
+     "end": 73,
      "kind": "test",
      "name": "test_brackets_are_mirrored_when_fully_inside_hebrew_text",
      "qual": "BidiReorderTests.test_brackets_are_mirrored_when_fully_inside_hebrew_text",
      "sig": "def test_brackets_are_mirrored_when_fully_inside_hebrew_text(self)",
-     "start": 71
+     "start": 70
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 78,
+     "end": 77,
      "kind": "test",
      "name": "test_latin_citation_island_is_not_reversed_or_mirrored",
      "qual": "BidiReorderTests.test_latin_citation_island_is_not_reversed_or_mirrored",
      "sig": "def test_latin_citation_island_is_not_reversed_or_mirrored(self)",
-     "start": 76
+     "start": 75
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 82,
+     "end": 81,
      "kind": "test",
      "name": "test_empty_and_plain_ascii_text_are_unaffected",
      "qual": "BidiReorderTests.test_empty_and_plain_ascii_text_are_unaffected",
      "sig": "def test_empty_and_plain_ascii_text_are_unaffected(self)",
-     "start": 80
+     "start": 79
     },
     {
      "bases": [
@@ -59487,71 +59856,91 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 165,
+     "end": 179,
      "kind": "class",
      "name": "PdfExportStructureTests",
      "qual": "PdfExportStructureTests",
+     "start": 84
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 88,
+     "kind": "method",
+     "name": "setUp",
+     "qual": "PdfExportStructureTests.setUp",
+     "sig": "def setUp(self)",
      "start": 85
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 89,
-     "kind": "method",
-     "name": "setUp",
-     "qual": "PdfExportStructureTests.setUp",
-     "sig": "def setUp(self)",
-     "start": 86
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 110,
+     "end": 109,
      "kind": "test",
      "name": "test_heading_hierarchy_paragraph_and_formula_are_rendered_and_traceable",
      "qual": "PdfExportStructureTests.test_heading_hierarchy_paragraph_and_formula_are_rendered_and_traceable",
      "sig": "def test_heading_hierarchy_paragraph_and_formula_are_rendered_and_traceable(self)",
-     "start": 91
+     "start": 90
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 124,
+     "end": 123,
      "kind": "test",
      "name": "test_footnote_note_kind_is_rendered_distinctly_and_recorded",
      "qual": "PdfExportStructureTests.test_footnote_note_kind_is_rendered_distinctly_and_recorded",
      "sig": "def test_footnote_note_kind_is_rendered_distinctly_and_recorded(self)",
-     "start": 112
+     "start": 111
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 139,
+     "end": 133,
      "kind": "test",
-     "name": "test_image_is_embedded_near_its_caption_node",
-     "qual": "PdfExportStructureTests.test_image_is_embedded_near_its_caption_node",
-     "sig": "def test_image_is_embedded_near_its_caption_node(self)",
-     "start": 126
+     "name": "test_a_word_wider_than_the_line_is_broken_and_its_note_stays",
+     "qual": "PdfExportStructureTests.test_a_word_wider_than_the_line_is_broken_and_its_note_stays",
+     "sig": "def test_a_word_wider_than_the_line_is_broken_and_its_note_stays(self)",
+     "start": 125
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 152,
+     "end": 144,
+     "kind": "test",
+     "name": "test_marks_follow_their_words_past_a_broken_word",
+     "qual": "PdfExportStructureTests.test_marks_follow_their_words_past_a_broken_word",
+     "sig": "def test_marks_follow_their_words_past_a_broken_word(self)",
+     "start": 135
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 153,
+     "kind": "test",
+     "name": "test_characters_without_a_glyph_are_recorded",
+     "qual": "PdfExportStructureTests.test_characters_without_a_glyph_are_recorded",
+     "sig": "def test_characters_without_a_glyph_are_recorded(self)",
+     "start": 146
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 166,
      "kind": "test",
      "name": "test_multipage_generation_and_readable_reflow",
      "qual": "PdfExportStructureTests.test_multipage_generation_and_readable_reflow",
      "sig": "def test_multipage_generation_and_readable_reflow(self)",
-     "start": 141
+     "start": 155
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 165,
+     "end": 179,
      "kind": "test",
      "name": "test_rtl_rendering_matches_reorder_function_on_the_physical_page",
      "qual": "PdfExportStructureTests.test_rtl_rendering_matches_reorder_function_on_the_physical_page",
      "sig": "def test_rtl_rendering_matches_reorder_function_on_the_physical_page(self)",
-     "start": 154
+     "start": 168
     },
     {
      "bases": [
@@ -59559,71 +59948,61 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 204,
+     "end": 209,
      "kind": "class",
      "name": "PdfExportErrorHandlingTests",
      "qual": "PdfExportErrorHandlingTests",
-     "start": 168
+     "start": 182
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 172,
+     "end": 186,
      "kind": "method",
      "name": "setUp",
      "qual": "PdfExportErrorHandlingTests.setUp",
      "sig": "def setUp(self)",
-     "start": 169
+     "start": 183
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 177,
+     "end": 191,
      "kind": "test",
      "name": "test_invalid_structure_raises_specific_clean_exception",
      "qual": "PdfExportErrorHandlingTests.test_invalid_structure_raises_specific_clean_exception",
      "sig": "def test_invalid_structure_raises_specific_clean_exception(self)",
-     "start": 174
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 181,
-     "kind": "test",
-     "name": "test_schema1_structure_is_rejected_with_a_clear_message",
-     "qual": "PdfExportErrorHandlingTests.test_schema1_structure_is_rejected_with_a_clear_message",
-     "sig": "def test_schema1_structure_is_rejected_with_a_clear_message(self)",
-     "start": 179
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 188,
-     "kind": "test",
-     "name": "test_malformed_translation_mapping_raises_specific_exception",
-     "qual": "PdfExportErrorHandlingTests.test_malformed_translation_mapping_raises_specific_exception",
-     "sig": "def test_malformed_translation_mapping_raises_specific_exception(self)",
-     "start": 183
+     "start": 188
     },
     {
      "decorators": [],
      "doc": "",
      "end": 195,
      "kind": "test",
-     "name": "test_missing_translation_falls_back_to_source_with_recorded_limitation",
-     "qual": "PdfExportErrorHandlingTests.test_missing_translation_falls_back_to_source_with_recorded_limitation",
-     "sig": "def test_missing_translation_falls_back_to_source_with_recorded_limitation(self)",
-     "start": 190
+     "name": "test_schema1_structure_is_rejected_with_a_clear_message",
+     "qual": "PdfExportErrorHandlingTests.test_schema1_structure_is_rejected_with_a_clear_message",
+     "sig": "def test_schema1_structure_is_rejected_with_a_clear_message(self)",
+     "start": 193
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 204,
+     "end": 202,
      "kind": "test",
-     "name": "test_undecodable_image_degrades_gracefully_without_crashing_export",
-     "qual": "PdfExportErrorHandlingTests.test_undecodable_image_degrades_gracefully_without_crashing_export",
-     "sig": "def test_undecodable_image_degrades_gracefully_without_crashing_export(self)",
+     "name": "test_malformed_translation_mapping_raises_specific_exception",
+     "qual": "PdfExportErrorHandlingTests.test_malformed_translation_mapping_raises_specific_exception",
+     "sig": "def test_malformed_translation_mapping_raises_specific_exception(self)",
      "start": 197
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 209,
+     "kind": "test",
+     "name": "test_missing_translation_falls_back_to_source_with_recorded_limitation",
+     "qual": "PdfExportErrorHandlingTests.test_missing_translation_falls_back_to_source_with_recorded_limitation",
+     "sig": "def test_missing_translation_falls_back_to_source_with_recorded_limitation(self)",
+     "start": 204
     },
     {
      "bases": [
@@ -59631,21 +60010,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 217,
+     "end": 222,
      "kind": "class",
      "name": "InputFormatDeterminesOutputFormatTests",
      "qual": "InputFormatDeterminesOutputFormatTests",
-     "start": 207
+     "start": 212
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 217,
+     "end": 222,
      "kind": "test",
      "name": "test_pdf_input_structure_produces_pdf_bytes_by_default",
      "qual": "InputFormatDeterminesOutputFormatTests.test_pdf_input_structure_produces_pdf_bytes_by_default",
      "sig": "def test_pdf_input_structure_produces_pdf_bytes_by_default(self)",
-     "start": 208
+     "start": 213
     }
    ],
    "syspath": []
@@ -77993,6 +78372,40 @@
       "scholarly_translation/translate/translation.py"
      ],
      "top": "scholarly_translation"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 119,
+     "module": "tests.sources.test_long_docs_input",
+     "names": [
+      "XHTML",
+      "build_epub"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "tests"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": true,
+     "level": 0,
+     "line": 158,
+     "module": "scholarly_translation.sources.epub_archive",
+     "names": [
+      "EpubArchiveError",
+      "parse_xml"
+     ],
+     "status": "internal",
+     "targets": [
+      "scholarly_translation/sources/epub_archive.py"
+     ],
+     "top": "scholarly_translation"
     }
    ],
    "symbols": [
@@ -78093,94 +78506,82 @@
       "unittest.TestCase"
      ],
      "decorators": [],
-     "doc": "",
-     "end": 148,
+     "doc": "Every piece of a chapter's text is extracted once, with its own kind.",
+     "end": 171,
      "kind": "class",
-     "name": "DigitalTextCandidateShapeTests",
-     "qual": "DigitalTextCandidateShapeTests",
+     "name": "EpubTextBlockTests",
+     "qual": "EpubTextBlockTests",
      "start": 115
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 121,
+     "end": 124,
      "kind": "method",
-     "name": "setUp",
-     "qual": "DigitalTextCandidateShapeTests.setUp",
-     "sig": "def setUp(self)",
-     "start": 116
+     "name": "_blocks",
+     "qual": "EpubTextBlockTests._blocks",
+     "sig": "def _blocks(self, body, head='', **options)",
+     "start": 118
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 131,
+     "end": 129,
      "kind": "test",
-     "name": "test_candidate_origin_and_geometry_absence",
-     "qual": "DigitalTextCandidateShapeTests.test_candidate_origin_and_geometry_absence",
-     "sig": "def test_candidate_origin_and_geometry_absence(self)",
-     "start": 123
+     "name": "test_line_breaks_and_ruby",
+     "qual": "EpubTextBlockTests.test_line_breaks_and_ruby",
+     "sig": "def test_line_breaks_and_ruby(self)",
+     "start": 126
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 144,
+     "end": 136,
      "kind": "test",
-     "name": "test_anchor_shape_has_no_bbox_and_carries_node_kind_level",
-     "qual": "DigitalTextCandidateShapeTests.test_anchor_shape_has_no_bbox_and_carries_node_kind_level",
-     "sig": "def test_anchor_shape_has_no_bbox_and_carries_node_kind_level(self)",
-     "start": 133
+     "name": "test_text_outside_paragraph_tags",
+     "qual": "EpubTextBlockTests.test_text_outside_paragraph_tags",
+     "sig": "def test_text_outside_paragraph_tags(self)",
+     "start": 131
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 143,
+     "kind": "test",
+     "name": "test_nested_blocks_are_taken_once",
+     "qual": "EpubTextBlockTests.test_nested_blocks_are_taken_once",
+     "sig": "def test_nested_blocks_are_taken_once(self)",
+     "start": 138
     },
     {
      "decorators": [],
      "doc": "",
      "end": 148,
      "kind": "test",
-     "name": "test_ocr_bundle_rejected_for_epub_documents",
-     "qual": "DigitalTextCandidateShapeTests.test_ocr_bundle_rejected_for_epub_documents",
-     "sig": "def test_ocr_bundle_rejected_for_epub_documents(self)",
-     "start": 146
-    },
-    {
-     "bases": [
-      "unittest.TestCase"
-     ],
-     "decorators": [],
-     "doc": "",
-     "end": 182,
-     "kind": "class",
-     "name": "EpubStructureNodeMappingTests",
-     "qual": "EpubStructureNodeMappingTests",
-     "start": 151
+     "name": "test_the_old_walk_is_still_available",
+     "qual": "EpubTextBlockTests.test_the_old_walk_is_still_available",
+     "sig": "def test_the_old_walk_is_still_available(self)",
+     "start": 145
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 156,
-     "kind": "method",
-     "name": "setUp",
-     "qual": "EpubStructureNodeMappingTests.setUp",
-     "sig": "def setUp(self)",
-     "start": 152
+     "end": 155,
+     "kind": "test",
+     "name": "test_a_plain_doctype_and_html_entities_are_read",
+     "qual": "EpubTextBlockTests.test_a_plain_doctype_and_html_entities_are_read",
+     "sig": "def test_a_plain_doctype_and_html_entities_are_read(self)",
+     "start": 150
     },
     {
      "decorators": [],
      "doc": "",
      "end": 171,
      "kind": "test",
-     "name": "test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess",
-     "qual": "EpubStructureNodeMappingTests.test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess",
-     "sig": "def test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess(self)",
-     "start": 158
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 182,
-     "kind": "test",
-     "name": "test_units_and_unit_node_links_are_valid_schema2",
-     "qual": "EpubStructureNodeMappingTests.test_units_and_unit_node_links_are_valid_schema2",
-     "sig": "def test_units_and_unit_node_links_are_valid_schema2(self)",
-     "start": 173
+     "name": "test_declared_entities_are_rejected_in_every_encoding",
+     "qual": "EpubTextBlockTests.test_declared_entities_are_rejected_in_every_encoding",
+     "sig": "def test_declared_entities_are_rejected_in_every_encoding(self)",
+     "start": 157
     },
     {
      "bases": [
@@ -78188,31 +78589,125 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 198,
+     "end": 207,
      "kind": "class",
-     "name": "InvalidNodeKindRejectionTests",
-     "qual": "InvalidNodeKindRejectionTests",
-     "start": 185
+     "name": "DigitalTextCandidateShapeTests",
+     "qual": "DigitalTextCandidateShapeTests",
+     "start": 174
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 180,
+     "kind": "method",
+     "name": "setUp",
+     "qual": "DigitalTextCandidateShapeTests.setUp",
+     "sig": "def setUp(self)",
+     "start": 175
     },
     {
      "decorators": [],
      "doc": "",
      "end": 190,
      "kind": "test",
-     "name": "test_unrecognized_node_kind_raises_structure_error_not_silently_accepted",
-     "qual": "InvalidNodeKindRejectionTests.test_unrecognized_node_kind_raises_structure_error_not_silently_accepted",
-     "sig": "def test_unrecognized_node_kind_raises_structure_error_not_silently_accepted(self)",
-     "start": 186
+     "name": "test_candidate_origin_and_geometry_absence",
+     "qual": "DigitalTextCandidateShapeTests.test_candidate_origin_and_geometry_absence",
+     "sig": "def test_candidate_origin_and_geometry_absence(self)",
+     "start": 182
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 198,
+     "end": 203,
+     "kind": "test",
+     "name": "test_anchor_shape_has_no_bbox_and_carries_node_kind_level",
+     "qual": "DigitalTextCandidateShapeTests.test_anchor_shape_has_no_bbox_and_carries_node_kind_level",
+     "sig": "def test_anchor_shape_has_no_bbox_and_carries_node_kind_level(self)",
+     "start": 192
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 207,
+     "kind": "test",
+     "name": "test_ocr_bundle_rejected_for_epub_documents",
+     "qual": "DigitalTextCandidateShapeTests.test_ocr_bundle_rejected_for_epub_documents",
+     "sig": "def test_ocr_bundle_rejected_for_epub_documents(self)",
+     "start": 205
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 241,
+     "kind": "class",
+     "name": "EpubStructureNodeMappingTests",
+     "qual": "EpubStructureNodeMappingTests",
+     "start": 210
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 215,
+     "kind": "method",
+     "name": "setUp",
+     "qual": "EpubStructureNodeMappingTests.setUp",
+     "sig": "def setUp(self)",
+     "start": 211
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 230,
+     "kind": "test",
+     "name": "test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess",
+     "qual": "EpubStructureNodeMappingTests.test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess",
+     "sig": "def test_node_kinds_and_levels_match_fixture_tags_not_a_classify_line_guess(self)",
+     "start": 217
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 241,
+     "kind": "test",
+     "name": "test_units_and_unit_node_links_are_valid_schema2",
+     "qual": "EpubStructureNodeMappingTests.test_units_and_unit_node_links_are_valid_schema2",
+     "sig": "def test_units_and_unit_node_links_are_valid_schema2(self)",
+     "start": 232
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 257,
+     "kind": "class",
+     "name": "InvalidNodeKindRejectionTests",
+     "qual": "InvalidNodeKindRejectionTests",
+     "start": 244
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 249,
+     "kind": "test",
+     "name": "test_unrecognized_node_kind_raises_structure_error_not_silently_accepted",
+     "qual": "InvalidNodeKindRejectionTests.test_unrecognized_node_kind_raises_structure_error_not_silently_accepted",
+     "sig": "def test_unrecognized_node_kind_raises_structure_error_not_silently_accepted(self)",
+     "start": 245
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 257,
      "kind": "test",
      "name": "test_valid_node_kinds_from_full_vocabulary_are_accepted",
      "qual": "InvalidNodeKindRejectionTests.test_valid_node_kinds_from_full_vocabulary_are_accepted",
      "sig": "def test_valid_node_kinds_from_full_vocabulary_are_accepted(self)",
-     "start": 192
+     "start": 251
     },
     {
      "bases": [
@@ -78220,41 +78715,41 @@
      ],
      "decorators": [],
      "doc": "The concrete proof that the original blocking error -- every reading",
-     "end": 232,
+     "end": 291,
      "kind": "class",
      "name": "TranslationRequestAcceptanceTests",
      "qual": "TranslationRequestAcceptanceTests",
-     "start": 201
+     "start": 260
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 210,
+     "end": 269,
      "kind": "method",
      "name": "setUp",
      "qual": "TranslationRequestAcceptanceTests.setUp",
      "sig": "def setUp(self)",
-     "start": 206
+     "start": 265
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 222,
+     "end": 281,
      "kind": "test",
      "name": "test_build_translation_request_succeeds_for_epub_derived_unit",
      "qual": "TranslationRequestAcceptanceTests.test_build_translation_request_succeeds_for_epub_derived_unit",
      "sig": "def test_build_translation_request_succeeds_for_epub_derived_unit(self)",
-     "start": 212
+     "start": 271
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 232,
+     "end": 291,
      "kind": "test",
      "name": "test_build_translation_request_succeeds_for_every_unit",
      "qual": "TranslationRequestAcceptanceTests.test_build_translation_request_succeeds_for_every_unit",
      "sig": "def test_build_translation_request_succeeds_for_every_unit(self)",
-     "start": 224
+     "start": 283
     }
    ],
    "syspath": []
@@ -79327,10 +79822,25 @@
     {
      "candidates": [],
      "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "unittest",
+     "names": [
+      "mock"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "unittest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 5,
+     "line": 6,
      "module": "scholarly_translation",
      "names": [
       "__main__"
@@ -79347,7 +79857,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 6,
+     "line": 7,
      "module": "scholarly_translation.sources.pdf_extract",
      "names": [
       "ExtractionError",
@@ -79368,7 +79878,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 13,
+     "line": 14,
      "module": "scholarly_translation.core.records",
      "names": [
       "Document",
@@ -79388,7 +79898,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 15,
      "module": "scholarly_translation.core.store",
      "names": [
       "load_document",
@@ -79406,7 +79916,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 16,
+     "line": 17,
      "module": "pdf_fixture",
      "names": [
       "PAGE1_LINES",
@@ -79422,11 +79932,75 @@
     },
     {
      "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 22,
+     "module": "reportlab.pdfgen",
+     "names": [
+      "canvas"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "reportlab"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": true,
+     "level": 0,
+     "line": 71,
+     "module": "scholarly_translation.translate.document_draft",
+     "names": [
+      "structure_from_document"
+     ],
+     "status": "internal",
+     "targets": [
+      "scholarly_translation/translate/document_draft.py"
+     ],
+     "top": "scholarly_translation"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 83,
+     "module": "pdfplumber.page",
+     "names": [
+      "Page"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pdfplumber"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": true,
+     "level": 0,
+     "line": 84,
+     "module": "scholarly_translation.sources",
+     "names": [
+      "pdf_extract"
+     ],
+     "status": "internal",
+     "targets": [
+      "scholarly_translation/sources/pdf_extract.py"
+     ],
+     "top": "scholarly_translation"
+    },
+    {
+     "candidates": [],
      "form": "import",
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 24,
+     "line": 97,
      "module": "",
      "names": [
       "copy"
@@ -79441,7 +80015,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 39,
+     "line": 112,
      "module": "reportlab.pdfgen",
      "names": [
       "canvas"
@@ -79456,7 +80030,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 40,
+     "line": 113,
      "module": "reportlab.lib.pdfencrypt",
      "names": [
       "StandardEncryption"
@@ -79471,7 +80045,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 137,
+     "line": 210,
      "module": "",
      "names": [
       "hashlib"
@@ -79483,216 +80057,288 @@
    ],
    "symbols": [
     {
+     "decorators": [],
+     "doc": "One LETTER page: ``rows`` of (x, y from the top, text), ``rules`` of y from the top.",
+     "end": 29,
+     "kind": "function",
+     "name": "_draw",
+     "qual": "_draw",
+     "sig": "def _draw(path, rows, rules=())",
+     "start": 20
+    },
+    {
      "bases": [
       "unittest.TestCase"
      ],
      "decorators": [],
      "doc": "",
-     "end": 297,
+     "end": 78,
      "kind": "class",
-     "name": "ExtractPdfTests",
-     "qual": "ExtractPdfTests",
-     "start": 19
+     "name": "TwoColumnPageTests",
+     "qual": "TwoColumnPageTests",
+     "start": 32
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 31,
-     "kind": "test",
-     "name": "test_schema_3_pdf_requires_geometry_and_source_text",
-     "qual": "ExtractPdfTests.test_schema_3_pdf_requires_geometry_and_source_text",
-     "sig": "def test_schema_3_pdf_requires_geometry_and_source_text(self)",
-     "start": 20
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 36,
-     "kind": "test",
-     "name": "test_nonpositive_and_nonfinite_geometry_rejected",
-     "qual": "ExtractPdfTests.test_nonpositive_and_nonfinite_geometry_rejected",
-     "sig": "def test_nonpositive_and_nonfinite_geometry_rejected(self)",
-     "start": 33
+     "end": 41,
+     "kind": "method",
+     "name": "_texts",
+     "qual": "TwoColumnPageTests._texts",
+     "sig": "def _texts(self, rows, rules=())",
+     "start": 37
     },
     {
      "decorators": [],
      "doc": "",
      "end": 48,
      "kind": "test",
-     "name": "test_encrypted_pdf_fails_without_password_disclosure",
-     "qual": "ExtractPdfTests.test_encrypted_pdf_fails_without_password_disclosure",
-     "sig": "def test_encrypted_pdf_fails_without_password_disclosure(self)",
-     "start": 38
+     "name": "test_columns_are_read_one_after_the_other",
+     "qual": "TwoColumnPageTests.test_columns_are_read_one_after_the_other",
+     "sig": "def test_columns_are_read_one_after_the_other(self)",
+     "start": 43
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 53,
-     "kind": "method",
-     "name": "_fixture",
-     "qual": "ExtractPdfTests._fixture",
-     "sig": "def _fixture(self, tmp_dir: Path) -> Path",
+     "end": 68,
+     "kind": "test",
+     "name": "test_other_pages_stay_as_extracted",
+     "qual": "TwoColumnPageTests.test_other_pages_stay_as_extracted",
+     "sig": "def test_other_pages_stay_as_extracted(self)",
      "start": 50
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 85,
+     "end": 78,
      "kind": "test",
-     "name": "test_extract_two_pages_reading_order_and_content",
-     "qual": "ExtractPdfTests.test_extract_two_pages_reading_order_and_content",
-     "sig": "def test_extract_two_pages_reading_order_and_content(self)",
-     "start": 55
+     "name": "test_the_second_column_keeps_its_own_paragraphs",
+     "qual": "TwoColumnPageTests.test_the_second_column_keeps_its_own_paragraphs",
+     "sig": "def test_the_second_column_keeps_its_own_paragraphs(self)",
+     "start": 70
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 370,
+     "kind": "class",
+     "name": "ExtractPdfTests",
+     "qual": "ExtractPdfTests",
+     "start": 81
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 91,
+     "kind": "test",
+     "name": "test_each_page_is_released_before_the_next_is_read",
+     "qual": "ExtractPdfTests.test_each_page_is_released_before_the_next_is_read",
+     "sig": "def test_each_page_is_released_before_the_next_is_read(self)",
+     "start": 82
     },
     {
      "decorators": [],
      "doc": "",
      "end": 104,
      "kind": "test",
-     "name": "test_spans_and_bboxes",
-     "qual": "ExtractPdfTests.test_spans_and_bboxes",
-     "sig": "def test_spans_and_bboxes(self)",
-     "start": 87
+     "name": "test_schema_3_pdf_requires_geometry_and_source_text",
+     "qual": "ExtractPdfTests.test_schema_3_pdf_requires_geometry_and_source_text",
+     "sig": "def test_schema_3_pdf_requires_geometry_and_source_text(self)",
+     "start": 93
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 109,
+     "kind": "test",
+     "name": "test_nonpositive_and_nonfinite_geometry_rejected",
+     "qual": "ExtractPdfTests.test_nonpositive_and_nonfinite_geometry_rejected",
+     "sig": "def test_nonpositive_and_nonfinite_geometry_rejected(self)",
+     "start": 106
     },
     {
      "decorators": [],
      "doc": "",
      "end": 121,
      "kind": "test",
-     "name": "test_stable_ids_on_repeat_and_relocation",
-     "qual": "ExtractPdfTests.test_stable_ids_on_repeat_and_relocation",
-     "sig": "def test_stable_ids_on_repeat_and_relocation(self)",
-     "start": 106
+     "name": "test_encrypted_pdf_fails_without_password_disclosure",
+     "qual": "ExtractPdfTests.test_encrypted_pdf_fails_without_password_disclosure",
+     "sig": "def test_encrypted_pdf_fails_without_password_disclosure(self)",
+     "start": 111
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 134,
-     "kind": "test",
-     "name": "test_ids_change_with_bytes_or_version",
-     "qual": "ExtractPdfTests.test_ids_change_with_bytes_or_version",
-     "sig": "def test_ids_change_with_bytes_or_version(self)",
+     "end": 126,
+     "kind": "method",
+     "name": "_fixture",
+     "qual": "ExtractPdfTests._fixture",
+     "sig": "def _fixture(self, tmp_dir: Path) -> Path",
      "start": 123
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 143,
+     "end": 158,
      "kind": "test",
-     "name": "test_measured_hash_matches_file",
-     "qual": "ExtractPdfTests.test_measured_hash_matches_file",
-     "sig": "def test_measured_hash_matches_file(self)",
-     "start": 136
+     "name": "test_extract_two_pages_reading_order_and_content",
+     "qual": "ExtractPdfTests.test_extract_two_pages_reading_order_and_content",
+     "sig": "def test_extract_two_pages_reading_order_and_content(self)",
+     "start": 128
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 154,
+     "end": 177,
      "kind": "test",
-     "name": "test_blank_page_flagged_needs_ocr",
-     "qual": "ExtractPdfTests.test_blank_page_flagged_needs_ocr",
-     "sig": "def test_blank_page_flagged_needs_ocr(self)",
-     "start": 145
+     "name": "test_spans_and_bboxes",
+     "qual": "ExtractPdfTests.test_spans_and_bboxes",
+     "sig": "def test_spans_and_bboxes(self)",
+     "start": 160
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 166,
+     "end": 194,
      "kind": "test",
-     "name": "test_persist_and_reload_roundtrip",
-     "qual": "ExtractPdfTests.test_persist_and_reload_roundtrip",
-     "sig": "def test_persist_and_reload_roundtrip(self)",
-     "start": 156
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 196,
-     "kind": "test",
-     "name": "test_legacy_schema_1_and_2_still_readable",
-     "qual": "ExtractPdfTests.test_legacy_schema_1_and_2_still_readable",
-     "sig": "def test_legacy_schema_1_and_2_still_readable(self)",
-     "start": 168
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 200,
-     "kind": "test",
-     "name": "test_missing_pdf_raises_extraction_error",
-     "qual": "ExtractPdfTests.test_missing_pdf_raises_extraction_error",
-     "sig": "def test_missing_pdf_raises_extraction_error(self)",
-     "start": 198
+     "name": "test_stable_ids_on_repeat_and_relocation",
+     "qual": "ExtractPdfTests.test_stable_ids_on_repeat_and_relocation",
+     "sig": "def test_stable_ids_on_repeat_and_relocation(self)",
+     "start": 179
     },
     {
      "decorators": [],
      "doc": "",
      "end": 207,
      "kind": "test",
-     "name": "test_empty_file_raises_extraction_error",
-     "qual": "ExtractPdfTests.test_empty_file_raises_extraction_error",
-     "sig": "def test_empty_file_raises_extraction_error(self)",
-     "start": 202
+     "name": "test_ids_change_with_bytes_or_version",
+     "qual": "ExtractPdfTests.test_ids_change_with_bytes_or_version",
+     "sig": "def test_ids_change_with_bytes_or_version(self)",
+     "start": 196
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 214,
+     "end": 216,
      "kind": "test",
-     "name": "test_corrupt_pdf_raises_extraction_error",
-     "qual": "ExtractPdfTests.test_corrupt_pdf_raises_extraction_error",
-     "sig": "def test_corrupt_pdf_raises_extraction_error(self)",
+     "name": "test_measured_hash_matches_file",
+     "qual": "ExtractPdfTests.test_measured_hash_matches_file",
+     "sig": "def test_measured_hash_matches_file(self)",
      "start": 209
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 226,
+     "end": 227,
      "kind": "test",
-     "name": "test_invalid_bbox_raises_record_validation_error",
-     "qual": "ExtractPdfTests.test_invalid_bbox_raises_record_validation_error",
-     "sig": "def test_invalid_bbox_raises_record_validation_error(self)",
-     "start": 216
+     "name": "test_blank_page_flagged_needs_ocr",
+     "qual": "ExtractPdfTests.test_blank_page_flagged_needs_ocr",
+     "sig": "def test_blank_page_flagged_needs_ocr(self)",
+     "start": 218
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 247,
+     "end": 239,
      "kind": "test",
-     "name": "test_bbox_out_of_page_bounds_raises_record_validation_error",
-     "qual": "ExtractPdfTests.test_bbox_out_of_page_bounds_raises_record_validation_error",
-     "sig": "def test_bbox_out_of_page_bounds_raises_record_validation_error(self)",
-     "start": 228
+     "name": "test_persist_and_reload_roundtrip",
+     "qual": "ExtractPdfTests.test_persist_and_reload_roundtrip",
+     "sig": "def test_persist_and_reload_roundtrip(self)",
+     "start": 229
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 261,
+     "end": 269,
      "kind": "test",
-     "name": "test_degenerate_line_boxes_become_valid_page_evidence",
-     "qual": "ExtractPdfTests.test_degenerate_line_boxes_become_valid_page_evidence",
-     "sig": "def test_degenerate_line_boxes_become_valid_page_evidence(self)",
-     "start": 249
+     "name": "test_legacy_schema_1_and_2_still_readable",
+     "qual": "ExtractPdfTests.test_legacy_schema_1_and_2_still_readable",
+     "sig": "def test_legacy_schema_1_and_2_still_readable(self)",
+     "start": 241
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 273,
+     "kind": "test",
+     "name": "test_missing_pdf_raises_extraction_error",
+     "qual": "ExtractPdfTests.test_missing_pdf_raises_extraction_error",
+     "sig": "def test_missing_pdf_raises_extraction_error(self)",
+     "start": 271
     },
     {
      "decorators": [],
      "doc": "",
      "end": 280,
      "kind": "test",
-     "name": "test_render_pages_and_comparison_html",
-     "qual": "ExtractPdfTests.test_render_pages_and_comparison_html",
-     "sig": "def test_render_pages_and_comparison_html(self)",
-     "start": 263
+     "name": "test_empty_file_raises_extraction_error",
+     "qual": "ExtractPdfTests.test_empty_file_raises_extraction_error",
+     "sig": "def test_empty_file_raises_extraction_error(self)",
+     "start": 275
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 297,
+     "end": 287,
+     "kind": "test",
+     "name": "test_corrupt_pdf_raises_extraction_error",
+     "qual": "ExtractPdfTests.test_corrupt_pdf_raises_extraction_error",
+     "sig": "def test_corrupt_pdf_raises_extraction_error(self)",
+     "start": 282
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 299,
+     "kind": "test",
+     "name": "test_invalid_bbox_raises_record_validation_error",
+     "qual": "ExtractPdfTests.test_invalid_bbox_raises_record_validation_error",
+     "sig": "def test_invalid_bbox_raises_record_validation_error(self)",
+     "start": 289
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 320,
+     "kind": "test",
+     "name": "test_bbox_out_of_page_bounds_raises_record_validation_error",
+     "qual": "ExtractPdfTests.test_bbox_out_of_page_bounds_raises_record_validation_error",
+     "sig": "def test_bbox_out_of_page_bounds_raises_record_validation_error(self)",
+     "start": 301
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 334,
+     "kind": "test",
+     "name": "test_degenerate_line_boxes_become_valid_page_evidence",
+     "qual": "ExtractPdfTests.test_degenerate_line_boxes_become_valid_page_evidence",
+     "sig": "def test_degenerate_line_boxes_become_valid_page_evidence(self)",
+     "start": 322
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 353,
+     "kind": "test",
+     "name": "test_render_pages_and_comparison_html",
+     "qual": "ExtractPdfTests.test_render_pages_and_comparison_html",
+     "sig": "def test_render_pages_and_comparison_html(self)",
+     "start": 336
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 370,
      "kind": "test",
      "name": "test_cli_extract_pdf_writes_expected_outputs_and_inspect_consumes_it",
      "qual": "ExtractPdfTests.test_cli_extract_pdf_writes_expected_outputs_and_inspect_consumes_it",
      "sig": "def test_cli_extract_pdf_writes_expected_outputs_and_inspect_consumes_it(self)",
-     "start": 282
+     "start": 355
     }
    ],
    "syspath": []
@@ -80087,7 +80733,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 157,
+     "end": 174,
      "kind": "class",
      "name": "UnitTests",
      "qual": "UnitTests",
@@ -80116,22 +80762,32 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 126,
+     "end": 137,
      "kind": "test",
-     "name": "test_vision_text_validator",
-     "qual": "UnitTests.test_vision_text_validator",
-     "sig": "def test_vision_text_validator(self)",
+     "name": "test_a_failed_page_is_read_again_by_the_next_run",
+     "qual": "UnitTests.test_a_failed_page_is_read_again_by_the_next_run",
+     "sig": "def test_a_failed_page_is_read_again_by_the_next_run(self)",
      "start": 122
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 157,
+     "end": 143,
+     "kind": "test",
+     "name": "test_vision_text_validator",
+     "qual": "UnitTests.test_vision_text_validator",
+     "sig": "def test_vision_text_validator(self)",
+     "start": 139
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 174,
      "kind": "test",
      "name": "test_adapters_send_the_image",
      "qual": "UnitTests.test_adapters_send_the_image",
      "sig": "def test_adapters_send_the_image(self)",
-     "start": 128
+     "start": 145
     },
     {
      "bases": [
@@ -80141,91 +80797,91 @@
       "unittest.skipUnless(TESSERACT, 'local Tesseract is not installed')"
      ],
      "doc": "",
-     "end": 241,
+     "end": 258,
      "kind": "class",
      "name": "ScannedFlowTests",
      "qual": "ScannedFlowTests",
-     "start": 161
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 167,
-     "kind": "method",
-     "name": "setUp",
-     "qual": "ScannedFlowTests.setUp",
-     "sig": "def setUp(self)",
-     "start": 162
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 174,
-     "kind": "method",
-     "name": "run_job",
-     "qual": "ScannedFlowTests.run_job",
-     "sig": "def run_job(self, model, review='vision', jobs=None)",
-     "start": 169
+     "start": 178
     },
     {
      "decorators": [],
      "doc": "",
      "end": 184,
      "kind": "method",
-     "name": "wait",
-     "qual": "ScannedFlowTests.wait",
-     "sig": "def wait(self, jobs, job_id)",
-     "start": 176
+     "name": "setUp",
+     "qual": "ScannedFlowTests.setUp",
+     "sig": "def setUp(self)",
+     "start": 179
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 192,
-     "kind": "test",
-     "name": "test_local_ocr_bundle_is_valid_evidence",
-     "qual": "ScannedFlowTests.test_local_ocr_bundle_is_valid_evidence",
-     "sig": "def test_local_ocr_bundle_is_valid_evidence(self)",
+     "end": 191,
+     "kind": "method",
+     "name": "run_job",
+     "qual": "ScannedFlowTests.run_job",
+     "sig": "def run_job(self, model, review='vision', jobs=None)",
      "start": 186
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 210,
+     "end": 201,
+     "kind": "method",
+     "name": "wait",
+     "qual": "ScannedFlowTests.wait",
+     "sig": "def wait(self, jobs, job_id)",
+     "start": 193
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 209,
+     "kind": "test",
+     "name": "test_local_ocr_bundle_is_valid_evidence",
+     "qual": "ScannedFlowTests.test_local_ocr_bundle_is_valid_evidence",
+     "sig": "def test_local_ocr_bundle_is_valid_evidence(self)",
+     "start": 203
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 227,
      "kind": "test",
      "name": "test_scanned_book_translates_with_vision_review",
      "qual": "ScannedFlowTests.test_scanned_book_translates_with_vision_review",
      "sig": "def test_scanned_book_translates_with_vision_review(self)",
-     "start": 194
+     "start": 211
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 217,
+     "end": 234,
      "kind": "test",
      "name": "test_review_off_uses_tesseract_text_without_vision_calls",
      "qual": "ScannedFlowTests.test_review_off_uses_tesseract_text_without_vision_calls",
      "sig": "def test_review_off_uses_tesseract_text_without_vision_calls(self)",
-     "start": 212
+     "start": 229
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 231,
+     "end": 248,
      "kind": "test",
      "name": "test_failed_vision_offers_skip_and_resume_never_resends",
      "qual": "ScannedFlowTests.test_failed_vision_offers_skip_and_resume_never_resends",
      "sig": "def test_failed_vision_offers_skip_and_resume_never_resends(self)",
-     "start": 219
+     "start": 236
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 241,
+     "end": 258,
      "kind": "test",
      "name": "test_scanned_preview_estimates_vision_review",
      "qual": "ScannedFlowTests.test_scanned_preview_estimates_vision_review",
      "sig": "def test_scanned_preview_estimates_vision_review(self)",
-     "start": 233
+     "start": 250
     }
    ],
    "syspath": []
@@ -103958,5 +104614,5 @@
    "invokes": []
   }
  },
- "sources_digest": "7e557fb23da9ae5cc7c660c1669fbaaf1dee0437bc2cd7ade45ca72e11542a68"
+ "sources_digest": "15e238698a4ec88f74dbfca5a56b6935db44e878b6f6606412559a779fe8ba80"
 }

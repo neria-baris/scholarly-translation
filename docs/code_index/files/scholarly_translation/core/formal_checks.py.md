@@ -43,8 +43,8 @@
 
 ## Imported by
 
-- [scholarly_translation/core/article_layout.py](article_layout.py.md) (line 388, import)
-- [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 25, import)
+- [scholarly_translation/core/article_layout.py](article_layout.py.md) (line 399, import)
+- [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 26, import)
 - [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 20, import)
 - [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 24, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 22, import)
