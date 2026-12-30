@@ -4,7 +4,8 @@ from pathlib import Path
 import unittest
 
 from scholarly_translation.learning.catalog import WORDLIST_DIR, load_catalog
-from scholarly_translation.learning.contracts import new_learner, fixture_source, source_hash
+from scholarly_translation.learning.contracts import new_learner, source_hash
+from tests.learning.fixtures import fixture_source
 from scholarly_translation.learning.planner import plan_book
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -1,9 +1,11 @@
 import unittest
 import tempfile
+from types import SimpleNamespace
 from pathlib import Path
 
 from scholarly_translation.learning.catalog import load_catalog
-from scholarly_translation.learning.contracts import LearningError, fixture_source, new_learner
+from scholarly_translation.learning.contracts import LearningError, new_learner
+from tests.learning.fixtures import fixture_source
 from scholarly_translation.learning.planner import plan_book, replan_chunk
 
 POLICY = "learning-policy@1"
@@ -47,6 +49,19 @@ class LearningTests(unittest.TestCase):
         source['source_hash'] = source_hash(source)
         plan = plan_book(source, new_learner(), load_catalog())[0]
         self.assertTrue(set(plan['new_item_ids']) & {'fr-je', 'fr-merci', 'fr-mais', 'fr-il'})
+
+    def test_absent_senses_cost_no_regex(self):
+        import re
+        from unittest.mock import patch
+        searched = []
+
+        def search(pattern, text):
+            searched.append(pattern)
+            return re.search(pattern, text)
+        with patch('scholarly_translation.learning.planner.re', SimpleNamespace(
+                search=search, sub=re.sub, escape=re.escape)):
+            plan_book(fixture_source(), new_learner(), load_catalog(), policy_version=POLICY)
+        self.assertLess(len(searched), 100)   # the French catalogue has over 1,000 senses
 
     def test_plan_book_deterministic_same_input_same_plan(self):
         catalog = load_catalog("fr")

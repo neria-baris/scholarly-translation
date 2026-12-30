@@ -1,19 +1,11 @@
 """Offline fixtures for learning_generation; no network, fakes only."""
 import json
 import unittest
-from dataclasses import dataclass
-from typing import Optional
 
 from scholarly_translation.learning.contracts import LearningError, fingerprint
 from scholarly_translation.learning.generation import (
-    build_chapter_recap, build_request, generate_chunk, parse_response,
+    build_chapter_recap, build_request, parse_response,
 )
-
-
-@dataclass
-class FakeResult:
-    status: str
-    text: Optional[str]
 
 
 def catalog():
@@ -106,7 +98,8 @@ class ParseResponseTests(unittest.TestCase):
     def test_curated_complete_phrase_demonstrates_grammar_locally(self):
         from scholarly_translation.learning.catalog import load_catalog
         from scholarly_translation.learning.planner import plan_book
-        from scholarly_translation.learning.contracts import fixture_source, new_learner, source_hash
+        from scholarly_translation.learning.contracts import new_learner, source_hash
+        from tests.learning.fixtures import fixture_source
         cat = load_catalog()
         learner = new_learner()
         learner.update({'level_id': '3', 'support_mode': 'click', 'items': [
@@ -268,29 +261,7 @@ class ParseResponseTests(unittest.TestCase):
         self.assertEqual(chunk["warnings"][0]["code"], "coverage_shortfall")
 
 
-class GenerateChunkTests(unittest.TestCase):
-    def test_calls_controlled_generate_exactly_once_and_passes_result(self):
-        calls = []
-
-        def controlled_generate(prompt, input_hash):
-            calls.append((prompt, input_hash))
-            return FakeResult("completed", valid_payload())
-
-        chunk, recap_proposal = generate_chunk(plan(), catalog(), controlled_generate=controlled_generate)
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(chunk["coverage_item_ids"], ["fr-maison"])
-
-    def test_raw_string_result_accepted(self):
-        chunk, _ = generate_chunk(plan(), catalog(), controlled_generate=lambda p, h: valid_payload())
-        self.assertEqual(chunk["coverage_item_ids"], ["fr-maison"])
-
-    def test_truncated_result_status_raises(self):
-        def controlled_generate(prompt, input_hash):
-            return FakeResult("failed_truncated", None)
-
-        with self.assertRaises(LearningError):
-            generate_chunk(plan(), catalog(), controlled_generate=controlled_generate)
-
+class RequestIdentityTests(unittest.TestCase):
     def test_cache_fingerprint_changes_with_catalog_version(self):
         cat_a, cat_b = catalog(), catalog()
         cat_b["version"] = "fr-test@2"

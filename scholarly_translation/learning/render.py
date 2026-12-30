@@ -11,8 +11,6 @@ import html
 
 from .contracts import check_id, require
 
-_NO_NEW_ITEMS_HE = "לא נוספו פריטי לימוד חדשים בפרק זה."
-
 
 def render_chunk(source_units, generated_chunk, support_mode):
     """Returns one escaped HTML fragment string for the chunk's source units."""
@@ -70,23 +68,3 @@ def _render_occurrence(unit_id, index, edit, support_mode, language):
         return (f'<bdi {attrs} tabindex="0" role="button" aria-label="הצג פירוש: {foreign}" '
                 f'aria-controls="gloss-popup" aria-expanded="false">{foreign}</bdi>')
     return f'<bdi {attrs}>{foreign}<span class="learning-gloss-inline" dir="rtl" lang="he">({gloss})</span></bdi>'
-
-
-def render_recap(chapter_recap):
-    """Escaped RTL HTML for a merged ChapterRecap; an honest Hebrew note if empty."""
-    require(isinstance(chapter_recap, dict), "missing_recap")
-    vocabulary = chapter_recap.get("vocabulary") or []
-    grammar = chapter_recap.get("grammar") or []
-    if not vocabulary and not grammar:
-        return f'<div class="learning-recap" dir="rtl"><p>{html.escape(_NO_NEW_ITEMS_HE)}</p></div>'
-
-    items = []
-    for entry in vocabulary:
-        item_id = html.escape(check_id(entry["item_id"]), quote=True)
-        gloss = html.escape(entry.get("gloss_he", ""))
-        items.append(f'<li data-item-id="{item_id}" class="learning-recap-vocabulary">{gloss}</li>')
-    for entry in grammar:
-        item_id = html.escape(check_id(entry["item_id"]), quote=True)
-        explanation = html.escape(entry.get("explanation_he", ""))
-        items.append(f'<li data-item-id="{item_id}" class="learning-recap-grammar">{explanation}</li>')
-    return '<div class="learning-recap" dir="rtl"><ul>' + "".join(items) + "</ul></div>"

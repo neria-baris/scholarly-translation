@@ -114,7 +114,7 @@ def _example(raw, grounding, units, language):
     if not isinstance(note, str) or len(note) > 600:
         return None
     if set(raw) <= {'edit_ref', 'note_he'} and 'edit_ref' in raw:
-        ref = grounding['refs'].get(raw['edit_ref'])
+        ref = grounding['refs'].get(raw['edit_ref']) if isinstance(raw['edit_ref'], str) else None
         return ref and {'kind': 'insertion', **ref, 'note_he': note.strip()}
     if set(raw) <= {'unit_id', 'hebrew', 'foreign', 'note_he'} and {'unit_id', 'hebrew', 'foreign'} <= set(raw):
         hebrew, foreign = raw['hebrew'], raw['foreign']

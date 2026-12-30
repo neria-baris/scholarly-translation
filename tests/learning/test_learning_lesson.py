@@ -58,6 +58,11 @@ class LessonParsingTests(unittest.TestCase):
         self.assertIn('יידוע לשם עצם בלשון נקבה.', self.prompt)
         self.assertIn('active versus passive', self.prompt)
 
+    def test_example_with_a_list_reference_is_dropped_not_fatal(self):
+        lesson = self.parse(reply([{'edit_ref': ['e1', 'e2'], 'note_he': ''}, {'edit_ref': 'e1', 'note_he': ''}]))
+        self.assertEqual(len(lesson['paragraphs'][0]['examples']), 1)
+        self.assertEqual(lesson['dropped_examples'], 1)
+
     def test_insertion_text_comes_from_the_accepted_edit_and_sentence_is_quoted(self):
         lesson = self.parse(reply([{'edit_ref': 'e1', 'note_he': 'la לפני שם נקבה'},
                                    {'unit_id': 'unit-0', 'hebrew': 'הספר נכתב על ידי הסופר.',

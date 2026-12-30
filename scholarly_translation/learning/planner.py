@@ -50,7 +50,9 @@ def _select_items(introduced_ids, catalog, level_numeric, new_limit, review_limi
         if item['kind'] == 'grammar':
             return True
         senses = re.sub(r'\([^)]*\)', '', item['sense_he']).split('/')
-        return any(re.search(r'(?<![\w])[ובכלמשה]{0,2}' + re.escape(sense.strip()) + r'(?![\w])', source)
+        # The plain containment test spares a regex compilation per sense and passage.
+        return any(sense.strip() in source and
+                   re.search(r'(?<![\w])[ובכלמשה]{0,2}' + re.escape(sense.strip()) + r'(?![\w])', source)
                    for sense in senses if len(sense.strip()) > 1)
     candidates = sorted(
         (item for item in catalog["items"] if item["min_level"] <= level_numeric),

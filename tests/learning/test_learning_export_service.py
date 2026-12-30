@@ -39,6 +39,16 @@ class LearningExportServiceTests(unittest.TestCase):
         self.assertIsNone(self.service.store.get_session(self.ready['session_id'])['read_cursor'])
         self.assertEqual(self.service.store.get_learner('fr')['completed_books'], [])
 
+    def test_renamed_book_is_exported_under_its_new_name(self):
+        self.service.rename_book('book-one', 'שם חדש')
+        old = self.service.store.get_source('book-one')['title']
+        html = self.service.export_book(self.ready['session_id'], format='html')['body'].decode('utf-8')
+        with zipfile.ZipFile(io.BytesIO(self.service.export_book(self.ready['session_id'])['body'])) as archive:
+            opf = archive.read('EPUB/package.opf').decode('utf-8')
+        for text in (html, opf):
+            self.assertIn('שם חדש', text)
+            self.assertNotIn(old, text)
+
     def test_completion_and_reopen_keep_the_same_exported_edition(self):
         before = self.service.export_book(self.ready['session_id'])['body']
         self.service.complete(self.ready['session_id'], self.ready['prepared_hash'], 'export-complete')

@@ -2,7 +2,7 @@
 import unittest
 
 from scholarly_translation.learning.contracts import LearningError
-from scholarly_translation.learning.render import render_chunk, render_recap
+from scholarly_translation.learning.render import render_chunk
 
 
 def source_units():
@@ -87,30 +87,6 @@ class RenderChunkTests(unittest.TestCase):
                   "replacement": "y", "item_ids": [], "grammar_ids": [], "gloss_he": ""}]
         with self.assertRaises(LearningError):
             render_chunk(source_units(), generated_chunk(edits=edits), "inline")
-
-
-class RenderRecapTests(unittest.TestCase):
-    def test_empty_recap_renders_plain_hebrew_note(self):
-        html_out = render_recap({"schema_version": 1, "chapter_id": "chapter-one", "chunk_hashes": [],
-                                  "vocabulary": [], "grammar": [], "warnings": []})
-        self.assertIn("לא נוספו", html_out)
-
-    def test_populated_recap_renders_items(self):
-        recap = {"schema_version": 1, "chapter_id": "chapter-one", "chunk_hashes": [],
-                  "vocabulary": [{"item_id": "fr-maison", "gloss_he": "בית"}],
-                  "grammar": [{"item_id": "fr-le", "explanation_he": "תווית יידוע",
-                               "examples": [{"chunk_id": "plan-1", "edit_index": 0}]}],
-                  "warnings": []}
-        html_out = render_recap(recap)
-        self.assertIn("בית", html_out)
-        self.assertIn("תווית יידוע", html_out)
-
-    def test_escapes_malicious_recap_content(self):
-        recap = {"schema_version": 1, "chapter_id": "chapter-one", "chunk_hashes": [],
-                  "vocabulary": [{"item_id": "fr-maison", "gloss_he": "<script>bad()</script>"}],
-                  "grammar": [], "warnings": []}
-        html_out = render_recap(recap)
-        self.assertNotIn("<script>bad()", html_out)
 
 
 if __name__ == "__main__":
