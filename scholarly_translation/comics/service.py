@@ -273,12 +273,14 @@ class ComicJobs:
         return self._work(job) / ("originals" if original else "pages") / ("%03d.png" % number)
 
     def download(self, job_id, kind):
-        """``(path, file name, media type)`` of the finished pages as one file."""
+        """``(path, file name, media type)`` of the finished pages as one file; a page that failed
+        is in its place as in the source."""
         require(kind in ("pdf", "cbz"), "invalid_format")
         job = self._job(job_id)
-        names = ["%03d.png" % n for n in self._finished(job)]
-        require(names, "no_finished_pages")
-        folder = self._work(job)
+        finished, folder = self._finished(job), self._work(job)
+        require(finished, "no_finished_pages")
+        names = ["%03d.png" % n for n in sorted({*finished, *map(int, job["failed"])})]
+        names = [name for name in names if (folder / "pages" / name).is_file()]
         target = folder / ("comic-%s.%s" % (secrets.token_hex(4), kind))
         try:
             if kind == "pdf":

@@ -1,3 +1,14 @@
+# Current state - COMICS-LOGIC, COMICS-SCREEN and WHATS-NEW done, not yet released (Claude Code conductor, 2026-12-30)
+Contract audit/contracts/comics_screen.md. The comics engine: a screentone page no longer hangs local detection, small balloons inside a caption keep their words, a shortened line keeps at least 60% of its text, wordless or unreadable lettering stays as drawn, failed sound-effect edits are not left in mirror writing, Japanese lettering is explained and not quoted in footnotes.
+`run_comic(incremental=True)` saves every finished page with the notebook as it stood, repeats only failed pages, stops between pages, and reads the next page while the current one is translated.
+The window: /comics, comics/service.py (one comic at a time, data in comics_library/), Hebrew only. What's new: ui/whats_new.json, a line on the start screen and a window; build_release.py refuses a version that is not its first entry.
+Also waiting on main since 1.0.2: OVERLAP-1, CLI-CHAIN-REMOVED, faster learning saves.
+Not verified: a live model through the new window (no paid calls), real Japanese manga, and the time saved by reading a page ahead. Known limit: a recognised box that covers one line of a balloon leaves the others (page 37 of the test book); the placement check, on when the chosen model reads, is there for it.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: a small paid trial of the window; release 1.0.3; 23 old upload folders; abandoning a prepared learning book.
+Next action: on the user's yes, translate a few real pages through the window with a named budget, then publish 1.0.3 by the recipe used for 1.0.2 (run_history).
+
+---
 # Current state - OVERLAP-1 and CLI-CHAIN-REMOVED done, not yet released (Claude Code conductor, 2026-12-30)
 OVERLAP-1 (audit/contracts/overlapping_chapters.md): a visible checkbox on the start screen, off by default and only with a configured model, translates up to four chapters together; a chapter starts on the finished draft of the one before it. The real pipeline with a slow fake provider and a ten-chapter book took 34% of the calls' sum (93% without the choice: that book has one long passage per chapter).
 CLI-CHAIN-REMOVED: `python -m scholarly_translation` and the modules only it used (human approval records, translation memory, correction critic, pilot evaluation, provider probe, demo) are deleted with their tests and manual sections; commit before the removal: fecbe7a. The comics command `python -m scholarly_translation.comics.pipeline` stays.

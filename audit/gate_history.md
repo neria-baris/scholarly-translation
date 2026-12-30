@@ -740,3 +740,6 @@ All tests/learning modules and two UI language modules pass. On a copy of the re
 
 ## 2026-12-30T18:53:21Z | OVERLAP-1, CLI-CHAIN-REMOVED, headline | software acceptance PASS
 Whole suite on a clean copy of ea9f368 in nine parts (interrupted once by an application exit, the three unfinished parts run again on the same commit): 1,849 tests, 0 failures, 1 skipped (optional OCR weights), plus the 50-chapter timing test in 48 s. After it only the headline changed: ui language, redesign, fit and web_ui suites pass. Browser check on an isolated demo server: the choice is on the start screen outside the closed options, disabled with Auto, kept after a reload, both languages, phone width. Real pipeline with a slow fake provider, ten chapters: 32 s of 95 s of calls with the choice, 89 s without, 67 calls both times. Not checked: a live provider.
+
+## 2026-12-30T19:39:43Z | COMICS-LOGIC, COMICS-SCREEN, WHATS-NEW | software acceptance PASS
+One test per logic fix (tests/comics/test_comic_logic.py), service and route tests (tests/comics/test_comic_service.py), notes and release tests. Forty pages: texts that do not fit 9 -> 4; the final code changes only the footnotes of pages 35 and 37 against the reviewed render, as intended. First whole-suite run found one server text without English, corrected. Not covered: a paid run, real manga.

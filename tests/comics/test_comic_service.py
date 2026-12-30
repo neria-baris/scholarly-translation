@@ -95,6 +95,15 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual((job["status"], job["reason"], job["done"], job["failed"]),
                          ("done", "failed_pages", [1, 3], {"2": "unreadable"}))
 
+    def test_a_failed_page_is_downloaded_as_in_the_source(self):
+        self.model.bad_recognitions = pipeline.AUTO_ACCEPT_MAX_STREAK + 1
+        job_id = self.add()
+        with mock.patch.object(pipeline, "AUTO_RETRY_DELAYS", (0,)):
+            job = self.start(job_id)
+        self.assertEqual((job["done"], job["failed"]), ([2, 3], {"1": "invalid_answer"}))
+        names = zipfile.ZipFile(self.jobs.download(job_id, "cbz")[0]).namelist()
+        self.assertEqual(names[:3], ["001.png", "002.png", "003.png"])
+
     def test_pause_after_the_current_page_and_go_on(self):
         job_id = self.add()
         reading, go = threading.Event(), threading.Event()

@@ -120,6 +120,7 @@ const SERVER_EN={
 "בחרו קובץ PDF או EPUB עד 25 MB.": "Choose a PDF or EPUB file up to 25 MB.",
 "הגדרות המסמך חסרות.": "The document settings are missing.",
 "פעולת הלמידה לא הושלמה.": "The learning action did not complete.",
+"הפעולה לא הושלמה.": "The action did not complete.",
 "ערך ההחלטה אינו תקין.": "The decision value is invalid.",
 "המחיקה דורשת אישור.": "Deletion requires confirmation.",
 "בקשת מפתחות אינה תקינה.": "The key request is invalid.",

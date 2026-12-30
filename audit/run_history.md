@@ -1330,3 +1330,6 @@ User asked about the two learning speed items left partly done. Conductor alone.
 
 ## 2026-12-30T18:53:21Z | OVERLAP-1, CLI-CHAIN-REMOVED, headline
 Overlapping chapters (contract audit/contracts/overlapping_chapters.md) written by the conductor; the deletion of the command-line approval chain by one scoped builder (cb46012, merged ee4b386: 3,796 package lines and 2,476 test lines removed; no surviving definition changed). Start-screen headline changed at the user's request to 'המסמך - בעברית' / 'The document - in English'. No paid calls.
+
+## 2026-12-30T19:39:43Z | COMICS-LOGIC, COMICS-SCREEN, WHATS-NEW
+Contract audit/contracts/comics_screen.md. Conductor: Claude Code. Commits d69b724 (logic, incremental run), 8917507 (window, what's new) and the one that follows. Forty saved pages of the Spanish test book rendered again offline and one drawn Japanese page; the window driven in the built-in browser on an isolated data folder with a fake model. No provider call was made.
