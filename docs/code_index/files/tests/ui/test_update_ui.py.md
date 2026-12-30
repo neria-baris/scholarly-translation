@@ -2,7 +2,7 @@
 
 - Source: [tests/ui/test_update_ui.py](../../../../../tests/ui/test_update_ui.py)
 - Kind: python
-- Lines: 134
+- Lines: 133
 
 ## Module docstring
 
@@ -71,10 +71,10 @@
 - **test `UpdateRouteTests.test_settings_unavailable_in_a_development_checkout`** [L83-89]: `def test_settings_unavailable_in_a_development_checkout(self)`
 - **test `UpdateRouteTests.test_token_is_required`** [L91-93]: `def test_token_is_required(self)`
 - **test `UpdateRouteTests.test_set_auto_update_writes_to_the_data_root`** [L95-99]: `def test_set_auto_update_writes_to_the_data_root(self)`
-- **class `StaticUpdateUiTests(unittest.TestCase)`** [L102-130]
+- **class `StaticUpdateUiTests(unittest.TestCase)`** [L102-129]
 - **method `StaticUpdateUiTests.setUpClass`** [L104-107]: `def setUpClass(cls)` decorators: @classmethod
 - **test `StaticUpdateUiTests.test_everything_is_hidden_by_default`** [L109-112]: `def test_everything_is_hidden_by_default(self)`
-- **test `StaticUpdateUiTests.test_auto_update_checkbox_has_a_localised_label`** [L114-118]: `def test_auto_update_checkbox_has_a_localised_label(self)`
-- **test `StaticUpdateUiTests.test_notice_is_dismissible_and_remembered_safely`** [L120-126]: `def test_notice_is_dismissible_and_remembered_safely(self)`
-- **test `StaticUpdateUiTests.test_ui_uses_the_new_routes`** [L128-130]: `def test_ui_uses_the_new_routes(self)`
+- **test `StaticUpdateUiTests.test_auto_update_checkbox_has_a_localised_label`** [L114-117]: `def test_auto_update_checkbox_has_a_localised_label(self)`
+- **test `StaticUpdateUiTests.test_notice_is_dismissible_and_remembered_safely`** [L119-125]: `def test_notice_is_dismissible_and_remembered_safely(self)`
+- **test `StaticUpdateUiTests.test_ui_uses_the_new_routes`** [L127-129]: `def test_ui_uses_the_new_routes(self)`
 

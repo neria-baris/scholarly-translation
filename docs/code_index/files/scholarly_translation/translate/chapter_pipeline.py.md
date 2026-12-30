@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/chapter_pipeline.py](../../../../../scholarly_translation/translate/chapter_pipeline.py)
 - Kind: python
-- Lines: 2563
+- Lines: 2564
 
 ## Module docstring
 
@@ -41,7 +41,7 @@
 - `from ..core.target_languages import localize` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 40, via relative)
 - `from ..models.catalog import resolve` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 522, via relative) (inside a function)
 - `from ..core.document_structure import DEFAULT_MAX_UNIT_WORDS` -> [scholarly_translation/core/document_structure.py](../core/document_structure.py.md) (line 1702, via relative) (inside a function)
-- `from .document_draft import chapter_groups` -> [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 2226, via relative) (inside a function)
+- `from .document_draft import chapter_groups` -> [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 2227, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -61,7 +61,7 @@
 - `re` (lines 7)
 - `threading` (lines 8)
 - `time` (lines 9)
-- `types` (lines 1735, 2195)
+- `types` (lines 1735, 2196)
 
 ### Unresolved internal-looking imports
 
@@ -301,13 +301,13 @@
 - **function `parse_batch_translation_response`** [L1884-1968]: `def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=None, on_format_repair=None, context_unit_ids=())` - Batch translation parse: rejects missing/duplicate/unknown/out-of-order
 - **function `_state_candidates_from_chapter_qa`** [L1973-1994]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
 - **class `ResolvedCall`** [L2000-2006] decorators: @dataclass(frozen=True)
-- **function `_raw`** [L2008-2009]: `def _raw(result)`
-- **function `_parallel`** [L2014-2059]: `def _parallel(job_id, tasks, store, journal, first_alone=False)` - Run ``[(function(store, journal), apply(result))]``: calls that do not read each other's
-- **function `_controlled`** [L2061-2153]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
-- **function `dispatch_batch_translation`** [L2155-2167]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)`
-- **function `_run_review`** [L2169-2188]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')` - ``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
-- **function `_resolved_review_prompt`** [L2190-2202]: `def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')`
-- **function `_issue_unit`** [L2204-2211]: `def _issue_unit(issue, records)`
-- **function `_job_chapter_groups`** [L2213-2227]: `def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)` - Chapter groups for this job. Once planned, a job's grouping is fixed:
-- **function `execute_document_chapters`** [L2229-2563]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
+- **function `_raw`** [L2008-2010]: `def _raw(result)`
+- **function `_parallel`** [L2015-2060]: `def _parallel(job_id, tasks, store, journal, first_alone=False)` - Run ``[(function(store, journal), apply(result))]``: calls that do not read each other's
+- **function `_controlled`** [L2062-2154]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
+- **function `dispatch_batch_translation`** [L2156-2168]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)`
+- **function `_run_review`** [L2170-2189]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')` - ``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
+- **function `_resolved_review_prompt`** [L2191-2203]: `def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')`
+- **function `_issue_unit`** [L2205-2212]: `def _issue_unit(issue, records)`
+- **function `_job_chapter_groups`** [L2214-2228]: `def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)` - Chapter groups for this job. Once planned, a job's grouping is fixed:
+- **function `execute_document_chapters`** [L2230-2564]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
 

@@ -698,7 +698,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 719 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2563 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2564 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 304 lines | Session D: semantic-unit, chapter-aware translation context selection. |
 | [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1183 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 300 lines | Versioned scholarly terminology glossary. |
@@ -732,7 +732,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | `ui-theme.css` | css | 333 lines |  |
 | `ui.css` | css | 65 lines |  |
 | `ui.html` | html | 178 lines |  |
-| `ui.js` | js | 1636 lines |  |
+| `ui.js` | js | 1645 lines |  |
 | [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1292 lines | The local browser interface. No runtime service beyond localhost. |
 
 ## scholarly_translation/update/
@@ -968,7 +968,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 377 lines |  |
 | [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 471 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
 | [test_parallel_calls.py](files/tests/translate/test_parallel_calls.py.md) | python | 126 lines | SPEED-1: calls that do not depend on each other run together (offline, fake adapter). |
-| [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 432 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
+| [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 442 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |
 | [test_prompt_fixes.py](files/tests/translate/test_prompt_fixes.py.md) | python | 127 lines | PROMPT-FIXES (audit/contracts/prompt_fixes.md): contradictions removed from the runtime prompts. |
 | [test_rejection_retry.py](files/tests/translate/test_rejection_retry.py.md) | python | 125 lines | Automatic resend only after an explicit unprocessed provider rejection (HTTP 429/5xx |
@@ -992,7 +992,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [test_help_en.py](files/tests/ui/test_help_en.py.md) | python | 65 lines | Text-level checks for the bilingual help page. |
 | [test_installer_scripts.py](files/tests/ui/test_installer_scripts.py.md) | python | 178 lines | Static, offline checks of the Windows installer/launcher scripts. |
 | [test_job_blocks_http.py](files/tests/ui/test_job_blocks_http.py.md) | python | 139 lines | BLOCK-DECISIONS over HTTP: in-progress listing, partial download and decide. |
-| [test_job_polling.py](files/tests/ui/test_job_polling.py.md) | python | 121 lines | Node checks: polling through an automatic retry, and saving an empty key on the learning page. |
+| [test_job_polling.py](files/tests/ui/test_job_polling.py.md) | python | 134 lines | Node checks: polling through an automatic retry, and saving an empty key on the learning page. |
 | [test_keys_guide.py](files/tests/ui/test_keys_guide.py.md) | python | 70 lines | Static checks for the C4 bring-your-own-key guide. |
 | [test_keys_in_dialog.py](files/tests/ui/test_keys_in_dialog.py.md) | python | 56 lines | API keys are entered, remembered and deleted only in the key window (the key icon in the header); |
 | [test_library_ui.py](files/tests/ui/test_library_ui.py.md) | python | 138 lines | Static checks for the translation library UI (LIBRARY-HTML-INSTALLER B2). |
@@ -1005,7 +1005,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [test_ui_language.py](files/tests/ui/test_ui_language.py.md) | python | 215 lines | Static and node checks for UI-EN: English interface switch for the main UI. |
 | [test_ui_redesign.py](files/tests/ui/test_ui_redesign.py.md) | python | 182 lines | UI-LIBRARY-REDESIGN: theme layer, bundled typeface, logo and the library cat (contract |
 | [test_ui_status.py](files/tests/ui/test_ui_status.py.md) | python | 102 lines | Static and node checks for UI-STATUS: short result card and clear processing rows. |
-| [test_update_ui.py](files/tests/ui/test_update_ui.py.md) | python | 134 lines | CLOUD-LIBRARY C6 integration in the web UI: update status route, the |
+| [test_update_ui.py](files/tests/ui/test_update_ui.py.md) | python | 133 lines | CLOUD-LIBRARY C6 integration in the web UI: update status route, the |
 | [test_web_ui.py](files/tests/ui/test_web_ui.py.md) | python | 168 lines |  |
 
 ## tests/update/

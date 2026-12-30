@@ -6,7 +6,7 @@
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 566,
-  "functions and methods (incl. tests)": 4232,
+  "functions and methods (incl. tests)": 4234,
   "import cycles (strongly connected components)": 4,
   "import statements, external": 146,
   "import statements, internal ambiguous": 40,
@@ -1875,7 +1875,7 @@
    "scholarly_translation/translate/chapter_pipeline.py",
    "scholarly_translation/translate/document_draft.py",
    "import",
-   2226
+   2227
   ],
   [
    "scholarly_translation/translate/chapter_pipeline.py",
@@ -7740,7 +7740,7 @@
    "kind": "python",
    "lines": 318,
    "purpose": "Durable per-job step journal for resumable automated chapter processing.",
-   "sha256": "9ee6b287e2550b7bfeb3efc5c9eb956014e4afb4e3ac26df70149a55286bed4f"
+   "sha256": "c1407eb82b5f03b891e1da6f5b7e5d20fc9cae927c28f753af97310f11cb2a16"
   },
   "scholarly_translation/export/__init__.py": {
    "kind": "python",
@@ -8224,9 +8224,9 @@
   },
   "scholarly_translation/translate/chapter_pipeline.py": {
    "kind": "python",
-   "lines": 2563,
+   "lines": 2564,
    "purpose": "Chapter planning and bounded, journalled execution. All outputs are drafts.",
-   "sha256": "69edd76570138bee4a2c6d79cccb61fdbd7d0e3fa1d8d5abee3e966c7c25ad7c"
+   "sha256": "c8d3f8d3faafdc365b34f17c7ad421860489a2b028f5f35816fb0bf18eb31c56"
   },
   "scholarly_translation/translate/context_strategy.py": {
    "kind": "python",
@@ -8394,13 +8394,13 @@
    "kind": "html",
    "lines": 178,
    "purpose": "",
-   "sha256": "5619744d5c43d19a4af4892ce77a8be794e0112cb75f7103f4f73ad27474ae52"
+   "sha256": "0a847f1f3bda0318bab2b5301dbdcf0ba90e15deb245d56fd4d440dcf1a11d65"
   },
   "scholarly_translation/ui/ui.js": {
    "kind": "js",
-   "lines": 1636,
+   "lines": 1645,
    "purpose": "",
-   "sha256": "234ba20cfadba8635a52cf07c7331f3a187efba8f2df82f7d00dfcb6f63be231"
+   "sha256": "155b5ce6c71cfc3e6498c90e29dd911c56da22f255402aef9356b9cddd304778"
   },
   "scholarly_translation/ui/web_ui.py": {
    "kind": "python",
@@ -9184,9 +9184,9 @@
   },
   "tests/translate/test_pipeline_recovery_contract.py": {
    "kind": "python",
-   "lines": 432,
+   "lines": 442,
    "purpose": "Offline crash, budget and pause acceptance tests for the real chapter engine.",
-   "sha256": "7c96cf2279abf5636671d4eb1cad67635aba9de821761d19b74203b3d0a3ae1f"
+   "sha256": "d390fb02350cba68504a57140ed1829bfb2b6df92ceb3895bfaf4b58a6620043"
   },
   "tests/translate/test_planner_fillers.py": {
    "kind": "python",
@@ -9298,9 +9298,9 @@
   },
   "tests/ui/test_job_polling.py": {
    "kind": "python",
-   "lines": 121,
+   "lines": 134,
    "purpose": "Node checks: polling through an automatic retry, and saving an empty key on the learning page.",
-   "sha256": "8567b0ddc5bb5fcc50f706b1057aef83663c5bb8df03de7141f5e4c0d473081d"
+   "sha256": "9179d39ff4071697f439b1fff76a3b1931e17f890a0c8b9f95ab344494f2f6a8"
   },
   "tests/ui/test_keys_guide.py": {
    "kind": "python",
@@ -9376,9 +9376,9 @@
   },
   "tests/ui/test_update_ui.py": {
    "kind": "python",
-   "lines": 134,
+   "lines": 133,
    "purpose": "CLOUD-LIBRARY C6 integration in the web UI: update status route, the",
-   "sha256": "56d81bb63171050b9bf06a502d7b78c30c39bbd4c0d7dd79171cf9ff6a8552e0"
+   "sha256": "be26b9f4121bf23d5b66ca5899091874e6cd7066ca57733fc4311875459c87ab"
   },
   "tests/ui/test_web_ui.py": {
    "kind": "python",
@@ -37180,7 +37180,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 2195,
+     "line": 2196,
      "module": "types",
      "names": [
       "SimpleNamespace"
@@ -37195,7 +37195,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 2226,
+     "line": 2227,
      "module": "document_draft",
      "names": [
       "chapter_groups"
@@ -38437,7 +38437,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 2009,
+     "end": 2010,
      "kind": "function",
      "name": "_raw",
      "qual": "_raw",
@@ -38447,82 +38447,82 @@
     {
      "decorators": [],
      "doc": "Run ``[(function(store, journal), apply(result))]``: calls that do not read each other's",
-     "end": 2059,
+     "end": 2060,
      "kind": "function",
      "name": "_parallel",
      "qual": "_parallel",
      "sig": "def _parallel(job_id, tasks, store, journal, first_alone=False)",
-     "start": 2014
+     "start": 2015
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2153,
+     "end": 2154,
      "kind": "function",
      "name": "_controlled",
      "qual": "_controlled",
      "sig": "def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)",
-     "start": 2061
+     "start": 2062
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2167,
+     "end": 2168,
      "kind": "function",
      "name": "dispatch_batch_translation",
      "qual": "dispatch_batch_translation",
      "sig": "def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)",
-     "start": 2155
+     "start": 2156
     },
     {
      "decorators": [],
      "doc": "``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to",
-     "end": 2188,
+     "end": 2189,
      "kind": "function",
      "name": "_run_review",
      "qual": "_run_review",
      "sig": "def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')",
-     "start": 2169
+     "start": 2170
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2202,
+     "end": 2203,
      "kind": "function",
      "name": "_resolved_review_prompt",
      "qual": "_resolved_review_prompt",
      "sig": "def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')",
-     "start": 2190
+     "start": 2191
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2211,
+     "end": 2212,
      "kind": "function",
      "name": "_issue_unit",
      "qual": "_issue_unit",
      "sig": "def _issue_unit(issue, records)",
-     "start": 2204
+     "start": 2205
     },
     {
      "decorators": [],
      "doc": "Chapter groups for this job. Once planned, a job's grouping is fixed:",
-     "end": 2227,
+     "end": 2228,
      "kind": "function",
      "name": "_job_chapter_groups",
      "qual": "_job_chapter_groups",
      "sig": "def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)",
-     "start": 2213
+     "start": 2214
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2563,
+     "end": 2564,
      "kind": "function",
      "name": "execute_document_chapters",
      "qual": "execute_document_chapters",
      "sig": "def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)",
-     "start": 2229
+     "start": 2230
     }
    ],
    "syspath": []
@@ -88272,7 +88272,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 366,
+     "end": 376,
      "kind": "class",
      "name": "PipelineRecoveryAcceptanceTests",
      "qual": "PipelineRecoveryAcceptanceTests",
@@ -88331,252 +88331,262 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 115,
+     "end": 98,
      "kind": "test",
-     "name": "test_received_raw_survives_accounting_crash_and_settles_original_event_once",
-     "qual": "PipelineRecoveryAcceptanceTests.test_received_raw_survives_accounting_crash_and_settles_original_event_once",
-     "sig": "def test_received_raw_survives_accounting_crash_and_settles_original_event_once(self)",
+     "name": "test_the_journal_keeps_who_served_the_call",
+     "qual": "PipelineRecoveryAcceptanceTests.test_the_journal_keeps_who_served_the_call",
+     "sig": "def test_the_journal_keeps_who_served_the_call(self)",
      "start": 90
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 131,
+     "end": 125,
+     "kind": "test",
+     "name": "test_received_raw_survives_accounting_crash_and_settles_original_event_once",
+     "qual": "PipelineRecoveryAcceptanceTests.test_received_raw_survives_accounting_crash_and_settles_original_event_once",
+     "sig": "def test_received_raw_survives_accounting_crash_and_settles_original_event_once(self)",
+     "start": 100
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 141,
      "kind": "test",
      "name": "test_unknown_dispatch_blocks_same_and_different_new_steps",
      "qual": "PipelineRecoveryAcceptanceTests.test_unknown_dispatch_blocks_same_and_different_new_steps",
      "sig": "def test_unknown_dispatch_blocks_same_and_different_new_steps(self)",
-     "start": 117
+     "start": 127
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 149,
+     "end": 159,
      "kind": "test",
      "name": "test_failed_validation_revalidates_preserved_raw_without_resend",
      "qual": "PipelineRecoveryAcceptanceTests.test_failed_validation_revalidates_preserved_raw_without_resend",
      "sig": "def test_failed_validation_revalidates_preserved_raw_without_resend(self)",
-     "start": 133
+     "start": 143
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 163,
+     "end": 173,
      "kind": "test",
      "name": "test_failed_provider_outcome_is_never_revalidated",
      "qual": "PipelineRecoveryAcceptanceTests.test_failed_provider_outcome_is_never_revalidated",
      "sig": "def test_failed_provider_outcome_is_never_revalidated(self)",
-     "start": 151
+     "start": 161
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 171,
+     "end": 181,
      "kind": "test",
      "name": "test_protected_tail_rejection_never_dispatches_or_consumes_call_limit",
      "qual": "PipelineRecoveryAcceptanceTests.test_protected_tail_rejection_never_dispatches_or_consumes_call_limit",
      "sig": "def test_protected_tail_rejection_never_dispatches_or_consumes_call_limit(self)",
-     "start": 165
+     "start": 175
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 182,
+     "end": 192,
      "kind": "test",
      "name": "test_proven_local_missing_key_is_retryable_without_duplicate_paid_call",
      "qual": "PipelineRecoveryAcceptanceTests.test_proven_local_missing_key_is_retryable_without_duplicate_paid_call",
      "sig": "def test_proven_local_missing_key_is_retryable_without_duplicate_paid_call(self)",
-     "start": 173
+     "start": 183
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 190,
+     "end": 200,
      "kind": "test",
      "name": "test_changed_provider_binding_does_not_replay_prior_provider_result",
      "qual": "PipelineRecoveryAcceptanceTests.test_changed_provider_binding_does_not_replay_prior_provider_result",
      "sig": "def test_changed_provider_binding_does_not_replay_prior_provider_result(self)",
-     "start": 184
+     "start": 194
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 203,
+     "end": 213,
      "kind": "method",
      "name": "document_fixture",
      "qual": "PipelineRecoveryAcceptanceTests.document_fixture",
      "sig": "def document_fixture(self, quality='checked', pages=1)",
-     "start": 192
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 228,
-     "kind": "method",
-     "name": "document_factory",
-     "qual": "PipelineRecoveryAcceptanceTests.document_factory",
-     "sig": "def document_factory(self, pause_at=None, revise=False, qa_text=None)",
-     "start": 205
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 234,
-     "kind": "method",
-     "name": "execute",
-     "qual": "PipelineRecoveryAcceptanceTests.execute",
-     "sig": "def execute(self, job, structure, factory)",
-     "start": 230
+     "start": 202
     },
     {
      "decorators": [],
      "doc": "",
      "end": 238,
      "kind": "method",
-     "name": "resume_journal",
-     "qual": "PipelineRecoveryAcceptanceTests.resume_journal",
-     "sig": "def resume_journal(self)",
-     "start": 236
+     "name": "document_factory",
+     "qual": "PipelineRecoveryAcceptanceTests.document_factory",
+     "sig": "def document_factory(self, pause_at=None, revise=False, qa_text=None)",
+     "start": 215
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 261,
-     "kind": "test",
-     "name": "test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types",
-     "qual": "PipelineRecoveryAcceptanceTests.test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types",
-     "sig": "def test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types(self)",
+     "end": 244,
+     "kind": "method",
+     "name": "execute",
+     "qual": "PipelineRecoveryAcceptanceTests.execute",
+     "sig": "def execute(self, job, structure, factory)",
      "start": 240
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 298,
+     "end": 248,
+     "kind": "method",
+     "name": "resume_journal",
+     "qual": "PipelineRecoveryAcceptanceTests.resume_journal",
+     "sig": "def resume_journal(self)",
+     "start": 246
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 271,
+     "kind": "test",
+     "name": "test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types",
+     "qual": "PipelineRecoveryAcceptanceTests.test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types",
+     "sig": "def test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types(self)",
+     "start": 250
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 308,
      "kind": "test",
      "name": "test_untranslatable_unit_passes_through_without_review",
      "qual": "PipelineRecoveryAcceptanceTests.test_untranslatable_unit_passes_through_without_review",
      "sig": "def test_untranslatable_unit_passes_through_without_review(self)",
-     "start": 263
+     "start": 273
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 315,
+     "end": 325,
      "kind": "test",
      "name": "test_provider_usage_excludes_verified_local_cache_hit",
      "qual": "PipelineRecoveryAcceptanceTests.test_provider_usage_excludes_verified_local_cache_hit",
      "sig": "def test_provider_usage_excludes_verified_local_cache_hit(self)",
-     "start": 300
+     "start": 310
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 322,
+     "end": 332,
      "kind": "test",
      "name": "test_malformed_chapter_qa_is_visible_as_draft_with_exceptions",
      "qual": "PipelineRecoveryAcceptanceTests.test_malformed_chapter_qa_is_visible_as_draft_with_exceptions",
      "sig": "def test_malformed_chapter_qa_is_visible_as_draft_with_exceptions(self)",
-     "start": 317
+     "start": 327
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 331,
+     "end": 341,
      "kind": "test",
      "name": "test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions",
      "qual": "PipelineRecoveryAcceptanceTests.test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions",
      "sig": "def test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions(self)",
-     "start": 324
+     "start": 334
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 343,
+     "end": 353,
      "kind": "test",
      "name": "test_pause_after_translation_resumes_without_translator_resend",
      "qual": "PipelineRecoveryAcceptanceTests.test_pause_after_translation_resumes_without_translator_resend",
      "sig": "def test_pause_after_translation_resumes_without_translator_resend(self)",
-     "start": 333
+     "start": 343
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 357,
+     "end": 367,
      "kind": "test",
      "name": "test_pause_after_correction_resumes_only_pending_recheck",
      "qual": "PipelineRecoveryAcceptanceTests.test_pause_after_correction_resumes_only_pending_recheck",
      "sig": "def test_pause_after_correction_resumes_only_pending_recheck(self)",
-     "start": 345
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 366,
-     "kind": "test",
-     "name": "test_source_prefix_remains_stable_across_target_batches",
-     "qual": "PipelineRecoveryAcceptanceTests.test_source_prefix_remains_stable_across_target_batches",
-     "sig": "def test_source_prefix_remains_stable_across_target_batches(self)",
-     "start": 359
-    },
-    {
-     "bases": [],
-     "decorators": [],
-     "doc": "",
-     "end": 388,
-     "kind": "class",
-     "name": "FakeStream",
-     "qual": "FakeStream",
-     "start": 369
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 373,
-     "kind": "method",
-     "name": "__init__",
-     "qual": "FakeStream.__init__",
-     "sig": "def __init__(self, final)",
-     "start": 370
+     "start": 355
     },
     {
      "decorators": [],
      "doc": "",
      "end": 376,
-     "kind": "method",
-     "name": "__enter__",
-     "qual": "FakeStream.__enter__",
-     "sig": "def __enter__(self)",
-     "start": 375
+     "kind": "test",
+     "name": "test_source_prefix_remains_stable_across_target_batches",
+     "qual": "PipelineRecoveryAcceptanceTests.test_source_prefix_remains_stable_across_target_batches",
+     "sig": "def test_source_prefix_remains_stable_across_target_batches(self)",
+     "start": 369
+    },
+    {
+     "bases": [],
+     "decorators": [],
+     "doc": "",
+     "end": 398,
+     "kind": "class",
+     "name": "FakeStream",
+     "qual": "FakeStream",
+     "start": 379
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 379,
+     "end": 383,
      "kind": "method",
-     "name": "__exit__",
-     "qual": "FakeStream.__exit__",
-     "sig": "def __exit__(self, *_)",
-     "start": 378
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 382,
-     "kind": "method",
-     "name": "__iter__",
-     "qual": "FakeStream.__iter__",
-     "sig": "def __iter__(self)",
-     "start": 381
+     "name": "__init__",
+     "qual": "FakeStream.__init__",
+     "sig": "def __init__(self, final)",
+     "start": 380
     },
     {
      "decorators": [],
      "doc": "",
      "end": 386,
      "kind": "method",
+     "name": "__enter__",
+     "qual": "FakeStream.__enter__",
+     "sig": "def __enter__(self)",
+     "start": 385
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 389,
+     "kind": "method",
+     "name": "__exit__",
+     "qual": "FakeStream.__exit__",
+     "sig": "def __exit__(self, *_)",
+     "start": 388
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 392,
+     "kind": "method",
+     "name": "__iter__",
+     "qual": "FakeStream.__iter__",
+     "sig": "def __iter__(self)",
+     "start": 391
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 396,
+     "kind": "method",
      "name": "get_final_response",
      "qual": "FakeStream.get_final_response",
      "sig": "def get_final_response(self)",
-     "start": 384
+     "start": 394
     },
     {
      "bases": [
@@ -88584,41 +88594,41 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 428,
+     "end": 438,
      "kind": "class",
      "name": "StreamingCapacityAcceptanceTests",
      "qual": "StreamingCapacityAcceptanceTests",
-     "start": 391
+     "start": 401
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 406,
+     "end": 416,
      "kind": "method",
      "name": "clients",
      "qual": "StreamingCapacityAcceptanceTests.clients",
      "sig": "def clients(self)",
-     "start": 392
+     "start": 402
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 417,
+     "end": 427,
      "kind": "test",
      "name": "test_large_generation_preserves_final_complete_text_and_cache_usage",
      "qual": "StreamingCapacityAcceptanceTests.test_large_generation_preserves_final_complete_text_and_cache_usage",
      "sig": "def test_large_generation_preserves_final_complete_text_and_cache_usage(self)",
-     "start": 408
+     "start": 418
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 428,
+     "end": 438,
      "kind": "test",
      "name": "test_stream_wall_deadline_closes_stream_and_marks_unknown_usage",
      "qual": "StreamingCapacityAcceptanceTests.test_stream_wall_deadline_closes_stream_and_marks_unknown_usage",
      "sig": "def test_stream_wall_deadline_closes_stream_and_marks_unknown_usage(self)",
-     "start": 419
+     "start": 429
     }
    ],
    "syspath": []
@@ -96321,7 +96331,7 @@
       "unittest.skipUnless(shutil.which('node'), 'node not installed')"
      ],
      "doc": "",
-     "end": 81,
+     "end": 94,
      "kind": "class",
      "name": "AutoRetryPollingTests",
      "qual": "AutoRetryPollingTests",
@@ -96370,46 +96380,32 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 73,
+     "end": 76,
      "kind": "test",
-     "name": "test_the_learning_page_keeps_polling_after_one_failed_answer",
-     "qual": "AutoRetryPollingTests.test_the_learning_page_keeps_polling_after_one_failed_answer",
-     "sig": "def test_the_learning_page_keeps_polling_after_one_failed_answer(self)",
+     "name": "test_the_footer_says_what_is_known_about_an_update",
+     "qual": "AutoRetryPollingTests.test_the_footer_says_what_is_known_about_an_update",
+     "sig": "def test_the_footer_says_what_is_known_about_an_update(self)",
      "start": 65
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 81,
+     "end": 86,
      "kind": "test",
-     "name": "test_pause_button_is_offered_while_waiting",
-     "qual": "AutoRetryPollingTests.test_pause_button_is_offered_while_waiting",
-     "sig": "def test_pause_button_is_offered_while_waiting(self)",
-     "start": 75
-    },
-    {
-     "bases": [
-      "unittest.TestCase"
-     ],
-     "decorators": [
-      "unittest.skipUnless(shutil.which('node'), 'node not installed')"
-     ],
-     "doc": "",
-     "end": 95,
-     "kind": "class",
-     "name": "DecisionBoxTests",
-     "qual": "DecisionBoxTests",
-     "start": 85
+     "name": "test_the_learning_page_keeps_polling_after_one_failed_answer",
+     "qual": "AutoRetryPollingTests.test_the_learning_page_keeps_polling_after_one_failed_answer",
+     "sig": "def test_the_learning_page_keeps_polling_after_one_failed_answer(self)",
+     "start": 78
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 95,
+     "end": 94,
      "kind": "test",
-     "name": "test_same_decision_is_drawn_again_after_the_box_was_cleared",
-     "qual": "DecisionBoxTests.test_same_decision_is_drawn_again_after_the_box_was_cleared",
-     "sig": "def test_same_decision_is_drawn_again_after_the_box_was_cleared(self)",
-     "start": 86
+     "name": "test_pause_button_is_offered_while_waiting",
+     "qual": "AutoRetryPollingTests.test_pause_button_is_offered_while_waiting",
+     "sig": "def test_pause_button_is_offered_while_waiting(self)",
+     "start": 88
     },
     {
      "bases": [
@@ -96419,41 +96415,65 @@
       "unittest.skipUnless(shutil.which('node'), 'node not installed')"
      ],
      "doc": "",
-     "end": 117,
+     "end": 108,
      "kind": "class",
-     "name": "LearningKeyTests",
-     "qual": "LearningKeyTests",
-     "start": 99
+     "name": "DecisionBoxTests",
+     "qual": "DecisionBoxTests",
+     "start": 98
     },
     {
      "decorators": [],
      "doc": "",
      "end": 108,
+     "kind": "test",
+     "name": "test_same_decision_is_drawn_again_after_the_box_was_cleared",
+     "qual": "DecisionBoxTests.test_same_decision_is_drawn_again_after_the_box_was_cleared",
+     "sig": "def test_same_decision_is_drawn_again_after_the_box_was_cleared(self)",
+     "start": 99
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [
+      "unittest.skipUnless(shutil.which('node'), 'node not installed')"
+     ],
+     "doc": "",
+     "end": 130,
+     "kind": "class",
+     "name": "LearningKeyTests",
+     "qual": "LearningKeyTests",
+     "start": 112
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 121,
      "kind": "method",
      "name": "save",
      "qual": "LearningKeyTests.save",
      "sig": "def save(self, value)",
-     "start": 100
+     "start": 113
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 114,
+     "end": 127,
      "kind": "test",
      "name": "test_blank_key_is_not_sent_so_the_saved_key_survives",
      "qual": "LearningKeyTests.test_blank_key_is_not_sent_so_the_saved_key_survives",
      "sig": "def test_blank_key_is_not_sent_so_the_saved_key_survives(self)",
-     "start": 110
+     "start": 123
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 117,
+     "end": 130,
      "kind": "test",
      "name": "test_real_key_is_sent",
      "qual": "LearningKeyTests.test_real_key_is_sent",
      "sig": "def test_real_key_is_sent(self)",
-     "start": 116
+     "start": 129
     }
    ],
    "syspath": []
@@ -100687,7 +100707,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 130,
+     "end": 129,
      "kind": "class",
      "name": "StaticUpdateUiTests",
      "qual": "StaticUpdateUiTests",
@@ -100718,7 +100738,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 118,
+     "end": 117,
      "kind": "test",
      "name": "test_auto_update_checkbox_has_a_localised_label",
      "qual": "StaticUpdateUiTests.test_auto_update_checkbox_has_a_localised_label",
@@ -100728,22 +100748,22 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 126,
+     "end": 125,
      "kind": "test",
      "name": "test_notice_is_dismissible_and_remembered_safely",
      "qual": "StaticUpdateUiTests.test_notice_is_dismissible_and_remembered_safely",
      "sig": "def test_notice_is_dismissible_and_remembered_safely(self)",
-     "start": 120
+     "start": 119
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 130,
+     "end": 129,
      "kind": "test",
      "name": "test_ui_uses_the_new_routes",
      "qual": "StaticUpdateUiTests.test_ui_uses_the_new_routes",
      "sig": "def test_ui_uses_the_new_routes(self)",
-     "start": 128
+     "start": 127
     }
    ],
    "syspath": []
@@ -103938,5 +103958,5 @@
    "invokes": []
   }
  },
- "sources_digest": "d386d96cdd319e4de3f73057c663c6fc79ed707d21a1798ea9df5d861e836d2a"
+ "sources_digest": "7e557fb23da9ae5cc7c660c1669fbaaf1dee0437bc2cd7ade45ca72e11542a68"
 }
