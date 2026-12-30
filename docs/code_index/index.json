@@ -6172,9 +6172,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 174,
-   "purpose": "Current state - QUEUE and REFUSED-KEY done, not yet released (Claude Code conductor, 2026-12-30)",
-   "sha256": "e8c57904e5cc457028e32e96ba7f64f4a14d5856e2f84f56dee08d174eb5dabd"
+   "lines": 181,
+   "purpose": "Current state - live trial of the comics window done; defects found, nothing changed (Claude Code conductor, 2026-12-31)",
+   "sha256": "516e76129d55ca646f6b119b277ef58784abef3b730495b6012b4bd4c4c19d59"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6196,9 +6196,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 748,
+   "lines": 751,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "aefb4b3c044625a628ed372a0001c0ec13e5d9cd1d58cac22b0d822c5845b365"
+   "sha256": "6c3f24759ae28dfa1d43bc9bfbc4a650fa77b24d5acf785343135467eea9cb63"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6238,9 +6238,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1338,
+   "lines": 1341,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "8f66cb0ba26ec6aa784f09c1df5e210e9672de27d69c148c74b97459ee5a5eae"
+   "sha256": "6b9ed9c63d3fea27a215314d42c6fd168e07e2c2ad857496dd577e28b302fbb1"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -99671,5 +99671,5 @@
    "invokes": []
   }
  },
- "sources_digest": "21e4fd03426731d818404e850f473965391829ce0f4bc612607b8ac3494367c1"
+ "sources_digest": "c540dbf36d4b08c1e85f4187314c4e90bf9bfdb7bce2469876f01784db080613"
 }
