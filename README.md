@@ -91,6 +91,12 @@ and uncertainty; the current GPT-6/Claude mappings remain estimates. See
 received/completed work resumes without another request. An uncertain dispatch
 blocks automatic resend. Pause stops before the next request after retaining the
 current response. Memory-only keys must be supplied again after server restart.
+By default a chapter starts after all work on the previous one. The start screen's
+"several chapters at once" choice (`overlap_chapters`, configured model only) starts it on
+the previous chapter's finished draft, with at most four chapters and eight calls at once;
+the notebook and the cross-chapter windows keep the chapter order. See
+[the contract](audit/contracts/overlapping_chapters.md).
+
 Stage/chapter progress and observed estimated spend, held funds, remaining budget,
 local reuse and provider cache tokens are separate. Software acceptance does not
 establish scholarly quality; the representative human pilot remains pending.
