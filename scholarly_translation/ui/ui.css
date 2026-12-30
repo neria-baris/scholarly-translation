@@ -72,3 +72,4 @@ html[dir=ltr] .option-summary>span:first-child{direction:ltr}
 .app-header .account-area{display:none!important}
 /* Translation options: what covers the chosen models, with buttons to the key and profile windows. */
 .access-summary{border:1px solid #e1d6bd;border-radius:10px;padding:10px 12px;margin:10px 0;background:#fbf6ea}.access-line{margin:2px 0 6px;font-size:13px;line-height:1.6}.access-line:empty{display:none}.access-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#key-dialog .key-fields{display:grid;gap:10px;margin:12px 0}#key-dialog .key-fields label{display:block;font-size:13px}#key-dialog .key-fields small{display:block;color:#7a705c;font-size:11px}#key-dialog .key-input{width:100%;box-sizing:border-box}
+#term-dialog .field{margin-bottom:12px}#term-dialog .field input{width:100%}#term-message{white-space:pre-line}.term-changes{max-height:240px;overflow:auto;margin:10px 0}

@@ -1,3 +1,12 @@
+# Current state - TRANSLATION-LOGIC A-D done; SPEED + QUALITY started (Claude Code conductor, 2026-12-30)
+All eleven discussed translation-logic items are implemented (contract audit/contracts/translation_logic.md; evidence in run_history). Item 10: "correct a name or term" inside a book (translate/term_correction.py, routes /document-term-preview and /document-term-correct): names are replaced in the text, terms go to the model unit by unit on resume; hand-edited units are only shown.
+Not verified: the new prompt wording on a live model (no paid calls were made). Installed copies get all this only from a new release (1.0.2), which the user decides on.
+User request now in progress (2026-12-30): better and cleaner translations, and the program in 20% of today's time. Measured on the saved jobs: 90-97% of the working time is provider calls sent one after the other; the program's own code is 3-8%.
+Still open: removing unused code, about 50 smaller findings, truststore in the updater, uploads that never became a job.
+Uncommitted: only the untracked comic PDF (do not commit).
+Next action: run a chapter's independent calls in parallel (contract first), keeping what each prompt contains.
+
+---
 # Current state - REVIEW-FIXES-1 and -2 done (Claude Code conductor, 2026-12-30)
 All 19 findings of the code review are fixed with tests (contracts audit/contracts/review_fixes_1.md and review_fixes_2.md; evidence in run_history). A generated code index (docs/code_index) and its Git hooks (.githooks) were added. The user asked for main to be pushed after every tested version.
 Open for discussion with the user, nothing changed yet (translation logic): short names forced to the full name; notebook written before review and never updated by corrections; corrected text kept whatever the recheck says; valid unit-review issues dropped because the unit is looked up again; no span format for omissions; "Chapter N" running headers and contents lines splitting PDFs; output room of the notebook and name-table calls; no Hebrew context across a cut; notebook updates erasing renderings; no in-book correction of a term; "checked" and "thorough" nearly equal, and short Japanese sentences skipped.

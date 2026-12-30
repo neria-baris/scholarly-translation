@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 from scholarly_translation.translate import chapter_pipeline as pipeline
 from scholarly_translation.translate import document_draft as dd
+from scholarly_translation.translate import term_correction
 from scholarly_translation.translate.glossary import new_store
 from scholarly_translation.models.adapter import TextGenerationResult
 from scholarly_translation.models.config import ModelConfiguration
@@ -246,6 +247,25 @@ class NamesCrossQATests(unittest.TestCase):
         pipeline._undo_worse_correction({'revision': 0}, record, {'issues': [
             {'severity': 'CRITICAL', 'translation_span': 'שלי'}]}, None, None)
         self.assertEqual(record['target_text'], 'שלי')
+
+    def test_corrected_term_is_sent_once_per_unit_on_resume(self):
+        job = self.job()
+        self.execute(job, self.factory(cross_issue_window=99))
+        job['structure'] = self.structure
+        plan = term_correction.plan_correction(job, 'harbour', 'רציף')     # a term the table did not have
+        self.assertGreater(term_correction.estimate(job, plan, self.config)['ceiling_usd'], 0)
+        term_correction.apply_correction(job, plan)
+        self.assertEqual(len(plan['changes']), len({u['unit_id'] for u in self.structure['units'] if 'harbour' in u['text']}))
+        edited = next(r for r in job['units'] if r['unit_id'] == plan['changes'][0]['unit_id'])
+        edited['target_text'], edited['human_edited'] = 'הנוסח שלי', True      # edited while the request waited
+        self.calls = []
+        self.execute(job, self.factory(cross_issue_window=99))
+        self.assertEqual(self.kinds(), ['correct'] * (len(plan['changes']) - 1))
+        self.assertTrue(all('רציף' in p for p in self.prompts('correct')))
+        self.assertEqual(edited['target_text'], 'הנוסח שלי')
+        self.assertNotIn('term_corrections', job)
+        self.execute(job, self.factory(cross_issue_window=99))
+        self.assertEqual(len(self.calls), len(plan['changes']) - 1)
 
     def test_fast_quality_builds_the_table_but_runs_no_cross_qa(self):
         job = self.job('fast')

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-from scholarly_translation.translate import chapter_pipeline as pipeline
+from scholarly_translation.translate import book_notebook, chapter_pipeline as pipeline, name_table
 from scholarly_translation.models.adapter import CacheablePrompt, TextGenerationResult
 from scholarly_translation.budget.runtime_controls import ControlStore
 from scholarly_translation.core.work_journal import WorkJournal
@@ -45,6 +45,29 @@ class InProgressHttpTests(unittest.TestCase):
     def download(self, payload):
         with urlopen(self.request("/document-download", payload), timeout=15) as response:
             return response.read(), response.headers["Content-Disposition"]
+
+    def test_name_is_corrected_inside_the_book(self):
+        job = self._complete_job("book.epub", make_epub)
+        path = Path(self.temp.name) / "documents" / job["job_id"] / "job.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        word = next(w for w in data["units"][-1]["source_text"].split() if w.isalpha())
+        table, _ = name_table.merge_names(name_table.new_table(), [
+            {"source": word, "hebrew": "שאי", "kind": "character"}], 0, "prepass")
+        data["units"][-1].update(target_text="ולשאי היה בית.", target_versions=[], source_language="en")
+        data["settings"]["automation"] = True
+        data.update(name_table=table, book_notebook=book_notebook.new_notebook("d"))
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        asked = {"job_id": job["job_id"], "source": word, "target": "שיי"}
+        plan = self.post("/document-term-preview", asked)
+        self.assertEqual(plan["changes"][-1]["after"], "ולשיי היה בית.")
+        self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["units"][-1]["target_text"], "ולשאי היה בית.")
+        for revision in (None, plan["revision"] + 1):
+            with self.assertRaises(HTTPError):
+                self.post("/document-term-correct", dict(asked, expected_revision=revision))
+        done = self.post("/document-term-correct", dict(asked, expected_revision=plan["revision"]))
+        self.assertEqual((done["units"][-1]["target_text"], done["status"]), ("ולשיי היה בית.", "completed"))
+        page, _ = self.download({"job_id": job["job_id"], "format": "html"})
+        self.assertIn("ולשיי היה בית.", page.decode("utf-8"))
 
     def test_in_progress_listing_partial_download_and_decision(self):
         job_id = self.stuck_job()

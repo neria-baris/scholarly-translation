@@ -38,6 +38,7 @@ from pathlib import Path
 
 from . import chapter_pipeline
 from . import job_blocks
+from . import term_correction
 from ..review import review_salvage
 from ..sources import scanned_ocr
 from ..core import target_languages
@@ -1211,6 +1212,37 @@ class DocumentJobs:
         job = self.get(job_id)
         job["blocker"] = self.blocker(job_id, job)
         job["suggestions_report"] = report
+        return job
+
+    def correct_term(self, job_id, source, target, expected_revision=None):
+        """Correct one name or term inside this book. Without ``expected_revision`` only shows what
+        would change; with it (the revision that preview saw) carries it out. Sends nothing: units
+        that need the model are corrected by the normal ``resume``."""
+        with self.lock, target_languages.use(target_languages.settings_code(self._target_settings(job_id))):
+            if self.active is not None:
+                raise DocumentDraftError("מסמך מתורגם כרגע. המתינו לסיום או השהו אותו.")
+            job = self.get(job_id)
+            try:
+                plan = term_correction.plan_correction(job, source, target)
+            except term_correction.TermCorrectionError as exc:
+                raise DocumentDraftError(str(exc)) from None
+            if expected_revision is None:
+                cost = None
+                if plan["mode"] == "model" and plan["changes"]:
+                    cost = term_correction.estimate(job, plan, ModelConfiguration.from_dict(job["settings"]["model_config"]))
+                return dict(plan, revision=job["revision"], estimate=cost)
+            if type(expected_revision) is not int or expected_revision != job["revision"]:
+                raise DocumentDraftError("המסמך השתנה. רעננו את התוצאה לפני שמירה.")
+            (self._folder(job_id) / f"revision-{job['revision']}.json").write_text(
+                json.dumps(job, ensure_ascii=False, indent=2), encoding="utf-8")
+            term_correction.apply_correction(job, plan)
+            if job.get("term_corrections") and job["status"] == "completed":
+                job["status"], job["stage_label"] = "paused", "ממתין לתיקון מונח"
+            for transient in ("budget_status", "remaining_budget_usd", "estimated_cost_usd"):
+                job.pop(transient, None)
+            self._persist(job)
+        job = self.get(job_id)
+        job["blocker"] = self.blocker(job_id, job)
         return job
 
     def delete(self, job_id):

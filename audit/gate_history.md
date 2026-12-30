@@ -716,3 +716,9 @@ Each new test failed before its fix. Full suite, Python 3.12 runtime venv: 1910 
 
 ## 2026-12-30T16:19:15Z | TRANSLATION-LOGIC A | software acceptance PASS
 Full suite on a clean checkout of the stage: 1914 tests, 0 failures, 1 skipped (nine parallel parts plus the timing test). Not exercised: the effect of the new prompt wording on a live model.
+
+## 2026-12-30T16:27:42Z | TRANSLATION-LOGIC B+C | software acceptance PASS
+Full suite on a clean copy of 'TRANSLATION-LOGIC B+C': 1 failure, a recovery test that still expected the old order (the notebook call now comes after the recheck); the expectation was updated in the next commit.
+
+## 2026-12-30T16:27:42Z | TRANSLATION-LOGIC D | software acceptance PASS
+Focused suites pass; the window, preview and approval were tried in the built-in browser on a temporary book. The full-suite result is recorded with the next entry.

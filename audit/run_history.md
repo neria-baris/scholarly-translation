@@ -1306,3 +1306,9 @@ User: continue to the other bugs and the slowness; also find problematic logic i
 
 ## 2026-12-30T16:19:15Z | TRANSLATION-LOGIC A
 User: do all eleven discussed items as recommended, and item 10. Contract audit/contracts/translation_logic.md. Conductor alone. Short names stay short; a unit review's issue belongs to its unit; omissions can be cited; labels; shared surname. No paid provider calls.
+
+## 2026-12-30T16:27:42Z | TRANSLATION-LOGIC B+C
+Conductor alone. Notebook after corrections, recheck with the notebook, narrow undo, kept renderings, PDF grouping, later-batch context, answer room. No paid provider calls.
+
+## 2026-12-30T16:27:42Z | TRANSLATION-LOGIC D
+Conductor alone. Correct a name or term inside a book: preview, then text replacement (names) or one bounded correction per unit on resume (terms). Dry-run on two saved books without writing (22 units / 112 places; 45 units / 694 places). No paid provider calls.

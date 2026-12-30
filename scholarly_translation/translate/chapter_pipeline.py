@@ -117,8 +117,8 @@ def _issue_key(issue):
     return fingerprint(issue)
 
 def _text_at_review(record):
-    """The text unit reviews and chapter QA saw: they run before any correction."""
-    versions = record.get('target_versions') or []
+    """The text unit reviews and chapter QA saw: they run before any correction but the user's own."""
+    versions = [v for v in record.get('target_versions') or [] if not v.get('before_review')]
     return versions[0]['text'] if versions else record['target_text']
 
 def _issue_still_present(issue, record):
@@ -150,6 +150,37 @@ def _undo_worse_correction(job, record, recheck, structure, glossary):
                                         job, structure, glossary, record['unit_id'])
     record['unresolved'] = 'correction undone: its recheck found a more severe issue'
     job['revision'] += 1
+
+def set_corrected_term(job, record, text):
+    """Replace a unit's text after the user corrected a name or term; the earlier text is kept."""
+    record['target_versions'].append({'text': record['target_text'], 'reason': 'term_correction',
+                                      **({} if record.get('review') else {'before_review': True})})
+    record['target_text'] = text
+    record['findings'] = _unit_findings(record['source_text'], text, record['source_language'], job,
+                                        job.get('structure'), job.get('glossary'), record['unit_id'])
+
+def _run_term_corrections(job, structure, configuration, store, journal, hard, max_calls, shared_cap,
+                          adapter_factory, save, format_repaired):
+    """Send the units of the terms the user corrected (term_correction.apply_correction), one bounded
+    correction each; a unit is taken off the list as soon as its answer is saved."""
+    records, units = {r['unit_id']: r for r in job['units']}, _units_by_id(structure)
+    for row in job.get('term_corrections', []):
+        while row['unit_ids']:
+            record = records[row['unit_ids'][0]]
+            if not record.get('human_edited'):
+                job['status'], job['stage_label'] = 'translating', 'תיקון מונח בספר'
+                uid = record['unit_id']
+                corrected, replay = _controlled(job['job_id'], 'translator', 'term-correction',
+                    _correction_prompt(record, [row['issue']]), configuration, _translation_cap([units[uid]]), store,
+                    journal, hard, max_calls, shared_cap, lambda raw: parse_batch_translation_response(
+                        raw.text, [uid], {uid: record['source_text']}, format_repaired),
+                    {'unit_id': uid, 'term': row['source']}, adapter_factory, _remaining_reserve(job))
+                job['local_replays'] = job.get('local_replays', 0) + int(replay)
+                set_corrected_term(job, record, corrected[uid]['translation'])
+                job['revision'] += 1
+            row['unit_ids'].pop(0)
+            save()
+    job.pop('term_corrections', None)
 
 def _sent_issue_keys(record, located):
     if 'applied_issues' in record:
@@ -2174,6 +2205,9 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
             _run_name_table(job, groups, configuration, profile, store, journal, hard, max_calls, shared_cap,
                             adapter_factory)
             persist(job)
+        if job.get('term_corrections'):
+            _run_term_corrections(job, structure, configuration, store, journal, hard, max_calls, shared_cap,
+                                  adapter_factory, save, format_repaired)
         def cross_windows():
             if notebook_mode:
                 _run_cross_windows(job, groups, structure, glossary, configuration, profile, store, journal, hard,

@@ -1178,6 +1178,13 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     self._json(200, document_jobs.recheck_saved_reviews(data.get("job_id")))
                 elif route.path == "/document-apply-suggestions":
                     self._json(200, document_jobs.apply_review_suggestions(data.get("job_id")))
+                elif route.path == "/document-term-preview":
+                    self._json(200, document_jobs.correct_term(data.get("job_id"), data.get("source"), data.get("target")))
+                elif route.path == "/document-term-correct":
+                    if type(data.get("expected_revision")) is not int:
+                        raise DocumentDraftError("המסמך השתנה. רעננו את התוצאה לפני שמירה.")
+                    self._json(200, document_jobs.correct_term(data.get("job_id"), data.get("source"), data.get("target"),
+                                                               data["expected_revision"]))
                 elif route.path == "/document-cross-review":
                     self._json(200, document_jobs.cross_chapter_review(data.get("job_id")))
                 elif route.path == "/document-decide":

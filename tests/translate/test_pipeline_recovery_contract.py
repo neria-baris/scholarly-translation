@@ -329,7 +329,8 @@ class PipelineRecoveryAcceptanceTests(unittest.TestCase):
         before = len(self.calls)
         self.resume_journal()
         self.execute(job, structure, self.document_factory(revise=True))
-        self.assertEqual([call[0] for call in self.calls[before:]], ["semantic_reviewer"])
+        # The recheck, then the notebook (written from the corrected chapter by the chapter_qa role).
+        self.assertEqual([call[0] for call in self.calls[before:]], ["semantic_reviewer", "chapter_qa"])
         self.assertEqual([call[0] for call in self.calls].count("correction"), 1)
         self.assertEqual(job["units"][0]["recheck"]["verdict"], "PASS")
         self.assertFalse(job["units"][0]["correction_pending_recheck"])
