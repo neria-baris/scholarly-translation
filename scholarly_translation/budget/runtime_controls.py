@@ -20,7 +20,6 @@ from pathlib import Path
 from ..core.source_reading import fingerprint
 
 SCHEMA_VERSION = 1
-DEFAULT_CONTROL_STORE = "outputs/runtime_controls.sqlite3"
 COMPLETED_STATUSES = ("completed", "mock_placeholder")
 SCALE = 1_000_000_000
 

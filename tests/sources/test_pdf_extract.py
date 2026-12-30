@@ -1,18 +1,15 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from scholarly_translation import __main__ as cli
 from scholarly_translation.sources.pdf_extract import (
     ExtractionError,
     _line_box,
     extract_pdf,
-    render_pages,
-    write_comparison_html,
 )
 from scholarly_translation.core.records import Document, Page, RecordValidationError, Segment
-from scholarly_translation.core.store import load_document, save_document
 
 from pdf_fixture import PAGE1_LINES, PAGE2_LINES, build_blank_page_fixture, build_two_page_fixture
 
@@ -231,9 +228,7 @@ class ExtractPdfTests(unittest.TestCase):
             tmp_path = Path(tmp)
             pdf_path = self._fixture(tmp_path)
             document = extract_pdf(pdf_path, language="en")
-            document_path = tmp_path / "document.json"
-            save_document(document, document_path)
-            reloaded = load_document(document_path)
+            reloaded = Document.from_dict(json.loads(json.dumps(document.to_dict())))
             self.assertEqual(reloaded.document_id, document.document_id)
             self.assertEqual(reloaded.pages[0].source_text, document.pages[0].source_text)
             self.assertEqual(reloaded.pages[0].segments[0].bbox, document.pages[0].segments[0].bbox)
@@ -332,42 +327,6 @@ class ExtractPdfTests(unittest.TestCase):
             self.assertTrue(0 <= x0 < x1 <= 612.0 and 0 <= top < bottom <= 792.0, (line, x0, top, x1, bottom))
         self.assertEqual(_line_box({"x0": 72.0, "top": 90.0, "x1": 300.0, "bottom": 102.0}, 612.0, 792.0),
                          (72.0, 90.0, 300.0, 102.0))
-
-    def test_render_pages_and_comparison_html(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            pdf_path = self._fixture(tmp_path)
-            document = extract_pdf(pdf_path, language="en")
-            out_dir = tmp_path / "out"
-            image_paths = render_pages(pdf_path, out_dir)
-            self.assertEqual(len(image_paths), 2)
-            for image_path in image_paths:
-                self.assertTrue(image_path.exists())
-                self.assertGreater(image_path.stat().st_size, 0)
-
-            comparison_path = out_dir / "comparison.html"
-            write_comparison_html(document, image_paths, comparison_path)
-            self.assertTrue(comparison_path.exists())
-            html_text = comparison_path.read_text(encoding="utf-8")
-            self.assertIn("Introduction", html_text)
-            self.assertIn("<img", html_text)
-
-    def test_cli_extract_pdf_writes_expected_outputs_and_inspect_consumes_it(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            pdf_path = self._fixture(tmp_path)
-            out_dir = tmp_path / "outputs"
-            exit_code = cli.main(
-                ["extract-pdf", str(pdf_path), "--language", "en", "--output", str(out_dir)]
-            )
-            self.assertEqual(exit_code, 0)
-            self.assertTrue((out_dir / "document.json").exists())
-            self.assertTrue((out_dir / "page-1.png").exists())
-            self.assertTrue((out_dir / "page-2.png").exists())
-            self.assertTrue((out_dir / "comparison.html").exists())
-
-            inspect_exit = cli.cmd_inspect(str(out_dir / "document.json"))
-            self.assertEqual(inspect_exit, 0)
 
 
 if __name__ == "__main__":

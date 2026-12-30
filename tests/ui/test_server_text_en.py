@@ -21,8 +21,7 @@ FMT = re.compile(r'\{[^{}]*\}')
 
 # Modules whose Hebrew is linguistic word lists, regex character classes or model prompts,
 # never shown as UI text.
-EXCLUDED_MODULES = {"review/semantic_review.py", "review/evaluation.py", "export/html.py", "review/review_qa.py",
-                    "translate/name_table.py",
+EXCLUDED_MODULES = {"export/html.py", "review/review_qa.py", "translate/name_table.py",
                     "comics/typeset.py"}  # comics/typeset: a Hebrew glyph-width sample, not a message
 # Concatenated fragments in web_ui.py, covered by the composite template below.
 FRAGMENTS = {'יש לשמור מפתח API עבור: ', ' לפני התחלת עבודה אמיתית.'}

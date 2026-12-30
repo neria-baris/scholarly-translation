@@ -1,25 +1,20 @@
-import json
 import tempfile
 import unittest
 import subprocess
 from unittest.mock import patch
 from pathlib import Path
 
-from scholarly_translation import __main__ as cli
-from scholarly_translation.sources.ocr import (
-    OCRInputError,
-    _parse_tsv,
-    _reconstruct_text_and_spans,
-    run_ocr,
-)
+from scholarly_translation.sources import scanned_ocr
+from scholarly_translation.sources.ocr import _parse_tsv, _reconstruct_text_and_spans
 from scholarly_translation.sources.pdf_extract import extract_pdf
-from scholarly_translation.core.store import save_document
+from scholarly_translation.sources.scanned_ocr import ScannedOcrError
 
 from ocr_fixture import (
     SENTINEL_WORD,
     build_digital_plus_image_fixture,
     build_image_only_fixture,
     build_multi_page_mixed_fixture,
+    run_ocr_with,
     write_fake_tesseract,
 )
 
@@ -75,74 +70,31 @@ class ReconstructionTests(unittest.TestCase):
             self.assertLessEqual(bottom, 800.0)
 
 
-class SelectionAndInputErrorTests(unittest.TestCase):
-    def _document_and_pdf(self, tmp_path: Path):
-        pdf_path = tmp_path / "mixed.pdf"
-        build_digital_plus_image_fixture(pdf_path)
-        document = extract_pdf(pdf_path, language="en")
-        return pdf_path, document
-
+class SelectionTests(unittest.TestCase):
     def test_unsupported_language_raises_before_work(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            pdf_path, document = self._document_and_pdf(tmp_path)
-            with self.assertRaises(OCRInputError):
-                run_ocr(pdf_path, document, language="de", tesseract_path="unused",
-                         output_dir=tmp_path / "out")
+            pdf_path = tmp_path / "mixed.pdf"
+            build_digital_plus_image_fixture(pdf_path)
+            document = extract_pdf(pdf_path, language="de")
+            with self.assertRaises(ScannedOcrError):
+                run_ocr_with("unused", pdf_path, document, tmp_path / "out")
+            self.assertFalse((tmp_path / "out").exists())
 
-    def test_invalid_timeout_raises_before_work(self):
+    def test_digital_page_is_skipped_and_image_page_is_read(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            pdf_path, document = self._document_and_pdf(tmp_path)
-            for timeout in (0, float("nan"), float("inf"), 121, True):
-                with self.assertRaises(OCRInputError):
-                    run_ocr(pdf_path, document, language="en", tesseract_path="unused",
-                             output_dir=tmp_path / "out", timeout=timeout)
-
-    def test_hash_mismatch_raises(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            pdf_path, document = self._document_and_pdf(tmp_path)
-            other_path = tmp_path / "other.pdf"
-            build_image_only_fixture(other_path)
-            with self.assertRaises(OCRInputError):
-                run_ocr(other_path, document, language="en", tesseract_path="unused",
-                         output_dir=tmp_path / "out")
-
-    def test_invalid_page_selection_raises(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            pdf_path, document = self._document_and_pdf(tmp_path)
-            with self.assertRaises(OCRInputError):
-                run_ocr(pdf_path, document, language="en", tesseract_path="unused",
-                         output_dir=tmp_path / "out", pages=[99])
-            with self.assertRaises(OCRInputError):
-                run_ocr(pdf_path, document, language="en", tesseract_path="unused",
-                         output_dir=tmp_path / "out", pages=[])
-
-    def test_default_selection_skips_digital_page_ocrs_image_page(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            pdf_path, document = self._document_and_pdf(tmp_path)
+            pdf_path = tmp_path / "mixed.pdf"
+            build_digital_plus_image_fixture(pdf_path)
+            document = extract_pdf(pdf_path, language="en")
             engine = write_fake_tesseract(tmp_path, "success")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
+            self.assertEqual(bundle["stage"], "local-ocr@1")
+            self.assertEqual(bundle["document_id"], document.document_id)
             self.assertEqual([p["page_number"] for p in bundle["skipped_pages"]], [1])
             self.assertEqual(bundle["skipped_pages"][0]["reason"], "digital_text_available")
             self.assertEqual([p["page_number"] for p in bundle["pages"]], [2])
             self.assertFalse(bundle["pages"][0]["forced_page_review"])
-
-    def test_explicit_selection_flags_forced_page_review(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            pdf_path, document = self._document_and_pdf(tmp_path)
-            engine = write_fake_tesseract(tmp_path, "success")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out", pages=[1])
-            self.assertEqual(len(bundle["pages"]), 1)
-            self.assertTrue(bundle["pages"][0]["forced_page_review"])
-            self.assertIn("forced_page_review", bundle["pages"][0]["warnings"])
-            self.assertEqual(bundle["skipped_pages"][0]["reason"], "not_selected")
 
 
 class FakeEngineOutcomeTests(unittest.TestCase):
@@ -157,8 +109,7 @@ class FakeEngineOutcomeTests(unittest.TestCase):
             tmp_path = Path(tmp)
             pdf_path, document = self._single_image_document(tmp_path)
             engine = write_fake_tesseract(tmp_path, "success")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             page = bundle["pages"][0]
             self.assertEqual(page["status"], "needs_human")
             self.assertFalse(page["eligible_for_translation"])
@@ -166,15 +117,14 @@ class FakeEngineOutcomeTests(unittest.TestCase):
             self.assertEqual(page["transcription"], "Hello World\nSecond")
             self.assertEqual(len(page["words"]), 3)
             self.assertIsNone(page["error"])
-            self.assertTrue(Path(tmp_path / "out" / "ocr-page-1.png").exists())
+            self.assertTrue(Path(tmp_path / "out" / "ocr" / "ocr-page-1.png").exists())
 
     def test_low_confidence_flagged(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             pdf_path, document = self._single_image_document(tmp_path)
             engine = write_fake_tesseract(tmp_path, "low_confidence")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             self.assertIn("low_confidence", bundle["pages"][0]["warnings"])
 
     def test_failure_needs_human_without_private_stderr_leak(self):
@@ -182,15 +132,14 @@ class FakeEngineOutcomeTests(unittest.TestCase):
             tmp_path = Path(tmp)
             pdf_path, document = self._single_image_document(tmp_path)
             engine = write_fake_tesseract(tmp_path, "failure")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             page = bundle["pages"][0]
             self.assertEqual(page["status"], "needs_human")
             self.assertEqual(page["transcription"], "")
             self.assertEqual(page["error"]["code"], "engine_error")
             self.assertNotIn("PRIVATE", page["error"]["message"])
             self.assertNotIn("/secret/dir", page["error"]["message"])
-            self.assertTrue(Path(tmp_path / "out" / "ocr-page-1.png").exists())
+            self.assertTrue(Path(tmp_path / "out" / "ocr" / "ocr-page-1.png").exists())
 
     def test_timeout_needs_human(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -199,8 +148,7 @@ class FakeEngineOutcomeTests(unittest.TestCase):
             engine = write_fake_tesseract(tmp_path, "timeout")
             with patch("scholarly_translation.sources.ocr._run_tesseract_tsv",
                        side_effect=subprocess.TimeoutExpired("fixture", 1)):
-                bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                                 output_dir=tmp_path / "out", timeout=1.0)
+                bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             page = bundle["pages"][0]
             self.assertEqual(page["error"]["code"], "timeout")
 
@@ -209,8 +157,7 @@ class FakeEngineOutcomeTests(unittest.TestCase):
             tmp_path = Path(tmp)
             pdf_path, document = self._single_image_document(tmp_path)
             engine = write_fake_tesseract(tmp_path, "malformed")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=str(engine),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(engine, pdf_path, document, tmp_path / "out")
             page = bundle["pages"][0]
             self.assertEqual(page["error"]["code"], "malformed_output")
 
@@ -218,37 +165,9 @@ class FakeEngineOutcomeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             pdf_path, document = self._single_image_document(tmp_path)
-            bundle = run_ocr(pdf_path, document, language="en",
-                              tesseract_path=str(tmp_path / "does-not-exist.exe"),
-                              output_dir=tmp_path / "out")
+            bundle = run_ocr_with(tmp_path / "does-not-exist.exe", pdf_path, document, tmp_path / "out")
             page = bundle["pages"][0]
             self.assertEqual(page["error"]["code"], "engine_unavailable")
-
-
-class CliTests(unittest.TestCase):
-    def test_cli_ocr_pdf_writes_bundle_and_image(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            pdf_path = tmp_path / "image.pdf"
-            build_image_only_fixture(pdf_path)
-            document = extract_pdf(pdf_path, language="en")
-            document_path = tmp_path / "document.json"
-            save_document(document, document_path)
-            engine = write_fake_tesseract(tmp_path, "success")
-            out_dir = tmp_path / "outputs"
-
-            exit_code = cli.main([
-                "ocr-pdf", str(pdf_path), str(document_path),
-                "--language", "en", "--output", str(out_dir),
-                "--tesseract", str(engine),
-            ])
-            self.assertEqual(exit_code, 0)
-            self.assertTrue((out_dir / "ocr.json").exists())
-            self.assertTrue((out_dir / "ocr-page-1.png").exists())
-
-            bundle = json.loads((out_dir / "ocr.json").read_text(encoding="utf-8"))
-            self.assertEqual(bundle["stage"], "local-ocr@1")
-            self.assertEqual(bundle["document_id"], document.document_id)
 
 
 @unittest.skipUnless(Path(REAL_TESSERACT_PATH).is_file(), "local Tesseract engine not installed")
@@ -261,8 +180,8 @@ class RealEngineTests(unittest.TestCase):
             build_image_only_fixture(pdf)
             doc = extract_pdf(pdf, "en")
             before = doc.to_dict()
-            bundle = run_ocr(pdf, doc, "en", REAL_TESSERACT_PATH, folder / "out",
-                             tessdata_dir="cache/ocr/tessdata")
+            with patch.object(scanned_ocr, "tessdata_for", return_value="cache/ocr/tessdata"):
+                bundle = run_ocr_with(REAL_TESSERACT_PATH, pdf, doc, folder / "out")
             page = bundle["pages"][0]
             self.assertIsNone(page["error"])
             self.assertIn(SENTINEL_WORD, page["transcription"])
@@ -278,8 +197,7 @@ class RealEngineTests(unittest.TestCase):
             document = extract_pdf(pdf_path, language="en")
             for page in document.pages:
                 self.assertEqual(page.source_text, "")
-            bundle = run_ocr(pdf_path, document, language="en", tesseract_path=REAL_TESSERACT_PATH,
-                              output_dir=tmp_path / "out", timeout=60.0)
+            bundle = run_ocr_with(REAL_TESSERACT_PATH, pdf_path, document, tmp_path / "out")
             clear_page = bundle["pages"][0]
             self.assertIn(SENTINEL_WORD, clear_page["transcription"])
             self.assertEqual(clear_page["status"], "needs_human")

@@ -10,11 +10,14 @@ from __future__ import annotations
 import io
 import sys
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from reportlab.lib.pagesizes import LETTER
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
+
+from scholarly_translation.sources import scanned_ocr
 
 SENTINEL_WORD = "SENTINEL"
 CLEAR_EN_TEXT = f"{SENTINEL_WORD} the quick brown fox"
@@ -128,3 +131,9 @@ def write_fake_tesseract(tmp_dir: Path, behavior: str) -> Path:
     script_path.write_text(body, encoding="utf-8")
     bat_path.write_text(f'@echo off\r\n"{sys.executable}" "{script_path}" %*\r\n', encoding="utf-8")
     return bat_path
+
+
+def run_ocr_with(engine, pdf_path, document, folder) -> dict:
+    """The app's local OCR of the scanned pages, with ``engine`` as the Tesseract executable."""
+    with mock.patch.object(scanned_ocr, "find_tesseract", return_value=str(engine)):
+        return scanned_ocr.run_local_ocr(pdf_path, document, folder)

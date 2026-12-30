@@ -7,7 +7,6 @@ layout_unverified warning.
 from __future__ import annotations
 
 import hashlib
-import html
 import statistics
 from pathlib import Path
 from typing import List
@@ -20,9 +19,6 @@ from ..core.store import deterministic_id
 STAGE_ID = "digital-pdf"
 STAGE_VERSION = 1
 SOURCE_KIND = "pdf"
-RENDER_DPI = 110
-
-
 class ExtractionError(Exception):
     """Raised for invalid, empty, encrypted or missing PDF input. Never carries page content."""
 
@@ -223,45 +219,3 @@ def extract_pdf(path, language: str, document_version: int = 1) -> Document:
         status="needs_human",
         warnings=warnings,
     )
-
-
-def render_pages(path, output_dir) -> List[Path]:
-    """Render each PDF page to a PNG at RENDER_DPI for visual comparison. No network."""
-    path = Path(path)
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    image_paths = []
-    try:
-        with pdfplumber.open(path) as pdf:
-            for page_number, pdf_page in enumerate(pdf.pages, start=1):
-                image_path = output_dir / f"page-{page_number}.png"
-                pdf_page.to_image(resolution=RENDER_DPI).save(str(image_path))
-                image_paths.append(image_path)
-    except Exception as exc:
-        raise ExtractionError(f"PDF could not be rendered ({exc.__class__.__name__})") from None
-    return image_paths
-
-
-def write_comparison_html(document: Document, image_paths: List[Path], output_path) -> None:
-    """Write a static, escaped HTML page comparing rendered PDF pages to extracted source_text."""
-    by_number = {p.page_number: p for p in document.pages}
-    sections = []
-    for image_path in image_paths:
-        page_number = int(Path(image_path).stem.split("-")[-1])
-        page = by_number.get(page_number)
-        escaped_text = html.escape(page.source_text or "") if page else ""
-        sections.append(
-            "<section>"
-            f"<h2>Page {page_number}</h2>"
-            f"<img src=\"{html.escape(Path(image_path).name)}\" alt=\"Page {page_number} render\">"
-            f"<pre>{escaped_text}</pre>"
-            "</section>"
-        )
-    html_doc = (
-        "<!DOCTYPE html><html><head><meta charset=\"utf-8\">"
-        f"<title>{html.escape(document.document_id)} extraction comparison</title>"
-        "<style>section{display:grid;grid-template-columns:1fr 1fr;gap:1rem}"
-        "h2{grid-column:1/-1}img{max-width:100%}pre{white-space:pre-wrap}</style></head>"
-        f"<body><h1>Digital PDF extraction comparison</h1>{''.join(sections)}</body></html>"
-    )
-    Path(output_path).write_text(html_doc, encoding="utf-8")

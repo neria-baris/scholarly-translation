@@ -2,9 +2,9 @@
 
 A lightweight, provider-neutral review/evaluation layer over already
 selected source/context and already produced Hebrew. This module does not
-redesign segmentation, context selection, Gate-8 correction behavior,
-provider adapters, runtime budget/cache controls or persistent schemas; it
-takes explicit plain-data requests (never instructions) and returns
+redesign segmentation, context selection, provider adapters, runtime
+budget/cache controls or persistent schemas; it takes explicit plain-data
+requests (never instructions) and returns
 schema-versioned, unapproved plain-data records.
 
 Two independent jobs, each faithfully rendering one versioned runtime

@@ -3,6 +3,10 @@
 Status: proposed pre-Gate-4 boundary map, prepared from clean main at
 a5aa8f82598d477820a7a6ebeeeeb846e233c3db on 2026-09-30. Gates 1-3
 are accepted and synchronized; Gate 4 has no contract or implementation.
+On 2026-12-30 the command-line approval chain built in Gates 1-10 (its commands,
+human approval records, approved translation memory, correction critic and pilot
+evaluation) was removed; the app never used it. Text below about recording human
+approval describes that history: every draft the app produces stays unapproved.
 
 ## Scope and authority
 
@@ -30,8 +34,8 @@ Original PDF
   -> selected translation profile resolves applicable terminology and bounded context
   -> provider-independent translation request and draft
   -> deterministic findings and conditional semantic findings
-  -> bounded correction and human resolution
-  -> approval state and bilingual export
+  -> bounded correction and optional human editing
+  -> export of the unapproved draft
 
 Development orchestration (Sol, Claude, tests, Gate, audit and Git) is outside
 this runtime flow.
@@ -44,10 +48,10 @@ this runtime flow.
 | OCR | Produces a separate evidence bundle with selected-page image, transcription, word spans/boxes, engine identity and uncertainty. Gate 3's committed bundle schema is 1. | Schema-3 extraction and byte-identical PDF; consumed by source resolution and human inspection. | Overwrite extracted source, decide that OCR is correct, or make unreviewed OCR eligible for automatic translation. |
 | Source reading and structure | Chooses an inspectable reading from digital/OCR evidence or returns unresolved with reasons; retains every source alternative and its evidence link. | Extraction and any OCR bundle; consumed by segmentation and human review. | Manufacture a valid-looking reading for ambiguous text, reading order, footnotes, citations or formulas. |
 | Segmentation | Produces versioned translation units with stable IDs and exact links to source reading/evidence; preserves prior-version links when boundaries change. | Readable source and structure; consumed by terminology, translation, checks and review. | Translate or decide glossary policy. |
-| Terminology / approved memory | Produces applicable approved rules and explicit proposals with scope and version. | Segment and human-approved terminology; consumed by translation and invalidation. | Approve loaded scholarly terms by model output alone. |
+| Terminology | Produces applicable approved rules and explicit proposals with scope and version. | Segment and human-approved terminology; consumed by translation and invalidation. | Approve loaded scholarly terms by model output alone. |
 | Translation | Produces a draft and observable provider/model/prompt/terminology provenance. | Segment, source language, applicable rules and bounded context; consumed by checks and review. | Mutate source, change terminology policy or grant human approval. |
 | Checks and conditional semantic review | Produce distinct formal findings and source-to-target semantic claims, with versions and spans where available. | Source plus draft; consumed by correction and human review. | Treat valid structure, model confidence or a passing contract test as proof of meaning. |
-| Human resolution and export | Human action resolves disputed source/terminology/translation and records approval; export renders the chosen version with source links. | Evidence, draft, findings and approval state. | Let export silently correct text or display unresolved work as approved. |
+| Human editing and export | The user may edit any unit; export renders the chosen version. | Draft, findings and edits. | Let export silently correct text or display a draft as approved. |
 
 A component may return an explicit unresolved/error outcome. Uncertainty is data,
 not an exception to be hidden by filling required fields with guesses.
@@ -78,9 +82,7 @@ readings, segments and translations are derived records.
 
 ## Model and prompt boundary
 
-The Gate 1 mock adapter currently accepts text and target language and returns
-a string. That is a substitution demonstration, not the final product contract.
-At Gates 6-7, a translation request should carry profile_id, a translation unit, language,
+A translation request carries profile_id, a translation unit, language,
 applicable terminology, bounded context and source/version references. A
 provider adapter builds its provider-specific prompt/request, parses the raw
 response and returns a structurally validated draft plus observable usage and
@@ -193,17 +195,17 @@ above).
 | `core/` | Shared data spine: records, store, source reading, structure/segmentation, document state, formal checks, work journal, target-language packs |
 | `sources/` | Reading inputs: PDF, OCR, scanned OCR, EPUB extraction/archive |
 | `models/` | Provider adapters, model catalog/config/settings, API key store |
-| `budget/` | Cost and limits: runtime controls (budget/cache), usage, token counting, reasoning budget |
-| `translate/` | Translation flow: document draft jobs, chapter pipeline, job blocks, context, glossary/names/notebook, profiles, memory |
-| `review/` | Quality: unit/chapter review, semantic and cross-chapter QA, salvage, output checks, human review, evaluation |
+| `budget/` | Cost and limits: runtime controls (budget/cache), token counting, reasoning budget |
+| `translate/` | Translation flow: document draft jobs, chapter pipeline, job blocks, context, glossary/names/notebook, profiles |
+| `review/` | Quality: unit/chapter review, risk flags, cross-chapter QA, salvage, output checks |
 | `export/` | PDF/EPUB/HTML output and shared typography |
 | `comics/` | Comic detection, model calls, records, typesetting and pipeline |
 | `learning/` | Language learning service, state/store, catalog (`data/`), generation/lessons/dictionary, import/export; its runtime prompts live in `learning/prompts/` |
 | `ui/` | Local web server, desktop launcher glue and all HTML/JS/CSS pages |
 
-`__main__.py` (CLI), `assets/` (fonts, tessdata, sprite) and `runtime_prompts/` (translation, review,
+`assets/` (fonts, tessdata, sprite) and `runtime_prompts/` (translation, review,
 OCR and comic prompts) stay at the package root. Tests mirror these folders under `tests/`; shared
-fixtures stay in `tests/`. Entry points: `python -m scholarly_translation`, web UI
+fixtures stay in `tests/`. Entry points: web UI
 `python -m scholarly_translation.ui.web_ui`, comics `python -m scholarly_translation.comics.pipeline`.
 
 ## User-directed simple document flow (2026-10-04)

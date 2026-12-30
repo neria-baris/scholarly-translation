@@ -1,6 +1,5 @@
 import copy
 import hashlib
-import json
 import tempfile
 import unittest
 import unittest.mock
@@ -11,7 +10,6 @@ from types import SimpleNamespace
 from reportlab.lib.pagesizes import LETTER
 from reportlab.pdfgen import canvas
 
-from scholarly_translation.__main__ import cmd_translate_unit, main as cli_main
 from scholarly_translation.core.formal_checks import run_formal_checks
 from scholarly_translation.translate.glossary import (
     new_store as new_glossary_store, propose_rule, review_rule, validate_glossary,
@@ -671,106 +669,6 @@ class TranslationProfileTests(unittest.TestCase):
         draft = run_translation(request)
         self.assertIsNone(draft["translation_note"])
         self.assertFalse(draft["approved"])
-
-
-class TranslateUnitCLITests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        tmp_path = Path(self.tmp.name)
-        self.structure = _build_structure_for_lines(
-            tmp_path, ["The logos is central to the argument."], "en",
-        )
-        self.unit = self.structure["units"][0]
-        self.structure_path = tmp_path / "structure.json"
-        self.structure_path.write_text(json.dumps(self.structure, ensure_ascii=False), encoding="utf-8")
-        self.glossary_path = tmp_path / "glossary.json"
-        self.glossary_path.write_text(json.dumps(new_glossary_store(), ensure_ascii=False), encoding="utf-8")
-
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def test_mock_round_trip(self):
-        out_dir = Path(self.tmp.name) / "out"
-        rc = cmd_translate_unit(
-            str(self.structure_path), str(self.glossary_path), self.unit["unit_id"],
-            "scholarly", "mock", str(out_dir),
-        )
-        self.assertEqual(rc, 0)
-        draft_path = out_dir / "translation_draft.json"
-        self.assertTrue(draft_path.exists())
-        data = json.loads(draft_path.read_text(encoding="utf-8"))
-        self.assertEqual(data["status"], "mock_placeholder")
-        self.assertFalse(data["approved"])
-
-    def test_public_cli_accepts_literary_profile(self):
-        out_dir = Path(self.tmp.name) / "literary-out"
-        with unittest.mock.patch(
-            "scholarly_translation.__main__.cmd_translate_unit", return_value=0,
-        ) as translate:
-            rc = cli_main([
-                "translate-unit", str(self.structure_path),
-                "--glossary", str(self.glossary_path),
-                "--unit-id", self.unit["unit_id"],
-                "--profile", "literary", "--provider", "mock",
-                "--output", str(out_dir),
-            ])
-        self.assertEqual(rc, 0)
-        self.assertEqual(translate.call_args.args[3], "literary")
-
-    def test_refuses_to_overwrite_existing_draft(self):
-        out_dir = Path(self.tmp.name) / "out"
-        self.assertEqual(cmd_translate_unit(
-            str(self.structure_path), str(self.glossary_path), self.unit["unit_id"],
-            "scholarly", "mock", str(out_dir),
-        ), 0)
-        rc = cmd_translate_unit(
-            str(self.structure_path), str(self.glossary_path), self.unit["unit_id"],
-            "scholarly", "mock", str(out_dir),
-        )
-        self.assertEqual(rc, 1)
-
-    def test_refuses_output_colliding_with_structure(self):
-        rc = cmd_translate_unit(
-            str(self.structure_path), str(self.glossary_path), self.unit["unit_id"],
-            "scholarly", "mock", str(self.structure_path.parent),
-        )
-        self.assertEqual(rc, 1)
-        self.assertFalse((self.structure_path.parent / "translation_draft.json").exists())
-
-    def test_unsafe_output_path_rejected(self):
-        package_dir = Path(__file__).resolve().parents[2] / "scholarly_translation"
-        rc = cmd_translate_unit(
-            str(self.structure_path), str(self.glossary_path), self.unit["unit_id"],
-            "scholarly", "mock", str(package_dir),
-        )
-        self.assertEqual(rc, 1)
-
-    def test_openai_without_key_produces_no_call_or_output(self):
-        out_dir = Path(self.tmp.name) / "out-openai"
-        with unittest.mock.patch.dict("os.environ", {}, clear=True):
-            rc = cmd_translate_unit(
-                str(self.structure_path), str(self.glossary_path), self.unit["unit_id"],
-                "scholarly", "openai", str(out_dir),
-            )
-        self.assertEqual(rc, 1)
-        self.assertFalse((out_dir / "translation_draft.json").exists())
-
-    def test_unknown_unit_id_returns_nonzero_without_traceback(self):
-        out_dir = Path(self.tmp.name) / "out-bad-unit"
-        rc = cmd_translate_unit(
-            str(self.structure_path), str(self.glossary_path), "not-a-real-unit",
-            "scholarly", "mock", str(out_dir),
-        )
-        self.assertEqual(rc, 1)
-
-    def test_malformed_structure_json_returns_nonzero(self):
-        bad_path = Path(self.tmp.name) / "bad_structure.json"
-        bad_path.write_text('{"a": 1, "a": 2}', encoding="utf-8")
-        out_dir = Path(self.tmp.name) / "out-bad-structure"
-        rc = cmd_translate_unit(
-            str(bad_path), str(self.glossary_path), self.unit["unit_id"], "scholarly", "mock", str(out_dir),
-        )
-        self.assertEqual(rc, 1)
 
 
 if __name__ == "__main__":

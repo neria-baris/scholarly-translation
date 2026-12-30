@@ -57,8 +57,7 @@ side on top of the same resolved `readings`:
   `reading_text_hash`, `document_id`, `page_id`, `language`,
   `source_char_start`, `source_char_end`, `text`, `anchors`, `status`,
   `warnings` and `predecessor_unit_ids`) so every existing direct consumer
-  (`translation.py`, `glossary.py`, `human_review.py`,
-  `translation_memory.py`) keeps working unchanged.
+  (`translation.py`, `glossary.py`) keeps working unchanged.
   Units are formed by grouping adjacent `paragraph` nodes toward a
   ~2000-source-word default ceiling (`unit_policy={"max_unit_words": N}`
   narrows this; it is a word-count knob only, never a profile/route
