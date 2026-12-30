@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/comics/pipeline.py](../../../../../scholarly_translation/comics/pipeline.py)
 - Kind: python
-- Lines: 1723
+- Lines: 1727
 
 ## Module docstring
 
@@ -31,13 +31,13 @@
 - `from ..models.key_store import default_key_store` -> [scholarly_translation/models/key_store.py](../models/key_store.py.md) (line 258, via relative) (inside a function)
 - `from . import typeset` -> [scholarly_translation/comics/typeset.py](typeset.py.md) (line 803, via relative) (inside a function)
 - `from ..export.common import reorder_bidi_line` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 804, via relative) (inside a function)
-- `from ..models.key_store import default_key_store` -> [scholarly_translation/models/key_store.py](../models/key_store.py.md) (line 1627, via relative) (inside a function)
-- `from ..models.settings import ModelSettingsError, build_configuration` -> [scholarly_translation/models/settings.py](../models/settings.py.md) (line 1649, via relative) (inside a function)
+- `from ..models.key_store import default_key_store` -> [scholarly_translation/models/key_store.py](../models/key_store.py.md) (line 1631, via relative) (inside a function)
+- `from ..models.settings import ModelSettingsError, build_configuration` -> [scholarly_translation/models/settings.py](../models/settings.py.md) (line 1653, via relative) (inside a function)
 
 ### External (third-party)
 
 - `PIL` (lines 32, 802)
-- `openai` (lines 1624)
+- `openai` (lines 1628)
 - `pypdfium2` (lines 176)
 
 ### Standard library
@@ -172,22 +172,22 @@
 - **function `_locator`** [L1181-1195]: `def _locator(ctx, page)` - Sign locator for the editor's fallback: a journaled vision call returning the lettering's
 - **function `_quad`** [L1198-1202]: `def _quad(text)`
 - **function `is_comic_page`** [L1209-1216]: `def is_comic_page(page)` - A page of panels to be read right to left: at least two panels or any balloon or sound
-- **function `finish_page`** [L1219-1284]: `def finish_page(ctx, stages, page, image, source_language, target_code, mirror=False)` - Typesetting (at most one shorten call) and rendering; returns the output image (the
-- **function `_write_cbz`** [L1289-1296]: `def _write_cbz(path, pages_dir, names, language=None, rtl=False)`
-- **function `_write_pdf`** [L1299-1304]: `def _write_pdf(path, pages_dir, names, batch=8)` - A few pages at a time: a long comic's rendered pages do not fit in memory together.
-- **function `_cell`** [L1307-1308]: `def _cell(text, rtl=False)`
-- **function `render_review`** [L1311-1354]: `def render_review(comic, names, rtl, html_lang, mock)` - Side-by-side review page (relative links, escaped text).
-- **function `_read_notebook`** [L1357-1363]: `def _read_notebook(path)`
-- **function `_write_json`** [L1366-1367]: `def _write_json(path, data)`
-- **function `_settle_budget`** [L1372-1383]: `def _settle_budget(store, comic_id, budget_usd)` - A task's budget is fixed by its first call. A higher ``--budget-usd`` on a later run is
-- **function `_settled_cap`** [L1386-1393]: `def _settled_cap(store, comic_id, shared_cap)` - The task's shared output limit is fixed by its first call too: a rerun with another model
-- **function `comic_id_for`** [L1396-1398]: `def comic_id_for(input_path, source_language, target_code)`
-- **function `saved_page`** [L1401-1412]: `def saved_page(out, index, image_sha256=None)` - The record of a page an incremental run finished, or None: ``{"page", "notebook", "seen"}``.
-- **function `run_comic`** [L1415-1596]: `def run_comic(input_path, out_dir, source_language, target_code, model='mock', model_config=None, budget_usd=1.0, pages=None, notebook_path=None, adapter_factory=None, stages=None, progress=None, sleep=None, mirror='auto', review=True, configuration=None, review_unit='page', recheck=True, edit_art_text=False, edit_budget_usd=1.0, edit_quality='medium', edit_client=None, placement_check=False, incremental=False, stop=None)` - Translate a comic into ``out_dir`` and return the validated comic dict.
-- **function `_safe_print`** [L1601-1603]: `def _safe_print(text)`
-- **function `summarize`** [L1606-1619]: `def summarize(comic, out_dir)`
-- **function `_openai_image_client`** [L1622-1632]: `def _openai_image_client()` - OpenAI client for image edits; the key comes from OPENAI_API_KEY or the saved key store.
-- **function `_catalogue_selection`** [L1635-1642]: `def _catalogue_selection(spec)`
-- **function `catalogue_configuration`** [L1645-1667]: `def catalogue_configuration(translator, reviewer=None, recognizer=None)` - Model configuration from catalogue specs, built the way the web UI builds it (keys come
-- **function `main`** [L1670-1719]: `def main(argv=None)`
+- **function `finish_page`** [L1219-1288]: `def finish_page(ctx, stages, page, image, source_language, target_code, mirror=False)` - Typesetting (at most one shorten call) and rendering; returns the output image (the
+- **function `_write_cbz`** [L1293-1300]: `def _write_cbz(path, pages_dir, names, language=None, rtl=False)`
+- **function `_write_pdf`** [L1303-1308]: `def _write_pdf(path, pages_dir, names, batch=8)` - A few pages at a time: a long comic's rendered pages do not fit in memory together.
+- **function `_cell`** [L1311-1312]: `def _cell(text, rtl=False)`
+- **function `render_review`** [L1315-1358]: `def render_review(comic, names, rtl, html_lang, mock)` - Side-by-side review page (relative links, escaped text).
+- **function `_read_notebook`** [L1361-1367]: `def _read_notebook(path)`
+- **function `_write_json`** [L1370-1371]: `def _write_json(path, data)`
+- **function `_settle_budget`** [L1376-1387]: `def _settle_budget(store, comic_id, budget_usd)` - A task's budget is fixed by its first call. A higher ``--budget-usd`` on a later run is
+- **function `_settled_cap`** [L1390-1397]: `def _settled_cap(store, comic_id, shared_cap)` - The task's shared output limit is fixed by its first call too: a rerun with another model
+- **function `comic_id_for`** [L1400-1402]: `def comic_id_for(input_path, source_language, target_code)`
+- **function `saved_page`** [L1405-1416]: `def saved_page(out, index, image_sha256=None)` - The record of a page an incremental run finished, or None: ``{"page", "notebook", "seen"}``.
+- **function `run_comic`** [L1419-1600]: `def run_comic(input_path, out_dir, source_language, target_code, model='mock', model_config=None, budget_usd=1.0, pages=None, notebook_path=None, adapter_factory=None, stages=None, progress=None, sleep=None, mirror='auto', review=True, configuration=None, review_unit='page', recheck=True, edit_art_text=False, edit_budget_usd=1.0, edit_quality='medium', edit_client=None, placement_check=False, incremental=False, stop=None)` - Translate a comic into ``out_dir`` and return the validated comic dict.
+- **function `_safe_print`** [L1605-1607]: `def _safe_print(text)`
+- **function `summarize`** [L1610-1623]: `def summarize(comic, out_dir)`
+- **function `_openai_image_client`** [L1626-1636]: `def _openai_image_client()` - OpenAI client for image edits; the key comes from OPENAI_API_KEY or the saved key store.
+- **function `_catalogue_selection`** [L1639-1646]: `def _catalogue_selection(spec)`
+- **function `catalogue_configuration`** [L1649-1671]: `def catalogue_configuration(translator, reviewer=None, recognizer=None)` - Model configuration from catalogue specs, built the way the web UI builds it (keys come
+- **function `main`** [L1674-1723]: `def main(argv=None)`
 

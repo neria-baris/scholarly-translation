@@ -50,7 +50,7 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 1649, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 1653, import)
 - [scholarly_translation/learning/controls.py](../learning/controls.py.md) (line 37, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 94, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 19, import)

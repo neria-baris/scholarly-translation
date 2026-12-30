@@ -539,7 +539,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | [detect.py](files/scholarly_translation/comics/detect.py.md) | python | 892 lines | COMIC-A local text/balloon detection (audit/contracts/comic_translation.md). |
 | [edit.py](files/scholarly_translation/comics/edit.py.md) | python | 615 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md). |
 | [model.py](files/scholarly_translation/comics/model.py.md) | python | 600 lines | COMIC model stages (audit/contracts/comic_translation.md): prompts, strict validators, |
-| [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1723 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
+| [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1727 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
 | [records.py](files/scholarly_translation/comics/records.py.md) | python | 248 lines | COMIC data spine (audit/contracts/comic_translation.md). |
 | [review.py](files/scholarly_translation/comics/review.py.md) | python | 319 lines | COMIC review on the literary engine's mechanism (audit/contracts/comic_review.md). |
 | [service.py](files/scholarly_translation/comics/service.py.md) | python | 324 lines | Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start, |
@@ -839,7 +839,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | [test_comic_chain.py](files/tests/comics/test_comic_chain.py.md) | python | 69 lines | COMIC integration: local detection feeds typesetting and rendering |
 | [test_comic_detect.py](files/tests/comics/test_comic_detect.py.md) | python | 144 lines | COMIC-A (audit/contracts/comic_translation.md): local text/balloon detection on synthetic |
 | [test_comic_edit.py](files/tests/comics/test_comic_edit.py.md) | python | 238 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md): offline, fake image client. |
-| [test_comic_logic.py](files/tests/comics/test_comic_logic.py.md) | python | 319 lines | COMICS-LOGIC (audit/contracts/comics_screen.md): one test per defect found on real pages, and |
+| [test_comic_logic.py](files/tests/comics/test_comic_logic.py.md) | python | 327 lines | COMICS-LOGIC (audit/contracts/comics_screen.md): one test per defect found on real pages, and |
 | [test_comic_model.py](files/tests/comics/test_comic_model.py.md) | python | 390 lines | COMIC model stages (audit/contracts/comic_translation.md): prompts, validators, |
 | [test_comic_pipeline.py](files/tests/comics/test_comic_pipeline.py.md) | python | 710 lines | COMIC pipeline (audit/contracts/comic_translation.md): input loading, mock end-to-end, |
 | [test_comic_records.py](files/tests/comics/test_comic_records.py.md) | python | 79 lines | COMIC-0 data spine and fixture (audit/contracts/comic_translation.md). |
