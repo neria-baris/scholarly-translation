@@ -29,7 +29,7 @@ class RunUiUpdateTests(unittest.TestCase):
     def test_staged_update_flow_order(self):
         body = self.text[self.text.index("function Apply-StagedUpdate"):]
         prepare = body.index("-Command 'prepare'")
-        pip = body.index("pip install --disable-pip-version-check -r")
+        pip = body.index("Install-Requirements")
         switch = body.index("-Command 'switch'")
         self.assertLess(prepare, pip)
         self.assertLess(pip, switch)
@@ -60,7 +60,9 @@ class RunUiUpdateTests(unittest.TestCase):
         self.assertRegex(read("requirements.txt"), r"(?m)^cryptography==50\.0\.2\s*$")
 
     def test_pip_only_into_project_environment(self):
-        self.assertIn("StartsWith($envRoot", self.text)
+        body = self.text[self.text.index("function Install-Requirements"):]
+        self.assertLess(body.index("StartsWith($envRoot"), body.index("-m pip install"))
+        self.assertEqual(self.text.count("-m pip install"), 1)
 
     def test_ascii(self):
         self.text.encode("ascii")
@@ -87,6 +89,10 @@ class InstallUpdateTests(unittest.TestCase):
         self.assertIn("$runtimeRoot = $projectRoot", self.text)
         self.assertIn("if ($installMode) {", self.text)
         self.assertIn("$launchRoot", self.text)
+
+    def test_setup_from_inside_an_installed_copy_is_refused_before_anything_is_done(self):
+        body = self.text[self.text.index("function Run-Install"):]
+        self.assertLess(body.index("if ($insideInstalledCopy) {"), body.index("Find-Python"))
 
     def test_version_validated(self):
         self.assertIn(r"'^\d+(\.\d+){0,3}$'", self.text)

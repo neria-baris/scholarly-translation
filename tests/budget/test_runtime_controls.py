@@ -241,12 +241,16 @@ class CacheTests(unittest.TestCase):
         self.store.close()
         self.tmp.cleanup()
 
+    def write_cache(self, key, **entry):
+        with self.store._transaction():
+            self.store._cache_write(key, **entry)
+
     def test_cache_roundtrip_only_stores_raw_result(self):
         result = TextGenerationResult(
             status="completed", text="hello", token_usage={"input": 1, "output": 1},
             observed_model="gpt-6-luna", duration_seconds=0.1,
         )
-        self.store.cache_store("key-1", stage="translate", provider="openai", model="gpt-6-luna",
+        self.write_cache("key-1", stage="translate", provider="openai", model="gpt-6-luna",
                                 status=result.status, result={"status": result.status, "text": result.text,
                                                               "token_usage": result.token_usage,
                                                               "observed_model": result.observed_model,
@@ -257,14 +261,14 @@ class CacheTests(unittest.TestCase):
 
     def test_cache_rejects_non_completed_status(self):
         with self.assertRaises(RuntimeControlsError):
-            self.store.cache_store("key-1", stage="translate", provider="mock", model="mock-translation-1",
+            self.write_cache("key-1", stage="translate", provider="mock", model="mock-translation-1",
                                     status="failed_transport", result={"status": "failed_transport"})
 
     def test_cache_miss_returns_none(self):
         self.assertIsNone(self.store.cache_lookup("no-such-key"))
 
     def test_tampered_cache_entry_fails_closed(self):
-        self.store.cache_store("key-1", stage="translate", provider="mock", model="mock-translation-1",
+        self.write_cache("key-1", stage="translate", provider="mock", model="mock-translation-1",
                                 status="mock_placeholder", result={"status": "mock_placeholder", "text": "x",
                                 "token_usage": "not_metered", "observed_model": "mock-translation-1", "error": None})
         conn = sqlite3.connect(str(self.db_path))
@@ -274,17 +278,19 @@ class CacheTests(unittest.TestCase):
         with self.assertRaises(StoreCorruptionError):
             self.store.cache_lookup("key-1")
 
-    def test_runtime_cache_wraps_control_store(self):
-        cache = RuntimeCache(self.store, stage="translate", provider="mock", model="mock-translation-1")
-        result = TextGenerationResult(
-            status="mock_placeholder", text="placeholder", token_usage="not_metered",
-            observed_model="mock-translation-1", duration_seconds=0.0,
-        )
-        self.assertIsNone(cache.lookup("key-2"))
-        cache.put("key-2", result)
-        cached = cache.lookup("key-2")
-        self.assertEqual(cached.text, "placeholder")
-        self.assertEqual(cached.status, "mock_placeholder")
+
+class TokenCountFallbackTests(unittest.TestCase):
+    def test_expected_count_without_tokenizer_data_is_realistic_and_the_bound_is_unchanged(self):
+        from scholarly_translation.budget import token_counting
+        # o200k_base counts 3801 and 2400 tokens for these two texts.
+        for text, tokens in (("The conductor of the argument, as Levinas maintains, is not the concept but the "
+                              "encounter. " * 200, 3801), ("\u3053\u308c\u306f\u5408\u6210\u306e\u30aa\u30d5"
+                              "\u30e9\u30a4\u30f3\u30c6\u30b9\u30c8\u6587\u3067\u3059\u3002" * 200, 2400)):
+            with unittest.mock.patch.object(token_counting, "_load_encoding", return_value=None):
+                counted = token_counting.count_tokens(text, "gpt-6-luna")
+            self.assertTrue(tokens * 0.8 <= counted["count"] <= tokens * 1.5, counted)
+            self.assertEqual(counted["upper_bound"], token_counting.byte_upper_bound(text))
+            self.assertEqual(counted["upper_bound"], int(len(text.encode("utf-8")) * 1.15) + 1)
 
 
 class ValidateStorePathTests(unittest.TestCase):
@@ -683,6 +689,39 @@ class DurableBoundaryRegressionTests(unittest.TestCase):
             self.assertEqual(status["attempted_calls"], 0)
             self.assertEqual(status["held_usd"], 0)
             self.assertFalse(status["stopped"])
+
+    def test_unsupported_reasoning_setting_releases_without_freezing(self):
+        from scholarly_translation.models.adapter import OpenAIConfigurationError, OpenAITextGenerationAdapter
+        adapter = OpenAITextGenerationAdapter(client=object(), reasoning="none")
+        with ControlStore(self.path) as store:
+            budget = PersistentBudget(store, "doc-1", max_calls=3, hard_list_usd=1.0, stage="translate",
+                                      provider="openai", model="gpt-6.1-sol")
+            cache = RuntimeCache(store, stage="translate", provider="openai", model="gpt-6.1-sol")
+            with self.assertRaisesRegex(OpenAIConfigurationError, "does not support reasoning"):
+                self._execute(cache, budget, adapter.generate, model="gpt-6.1-sol")
+            status = store.status("doc-1")
+            self.assertEqual((status["attempted_calls"], status["held_usd"], status["stopped"]), (0, 0, False))
+
+    def test_plan_served_call_recovered_after_a_crash_is_free(self):
+        from scholarly_translation.models.chatgpt_plan import PLAN_PROVIDER_ID
+        for provider, free in ((PLAN_PROVIDER_ID, True), ("openai", False), (None, False)):
+            result = TextGenerationResult("completed", "x", {"input": 1000, "output": 200}, "gpt-6-luna", 0,
+                                          observed_provider=provider)
+            with tempfile.TemporaryDirectory() as tmp, ControlStore(Path(tmp) / "c.sqlite3") as store:
+                cache, budget = self._controls(store, "openai")
+                events = []
+
+                def crash(_, event):
+                    events.append(event)
+                    raise OSError("crash between receiving and settling")
+                with self.assertRaises(OSError):
+                    cache.execute("i", "p", "gpt-6-luna", lambda *_: result, stage="translate",
+                                  metadata=self.metadata, budget=budget, on_received=crash)
+                store.reconcile_received(events[0], result, task_id="doc-1", stage="translate", provider="openai",
+                                         model="gpt-6-luna", prompt_text="p", pricing_provider="openai")
+                status = store.status("doc-1")
+            self.assertEqual(status["list_estimated_spent_usd"] == 0, free, provider)
+            self.assertEqual(status["events"][-1]["actual_charge"], "chatgpt_plan" if free else "unknown")
 
     def test_malformed_adapter_result_is_sanitized_and_frozen(self):
         with ControlStore(self.path) as store:

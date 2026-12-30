@@ -1,8 +1,53 @@
+import ssl
+import sys
 import tempfile
+import types
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from scholarly_translation import app_paths as ap
+
+
+class TlsContextTests(unittest.TestCase):
+    def test_operating_system_store_is_used_when_truststore_is_installed(self):
+        made = []
+        fake = types.SimpleNamespace(SSLContext=lambda protocol: made.append(protocol) or "os-store")
+        with unittest.mock.patch.dict(sys.modules, {"truststore": fake}):
+            self.assertEqual(ap.tls_context(), "os-store")
+        self.assertEqual(made, [ssl.PROTOCOL_TLS_CLIENT])
+
+    def test_the_certificate_and_host_are_always_verified(self):
+        contexts = [ap.tls_context()]
+        with unittest.mock.patch.dict(sys.modules, {"truststore": None}):  # the import fails
+            contexts.append(ap.tls_context())
+        for context in contexts:
+            self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+            self.assertTrue(context.check_hostname)
+
+    def test_every_outgoing_request_uses_it(self):
+        from scholarly_translation.account import drive_library, google_auth, openai_auth
+        from scholarly_translation.update import updater
+
+        class Stop(Exception):
+            pass
+        url = "https://github.com/x"
+        with unittest.mock.patch("urllib.request.urlopen", side_effect=Stop) as urlopen:
+            for name, call in ((drive_library, lambda: drive_library.UrllibTransport().json("GET", url, "t")),
+                               (google_auth, lambda: google_auth.urllib_transport("GET", url)),
+                               (openai_auth, lambda: openai_auth.urllib_transport("GET", url))):
+                context = ssl.create_default_context()
+                with unittest.mock.patch.object(name, "tls_context", return_value=context), self.assertRaises(Stop):
+                    call()
+                self.assertIs(urlopen.call_args.kwargs["context"], context)
+        context = ssl.create_default_context()
+        with unittest.mock.patch.object(updater.app_paths, "tls_context", return_value=context), \
+                unittest.mock.patch("urllib.request.build_opener", side_effect=Stop) as build, \
+                self.assertRaises(Stop):
+            updater.UrllibTransport().get(url, 1, 1)
+        redirects, https = build.call_args.args
+        self.assertIs(redirects, updater.UrllibTransport._Redirects)
+        self.assertIs(https._context, context)
 
 
 class DataRootTests(unittest.TestCase):
@@ -41,9 +86,6 @@ class DataRootTests(unittest.TestCase):
         self.assertEqual(ap.data_root(code, environ={ap.DATA_ROOT_ENV: str(self.tmp / "elsewhere")}),
                          self.tmp / "elsewhere")
 
-    def test_default_install_root_under_localappdata(self):
-        self.assertEqual(ap.default_install_root({"LOCALAPPDATA": "C:/L"}), Path("C:/L") / "ScholarlyTranslation")
-
     def test_heartbeat_written_next_to_marker(self):
         root, code = self.installed()
         path = ap.write_heartbeat(code, clock=lambda: 12.5)
@@ -80,6 +122,19 @@ class MigrationTests(DataRootTests):
         (root / "data" / "a.txt").write_text("new")
         ap.migrate_legacy_outputs(code)
         self.assertEqual((root / "data" / "a.txt").read_text(), "new")
+
+    def test_interrupted_copy_leaves_no_cut_file(self):
+        root, code = self.installed()
+        (root / "outputs").mkdir()
+        (root / "outputs" / "book.bin").write_bytes(b"z" * 1000)
+
+        def cut(source, target):
+            Path(target).write_bytes(b"z" * 300)
+            raise KeyboardInterrupt
+        with unittest.mock.patch.object(ap.shutil, "copy2", cut), self.assertRaises(KeyboardInterrupt):
+            ap.migrate_legacy_outputs(code)
+        self.assertEqual(ap.migrate_legacy_outputs(code)["copied"], 1)
+        self.assertEqual([p.stat().st_size for p in (root / "data").glob("book.bin*")], [1000])
 
     def test_pointer_file_from_installer_is_followed(self):
         root, code = self.installed()

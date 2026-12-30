@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from scholarly_translation.account.google_auth import SignedOut
+from scholarly_translation.app_paths import tls_context
 
 API = "https://www.googleapis.com/drive/v3"
 UPLOAD_API = "https://www.googleapis.com/upload/drive/v3"
@@ -44,12 +45,12 @@ TIMEOUT = 60
 QUOTA_REASONS = {"storageQuotaExceeded", "quotaExceeded", "driveStorageLimitExceeded"}
 _SAFE_JOB_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
-# (local relative path, flat Drive name)
+# (local relative path, flat Drive name). job.json goes last: it marks the Drive copy as complete.
 SYNC_FILES = (
-    ("job.json", "job.json"),
     ("source.pdf", "source.pdf"),
     ("source.epub", "source.epub"),
     ("ocr/bundle.json", "ocr__bundle.json"),
+    ("job.json", "job.json"),
 )
 
 
@@ -92,7 +93,7 @@ class UrllibTransport:
     def _http(self, method, url, headers, data=None):
         request = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with urllib.request.urlopen(request, timeout=self.timeout, context=tls_context()) as response:
                 return response.status, dict(response.headers), response.read()
         except urllib.error.HTTPError as exc:
             try:
@@ -408,6 +409,8 @@ class DriveLibrary:
             except ValueError:
                 continue
             files = self._folder_files(folder["id"])
+            if "job.json" not in files:  # upload not finished
+                continue
             try:
                 completed_at = float(props["completed_at"])
             except (KeyError, ValueError, TypeError):
@@ -420,12 +423,9 @@ class DriveLibrary:
         return books
 
     def _filename_from_job_json(self, files, job_id, completed_at):
-        item = files.get("job.json")
-        if not item:
-            return job_id, completed_at
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "job.json"
-            self._fetch(item["id"], dest)
+            self._fetch(files["job.json"]["id"], dest)
             try:
                 job = json.loads(dest.read_text(encoding="utf-8"))
             except (OSError, ValueError):

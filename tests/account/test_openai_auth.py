@@ -3,6 +3,7 @@ import hashlib
 import json
 import threading
 import unittest
+import unittest.mock
 import urllib.parse
 
 from scholarly_translation.account.openai_auth import (
@@ -292,6 +293,43 @@ class RefreshTests(Base):
         self.transport.responses.append(self.refresh_ok(access="A3", refresh="R3"))
         self.account.access_token()
         self.assertEqual(self.transport.calls[-1][2]["refresh_token"], "REFRESH-SECRET-2")
+
+    def test_rotated_token_survives_a_failed_save(self):
+        self.sign_in()
+        self.account.invalidate_access_token()
+        self.transport.responses.append(self.refresh_ok())
+        save = self.store.save
+
+        def locked(record):
+            raise PermissionError("locked")
+        self.store.save = locked
+        self.assertEqual(self.account.access_token(), "ACCESS-SECRET-2")
+        self.assertEqual(self.store.record["refresh_token"], "REFRESH-SECRET-1")
+        self.assertTrue(self.account.status()["signed_in"])
+        self.account.invalidate_access_token()
+        self.transport.responses.append(self.refresh_ok(access="A3", refresh="R3"))
+        self.account.access_token()   # sends the newest token, not the one still on disk
+        self.assertEqual(self.transport.calls[-1][2]["refresh_token"], "REFRESH-SECRET-2")
+        self.store.save = save
+        self.account.status()         # saved as soon as it is possible
+        self.assertEqual(self.store.record["refresh_token"], "R3")
+
+    def test_unsaved_token_never_overwrites_a_later_sign_in_or_sign_out(self):
+        for later in ("sign_in", "sign_out"):
+            self.setUp()
+            self.sign_in()
+            self.account.invalidate_access_token()
+            self.transport.responses.append(self.refresh_ok())
+            with unittest.mock.patch.object(self.store, "save", side_effect=PermissionError):
+                self.account.access_token()
+                url, pending = self.account.begin_sign_in(REDIRECT)
+            if later == "sign_in":
+                self.transport.responses.append(self.token_response(pending, refresh="NEW"))
+                self.account.complete_sign_in(pending, {"code": "C", "state": pending.state})
+            else:
+                self.account.sign_out()
+            self.account.status()
+            self.assertEqual(self.store.record.get("refresh_token"), "NEW" if later == "sign_in" else None)
 
     def test_refresh_updates_scope(self):
         self.sign_in()

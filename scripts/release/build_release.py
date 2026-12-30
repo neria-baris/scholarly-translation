@@ -208,7 +208,7 @@ def owner_commands(version: str, dist: Path, out_dir: Path, dist_repo: str, with
         f'git commit -m "Release {tag}"',
         f"git tag {tag}",
         f"git push origin HEAD {tag}",
-        f'python scripts/release/sign_manifest.py "{out_dir / "manifest.json"}" --key <PATH-TO-PRIVATE-KEY-OUTSIDE-REPO>',
+        f'python "{REPO_ROOT / "scripts" / "release" / "sign_manifest.py"}" "{out_dir / "manifest.json"}" --key <PATH-TO-PRIVATE-KEY-OUTSIDE-REPO>',
         f'gh release create {tag} --repo {dist_repo} --title "{tag}" --notes-file <NOTES-FILE> '
         + " ".join(f'"{out_dir / name}"' for name in assets),
     ]

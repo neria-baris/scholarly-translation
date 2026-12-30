@@ -221,6 +221,21 @@ class DriveLibraryTests(unittest.TestCase):
         self.assertEqual(books[0].completed_at, 1234.5)
         self.assertEqual(books[0].files, ("job.json", "ocr__bundle.json", "source.pdf"))
 
+    def test_partly_uploaded_book_is_not_offered_as_complete(self):
+        make_job(self.root, JOB_A)
+        send = self.drive.upload_multipart
+
+        def full(method, url, token, metadata, path):
+            if metadata["name"] == "source.pdf":
+                return 403, {"error": {"errors": [{"reason": "storageQuotaExceeded"}]}}
+            return send(method, url, token, metadata, path)
+        self.drive.upload_multipart = full
+        self.assertEqual(len(self.lib().sync_pending()["failed"]), 1)
+        self.assertEqual(self.lib().list_remote(), [])
+        self.drive.upload_multipart = send
+        self.assertEqual(self.lib().sync_pending()["uploaded"], [JOB_A])
+        self.assertEqual(len(self.lib().list_remote()), 1)
+
     def test_list_remote_falls_back_to_job_json(self):
         make_job(self.root, JOB_A, filename="alpha.pdf")
         self.lib().sync_pending()

@@ -2,6 +2,7 @@ import base64
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -106,7 +107,8 @@ class ExportTests(unittest.TestCase):
         self.assertIn("Dry run", text)
         self.assertIn("git tag v1.2.0", text)
         self.assertIn("gh release create v1.2.0 --repo O/R", text)
-        self.assertIn("sign_manifest.py", text)
+        script = re.search(r'python "([^"]+sign_manifest\.py)"', text)[1]
+        self.assertTrue(Path(script).is_absolute() and Path(script).is_file())  # the commands run in the dist folder
         self.assertFalse((self.dist / "scholarly_translation").exists())
         self.assertFalse(any("git push" in l and "--force" in l for l in lines))
 

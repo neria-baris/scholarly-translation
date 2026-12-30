@@ -97,7 +97,7 @@ establish scholarly quality; the representative human pilot remains pending.
 
 ## Gate 1 offline skeleton
 
-Standard library only, Python 3.9+. No network calls, no dependency installation.
+Standard library only, Python 3.10+. No network calls, no dependency installation.
 
 Current records use schema 2: document/page/region/segment IDs, source URI/language,
 processing stage/version, input-file SHA-256, status and warnings. Schema 1 remains

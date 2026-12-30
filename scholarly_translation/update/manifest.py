@@ -22,7 +22,6 @@ DIST_REPO = "neria-baris/scholarly-translation-app"
 PUBLIC_KEY_B64 = "weiLSddVaPQbPFck36ArGA9SMqGY9RKTgcxXiDDEHP8="
 
 SCHEMA = 1
-LAUNCHER_VERSION = 1  # bumped when run-ui.ps1 gains behaviour a manifest may require
 
 ALLOWED_HOSTS = frozenset({
     "github.com",

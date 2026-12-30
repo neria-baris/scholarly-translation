@@ -162,6 +162,10 @@ class AdapterDispatchTests(unittest.TestCase):
         self.assertEqual(client.kwargs["messages"][0]["content"], "prompt")
         self.assertEqual(result.observed_provider, "anthropic")
 
+    def test_deepseek_without_base_url_never_uses_the_openai_address(self):
+        definition = ProviderDefinition.from_dict("ds", {"type": "deepseek", "credential_env": "DEEPSEEK_API_KEY"})
+        self.assertEqual(definition.base_url, "https://api.deepseek.com")
+
     def test_deepseek_dispatch_uses_compatible_chat_shape(self):
         client = _ChatClient()
         adapter = build_translation_adapter("deepseek", "arbitrary-deepseek", client=client)

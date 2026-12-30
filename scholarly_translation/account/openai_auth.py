@@ -26,6 +26,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Mapping, Optional
 
+from ..app_paths import tls_context
+
 ISSUER = "https://auth.openai.com"
 AUTH_ENDPOINT = "https://auth.openai.com/api/accounts/authorize"
 TOKEN_ENDPOINT = "https://auth.openai.com/api/accounts/oauth/token"
@@ -76,7 +78,7 @@ def urllib_transport(method: str, url: str, form: Optional[Mapping[str, str]] = 
         headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
+        with urllib.request.urlopen(request, timeout=20, context=tls_context()) as response:
             status, raw = response.status, response.read()
     except urllib.error.HTTPError as error:
         status, raw = error.code, error.read()
@@ -230,11 +232,24 @@ class OpenAIAccount:
         self._lock = threading.RLock()
         self._access_token: Optional[str] = None
         self._expires_at = 0.0
+        self._unsaved: Optional[dict] = None  # a rotated record whose save failed
 
     def __repr__(self) -> str:
         return "OpenAIAccount(...)"
 
+    def _save_pending(self) -> None:
+        """OpenAI accepts only the newest refresh token: until a save succeeds it lives here alone."""
+        if self._unsaved is not None:
+            try:
+                self._store.save(self._unsaved)
+                self._unsaved = None
+            except OSError:
+                pass
+
     def _record(self) -> dict:
+        self._save_pending()
+        if self._unsaved is not None:
+            return dict(self._unsaved)
         try:
             record = self._store.load()
         except OSError:
@@ -245,6 +260,7 @@ class OpenAIAccount:
         """Drop all tokens but keep the issued client id (host id lives apart)."""
         kept = {"client_id": record["client_id"]} if record.get("client_id") else {}
         self._access_token, self._expires_at = None, 0.0
+        self._unsaved = None
         try:
             self._store.save(kept)
         except OSError:
@@ -336,6 +352,7 @@ class OpenAIAccount:
                 "client_id": client_id, "sub": str(claims["sub"]), "email": email,
                 "refresh_token": str(refresh), "scope": scope,
             })
+            self._unsaved = None
             self._access_token = str(body["access_token"])
             self._expires_at = self._clock() + _expires_in(body)
         return {"email": email, "plan_usage": PLAN_SCOPE in _scope_set(scope)}
@@ -363,6 +380,7 @@ class OpenAIAccount:
     # -- tokens --------------------------------------------------------
     def access_token(self) -> str:
         with self._lock:
+            self._save_pending()
             if self._access_token and self._clock() < self._expires_at - _EXPIRY_SKEW:
                 return self._access_token
             record = self._record()
@@ -385,7 +403,8 @@ class OpenAIAccount:
                 updated["refresh_token"] = str(body["refresh_token"])
             if body.get("scope"):
                 updated["scope"] = str(body["scope"])
-            self._store.save(updated)  # persist the rotated token before anything else
+            self._unsaved = updated
+            self._save_pending()  # persist the rotated token before anything else
             self._access_token = str(body["access_token"])
             self._expires_at = self._clock() + _expires_in(body)
             return self._access_token

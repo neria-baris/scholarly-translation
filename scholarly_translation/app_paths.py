@@ -22,7 +22,6 @@ import threading
 import time
 from pathlib import Path
 
-APP_FOLDER_NAME = "ScholarlyTranslation"
 INSTALL_MARKER = "install.marker"
 HEARTBEAT_NAME = "heartbeat.txt"
 LEGACY_POINTER_NAME = "legacy_outputs.txt"
@@ -47,14 +46,6 @@ def detect_install_root(code_root: Path | None = None) -> Path | None:
 
 def install_root(code_root: Path | None = None) -> Path | None:
     return detect_install_root(code_root)
-
-
-def default_install_root(environ=None) -> Path:
-    """Where install.ps1 places a new installation."""
-    env = os.environ if environ is None else environ
-    base = env.get("LOCALAPPDATA")
-    base_path = Path(base) if base else Path.home() / "AppData" / "Local"
-    return base_path / APP_FOLDER_NAME
 
 
 def data_root_for_install(root: Path, environ=None) -> Path:
@@ -98,6 +89,19 @@ def read_pointer(path: Path) -> str | None:
     except OSError:
         return None
     return value if VERSION_RE.fullmatch(value) else None
+
+
+# --- outgoing HTTPS -------------------------------------------------------
+
+def tls_context():
+    """Always verifies. Prefers the operating system's certificate store: Python's own check
+    fails on Windows PCs where an intermediate certificate was not loaded yet."""
+    import ssl
+    try:
+        import truststore
+    except ImportError:
+        return ssl.create_default_context()
+    return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 
 
 # --- one running server ---------------------------------------------------
@@ -208,7 +212,10 @@ def migrate_legacy_outputs(code_root: Path | None = None, *, data: Path | None =
             if target.exists():
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target)
+            # An interrupted copy must not leave a cut file that the next run takes for complete.
+            partial = target.with_name(target.name + ".partial")
+            shutil.copy2(path, partial)
+            os.replace(partial, target)
             copied += 1
     atomic_write_text(marker, "\n".join(str(p) for p in sources) + "\n")
     return {"status": "migrated", "copied": copied}

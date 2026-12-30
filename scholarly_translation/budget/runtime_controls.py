@@ -21,9 +21,6 @@ from ..core.source_reading import fingerprint
 
 SCHEMA_VERSION = 1
 DEFAULT_CONTROL_STORE = "outputs/runtime_controls.sqlite3"
-DEFAULT_TASK_ID = "document_id"
-DEFAULT_MAX_CALLS = 3
-DEFAULT_HARD_LIST_USD = 0.01
 COMPLETED_STATUSES = ("completed", "mock_placeholder")
 SCALE = 1_000_000_000
 
@@ -485,10 +482,6 @@ class ControlStore:
                            (cache_key, stage, provider, model, status, json.dumps(result, allow_nan=False),
                             fingerprint(bound), event_id, _now()))
 
-    def cache_store(self, cache_key, **kwargs):
-        with self._transaction():
-            self._cache_write(cache_key, **kwargs)
-
     def record_cache_hit(self, task_id, *, stage, cache_hash, source_event_id, document_id=None, unit_id=None, metadata=None):
         with self._transaction():
             self._task(task_id)
@@ -513,6 +506,7 @@ class ControlStore:
                            prompt_text, pricing_provider, custom_rates=None):
         """Settle exactly the journal's original reservation, never send again."""
         from ..models.adapter import estimate_model_cost
+        from ..models.chatgpt_plan import PLAN_PROVIDER_ID
         event = self._conn.execute('SELECT * FROM events WHERE event_id=?', (event_id,)).fetchone()
         reservation = self._conn.execute('SELECT * FROM reservations WHERE event_id=?', (event_id,)).fetchone()
         if event is None or reservation is None:
@@ -523,10 +517,12 @@ class ControlStore:
                 meta.get('prompt_hash') != fingerprint(prompt_text)):
             raise StoreCorruptionError('received result reservation identity differs')
         if reservation['state'] == 'reserved':
-            estimate = 0.0 if pricing_provider == 'mock' else estimate_model_cost(
+            plan_served = result.observed_provider == PLAN_PROVIDER_ID   # free, as in RuntimeCache.execute
+            estimate = 0.0 if pricing_provider == 'mock' or plan_served else estimate_model_cost(
                 pricing_provider, model, result.token_usage, custom_rates=custom_rates)
             self.settle(event_id, token_usage=result.token_usage, estimate=estimate,
-                        observed_model=result.observed_model, outcome=result.status)
+                        observed_model=result.observed_model, outcome=result.status,
+                        actual_charge="chatgpt_plan" if plan_served else "unknown")
         elif reservation['state'] != 'settled':
             raise RuntimeControlsError('received call accounting is uncertain; resend refused')
         if self.status(task_id)['stopped']:
@@ -597,14 +593,14 @@ class PersistentBudget:
     def amount(self, prompt_text):
         from ..models.adapter import estimate_model_cost
         from ..translate.translation import TranslationBudgetError
-        from .token_counting import count_tokens
+        from .token_counting import upper_bound_tokens
         from ..models.catalog import estimate_cost
         limit = 2_000_000 if self.max_prompt_bytes is None else self.max_prompt_bytes
         if not isinstance(prompt_text, str) or len(prompt_text.encode("utf-8")) > limit:
             raise TranslationBudgetError("oversized or invalid controlled prompt")
         if self.pricing_provider == "mock":
             return 0.0
-        input_bound = (count_tokens(prompt_text, self.model)['upper_bound'] + 1024
+        input_bound = (upper_bound_tokens(prompt_text, self.model) + 1024
                        + getattr(prompt_text, 'image_tokens', 0))   # attached page image, if any
         quote = estimate_cost(
             self.pricing_provider, self.model, {"input": input_bound, "output": self.call_output_cap},
@@ -620,18 +616,6 @@ class PersistentBudget:
 
     def remaining_list_usd(self):
         return self.store.remaining_list_usd(self.task_id)
-
-    def require_tail(self, tail_usd):
-        """Fail closed, before reserving a call, unless enough of the hard
-        list-price ceiling remains to also cover ``tail_usd`` (a caller's own
-        precomputed planned QA + one bounded repair + one focused recheck
-        cost) after this call's own worst-case reservation. Protects planned
-        QA funds from being spent by translation dispatch."""
-        from ..translate.translation import TranslationBudgetError
-        if self.remaining_list_usd() < tail_usd:
-            raise TranslationBudgetError(
-                "insufficient remaining budget to protect planned QA/repair/recheck funds"
-            )
 
     def reserve(self, prompt_text, protect_tail_usd=0.0):
         from ..translate.translation import TranslationBudgetError
@@ -668,21 +652,10 @@ class RuntimeCache:
         self._store, self.stage, self.provider, self.model = store, stage, provider, model
         self.provenance = []
 
-    def lookup(self, cache_key):
-        from ..models.adapter import TextGenerationResult
-        entry = self._store.cache_lookup(cache_key, expected=(self.stage, self.provider, self.model))
-        if entry is None:
-            return None
-        r = entry["result"]
-        return TextGenerationResult(r["status"], r["text"], {"input": 0, "output": 0}, r["observed_model"], 0.0)
-
-    def put(self, cache_key, result):
-        raw = {k: getattr(result, k) for k in ("status", "text", "token_usage", "observed_model", "error")}
-        self._store.cache_store(cache_key, stage=self.stage, provider=self.provider, model=self.model, status=result.status, result=raw)
-
     def execute(self, identity, prompt_text, model, call, *, stage, metadata, budget=None,
                 protect_tail_usd=0.0, on_dispatched=None, on_received=None):
-        from ..models.adapter import TextGenerationResult, OpenAIConfigurationError, estimate_model_cost
+        from ..models.adapter import (TextGenerationResult, OpenAIConfigurationError, RequestValidationError,
+                                      estimate_model_cost)
         from ..models.catalog import CATALOG_VERSION
         from ..translate.translation import TranslationBudgetError
         if budget is None:
@@ -747,6 +720,11 @@ class RuntimeCache:
         except OpenAIConfigurationError:
             self._store.release_unstarted(event)
             raise
+        except RequestValidationError as exc:
+            # Raised before any network access: a local setting to fix, which callers
+            # recognise as a configuration error (nothing was sent).
+            self._store.release_unstarted(event)
+            raise OpenAIConfigurationError(str(exc)) from None
         except Exception:
             self._store.settle(event, token_usage="not_metered", estimate="not_metered", outcome="failed_transport")
             raise RuntimeControlsError("controlled provider call failed; reservation retained") from None

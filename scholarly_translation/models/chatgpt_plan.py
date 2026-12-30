@@ -188,7 +188,7 @@ class ChatGPTPlanAdapter(TextGenerationAdapter):
             return self._account.access_token()
         except OpenAISignedOut:
             raise PlanUnavailableError("signed_out") from None
-        except OpenAISignInError:
+        except (OpenAISignInError, OSError):
             raise PlanUnavailableError("unavailable") from None
 
     def _payload(self, prompt_text, model, reasoning_effort):

@@ -10,6 +10,9 @@ $installMode = (Test-Path -LiteralPath (Join-Path $scriptRoot 'install.marker'))
 $appDir = Join-Path $scriptRoot 'app'
 $heartbeatFile = Join-Path $scriptRoot 'heartbeat.txt'   # keep in sync with app_paths.HEARTBEAT_NAME
 $heartbeatTimeoutSeconds = 60
+$trialFile = Join-Path $appDir 'trial.txt'   # names a new version that has not shown a heartbeat yet
+# Read by the updater (min_launcher in the manifest); raise it when an app version needs new behaviour here.
+$launcherVersion = 2
 
 function Get-InstalledVersion {
     $text = (Get-Content -LiteralPath (Join-Path $appDir 'current.txt') -TotalCount 1 -ErrorAction Stop).Trim()
@@ -69,6 +72,22 @@ function Invoke-UpdateCli {
     }
 }
 
+# pip install -r into the project environment, never into a system Python.
+function Install-Requirements {
+    param([string]$Exe, [string[]]$PrefixArgs, [string]$Path)
+    if (-not ([string]$Exe).StartsWith($envRoot, [StringComparison]::OrdinalIgnoreCase)) { return $false }
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & $Exe @PrefixArgs -m pip install --disable-pip-version-check -r $Path | Out-Host
+        return ($LASTEXITCODE -eq 0)
+    } catch {
+        return $false
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+}
+
 # Applies a staged (already downloaded and verified) update before launch.
 # Returns $true when the version was switched (the next start is a trial run).
 # Any failure leaves the old version active.
@@ -82,29 +101,16 @@ function Apply-StagedUpdate {
         return $false
     }
     if ($info.requirements_changed) {
-        # Only ever install into the project environment, never a system Python.
-        if (-not ([string]$Exe).StartsWith($envRoot, [StringComparison]::OrdinalIgnoreCase)) {
-            [void](Invoke-UpdateCli -Exe $Exe -PrefixArgs $PrefixArgs -Command 'reject' -Reason 'requirements changed but no project environment is available')
-            return $false
-        }
         Write-Host "Installing updated dependencies for version $($info.version)..."
-        $previous = $ErrorActionPreference
-        $ErrorActionPreference = 'Continue'
-        try {
-            & $Exe @PrefixArgs -m pip install --disable-pip-version-check -r $info.requirements | Out-Host
-            $pipOk = ($LASTEXITCODE -eq 0)
-        } catch {
-            $pipOk = $false
-        } finally {
-            $ErrorActionPreference = $previous
-        }
-        if (-not $pipOk) {
-            [void](Invoke-UpdateCli -Exe $Exe -PrefixArgs $PrefixArgs -Command 'reject' -Reason 'pip install -r failed; staying on the old version')
+        if (-not (Install-Requirements -Exe $Exe -PrefixArgs $PrefixArgs -Path $info.requirements)) {
+            [void](Invoke-UpdateCli -Exe $Exe -PrefixArgs $PrefixArgs -Command 'reject' -Reason 'pip install -r failed or no project environment is available; staying on the old version')
             return $false
         }
     }
     $switched = Invoke-UpdateCli -Exe $Exe -PrefixArgs $PrefixArgs -Command 'switch'
-    return [bool]($switched -and $switched.version)
+    if (-not ($switched -and $switched.version)) { return $false }
+    Set-Content -LiteralPath $trialFile -Value $switched.version -ErrorAction SilentlyContinue
+    return $true
 }
 
 # Starts the app and waits for it. When $Trial is set, a missing heartbeat
@@ -131,7 +137,11 @@ function Start-App {
         $alive = $false
         while (([DateTime]::UtcNow - $startedUtc).TotalSeconds -lt $heartbeatTimeoutSeconds) {
             if ((Test-Path -LiteralPath $heartbeatFile) -and ((Get-Item -LiteralPath $heartbeatFile).LastWriteTimeUtc -ge $startedUtc.AddSeconds(-2))) { $alive = $true; break }
-            if ($proc.HasExited) { break }
+            if ($proc.HasExited) {
+                # Exit code 0 without a heartbeat: the app is already open in another window, nothing was tried.
+                if ($proc.ExitCode -eq 0) { exit 0 }
+                break
+            }
             Start-Sleep -Milliseconds 500
         }
         if (-not $alive) {
@@ -147,13 +157,16 @@ function Start-App {
             }
             $result = Invoke-UpdateCli -Exe $Exe -PrefixArgs $PrefixArgs -Command 'rollback' -Reason $reason -CodeVersion $previousVersion
             if ($result -and $result.rolled_back) {
+                Remove-Item -LiteralPath $trialFile -Force -ErrorAction SilentlyContinue
                 Write-Host "The updated version did not start; returned to version $($result.to)."
+                if ($result.requirements) { [void](Install-Requirements -Exe $Exe -PrefixArgs $PrefixArgs -Path $result.requirements) }
                 Start-App -Exe $Exe -PrefixArgs $PrefixArgs -Trial $false
                 return
             }
             Write-Error 'The updated version did not start and no previous version is available.'
             exit 1
         }
+        Remove-Item -LiteralPath $trialFile -Force -ErrorAction SilentlyContinue
     }
     $proc.WaitForExit()
     exit $proc.ExitCode
@@ -171,9 +184,17 @@ foreach ($candidate in $candidates) {
         $trial = $false
         if ($installMode) {
             $trial = Apply-StagedUpdate -Exe $exe -PrefixArgs $prefixArgs
+            # The window of an earlier trial may have been closed before the new version showed it works.
+            if (-not $trial -and (Test-Path -LiteralPath $trialFile)) {
+                $trial = ((Get-Content -LiteralPath $trialFile -TotalCount 1 -ErrorAction SilentlyContinue) -eq (Get-InstalledVersion))
+            }
         }
         Start-App -Exe $exe -PrefixArgs $prefixArgs -Trial $trial
     }
 }
 
+if ($installMode) {
+    Write-Error 'Python 3.10+ with the app dependencies was not found. Download the Setup file again and run it; your books and settings are kept.'
+    exit 1
+}
 Write-Error 'Python 3.10+ with project dependencies was not found. Run Install.bat (it installs Python automatically if needed), or install requirements.txt in a local virtual environment.'

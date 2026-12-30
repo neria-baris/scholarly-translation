@@ -414,11 +414,6 @@ def build_adapter(provider: str, model: str, client=None) -> DiagnosticAdapter:
 # adapter contains no scholarly/profile branching and makes no decision about
 # approval, caching or terminology.
 
-TRANSLATION_SUPPORTED_PROVIDERS = {"mock", "openai", "anthropic", "deepseek", "openai_compatible"}
-# Kept for compatibility with callers that display the offline fixture. Live
-# model identifiers are deliberately not allowlisted here; they come from
-# ModelConfiguration.
-TRANSLATION_SUPPORTED_MODELS = {"mock": {"mock-translation-1"}}
 MOCK_TRANSLATION_PLACEHOLDER_PREFIX = "[GATE7-MOCK-PLACEHOLDER-NON-HEBREW]"
 
 

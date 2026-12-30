@@ -144,6 +144,8 @@ class ProviderDefinition:
                 raise ModelConfigError("base_url must use HTTPS (HTTP is allowed only for localhost)")
             if parsed.username or parsed.password or not parsed.netloc or parsed.query or parsed.fragment:
                 raise ModelConfigError("base_url must not contain credentials, query, or fragment")
+        if kind == "deepseek" and not base_url:
+            base_url = "https://api.deepseek.com"   # the SDK's own default would send the key to OpenAI
         if kind == "openai_compatible" and not base_url:
             raise ModelConfigError("openai_compatible provider requires base_url")
         return ProviderDefinition(provider_id.strip(), kind, env, base_url.rstrip("/") if base_url else None)
