@@ -1,5 +1,6 @@
 """Chapter planning and bounded, journalled execution. All outputs are drafts."""
 from __future__ import annotations
+import contextlib
 import contextvars
 import hashlib
 import json
@@ -10,6 +11,7 @@ import time
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
+from functools import partial
 from pathlib import Path
 from . import book_notebook as bn
 from . import context_strategy
@@ -285,6 +287,9 @@ class ChapterPipelineError(ValueError):
 
 class PipelinePaused(ChapterPipelineError):
     pass
+
+class _NoRoomTogether(Exception):
+    """No budget left beside the other chapters in work; the chapter may still fit alone."""
 
 def _require(condition, message):
     if not condition:
@@ -796,6 +801,7 @@ NAMES_TOKEN_BUDGET = 8000          # binding NAMES block (matched to the text), 
 UNIT_NAMES_TOKEN_BUDGET = 1000     # the names of one unit
 NAME_TABLE_OUTPUT_TOKENS = 32768
 NAME_SOURCE_CHUNK_TOKENS = 300000  # original-book source per name-table call
+OUTLINE_CHUNK_CHAPTERS = 20        # chapters per name-table call that also asks for their outlines
 BRIDGE_CHARS = 4000
 KEEPER_MAX_OUTPUT_TOKENS = 16384
 DEFAULT_STORY_WORDS = None   # no word cap unless the user chose one
@@ -880,6 +886,15 @@ def _names_text(job, text, selection, budget=None):
         return ''
     return nt.render_names(table, text, budget or names_budget(selection), lambda t: _ub(t))
 
+def _missing_outlines(job, index):
+    """OVERLAP-1: the source pass's outline of each earlier chapter whose notebook update has not
+    arrived yet; empty when the chapters are translated one after the other."""
+    outlines, applied = job.get('chapter_outlines') or {}, job.get('notebook_applied') or {}
+    rows = [nt.render_outline(i, outlines[str(i)]) for i in range(index)
+            if str(i) in outlines and not applied.get(str(i))]
+    return ('PRECEDING_CHAPTERS (from the original; the notebook does not cover them yet; keep these renderings, '
+            'but NAMES win):\n' + '\n'.join(rows)) if rows else ''
+
 def _join_context(*parts):
     return '\n'.join(part.rstrip('\n') + '\n' for part in parts if part and part.strip())
 
@@ -919,7 +934,8 @@ def _book_context(job, groups, index, selection):
     PREVIOUS_PASSAGE bridge. Snapshotted in the job at chapter start (resume determinism)."""
     source = '\n\n'.join(u['text'] for u in groups[index])
     text = _join_context(_names_text(job, source, selection),
-                         bn.render_for_chapter(job['book_notebook'], source, notebook_budget(selection), lambda t: _ub(t)))
+                         bn.render_for_chapter(job['book_notebook'], source, notebook_budget(selection), lambda t: _ub(t)),
+                         _missing_outlines(job, index))
     limit = bridge_chars(selection)
     if index > 0:
         by_id = {r['unit_id']: r for r in job['units']}
@@ -1036,7 +1052,7 @@ def _run_keeper(job, key, index, records, configuration, profile, store, journal
         except PipelinePaused:
             raise
         except (TranslationBudgetError, ChapterPipelineError):
-            if not last and (store.status(job_id)['stopped'] or journal.count(job_id, 'unknown', 'dispatched')):
+            if not last and (store.status(job_id)['stopped'] or journal.count(job_id, *_uncertain())):
                 raise
             _keeper_note(job, KEEPER_SKIPPED_NOTE % (index + 1))
             report = {'status': 'skipped', 'warnings': ['keeper call skipped']}
@@ -1044,12 +1060,13 @@ def _run_keeper(job, key, index, records, configuration, profile, store, journal
     job.setdefault('notebook_reports', []).append(dict(report, chapter=index))
     job.setdefault('notebook_applied', {})[key] = True
 
-def _qa_notebook(job, records, selection):
+def _qa_notebook(job, records, selection, index):
     """The names and notebook the chapter's QA follows: the decisions of the chapters before it, not
     this chapter's own unreviewed draft."""
     source = '\n\n'.join(r['source_text'] for r in records)
     return _join_context(_names_text(job, source, selection),
-                         bn.render_for_chapter(job['book_notebook'], source, notebook_budget(selection), lambda t: _ub(t)))
+                         bn.render_for_chapter(job['book_notebook'], source, notebook_budget(selection), lambda t: _ub(t)),
+                         _missing_outlines(job, index))
 
 # --- NAMES-CROSSQA: name table before chapter 1, cross-chapter QA windows ------
 
@@ -1058,6 +1075,9 @@ def _remaining_reserve(job):
     return sum(plan['conservative_total_ceiling_usd'] for i, plan in enumerate(job.get('chapter_plans', []))
                if not job.get('chapter_completion', {}).get(str(i)))
 
+def _overlaps(job):
+    return bool(job.get('settings', {}).get('overlap_chapters'))
+
 def _source_prompt(job, groups, first, last, selection, profile, language, ask_voice=False):
     """Source-pass prompt for chapters ``first..last`` of the ORIGINAL book and the names so far;
     the first chunk (``ask_voice``) also asks for the book's register and key words (BOOK-VOICE)."""
@@ -1065,7 +1085,7 @@ def _source_prompt(job, groups, first, last, selection, profile, language, ask_v
     candidates = [{'name': c['name'], 'count': c['count']}
                   for c in nt.name_candidates([c['source'] for c in chapters], language)]
     return nt.build_source_pass_prompt(chapters, _names_text(job, None, selection, notebook_budget(selection)),
-                                       candidates, profile, language, ask_voice)
+                                       candidates, profile, language, ask_voice, _overlaps(job))
 
 def _source_chunk(job, groups, first, selection, profile, language, cap, ask_voice=False):
     """Last chapter of the next chunk from ``first``: consecutive chapters within
@@ -1074,7 +1094,8 @@ def _source_chunk(job, groups, first, selection, profile, language, cap, ask_voi
     limit = min(NAME_SOURCE_CHUNK_TOKENS, selection.capabilities.usable_context_tokens // 2)
     size = lambda i: _ub('\n\n'.join(u['text'] for u in groups[i]), selection.model)
     last, total = first, size(first)
-    while last + 1 < len(groups) and total + size(last + 1) <= limit:
+    most = OUTLINE_CHUNK_CHAPTERS if _overlaps(job) else len(groups)
+    while last + 1 < min(len(groups), first + most) and total + size(last + 1) <= limit:
         last += 1
         total += size(last)
     while not _fits(_source_prompt(job, groups, first, last, selection, profile, language, ask_voice),
@@ -1126,7 +1147,8 @@ def _run_name_table(job, groups, configuration, profile, store, journal, hard, m
         except nt.NameTableError as exc:
             raise ChapterPipelineError('name table response was not usable: %s' % exc) from None
         return {'entries': entries, 'dropped': len(dropped) if isinstance(dropped, list) else dropped,
-                'voice': nt.parse_voice(result.text if isinstance(result.text, str) else '')}
+                'voice': nt.parse_voice(result.text if isinstance(result.text, str) else ''),
+                **({'outlines': nt.parse_outlines(result.text)} if _overlaps(job) else {})}
     def skip():
         job['name_table']['status'] = 'skipped'
         _keeper_note(job, NAME_TABLE_SKIPPED_NOTE)
@@ -1158,6 +1180,11 @@ def _run_name_table(job, groups, configuration, profile, store, journal, hard, m
         _merge_names(job, parsed['entries'], first, 'prepass')
         if done == 0 and parsed.get('voice') and job.get('book_notebook'):
             job['book_notebook'], _ = bn.add_voice_entries(job['book_notebook'], parsed['voice'], first)
+        for chapter, outline in (parsed.get('outlines') or {}).items():
+            if first <= int(chapter) <= last:
+                for row in outline['expressions']:
+                    row['hebrew'] = _clean(job, row['source'], row['hebrew'])
+                job.setdefault('chapter_outlines', {})[chapter] = outline
         job['name_table']['chunks_done'] = done + 1
     job['name_table']['status'] = 'ready'
     if NAME_TABLE_SKIPPED_NOTE in job.get('review_notes', []):
@@ -2011,6 +2038,89 @@ def _raw(result):
 
 PARALLEL_CALLS = 6
 _HAS_PEERS = contextvars.ContextVar('has_peers', default=False)   # calls of the same group are in flight
+CHAPTERS_TOGETHER = 4   # OVERLAP-1: chapters in work at once
+CALLS_TOGETHER = 8      # and the calls in flight of all of them
+_TOGETHER = contextvars.ContextVar('together', default=None)      # the _Together this chapter belongs to
+_HOLDS_TURN = contextvars.ContextVar('holds_turn', default=False)
+
+class _Together:
+    """Chapters in work together. Only the thread that holds the turn touches the job; it gives the
+    turn up while it waits for an answer or for a step of the chapter before it."""
+    def __init__(self):
+        self.turn = threading.Condition(threading.Lock())
+        self.calls = threading.BoundedSemaphore(CALLS_TOGETHER)
+        self.reached, self.stopped = set(), False
+
+def _reach(step):
+    together = _TOGETHER.get()
+    if together:
+        together.reached.add(step)
+        together.turn.notify_all()
+
+def _wait_for(step):
+    together = _TOGETHER.get()
+    if together:
+        together.turn.wait_for(lambda: together.stopped or step in together.reached)
+        if together.stopped:
+            raise PipelinePaused('another chapter stopped')
+
+@contextlib.contextmanager
+def _aside():
+    """Let the other chapters go on while this thread waits."""
+    if not _HOLDS_TURN.get():
+        yield
+        return
+    turn = _TOGETHER.get().turn
+    turn.release()
+    try:
+        yield
+    finally:
+        turn.acquire()
+
+@contextlib.contextmanager
+def _call_slot(job_id, journal):
+    together = _TOGETHER.get()
+    if not together:
+        yield
+        return
+    with _aside(), together.calls:
+        if together.stopped or journal.is_paused(job_id):
+            raise PipelinePaused('paused before another provider request')
+        try:
+            yield
+        except TranslationBudgetError as exc:
+            if _HOLDS_TURN.get():
+                raise _NoRoomTogether(str(exc)) from exc
+            raise   # a call of a group: _parallel sends it again alone
+
+def _uncertain():
+    """Journal states of a call whose outcome is not known; beside peers an open call is only running."""
+    return ('unknown',) if _HAS_PEERS.get() else ('unknown', 'dispatched')
+
+def _run_together(job_id, chapters, run, store, journal):
+    """``run(index, previous, store, journal)`` for every chapter, CHAPTERS_TOGETHER at a time."""
+    together, errors = _Together(), []
+    peers = not journal.count(job_id, 'dispatched')
+    def lane(index, previous):
+        _TOGETHER.set(together)
+        _HOLDS_TURN.set(True)
+        _HAS_PEERS.set(peers)
+        with together.turn:
+            try:
+                if previous is not None:
+                    _wait_for(('draft', previous))
+                with ControlStore(store.path) as own_store, WorkJournal(journal.path, create=False) as own_journal:
+                    run(index, previous, own_store, own_journal)
+            except BaseException as exc:   # the chapters that wait for this one must hear of it
+                errors.append(exc)
+                together.stopped = True
+                together.turn.notify_all()
+    with ThreadPoolExecutor(CHAPTERS_TOGETHER) as pool:
+        for index, previous in zip(chapters, [None, *chapters]):
+            pool.submit(contextvars.copy_context().run, lane, index, previous)
+    if errors:
+        rank = lambda exc: 2 if isinstance(exc, PipelinePaused) else 1 if isinstance(exc, _NoRoomTogether) else 0
+        raise min(errors, key=rank)
 
 def _parallel(job_id, tasks, store, journal, first_alone=False):
     """Run ``[(function(store, journal), apply(result))]``: calls that do not read each other's
@@ -2026,12 +2136,13 @@ def _parallel(job_id, tasks, store, journal, first_alone=False):
             apply(function(store, journal))
         return
     # A call left in flight by an earlier run still blocks every new one.
-    peers = not journal.count(job_id, 'dispatched')
+    peers = _HAS_PEERS.get() or not journal.count(job_id, 'dispatched')
     errors, no_room, stop = [], [], threading.Event()
     def run(function):
         if stop.is_set():
             return None
         _HAS_PEERS.set(peers)
+        _HOLDS_TURN.set(False)
         try:
             # SQLite connections stay in their thread; the files do the locking.
             with ControlStore(store.path) as own_store, WorkJournal(journal.path, create=False) as own_journal:
@@ -2047,7 +2158,8 @@ def _parallel(job_id, tasks, store, journal, first_alone=False):
         futures = [pool.submit(contextvars.copy_context().run, run, function) for function, _ in tasks]
         try:
             for (function, apply), future in zip(tasks, futures):
-                result = future.result()
+                with _aside():
+                    result = future.result()
                 if result is no_room:
                     alone.append((function, apply))
                 elif result is not None:
@@ -2109,8 +2221,7 @@ def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal,
     else:
         if journal.is_paused(job_id):
             raise PipelinePaused('paused before another provider request')
-        blocking = ('unknown',) if _HAS_PEERS.get() else ('unknown', 'dispatched')
-        if journal.count(job_id, *blocking):
+        if journal.count(job_id, *_uncertain()):
             raise ChapterPipelineError('an earlier dispatch has an unknown outcome; new calls refused')
         descriptor = ResolvedCall(role, selection.provider, selection.model, definition,
                                  replace(selection.capabilities, max_output_tokens=cap), cap)
@@ -2120,12 +2231,13 @@ def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal,
                 reasoning=selection.capabilities.reasoning)
             return adapter.generate(text, model)
         try:
-            result, hit, _ = RuntimeCache(store, stage=stage, provider=selection.provider, model=selection.model).execute(
-                identity, prompt, selection.model, generate, stage=stage,
-                metadata={'document_id': job_id, 'unit_id': None, 'provider_type': definition.provider_type},
-                budget=budget, protect_tail_usd=protect_tail_usd,
-                on_dispatched=lambda event: journal.mark_dispatched(identity, event),
-                on_received=lambda result, event: journal.mark_received(identity, _raw(result)))
+            with _call_slot(job_id, journal):
+                result, hit, _ = RuntimeCache(store, stage=stage, provider=selection.provider, model=selection.model).execute(
+                    identity, prompt, selection.model, generate, stage=stage,
+                    metadata={'document_id': job_id, 'unit_id': None, 'provider_type': definition.provider_type},
+                    budget=budget, protect_tail_usd=protect_tail_usd,
+                    on_dispatched=lambda event: journal.mark_dispatched(identity, event),
+                    on_received=lambda result, event: journal.mark_received(identity, _raw(result)))
         except OpenAIConfigurationError:
             if journal.status_of(identity) == 'dispatched':
                 journal.reset_unstarted(identity)
@@ -2265,30 +2377,33 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 structure, glossary, [u['unit_id'] for u in group], configuration,
                 quality, profile, keeper=notebook_mode) for group in groups]
             persist(job)
+    job.setdefault('format_repairs', 0)   # a worker counts here while the job may be being written
     def format_repaired():
         # An accepted answer whose JSON punctuation needed tolerance (counted once,
         # when first validated; replays read the stored validated result).
-        job['format_repairs'] = job.get('format_repairs', 0) + 1
-    current_chapter = {}   # ids/key/plan of the chapter in progress (none during whole-book steps)
-    def save():
+        job['format_repairs'] += 1
+    in_work = {}   # chapter key -> its unit ids and plan (none during whole-book steps)
+    still_needs = {}   # chapter index -> what an unfinished chapter may still spend, once it is known
+    def save_progress(store, journal):
         status = store.status(job_id)
         job['budget_status'] = status
         job['estimated_cost_usd'] = status['list_estimated_spent_usd']
         job['remaining_budget_usd'] = store.remaining_list_usd(job_id)
         done_chapters = sum(bool(value) for value in job['chapter_completion'].values())
-        partial = 0
-        if current_chapter and not job['chapter_completion'].get(current_chapter['key']):
-            ids, key, plan = current_chapter['ids'], current_chapter['key'], current_chapter['plan']
+        share = 0
+        for key, (ids, plan) in in_work.items():
+            if job['chapter_completion'].get(key):
+                continue
             current = [r for r in job['units'] if r['unit_id'] in ids]
             translated = len(current)/len(ids)
             if quality == 'fast':
-                partial = translated
+                share += translated
             else:
                 reviews = sum(r.get('review') is not None for r in current)/len(ids)
                 qa_count = sum(name.startswith(key+':') for name in job.get('automation_qa', {}))
                 qa_fraction = min(qa_count/max(len(plan['qa_groups']), 1), 1)
-                partial = translated*.55 + reviews*.2 + qa_fraction*.15
-        percent = min(95, int(95*(done_chapters + partial)/len(groups)))
+                share += translated*.55 + reviews*.2 + qa_fraction*.15
+        percent = min(95, int(95*(done_chapters + share)/len(groups)))
         job['progress'] = {'completed_steps': journal.count(job_id, 'completed'),
                            'total_steps': sum(sum(r['calls'] for r in p['role_usage'].values()) for p in job['chapter_plans']),
                            'phase': job['stage_label'], 'provider_requests': status['attempted_calls'],
@@ -2296,6 +2411,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                            'completed_chapters': done_chapters, 'total_chapters': len(groups)}
         persist(job)
     with WorkJournal(folder / 'journal.sqlite3') as journal:
+        save = partial(save_progress, store, journal)
         if notebook_mode and job.get('name_table', {}).get('status') == 'pending':
             job['status'], job['stage_label'] = 'reading', 'בניית טבלת השמות והמונחים'
             persist(job)
@@ -2305,15 +2421,14 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
         if job.get('term_corrections'):
             _run_term_corrections(job, structure, configuration, store, journal, hard, max_calls, shared_cap,
                                   adapter_factory, save, format_repaired)
-        def cross_windows():
+        def cross_windows(store=store, journal=journal, save=save):
             if notebook_mode:
                 _run_cross_windows(job, groups, structure, glossary, configuration, profile, store, journal, hard,
                                    max_calls, shared_cap, adapter_factory, save, format_repaired)
         cross_windows()   # a resume first finishes a window that was due when the job stopped
-        for index, group in enumerate(groups):
-            key = str(index)
-            if job['chapter_completion'].get(key):
-                continue
+        def run_chapter(index, previous, store, journal):
+            key, group = str(index), groups[index]
+            save = partial(save_progress, store, journal)
             if journal.is_paused(job_id):
                 raise PipelinePaused('paused between steps')
             ids = [u['unit_id'] for u in group]
@@ -2329,10 +2444,12 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 state = job['chapter_states'][key]
                 state_version = state['revision']
             plan = plan_chapter(structure, glossary, ids, configuration, quality, profile, state, keeper=notebook_mode)
-            current_chapter.update(ids=ids, key=key, plan=plan)
-            # A reopened chapter reserves nothing for later chapters that are already finished.
-            future = sum(p['conservative_total_ceiling_usd'] for later, p in enumerate(job['chapter_plans'])
-                         if later > index and not job['chapter_completion'].get(str(later)))
+            in_work[key] = (ids, plan)
+            # What the other unfinished chapters may still need.
+            def future():
+                return sum(still_needs.get(other, p['conservative_total_ceiling_usd'])
+                           for other, p in enumerate(job['chapter_plans'])
+                           if other != index and not job['chapter_completion'].get(str(other)))
             job['chapter_progress'] = {'current': index+1, 'total': len(groups)}
             existing = {r['unit_id']: r for r in job['units']}
             for batch_index, batch in enumerate(plan['batches']):
@@ -2350,7 +2467,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                     batch_state = state
                 translations, replay = dispatch_batch_translation(job_id, structure, glossary, batch['unit_ids'], profile,
                     configuration, store, journal, hard, max_calls, batch['call_output_cap'], shared_cap,
-                    future + plan['qa_tail_usd'] + later_translation, batch_state, adapter_factory, batch['source_unit_ids'],
+                    future() + plan['qa_tail_usd'] + later_translation, batch_state, adapter_factory, batch['source_unit_ids'],
                     format_repaired)
                 job['local_replays'] = job.get('local_replays', 0) + int(replay)
                 by_id = _units_by_id(structure)
@@ -2381,6 +2498,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 job['units'] = others + mine
                 job['completed_units'] = len(job['units'])
                 save()
+            _reach(('draft', index))
             records = [existing[uid] for uid in ids]
             # The translation prompt's chapter prefix leaves passthrough units out; QA and the
             # keeper reuse that same prefix (prompt cache).
@@ -2390,9 +2508,17 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
             qa_notebook = ''
             if notebook_mode and quality != 'fast':
                 if key not in job.setdefault('qa_notebooks', {}):   # snapshot for resume determinism
-                    job['qa_notebooks'][key] = _qa_notebook(job, records, configuration.resolve('chapter_qa')[0])
+                    job['qa_notebooks'][key] = _qa_notebook(job, records, configuration.resolve('chapter_qa')[0], index)
                     persist(job)
                 qa_notebook = job['qa_notebooks'][key]
+            notes = job   # the names and notebook the unit reviews read
+            if together and quality != 'fast':
+                # The chapters before this one update them meanwhile: a resume must repeat the same prompts.
+                notes = job.setdefault('review_notebooks', {}).get(key)
+                if notes is None:
+                    notes = job['review_notebooks'][key] = {
+                        'book_notebook': job['book_notebook'], 'name_table': job.get('name_table')}
+                    persist(job)
             if quality != 'fast':
                 # Units kept verbatim because they hold nothing translatable
                 # (e.g. only URLs) have no Hebrew to review: skip review/QA.
@@ -2416,7 +2542,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 reviewer, reviewer_def = configuration.resolve('semantic_reviewer')
                 translator, translator_def = configuration.resolve('translator')
                 def unit_notebook(record):
-                    return _unit_notebook(job, record, reviewer) if notebook_mode else ''
+                    return _unit_notebook(notes, record, reviewer) if notebook_mode else ''
                 stored_plan, _ = _chapter_issue_plan(job, key, records, index+1)
                 for record in records:
                     uid = record['unit_id']
@@ -2438,8 +2564,13 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                         pending.pop('qa:'+str(qa_index), None)
                 def tail(steps):
                     # The calls that run together reserve their own cost in the store.
-                    return future + max(sum(pending.values()) - sum(pending.get(step, 0.0) for step in steps), 0.0)
-                _require(store.remaining_list_usd(job_id) + 1e-8 >= future + sum(pending.values()),
+                    still_needs[index] = sum(pending.values()) + ((plan.get('notebook_keeper') or {})
+                                                                  .get('conservative_cost_usd', 0.0))
+                    return future() + max(sum(pending.values()) - sum(pending.get(step, 0.0) for step in steps), 0.0)
+                room = store.remaining_list_usd(job_id) + 1e-8 >= future() + sum(pending.values())
+                if not room and _TOGETHER.get():
+                    raise _NoRoomTogether('reviews of chapter %d' % (index + 1))
+                _require(room,
                          'actual Hebrew QA needs more reserved funds; renew budget explicitly before further calls')
                 job['status'], job['stage_label'] = 'reviewing', 'ביקורת מקטעים ו־QA פרקי'
                 persist(job)
@@ -2549,15 +2680,34 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                                 chapter_node_id=chapter_id, actor='chapter_qa', actor_kind='model', reason='grounded provisional QA state')
                         result['state_conflicts'], result['state_applied'] = conflicts, True
                     save()
+            if previous is not None:
+                _wait_for(('finished', previous))   # the notebook grows in chapter order
             if notebook_mode and not job.setdefault('notebook_applied', {}).get(key):
                 # After the corrections, so the book remembers the renderings that stayed.
                 _run_keeper(job, key, index, [existing[uid] for uid in ids], configuration, profile, store, journal,
-                            hard, max_calls, shared_cap, adapter_factory, future,
+                            hard, max_calls, shared_cap, adapter_factory, future(),
                             prefix=_prefix(structure, glossary, prefix_ids, profile), last=index + 1 == len(groups))
                 save()
             job['chapter_completion'][key] = True
+            job.get('review_notebooks', {}).pop(key, None)
             save()
-            cross_windows()
+            cross_windows(store, journal, save)
+            _reach(('finished', index))
+        together = notebook_mode and _overlaps(job)
+        while True:
+            waiting = [i for i in range(len(groups)) if not job['chapter_completion'].get(str(i))]
+            if together and len(waiting) > 1:
+                try:
+                    _run_together(job_id, waiting, run_chapter, store, journal)
+                    break
+                except _NoRoomTogether:
+                    # The other chapters' reservations filled the budget: one chapter alone, then together again.
+                    cross_windows()
+                    waiting = [i for i in waiting if not job['chapter_completion'].get(str(i))][:1]
+            for index in waiting:
+                run_chapter(index, None, store, journal)
+            if all(job['chapter_completion'].get(str(i)) for i in range(len(groups))):
+                break
         cross_windows()
     job['quality_status'] = ('unreviewed_draft' if quality == 'fast' else
         'draft_with_exceptions' if job.get('exceptions') or any(r.get('unresolved') or _material_findings(r['findings']) or

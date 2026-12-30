@@ -53,6 +53,7 @@ from ..core.formal_checks import run_formal_checks
 from ..export.epub import export_epub_from_document_structure as _export_epub
 from ..export.pdf import export_pdf as _export_pdf
 from .glossary import new_store as _new_glossary_store
+from ..models import timing
 from ..models.adapter import OpenAIConfigurationError
 from ..models.config import ModelConfigError, ModelConfiguration
 from ..budget.runtime_controls import ControlStore, RuntimeControlsError, validate_store_path
@@ -325,6 +326,9 @@ def validate_settings(settings):
         from ..export.common import list_pdf_fonts
         if not isinstance(font_id, str) or font_id not in {f['id'] for f in list_pdf_fonts() if f['available']}:
             raise DocumentDraftError('בחרו פונט PDF זמין מהרשימה.')
+    overlap = settings.get("overlap_chapters", False)
+    if type(overlap) is not bool:
+        raise DocumentDraftError("הגדרות תרגום לא תקינות.")
     if type(automation) is not bool:
         raise DocumentDraftError("הגדרת האוטומציה חייבת להיות בוליאנית.")
     if profile not in SUPPORTED_PROFILE_IDS:
@@ -370,6 +374,7 @@ def validate_settings(settings):
         'font_id': font_id, "ocr_review": ocr_review,
         # Hebrew jobs keep their historical settings shape (no key = Hebrew).
         **({"target_language": target} if target != target_languages.DEFAULT else {}),
+        **({"overlap_chapters": True} if overlap and model_choice == "configured" else {}),
     }
 
 
@@ -1109,6 +1114,10 @@ class DocumentJobs:
             total_conservative += preview["conservative_total_ceiling_usd"]
             for key in seconds:
                 seconds[key] += preview[key]
+        if (settings.get("overlap_chapters") and settings["quality"] != "fast"
+                and len(groups) >= timing.OVERLAP_MIN_CHAPTERS):
+            for key in seconds:
+                seconds[key] *= timing.OVERLAP_TIME_SHARE / timing.PARALLEL_TIME_SHARE
         return {
             "chapter_count": len(groups), "chapters": chapters,
             "expected_total_cost_usd": total_expected,

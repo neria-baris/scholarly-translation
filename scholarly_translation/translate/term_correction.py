@@ -216,3 +216,4 @@ def _refresh_pending_contexts(job):
             job.get("chapter_contexts", {}).pop(key, None)
         if not any(name.startswith(key + ":") for name in job.get("automation_qa", {})):
             job.get("qa_notebooks", {}).pop(key, None)
+        job.get("review_notebooks", {}).pop(key, None)

@@ -243,15 +243,27 @@ _VOICE_GUIDANCE = {
                       "\"names\" as kind term)."),
     },
 }
+_OUTLINE_TASK = (
+    "- CHAPTERS: add to the same JSON object a field \"chapters\": [{\"chapter\":1,\"outline\":\"\",\"expressions\":"
+    "[{\"source\":\"\",\"hebrew\":\"\"}]}], one item for each chapter above, with its number. A later chapter may be "
+    "translated before the notes on this one exist, and then it sees only this item.\n"
+    "- \"outline\" (English, at most 40 words): what happens or is argued, who is present, where it ends.\n"
+    "- \"expressions\" (at most 8): phrases, epithets, terms or images of the chapter that are likely to return later, "
+    "each with the {{T:TARGET}} rendering every chapter should use. Not names: names go in \"names\".\n")
+MAX_OUTLINE = 400
+MAX_EXPRESSIONS = 8
+MAX_EXPRESSION = 120
 MAX_REGISTER = 1500
 MAX_KEY_WORDS = 20
 MAX_KEY_WORD = 80
 MAX_KEY_WORD_FORMS = 8
 
 
-def build_source_pass_prompt(chapters, names_text, candidates, profile_id, source_language, ask_voice=False):
+def build_source_pass_prompt(chapters, names_text, candidates, profile_id, source_language, ask_voice=False,
+                             ask_outlines=False):
     """Prompt for one source-pass step: consecutive ORIGINAL chapters ``[{"index","source"}]``.
-    ``ask_voice`` (the first step) also asks for the book's register and key words."""
+    ``ask_voice`` (the first step) also asks for the book's register and key words,
+    ``ask_outlines`` for an outline and the recurring expressions of each chapter (OVERLAP-1)."""
     blocks = []
     for ch in chapters or []:
         if not isinstance(ch, dict):
@@ -273,7 +285,7 @@ def build_source_pass_prompt(chapters, names_text, candidates, profile_id, sourc
         "CHAPTERS": "\n\n".join(blocks),
         "VOICE_TASK": (localize(_VOICE_TASK).format(**{k: localize(v) for k, v in _VOICE_GUIDANCE[
                            "scholarly" if profile_id == "scholarly" else "literary"].items()})
-                       if ask_voice else ""),
+                       if ask_voice else "") + (localize(_OUTLINE_TASK) if ask_outlines else ""),
     }
     template = localize(_PROMPT_PATH.read_text(encoding="utf-8"))
     # Single pass: text inserted for one placeholder is never scanned for others.
@@ -339,6 +351,37 @@ def parse_prepass_response(raw):
     if not isinstance(obj, dict) or not isinstance(obj.get("names"), list):
         raise NameTableError("no JSON object with a names list in the model response")
     return parse_names(obj["names"], "prepass")
+
+
+def parse_outlines(raw):
+    """The optional ``chapters`` of a source-pass answer -> ``{"0": {"outline", "expressions"}}``; never raises."""
+    from . import book_notebook
+    try:
+        obj, _repaired = book_notebook.extract_json_object(raw, ("names", "chapters"))
+    except Exception:
+        return {}
+    rows = obj.get("chapters") if isinstance(obj, dict) else None
+    outlines = {}
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict) or type(row.get("chapter")) is not int or row["chapter"] < 1:
+            continue
+        expressions = []
+        raw_expressions = row.get("expressions")
+        for item in raw_expressions if isinstance(raw_expressions, list) else []:
+            if not isinstance(item, dict):
+                continue
+            source, hebrew = _clip(item.get("source"), MAX_EXPRESSION), _clip(item.get("hebrew"), MAX_EXPRESSION)
+            if source and _has_hebrew(hebrew) and len(expressions) < MAX_EXPRESSIONS:
+                expressions.append({"source": source, "hebrew": hebrew})
+        outline = _clip(row.get("outline"), MAX_OUTLINE)
+        if outline or expressions:
+            outlines[str(row["chapter"] - 1)] = {"outline": outline, "expressions": expressions}
+    return outlines
+
+
+def render_outline(index, row):
+    said = "; ".join(f"{e['source']} = {e['hebrew']}" for e in row["expressions"])
+    return f"- Chapter {index + 1}: {row['outline']}" + (f" Expressions: {said}" if said else "")
 
 
 def parse_voice(raw):

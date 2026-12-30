@@ -63,6 +63,15 @@ html[lang=en] .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:1
 .selected-file-icon{background:var(--gold-100);color:var(--clay);border-radius:var(--r-sm)}
 .change-file{color:var(--green-700);border-color:#2a514466}
 
+/* Several chapters at once: always in sight, outside the closed options. */
+.overlap-choice{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:14px 16px;border:1.5px solid var(--border-2);border-radius:var(--r);background:var(--gold-100);cursor:pointer}
+.overlap-choice input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--green-800)}
+.overlap-choice strong{display:block;color:var(--green-900);font-size:15px}
+.overlap-choice small{display:block;margin-top:4px;color:var(--ink-2);font-size:12.5px;line-height:1.6}
+.overlap-choice:has(input:checked){border-color:var(--green-600);background:var(--green-50)}
+.overlap-choice:has(input:disabled){cursor:default}
+.overlap-choice:has(input:disabled) strong{opacity:.7}
+
 /* Option summary reads as chips. */
 .options summary{min-height:44px}
 .option-summary{gap:6px}

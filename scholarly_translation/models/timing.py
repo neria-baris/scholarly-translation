@@ -7,6 +7,8 @@ gpt-6-luna 3364 calls (about 118 output tokens/s), gpt-6.1-sol 166 calls (about 
 The sum of a job's calls is its time when they run one after another; a checked job runs the
 independent calls of a chapter together, which takes PARALLEL_TIME_SHARE of that sum (median of
 eight saved jobs replayed on 2026-12-30: books 56%-78%, single-chapter articles 34%-37%).
+With overlapping chapters (OVERLAP-1) a book of OVERLAP_MIN_CHAPTERS or more takes
+OVERLAP_TIME_SHARE of it (six saved books replayed with the real limits: 22%-36%).
 
 The output share of a planned call's cap was calibrated on the same date against
 eight completed "checked" jobs: their whole provider time (passes, rechecks and
@@ -17,6 +19,8 @@ from __future__ import annotations
 
 TIMING_VERSION = "2026-12-30"
 PARALLEL_TIME_SHARE = .62
+OVERLAP_TIME_SHARE = .33
+OVERLAP_MIN_CHAPTERS = 4
 PROFILES = {
     "gpt-6-luna": (0.0, 0.03, 8.5),
     "gpt-6.1-sol": (3.5, 0.13, 15.0),

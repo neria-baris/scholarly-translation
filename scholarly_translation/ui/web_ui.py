@@ -483,7 +483,8 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
     def _validated_settings(settings):
         if not isinstance(settings, dict) or set(settings) - {
             "profile", "quality", "language", "budget_usd", "model", "model_config",
-            "automation", "font_id", "role_selections", "use_server_config", "ocr_review", "target_language"}:
+            "automation", "font_id", "role_selections", "use_server_config", "ocr_review", "target_language",
+            "overlap_chapters"}:
             raise DocumentDraftError("הגדרות המסמך אינן תקינות.")
         try:
             resolved = _resolve_model_config(dict(settings))
@@ -503,7 +504,7 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
         job["review_suggestions"] = sum(chapter_pipeline.review_suggestions(job).values())
         # The page polls this every 1.4 s: leave out working state it never shows,
         # and the units while the progress screen is up.
-        unused = ["structure", "chapter_contexts", "qa_notebooks", "document_state"]
+        unused = ["structure", "chapter_contexts", "qa_notebooks", "review_notebooks", "chapter_outlines", "document_state"]
         if job["status"] in ("queued", "reading", "translating", "reviewing", "rebuilding"):
             unused.append("units")
         return {key: value for key, value in job.items() if key not in unused}
