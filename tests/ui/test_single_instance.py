@@ -4,11 +4,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scholarly_translation import app_paths
 from scholarly_translation.ui import web_ui
 
 ROOT = Path(__file__).resolve().parents[2]
-CLAIM = "import sys; from pathlib import Path; from scholarly_translation.ui import web_ui; " \
-        "print(web_ui.claim_single_instance(Path(sys.argv[1])) is not None)"
+CLAIM = "import sys; from pathlib import Path; from scholarly_translation import app_paths; " \
+        "print(app_paths.claim_single_instance(Path(sys.argv[1])) is not None)"
 
 
 class SingleInstanceTests(unittest.TestCase):
@@ -19,7 +20,7 @@ class SingleInstanceTests(unittest.TestCase):
 
     def test_second_server_on_the_same_folder_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:
-            held = web_ui.claim_single_instance(Path(folder))
+            held = app_paths.claim_single_instance(Path(folder))
             self.assertIsNotNone(held)
             try:
                 self.assertFalse(self.claim_elsewhere(folder))

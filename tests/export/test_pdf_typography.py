@@ -47,6 +47,15 @@ class BidiEdgePunctuationTests(unittest.TestCase):
     def test_percent_stays_with_its_number(self):
         self.assertEqual(reorder_bidi_line("עלה 50%, ואז"), "זאו ,50% הלע")
 
+    def test_number_or_latin_word_glued_to_a_hebrew_prefix_is_not_reversed(self):
+        for text, visual in (
+            ("ב-1931", "1931-ב"), ("ל־1959,", ",1959־ל"), ("ב1931", "1931ב"), ("כ-50%", "50%-כ"),
+            ("ב-$1,250.50", "$1,250.50-ב"), ("בין 3.5 ל-4.5.", ".4.5-ל 3.5 ןיב"), ("(ב-1931)", "(1931-ב)"),
+            ("ב-1931–1945", "1931–1945-ב"), ("של-Kant", "Kant-לש"), ("ה-Gödel", "Gödel-ה"),
+        ):
+            with self.subTest(text):
+                self.assertEqual(reorder_bidi_line(text), visual)
+
 
 class GlyphSubstituteTests(unittest.TestCase):
     def test_cjk_angle_brackets_get_a_drawable_stand_in(self):

@@ -1,3 +1,11 @@
+# Current state - REVIEW-FIXES-1 done (Claude Code conductor, 2026-12-30)
+Eight findings of the code review are fixed with tests (contract audit/contracts/review_fixes_1.md, evidence in run_history). A generated code index (docs/code_index) and its Git hooks (.githooks) were added. The user asked for main to be pushed after every tested version.
+In progress, at the user's request: REVIEW-FIXES-2, the remaining findings: digit-led note lines, headings from ordinary capitalised lines, note label stripping, wasted chapter QA on oversized chapters, one malformed review issue dropping its neighbour, stale job answers in the page, uploads kept after deletion, slow name table, repeated document hashing, heavy job polling. A read-only review of the translation logic runs in parallel; its findings are for discussion, not for changing.
+Installed copies get these fixes only from a new release (1.0.2), which the user decides on. The earlier truststore idea for the updater is still open.
+Uncommitted: only the untracked comic PDF (do not commit).
+Next action: finish REVIEW-FIXES-2, run the full suite, commit, push.
+
+---
 # Current state - RELEASE-DIST v1.0.1 published (Claude Code conductor, 2026-11-05)
 https://github.com/neria-baris/scholarly-translation-app/releases/tag/v1.0.1 built from 39c75d3 (main 3fb5dfc + README update): OCR bundle, OpenAI account, key window, default roles, cat. Dist commit 88ebd62; GPL/LGPL sources attached. Trial install and a real 1.0.0 -> 1.0.1 self-update passed (see run_history RELEASE-DIST v1.0.1). main fast-forwarded to include 39c75d3 and pushed.
 Found: the update check intermittently fails TLS verification on this PC (Python 3.10 OpenSSL, "unable to get issuer certificate"); truststore (already in the app venv) verifies fine. Updates still arrive on a later launch.

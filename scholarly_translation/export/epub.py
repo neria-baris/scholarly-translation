@@ -368,26 +368,45 @@ def export_epub_from_document_structure(path_or_bytes, structure, translations) 
     unit_id_map, extra_limitations = _map_canonical_units_to_epub_units(structure, epub_structure)
 
     text_by_epub_unit = {u["unit_id"]: u["text"] for u in epub_structure["units"]}
-    epub_translations, realigned, emptied = {}, set(), set()
-    for unit_id, record in translations.items():
-        mapped = unit_id_map.get(unit_id)
+    realigned, emptied = set(), set()
+    # A long block is cut into several units: collect its parts in source order.
+    parts_by_block = {}  # epub unit id -> [(canonical unit, record or None, text)]
+    page_number = {r["page_id"]: r["page_number"] for r in structure["readings"]}
+    for unit in sorted(structure["units"], key=lambda u: (page_number[u["page_id"]], u["source_char_start"])):
+        unit_id = unit["unit_id"]
+        mapped, record = unit_id_map.get(unit_id), translations.get(unit_id)
         if not mapped:
             continue
         if len(mapped) == 1:
-            epub_translations[mapped[0]] = record
+            parts_by_block.setdefault(mapped[0], []).append((unit, record, record["text"] if record else unit["text"]))
+            continue
+        if record is None:
             continue
         parts, exact = _split_across_blocks(record["text"], [text_by_epub_unit.get(m, "") for m in mapped])
         if not exact:
             realigned.add(unit_id)
         for epub_unit_id, part in zip(mapped, parts):
             if part:
-                epub_translations[epub_unit_id] = {**record, "text": part}
+                parts_by_block.setdefault(epub_unit_id, []).append((unit, record, part))
             else:
                 emptied.add(epub_unit_id)
 
+    epub_translations = {}
+    for epub_unit_id, block_parts in parts_by_block.items():
+        records = [record for _, record, _ in block_parts if record]
+        if not records:
+            continue  # nothing translated: the block keeps its original markup
+        # The block is only as approved as its least approved part.
+        base = next((r for r in records if not r["approved"]), records[0])
+        epub_translations[epub_unit_id] = {**base, "text": " ".join(text.strip() for _, _, text in block_parts)}
+        extra_limitations += [{
+            "kind": "missing_translation", "unit_id": unit["unit_id"],
+            "detail": "no translation supplied; left in its original source language",
+        } for unit, record, _ in block_parts if record is None]
+
     result = export_epub(path_or_bytes, epub_structure, epub_translations, emptied)
     result.limitations = list(result.limitations) + [
-        l for l in extra_limitations if l["unit_id"] in realigned]
+        l for l in extra_limitations if l["kind"] == "missing_translation" or l["unit_id"] in realigned]
     return result
 
 

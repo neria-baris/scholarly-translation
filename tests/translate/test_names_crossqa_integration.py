@@ -273,6 +273,20 @@ class NamesCrossQATests(unittest.TestCase):
         self.assertEqual({k: w['status'] for k, w in job['cross_qa']['windows'].items()},
                          {'0-7': 'completed', '7-9': 'completed'})
 
+    def test_human_edited_unit_is_reported_not_corrected(self):
+        job = self.job()
+        self.execute(job, self.factory(cross_issue_window=99))
+        pipeline.enable_cross_review(job)
+        edited = self.chapter_units(job, 0)[1]
+        edited['target_text'], edited['human_edited'] = WRONG + ' בנוסח שלי.', True
+        self.calls = []
+        self.execute(job, self.factory(cross_issue_window=0))
+        self.assertEqual(edited['target_text'], WRONG + ' בנוסח שלי.')
+        self.assertFalse(any(edited['unit_id'] in p.split(CORRECTION_MARK)[1] for p in self.prompts('correct')))
+        self.assertTrue(self.prompts('correct'))     # the other units are still corrected
+        self.assertEqual([e['unit_id'] for e in job['exceptions'] if e['type'] == 'cross_qa_human_edited'],
+                         [edited['unit_id']])
+
     def test_enable_refuses_fast_and_non_notebook_jobs(self):
         with self.assertRaises(pipeline.ChapterPipelineError):
             pipeline.enable_cross_review({'settings': {'automation': True, 'quality': 'checked'}})

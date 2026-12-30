@@ -177,7 +177,8 @@ class ScannedFlowTests(unittest.TestCase):
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
             job = jobs.get(job_id)
-            if job["status"] not in ("queued", "reading", "translating", "reviewing", "rebuilding") and not jobs.active:
+            if (job["status"] not in ("queued", "reading", "translating", "reviewing", "rebuilding") and not jobs.active
+                    and not jobs.auto_retry_pending(job_id)):   # the retry decision runs after the job
                 return job
             time.sleep(0.02)
         self.fail("job did not finish")

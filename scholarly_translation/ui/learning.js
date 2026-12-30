@@ -596,6 +596,8 @@ $('epub-file').onchange=async()=>{
 $('save-key').onclick=async()=>{
   const value=$('learning-key').value;
   $('learning-key').value='';
+  // The server reads an empty value as "remove the saved key".
+  if(!value.trim()){$('key-message').textContent='הזינו מפתח ואז לחצו שוב.';return}
   const remember=!$('learning-remember').hidden&&$('learning-remember-key').checked;
   try{await request('/model-keys',{keys:{[$('learning-key-provider').value]:value},...($('learning-remember').hidden?{}:{remember})});await loadState();
     $('key-message').textContent=remember?'המפתח נשמר במחשב (מנהל האישורים של Windows) ויישאר גם אחרי סגירת התוכנית.':'המפתח נשמר בזיכרון עד לכיבוי השרת.'}

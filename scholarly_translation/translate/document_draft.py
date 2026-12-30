@@ -526,6 +526,7 @@ class DocumentJobs:
         self._job_adapter_factories = {}
         self.lock = threading.RLock()
         self.active = None
+        self._auto_retries = {}  # job_id -> token of a scheduled automatic resume (None while deciding)
 
     def _folder(self, job_id):
         if not isinstance(job_id, str) or not re.fullmatch(r"[a-f0-9]{32}", job_id):
@@ -784,6 +785,7 @@ class DocumentJobs:
         finally:
             if store is not None:
                 store.close()
+            self._auto_retries[job["job_id"]] = None
             try:
                 self._persist(job)
             finally:
@@ -1204,6 +1206,7 @@ class DocumentJobs:
         journal_path = self._folder(job_id) / "journal.sqlite3"
         with WorkJournal(journal_path, create=True) as journal:
             journal.pause(job_id)
+        self._auto_retries.pop(job_id, None)
         with self.lock:
             if self.active != job_id and job["status"] in (
                 "queued", "reading", "translating", "reviewing",
@@ -1309,6 +1312,7 @@ class DocumentJobs:
         finally:
             if store is not None:
                 store.close()
+            self._auto_retries[job["job_id"]] = None
             try:
                 self._persist(job)
             finally:
@@ -1316,7 +1320,18 @@ class DocumentJobs:
                     self.active = None
         self._auto_continue(job)
 
+    def auto_retry_pending(self, job_id):
+        """The stopped job is about to resume by itself (or that is being decided right now)."""
+        return job_id in self._auto_retries
+
     def _auto_continue(self, job):
+        try:
+            self._schedule_auto_retry(job)
+        finally:
+            if self._auto_retries.get(job["job_id"]) is None:
+                self._auto_retries.pop(job["job_id"], None)
+
+    def _schedule_auto_retry(self, job):
         """Apply the user's standing rule (job_blocks.auto_decision) to a job that
         just stopped, then resume it after a short wait (job_blocks.auto_retry_delay);
         any other block waits for the user."""
@@ -1347,6 +1362,7 @@ class DocumentJobs:
                                   if job["decisions"][-1]["kind"] == "unknown_outcome"
                                   else "תשובת הספק נכשלה; ניסיון חוזר אוטומטי בעוד %d שניות") % delay
             self._persist(job)
+            self._auto_retries[job["job_id"]] = token
         timer = threading.Timer(delay, self._auto_resume, (job["job_id"], token))
         timer.daemon = True
         timer.start()
@@ -1364,6 +1380,9 @@ class DocumentJobs:
             self.resume(job_id)
         except (DocumentDraftError, RuntimeControlsError, ValueError):
             pass   # the user resumes this one
+        finally:
+            if self._auto_retries.get(job_id) == token:
+                self._auto_retries.pop(job_id, None)
 
     def preview(self, path, settings):
         """Thin cost/plan preview for a prospective automation run: no job

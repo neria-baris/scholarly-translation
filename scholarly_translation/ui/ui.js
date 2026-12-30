@@ -882,7 +882,7 @@ function renderProcessing(){
   renderUsage('processing-usage');renderResumeKeyFields();
   renderStats();
   const canPauseResume=currentJob.settings&&currentJob.settings.automation;
-  $('pause-button').hidden=!(canPauseResume&&['translating','reviewing','queued','reading'].includes(currentJob.status));
+  $('pause-button').hidden=!(canPauseResume&&(['translating','reviewing','queued','reading'].includes(currentJob.status)||currentJob.auto_retry_pending));
   $('resume-button').hidden=!(canPauseResume&&!blocker&&['paused','interrupted','failed'].includes(currentJob.status));
   renderRecheck(canPauseResume);renderCrossReview(canPauseResume);renderSuggestions(canPauseResume);
   renderResumeKeyFields();
@@ -1006,7 +1006,8 @@ async function poll(jobId){
   clearTimeout(pollTimer);
   try{const result=await request('/document-job',{job_id:jobId});if(!$('library-panel').hidden)return;currentJob={...result,settings:result.settings||currentJob?.settings};
     if(['queued','reading','translating','reviewing','rebuilding'].includes(result.status)){show('processing-panel');renderProcessing();pollOpenAIDuringJob();pollTimer=setTimeout(()=>poll(jobId),1400)}
-    else if(['paused','interrupted','failed'].includes(result.status)&&result.settings?.automation){show('processing-panel');renderProcessing()}
+    else if(['paused','interrupted','failed'].includes(result.status)&&result.settings?.automation){show('processing-panel');renderProcessing();
+      if(result.auto_retry_pending)pollTimer=setTimeout(()=>poll(jobId),3000)}
     else{setBusy(false);show('result-panel');renderResult();window.scrollTo({top:0,behavior:'smooth'})}
   }catch(error){if(!$('library-panel').hidden)return;if(error.status===400){forget('document-last-job');currentJob=null;setBusy(false);show('start-panel');message(error.message);return}
     $('processing-detail').textContent=serverText(error.message)+t(' ננסה שוב לבדוק את מצב ההרצה.'," We will try checking the job status again.");pollTimer=setTimeout(()=>poll(jobId),5000)}

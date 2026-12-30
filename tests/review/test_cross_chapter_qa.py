@@ -112,6 +112,20 @@ class LocateTests(unittest.TestCase):
         recs = [rec("a", tgt="שיי"), rec("b", tgt="שיי הלכה"), rec("c", tgt="x")]
         self.assertEqual(cq.locate_issue_units(self.issue("שיי"), recs), (recs[:2], "ok"))
 
+    def test_short_span_matches_whole_words_only(self):
+        recs = [rec("a", tgt="פגשתי את רון."), rec("b", tgt="האיש האחרון"), rec("c", tgt="הפתרון והזיכרון"),
+                rec("d", tgt="נתתי לרון"), rec("e", tgt="עיוורון, אמר"), rec("f", tgt="בן-רון")]
+        self.assertEqual([r["unit_id"] for r in cq.locate_issue_units(self.issue("רון"), recs)[0]], ["a", "d", "f"])
+        recs = [rec("a", tgt="the art of war"), rec("b", tgt="a particular part")]
+        self.assertEqual(cq.locate_issue_units(self.issue("art"), recs), ([recs[0]], "ok"))
+        # False hits no longer push a real fix over the limit.
+        recs = [rec("a", tgt="רון")] + [rec(str(i), tgt="האחרון") for i in range(5)]
+        self.assertEqual(cq.locate_issue_units(self.issue("רון"), recs, max_units=4), ([recs[0]], "ok"))
+
+    def test_quoted_word_fragment_is_still_located(self):
+        recs = [rec("a", tgt="האחרון"), rec("b", tgt="אחר")]
+        self.assertEqual(cq.locate_issue_units(self.issue("חרו"), recs), ([recs[0]], "ok"))
+
     def test_too_many(self):
         recs = [rec(str(i), tgt="שיי") for i in range(5)]
         self.assertEqual(cq.locate_issue_units(self.issue("שיי"), recs, max_units=4), ([], "too_many"))

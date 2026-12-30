@@ -544,6 +544,7 @@ class DocumentDraftTests(unittest.TestCase):
         self.assertEqual(job["status"], "paused")
         self.assertIn("ניסיון חוזר אוטומטי", job["stage_label"])
         self.assertIsNone(jobs.blocker(job["job_id"], job))
+        self.assertTrue(jobs.auto_retry_pending(job["job_id"]))
         deadline = time.monotonic() + 10
         while (job["status"] != "completed" or jobs.active) and time.monotonic() < deadline:
             time.sleep(0.01)
@@ -554,6 +555,19 @@ class DocumentDraftTests(unittest.TestCase):
                          ("unknown_outcome", "accept_worst_case_and_retry", True))
         self.assertEqual(len(decision["accepted_charges"]), 1)
         self.assertGreater(translator.calls, 1)
+
+    def test_pause_cancels_the_pending_automatic_resend(self):
+        jobs = DocumentJobs(self.root)
+        job_id = "c" * 32
+        folder = self.root / "documents" / job_id
+        folder.mkdir(parents=True)
+        (folder / "job.json").write_text(json.dumps({"job_id": job_id, "status": "paused", "auto_retry": "t",
+                                                     "settings": {"automation": True}}), encoding="utf-8")
+        self.assertFalse(jobs.auto_retry_pending(job_id))   # e.g. after a restart: the timer is gone
+        jobs._auto_retries[job_id] = "t"
+        self.assertTrue(jobs.auto_retry_pending(job_id))
+        jobs.pause(job_id)
+        self.assertFalse(jobs.auto_retry_pending(job_id))
 
     def test_automatic_resend_waits_for_a_pause_the_user_pressed(self):
         jobs = DocumentJobs(self.root)

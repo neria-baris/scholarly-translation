@@ -415,6 +415,46 @@ class MergedUnitSpreadTests(unittest.TestCase):
         self.assertNotIn("A plain paragraph with no inline markup.", chapter0)
 
 
+class SplitBlockTests(unittest.TestCase):
+    """One long EPUB block cut into several units keeps the translation of all of them."""
+
+    def setUp(self):
+        from tests.sources.test_long_docs_input import XHTML, build_epub
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / "long.epub"
+        words = " ".join(["word"] * 19)
+        body = " ".join(f"Sentence{i} {words}." for i in range(300))
+        self.path.write_bytes(build_epub([("c.xhtml", XHTML % f"<h1>Title</h1><p>{body}</p><p>Last one.</p>")]))
+        self.structure = _canonical_epub_structure(self.path)
+        nodes = [l["node_ids"] for l in self.structure["unit_node_links"]]
+        self.split = [l["unit_id"] for l in self.structure["unit_node_links"] if nodes.count(l["node_ids"]) > 1]
+        self.assertGreater(len(self.split), 2, "fixture no longer splits the long block")
+
+    def _export(self, translations):
+        result = export_epub_from_document_structure(self.path, self.structure, translations)
+        with zipfile.ZipFile(io.BytesIO(result.content)) as archive:
+            return result, archive.read("OEBPS/c.xhtml").decode("utf-8")
+
+    def test_every_part_is_exported_in_source_order(self):
+        translations = {u["unit_id"]: {"text": f"חלק{i}.", "approved": True}
+                        for i, u in enumerate(self.structure["units"])}
+        expected = " ".join(translations[uid]["text"] for uid in self.split)
+        result, chapter = self._export(dict(reversed(list(translations.items()))))
+        self.assertIn(expected, chapter)
+        self.assertNotIn("Sentence", chapter)
+        self.assertEqual(result.limitations, [])
+
+    def test_missing_part_keeps_its_source_text_and_is_reported(self):
+        translations = {u["unit_id"]: {"text": "תורגם.", "approved": True} for u in self.structure["units"]}
+        missing = self.split[1]
+        del translations[missing]
+        source = next(u["text"] for u in self.structure["units"] if u["unit_id"] == missing)
+        result, chapter = self._export(translations)
+        self.assertIn("תורגם. " + source.strip() + " תורגם.", chapter)
+        self.assertEqual([(l["kind"], l["unit_id"]) for l in result.limitations], [("missing_translation", missing)])
+
+
 class SplitAcrossBlocksTests(unittest.TestCase):
     def test_exact_and_proportional(self):
         from scholarly_translation.export.epub import _split_across_blocks

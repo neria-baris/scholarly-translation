@@ -161,12 +161,25 @@ def parse_cross_qa_response(raw, source_text, hebrew_text):
             "dropped_issues": dropped, "error": None}
 
 
+_PREFIX_LETTERS = "[והבכלמש]{0,3}"
+
+
+def _whole_word_re(span):
+    """``span`` as a whole word, after up to three Hebrew prefix letters."""
+    before = r"(?<!\w)" + _PREFIX_LETTERS if re.match(r"\w", span) else ""
+    after = r"(?!\w)" if re.search(r"\w$", span) else ""
+    return re.compile(before + re.escape(span) + after)
+
+
 def locate_issue_units(issue, records, max_units=80):
     """(records, reason): reason in ok | ambiguous | not_found | too_many."""
     span = issue.get("span") or ""
     if not span:
         return [], "not_found"
     in_hebrew = [r for r in records if span in (r.get("target_text") or "")]
+    # "רון" is not "האחרון"; a span that is nowhere a whole word is a quoted fragment and stays.
+    word = _whole_word_re(span)
+    in_hebrew = [r for r in in_hebrew if word.search(r["target_text"])] or in_hebrew
     if len(in_hebrew) == 1:
         return in_hebrew, "ok"
     if len(in_hebrew) > 1:

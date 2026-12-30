@@ -100,6 +100,31 @@ def read_pointer(path: Path) -> str | None:
     return value if VERSION_RE.fullmatch(value) else None
 
 
+# --- one running server ---------------------------------------------------
+
+def claim_single_instance(folder: Path):
+    """One server per data folder. Two servers would each keep their own
+    in-memory view of running jobs while sharing (and overwriting) the same
+    saved state: a job shows as stopped in one and refuses to resume as
+    already running in the other. Returns the open lock handle (held until the
+    process exits; the OS releases it even after a crash), or None when
+    another live server holds the folder."""
+    folder.mkdir(parents=True, exist_ok=True)
+    handle = open(folder / "web_ui.lock", "a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        return None
+    return handle
+
+
 # --- heartbeat ------------------------------------------------------------
 
 def heartbeat_path(code_root: Path | None = None) -> Path:

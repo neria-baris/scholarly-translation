@@ -1199,6 +1199,10 @@ def _run_cross_window(job, groups, structure, glossary, configuration, profile, 
             material = issues_by_id.get(uid)
             if not material:
                 continue
+            if record.get('human_edited'):   # never overwritten automatically
+                _exception_once(job, {'type': 'cross_qa_human_edited', 'window': key, 'unit_id': uid,
+                                      'issues': material})
+                continue
             if uid not in state['corrected']:
                 correction_cap = _translation_cap([units[uid]])
                 if len(json.dumps(material, ensure_ascii=False)) > _correction_issue_limit(record, translator, correction_cap):

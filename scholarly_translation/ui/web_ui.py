@@ -1162,6 +1162,7 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                 elif route.path == "/document-job":
                     job = document_jobs.get(data.get("job_id"))
                     job["blocker"] = document_jobs.blocker(job["job_id"], job)
+                    job["auto_retry_pending"] = document_jobs.auto_retry_pending(job["job_id"])
                     job["recheck_candidates"] = sum(review_salvage.candidates(job))
                     job["cross_review_available"] = chapter_pipeline.cross_review_available(job)
                     job["review_suggestions"] = sum(chapter_pipeline.review_suggestions(job).values())
@@ -1463,29 +1464,6 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
     return Handler
 
 
-def claim_single_instance(folder: Path):
-    """One server per data folder. Two servers would each keep their own
-    in-memory view of running jobs while sharing (and overwriting) the same
-    saved state: a job shows as stopped in one and refuses to resume as
-    already running in the other. Returns the open lock handle (held until the
-    process exits; the OS releases it even after a crash), or None when
-    another live server holds the folder."""
-    folder.mkdir(parents=True, exist_ok=True)
-    handle = open(folder / "web_ui.lock", "a+b")
-    try:
-        if os.name == "nt":
-            import msvcrt
-            handle.seek(0)
-            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        handle.close()
-        return None
-    return handle
-
-
 def running_instance_url(folder: Path) -> str | None:
     """The address the live server recorded, if it is a local UI address."""
     try:
@@ -1501,7 +1479,7 @@ def main() -> int:
     except Exception:
         pass  # a failed one-time copy must never stop the app starting
     instance_folder = OUTPUT_ROOT.parent
-    instance_lock = claim_single_instance(instance_folder)
+    instance_lock = app_paths.claim_single_instance(instance_folder)
     if instance_lock is None:
         existing = running_instance_url(instance_folder)
         print("The server is already running in another window; opening it instead of starting a second one." +

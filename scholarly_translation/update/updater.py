@@ -357,7 +357,10 @@ def reject_staged(root: Path, reason: str, clock=time.time) -> None:
     except OSError:
         pass
     if version:
-        shutil.rmtree(base / version, ignore_errors=True)
+        # Setup may have installed the staged version itself: never delete one in use.
+        in_use = {app_paths.read_pointer(base / name) for name in (CURRENT_FILE, PREVIOUS_FILE)}
+        if version not in in_use:
+            shutil.rmtree(base / version, ignore_errors=True)
         status = load_status(root)
         status.last_error = f"update {version} not applied: {reason}"
         status.staged = None
@@ -443,7 +446,14 @@ def main(argv=None) -> int:
     root = Path(args.install_root)
     try:
         if args.command == "prepare":
-            result = verify_staged(root)
+            # A second launch only opens the running app's page: switching now would be read as
+            # a failed start and the new version rejected for good. It stays staged instead.
+            running = app_paths.claim_single_instance(app_paths.data_root_for_install(root))
+            if running is None:
+                result = {"status": "none"}
+            else:
+                running.close()
+                result = verify_staged(root)
         elif args.command == "switch":
             result = switch_to_staged(root)
         elif args.command == "reject":

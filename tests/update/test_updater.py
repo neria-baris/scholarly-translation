@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from scholarly_translation import app_paths
@@ -257,6 +258,39 @@ class SwitchAndRollbackTests(Base):
         self.assertFalse((self.root / "app" / "staged.txt").exists())
         self.assertFalse((self.root / "app" / "1.1.0").exists())
         self.assertIn("pip failed", (self.root / "data" / "update.log").read_text())
+
+    def test_reject_never_deletes_the_current_or_previous_version(self):
+        # Setup installed the version that was already staged: current == staged.
+        self.stage()
+        app_paths.atomic_write_text(self.root / "app" / "current.txt", "1.1.0\n")
+        app_paths.atomic_write_text(self.root / "app" / "previous.txt", "1.0.0\n")
+        self.assertEqual(up.verify_staged(self.root, self.pub)["status"], "invalid")
+        up.reject_staged(self.root, "staged version is not newer than the current one")
+        self.assertFalse((self.root / "app" / "staged.txt").exists())
+        self.assertTrue((self.root / "app" / "1.1.0" / "scholarly_translation" / "new.py").is_file())
+        app_paths.atomic_write_text(self.root / "app" / "staged.txt", "1.0.0\n")
+        up.reject_staged(self.root, "x")
+        self.assertTrue((self.root / "app" / "1.0.0" / "requirements.txt").is_file())
+
+    def test_cli_prepare_leaves_the_update_staged_while_the_app_is_running(self):
+        import contextlib
+        import io
+
+        def prepare():
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer), unittest.mock.patch.object(
+                    up, "verify_staged", return_value={"status": "ready"}):
+                up.main(["prepare", "--install-root", str(self.root)])
+            return json.loads(buffer.getvalue())["status"]
+
+        self.stage()
+        held = app_paths.claim_single_instance(app_paths.data_root_for_install(self.root))
+        try:
+            self.assertEqual(prepare(), "none")
+            self.assertTrue((self.root / "app" / "staged.txt").exists())
+        finally:
+            held.close()
+        self.assertEqual(prepare(), "ready")
 
     def test_cli_prepare_prints_one_json_line(self):
         import contextlib
