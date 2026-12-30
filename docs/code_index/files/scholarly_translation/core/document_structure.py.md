@@ -52,7 +52,7 @@
 - [scholarly_translation/core/article_layout.py](article_layout.py.md) (line 191, import)
 - [scholarly_translation/core/segmentation.py](segmentation.py.md) (line 423, import)
 - [scholarly_translation/core/segmentation.py](segmentation.py.md) (line 435, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 1663, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 1684, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 48, import)
 - [tests/core/test_cjk_structure.py](../../tests/core/test_cjk_structure.py.md) (line 10, import)
 - [tests/core/test_cjk_structure.py](../../tests/core/test_cjk_structure.py.md) (line 11, import)

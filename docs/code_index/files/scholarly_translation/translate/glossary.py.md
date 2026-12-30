@@ -51,7 +51,7 @@
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 975, import)
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 1045, import)
 - [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 21, import)
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 23, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 26, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 58, import)
 - [scholarly_translation/translate/translation.py](translation.py.md) (line 23, import)
 - [scholarly_translation/translate/translation_memory.py](translation_memory.py.md) (line 12, import)

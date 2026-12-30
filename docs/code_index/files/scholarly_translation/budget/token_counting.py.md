@@ -48,10 +48,10 @@
 
 ## Imported by
 
-- [scholarly_translation/budget/runtime_controls.py](runtime_controls.py.md) (line 568, import)
+- [scholarly_translation/budget/runtime_controls.py](runtime_controls.py.md) (line 600, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 185, import)
 - [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 542, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 30, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 33, import)
 - [scholarly_translation/translate/context_strategy.py](../translate/context_strategy.py.md) (line 30, import)
 - [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 444, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 21, import)

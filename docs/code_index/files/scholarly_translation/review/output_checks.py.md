@@ -43,7 +43,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 20, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 23, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 15, import)
 
 ## Top-level constants

@@ -48,7 +48,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 11, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 14, import)
 - [scholarly_translation/translate/name_table.py](name_table.py.md) (line 341, import)
 - [scholarly_translation/translate/name_table.py](name_table.py.md) (line 350, import)
 - [scholarly_translation/translate/term_correction.py](term_correction.py.md) (line 13, import)

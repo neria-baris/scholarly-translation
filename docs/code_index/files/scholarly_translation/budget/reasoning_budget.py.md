@@ -42,7 +42,7 @@
 
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 53, import)
 - [scholarly_translation/review/cross_chapter_qa.py](../review/cross_chapter_qa.py.md) (line 9, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 33, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 36, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 15, import)
 
 ## Top-level constants

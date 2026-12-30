@@ -46,7 +46,7 @@
 
 ## Imported by
 
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 735, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 767, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 90, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 471, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 491, import)

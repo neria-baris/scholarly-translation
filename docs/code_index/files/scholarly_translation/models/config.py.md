@@ -57,7 +57,7 @@
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 38, import)
 - [scholarly_translation/review/review_salvage.py](../review/review_salvage.py.md) (line 17, import)
 - [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 33, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 26, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 29, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 60, import)
 - [scholarly_translation/translate/job_blocks.py](../translate/job_blocks.py.md) (line 16, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 33, import)

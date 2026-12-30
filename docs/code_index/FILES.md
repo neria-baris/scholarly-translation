@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 563 tracked files; 255 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 565 tracked files; 256 code files (linked to their pages).
 
 ## (repo root)
 
@@ -102,6 +102,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 563 tracked file
 | `long_documents_chapters.md` | markdown | 47 lines | LONG-DOCS — real chapters, size safety and planner scale |
 | `names_cross_qa.md` | markdown | 197 lines | NAMES-CROSSQA — name table, cross-chapter QA, notebook keeper fixes |
 | `openai_account_sign_in.md` | markdown | 173 lines | OPENAI-ACCOUNT: Sign in with ChatGPT, plan usage first, API key on exhaustion |
+| `parallel_calls.md` | markdown | 10 lines | SPEED-1: a chapter's independent calls run together (conductor, 2026-12-30) |
 | `pdf_typography.md` | markdown | 20 lines | PDF-TYPOGRAPHY contract |
 | `profile_everywhere.md` | markdown | 57 lines | PROFILE-EVERYWHERE: a drawn profile picture and a sign-in window on every screen |
 | `prompt_fixes.md` | markdown | 43 lines | PROMPT-FIXES — contradictions and gaps in the runtime prompts |
@@ -525,7 +526,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 563 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/budget/__init__.py.md) | python | 0 lines |  |
 | [reasoning_budget.py](files/scholarly_translation/budget/reasoning_budget.py.md) | python | 41 lines | Local review output planning: answer allowance plus reasoning headroom. |
-| [runtime_controls.py](files/scholarly_translation/budget/runtime_controls.py.md) | python | 756 lines | Persistent local call reservations, verified raw-result cache and usage events. |
+| [runtime_controls.py](files/scholarly_translation/budget/runtime_controls.py.md) | python | 788 lines | Persistent local call reservations, verified raw-result cache and usage events. |
 | [token_counting.py](files/scholarly_translation/budget/token_counting.py.md) | python | 183 lines | Deterministic local token counting with explicitly labelled uncertainty. |
 | [usage.py](files/scholarly_translation/budget/usage.py.md) | python | 59 lines | Append-only usage event logging. |
 
@@ -557,7 +558,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 563 tracked file
 | [source_reading.py](files/scholarly_translation/core/source_reading.py.md) | python | 322 lines | Pure evidence validation and explicit human source selection. |
 | [store.py](files/scholarly_translation/core/store.py.md) | python | 43 lines | Atomic JSON persistence for Document records. |
 | [target_languages.py](files/scholarly_translation/core/target_languages.py.md) | python | 180 lines | Target-language packs (audit/contracts/target_languages.md). |
-| [work_journal.py](files/scholarly_translation/core/work_journal.py.md) | python | 306 lines | Durable per-job step journal for resumable automated chapter processing. |
+| [work_journal.py](files/scholarly_translation/core/work_journal.py.md) | python | 313 lines | Durable per-job step journal for resumable automated chapter processing. |
 
 ## scholarly_translation/core/target_languages/
 
@@ -695,11 +696,11 @@ The generated index itself (`docs/code_index/`) is not indexed. 563 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 719 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2451 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2542 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 296 lines | Session D: semantic-unit, chapter-aware translation context selection. |
 | [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1574 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 300 lines | Versioned scholarly terminology glossary. |
-| [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 331 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
+| [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 334 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
 | [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 517 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
 | [term_correction.py](files/scholarly_translation/translate/term_correction.py.md) | python | 217 lines | Correct one name or term inside a book that is being, or was, translated (TRANSLATION-LOGIC D). |
 | [translation.py](files/scholarly_translation/translate/translation.py.md) | python | 906 lines | Gate 7: smallest source-bound scholarly translation job. |
@@ -965,6 +966,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 563 tracked file
 | [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 410 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
 | [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 377 lines |  |
 | [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 459 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
+| [test_parallel_calls.py](files/tests/translate/test_parallel_calls.py.md) | python | 126 lines | SPEED-1: calls that do not depend on each other run together (offline, fake adapter). |
 | [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 411 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |
 | [test_prompt_fixes.py](files/tests/translate/test_prompt_fixes.py.md) | python | 127 lines | PROMPT-FIXES (audit/contracts/prompt_fixes.md): contradictions removed from the runtime prompts. |

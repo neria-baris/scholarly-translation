@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/job_blocks.py](../../../../../scholarly_translation/translate/job_blocks.py)
 - Kind: python
-- Lines: 331
+- Lines: 334
 
 ## Module docstring
 
@@ -53,6 +53,7 @@
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 19, import)
 - [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 14, import)
 - [tests/translate/test_job_blocks.py](../../tests/translate/test_job_blocks.py.md) (line 11, import)
+- [tests/translate/test_parallel_calls.py](../../tests/translate/test_parallel_calls.py.md) (line 15, import)
 
 ## Top-level constants
 
@@ -75,13 +76,13 @@
 - **function `_keeper_limit`** [L56-60]: `def _keeper_limit(job)`
 - **function `_unresolved_anomaly`** [L63-65]: `def _unresolved_anomaly(status)`
 - **function `_budget_options`** [L68-72]: `def _budget_options(status)`
-- **function `diagnose`** [L75-174]: `def diagnose(job, store, journal)` - Return None when nothing blocks the job, else a dict with ``kind``,
-- **function `_auto_row`** [L177-186]: `def _auto_row(job, calls)` - The automatic decisions at the end of ``job["decisions"]`` that form one row
-- **function `auto_decision`** [L189-209]: `def auto_decision(job, store, journal)` - The option to apply without asking, or None when the user must decide.
-- **function `auto_retry_delay`** [L212-216]: `def auto_retry_delay(job)` - Seconds to wait before resending after the automatic decision just recorded.
-- **function `_reset_stuck`** [L219-231]: `def _reset_stuck(job, journal, stage=None, store=None, identity=None)`
-- **function `_reopen_skipped`** [L234-255]: `def _reopen_skipped(job, journal, stage=None, identity=None)` - Undo the "keeper skipped" bookkeeping for exactly the steps ``_reset_stuck``
-- **function `_reopen_failed_keeper`** [L258-261]: `def _reopen_failed_keeper(job, journal)` - Let the keeper run again (under the new setting) for a chapter whose keeper
-- **function `store_has_task`** [L264-269]: `def store_has_task(store, job_id)`
-- **function `apply_decision`** [L272-331]: `def apply_decision(job, store, journal, option_id, value=None, auto=False)` - Apply one offered option. Mutates and returns ``job`` (caller persists).
+- **function `diagnose`** [L75-175]: `def diagnose(job, store, journal)` - Return None when nothing blocks the job, else a dict with ``kind``,
+- **function `_auto_row`** [L178-187]: `def _auto_row(job, calls)` - The automatic decisions at the end of ``job["decisions"]`` that form one row
+- **function `auto_decision`** [L190-210]: `def auto_decision(job, store, journal)` - The option to apply without asking, or None when the user must decide.
+- **function `auto_retry_delay`** [L213-217]: `def auto_retry_delay(job)` - Seconds to wait before resending after the automatic decision just recorded.
+- **function `_reset_stuck`** [L220-232]: `def _reset_stuck(job, journal, stage=None, store=None, identity=None)`
+- **function `_reopen_skipped`** [L235-256]: `def _reopen_skipped(job, journal, stage=None, identity=None)` - Undo the "keeper skipped" bookkeeping for exactly the steps ``_reset_stuck``
+- **function `_reopen_failed_keeper`** [L259-262]: `def _reopen_failed_keeper(job, journal)` - Let the keeper run again (under the new setting) for a chapter whose keeper
+- **function `store_has_task`** [L265-270]: `def store_has_task(store, job_id)`
+- **function `apply_decision`** [L273-334]: `def apply_decision(job, store, journal, option_id, value=None, auto=False)` - Apply one offered option. Mutates and returns ``job`` (caller persists).
 

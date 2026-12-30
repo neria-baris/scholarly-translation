@@ -48,7 +48,7 @@
 - [scholarly_translation/learning/epub_preserve.py](../learning/epub_preserve.py.md) (line 18, import)
 - [scholarly_translation/learning/epub_preserve.py](../learning/epub_preserve.py.md) (line 22, import)
 - [scholarly_translation/sources/epub_extract.py](epub_extract.py.md) (line 26, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 21, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 24, import)
 - [tests/learning/test_learning_epub_preserve.py](../../tests/learning/test_learning_epub_preserve.py.md) (line 297, import)
 - [tests/translate/test_scholarly_math.py](../../tests/translate/test_scholarly_math.py.md) (line 21, import)
 
