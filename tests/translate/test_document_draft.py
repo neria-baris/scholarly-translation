@@ -1,6 +1,7 @@
 import json
 import os
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -242,14 +243,47 @@ class DocumentDraftTests(unittest.TestCase):
         with self.assertRaises(DocumentDraftError):
             jobs.start(self.path, {"model": "configured", "budget_usd": 2.0, "model_config": MOCK_MODEL_CONFIG}, paid_confirm=False)
 
-    def test_one_active_job_at_a_time(self):
-        jobs = DocumentJobs(self.root)
-        jobs.start(self.path, {"model": "auto"}, paid_confirm=False)
+    def test_documents_wait_in_line_and_start_by_themselves(self):
+        go, read = threading.Event(), document_draft.extract_document
+        self.addCleanup(go.set)
+
+        def slow(*arguments):
+            go.wait(20)
+            return read(*arguments)
+
+        def finish(jobs):
+            deadline, busy = time.monotonic() + 20, True
+            while busy and time.monotonic() < deadline:
+                time.sleep(0.01)
+                with jobs.lock:
+                    busy = jobs.active or jobs._waiting
+        with mock.patch.object(document_draft, "extract_document", slow):
+            jobs = DocumentJobs(self.root)
+            first, second, third, fourth = [jobs.start(self.path, {"model": "auto"})["job_id"] for _ in range(4)]
+            self.assertEqual([jobs.queue_position(j)[0] for j in (first, second, third, fourth)], [None, 1, 2, 3])
+            self.assertEqual(jobs.get(second)["status"], "waiting")
+            self.assertEqual(DocumentJobs(self.root).get(second)["status"], "interrupted")   # the program was closed
+            jobs.delete(third)
+            go.set()
+            finish(jobs)
+            self.assertEqual([jobs.get(j)["status"] for j in (first, second, fourth)], ["completed"] * 3)
+            jobs._auto_retries["a" * 32] = "token"      # a stopped document about to resume keeps the slot
+            held = jobs.start(self.path, {"model": "auto"})["job_id"]
+            self.assertEqual(jobs.get(held)["status"], "waiting")
+            jobs._auto_resume("a" * 32, "token")        # it could not: the next one starts
+            finish(jobs)
+            self.assertEqual(jobs.get(held)["status"], "completed")
+
+    def test_a_paused_document_leaves_the_line_and_rejoins_it(self):
+        settings = {"model": "configured", "budget_usd": 2.0, "model_config": MOCK_MODEL_CONFIG, "quality": "fast"}
+        jobs = DocumentJobs(self.root, adapter_factory=self.make_adapter_factory(FakeTranslationAdapter()))
+        jobs.active = "b" * 32
+        job_id = jobs.start(self.path, settings, paid_confirm=True)["job_id"]
+        self.assertEqual((jobs.pause(job_id)["status"], jobs.queue_position(job_id)), ("paused", (None, 0)))
+        jobs.resume(job_id)
+        self.assertEqual(jobs.queue_position(job_id), (1, 1))
         with self.assertRaises(DocumentDraftError):
-            jobs.start(self.path, {"model": "auto"}, paid_confirm=False)
-        deadline = time.monotonic() + 10
-        while jobs.active and time.monotonic() < deadline:
-            time.sleep(0.01)
+            jobs.resume(job_id)
 
     # --- automation=True: the new planned/batched chapter_pipeline flow ----
 

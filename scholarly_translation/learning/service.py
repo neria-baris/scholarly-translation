@@ -687,8 +687,10 @@ class LearningService:
         except Exception as exc:
             # No exception/provider payload can leak credentials through the browser.
             with self._lock:
+                from ..models.adapter import OpenAIConfigurationError, ProviderRefusedError
                 message = str(exc).lower()
-                code = exc.code if isinstance(exc, LearningError) else 'preparation_stopped'
+                code = (exc.code if isinstance(exc, LearningError) else
+                        'provider_refused' if isinstance(exc, ProviderRefusedError) else 'preparation_stopped')
                 if 'budget' in message or 'reservation limit' in message:
                     code = 'budget_exhausted'
                 elif 'does not fit' in message:
@@ -703,7 +705,6 @@ class LearningService:
                     self._data['jobs'][sid]['status'] = 'ready'
                     self._save()
                 else:
-                    from ..models.adapter import OpenAIConfigurationError
                     retriable = (code not in _NOT_RETRIABLE and not self._running[sid].is_set()
                                  and not isinstance(exc, OpenAIConfigurationError))
                     self._finish_status(sid, 'failed')

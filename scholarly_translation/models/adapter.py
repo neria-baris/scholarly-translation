@@ -52,6 +52,15 @@ class OpenAIConfigurationError(RuntimeError):
     """Local setup problem (missing key or SDK) detected before any network call."""
 
 
+class ProviderRefusedError(OpenAIConfigurationError):
+    """The provider refused the key, the permission or the empty account before doing any work:
+    nothing is charged, and sending the same call again cannot help until the user fixes it."""
+
+    def __init__(self):
+        super().__init__("הספק דחה את המפתח, או שאין לחשבון הרשאה או יתרה לשימוש במודל. "
+                         "בדקו את מפתח ה־API ואת החשבון אצל הספק והמשיכו; על הקריאה הזו לא חויבתם.")
+
+
 def compute_estimate(token_usage: object, pricing_version: str = PRICING_VERSION) -> object:
     """List-price estimate from observed usage, or "not_metered" if usage is missing/invalid.
 
@@ -178,6 +187,10 @@ def _rejected_unprocessed(exc):
     return type(status) is int and status in RETRYABLE_REJECTION_STATUS or _never_connected(exc)
 
 
+def _refused(exc):
+    return getattr(exc, "status_code", None) in (401, 403) or getattr(exc, "code", None) == "insufficient_quota"
+
+
 def _failure_kind(exc):
     """The exception class (and its cause's) for the error text, e.g.
     "APIConnectionError <- ConnectError"; never the message, which may echo input."""
@@ -196,12 +209,15 @@ def _retry_delay(exc, default):
 
 def _with_rejection_retry(call, start, wall_seconds, sleep):
     """Run ``call(progress)``; repeat it only after an explicit unprocessed rejection
-    (see RETRYABLE_REJECTION_STATUS) raised before ``progress["received"]`` was set."""
+    (see RETRYABLE_REJECTION_STATUS) raised before ``progress["received"]`` was set. A refusal
+    only the user can fix raises ProviderRefusedError."""
     for attempt in range(len(REJECTION_RETRY_DELAYS) + 1):
         progress = {"received": False}
         try:
             return call(progress)
         except Exception as exc:
+            if not progress["received"] and _refused(exc):
+                raise ProviderRefusedError() from None
             if attempt == len(REJECTION_RETRY_DELAYS) or progress["received"] or not _rejected_unprocessed(exc):
                 raise
             delay = _retry_delay(exc, REJECTION_RETRY_DELAYS[attempt])
@@ -381,6 +397,8 @@ class OpenAITextGenerationAdapter(TextGenerationAdapter):
                         return stream.get_final_response()
                 return client.responses.create(**payload)
             response = _with_rejection_retry(attempt, start, self._max_wall_seconds, self._sleep)
+        except ProviderRefusedError:
+            raise
         except Exception as exc:
             duration = time.monotonic() - start
             return TextGenerationResult(
@@ -539,6 +557,8 @@ class AnthropicTextGenerationAdapter(TextGenerationAdapter):
                         return stream.get_final_message()
                 return client.messages.create(**payload)
             response = _with_rejection_retry(attempt, start, self._max_wall_seconds, self._sleep)
+        except ProviderRefusedError:
+            raise
         except Exception as exc:
             return TextGenerationResult(
                 "failed_transport", None, "not_metered", None,
@@ -632,6 +652,8 @@ class OpenAICompatibleTextGenerationAdapter(TextGenerationAdapter):
                 model=model, messages=[{"role": "user", "content": content}],
                 max_tokens=self._max_output_tokens,
             ), start, 3600, self._sleep)
+        except ProviderRefusedError:
+            raise
         except Exception as exc:
             return TextGenerationResult(
                 "failed_transport", None, "not_metered", None,

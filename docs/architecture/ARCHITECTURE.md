@@ -199,7 +199,7 @@ above).
 | `translate/` | Translation flow: document draft jobs, chapter pipeline, job blocks, context, glossary/names/notebook, profiles |
 | `review/` | Quality: unit/chapter review, risk flags, cross-chapter QA, salvage, output checks |
 | `export/` | PDF/EPUB/HTML output and shared typography |
-| `comics/` | Comic detection, model calls, records, typesetting and pipeline; `service.py` keeps the comics window's jobs (one runs at a time) |
+| `comics/` | Comic detection, model calls, records, typesetting and pipeline; `service.py` keeps the comics window's jobs (one runs at a time, the others wait in line) |
 | `learning/` | Language learning service, state/store, catalog (`data/`), generation/lessons/dictionary, import/export; its runtime prompts live in `learning/prompts/` |
 | `ui/` | Local web server, desktop launcher glue and all HTML/JS/CSS pages |
 

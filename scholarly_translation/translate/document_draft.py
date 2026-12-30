@@ -472,7 +472,9 @@ def _render_download(job, kind, source_path=None, font_id=None, partial=False):
 
 
 class DocumentJobs:
-    """One active document worker; durable local results, no background retries."""
+    """One active document worker; durable local results. A document started or continued meanwhile
+    waits in line (status "waiting") and starts by itself when the slot is free. The line is in memory
+    only, like the keys: after a restart its documents wait for the user."""
 
     def __init__(self, root, adapter_factory=None, user_glossary_path=None):
         self.root = Path(root) / "documents"
@@ -482,6 +484,7 @@ class DocumentJobs:
         self._job_adapter_factories = {}
         self.lock = threading.RLock()
         self.active = None
+        self._waiting = []       # job ids in line, the next one first
         self._auto_retries = {}  # job_id -> token of a scheduled automatic resume (None while deciding)
 
     def _folder(self, job_id):
@@ -496,6 +499,9 @@ class DocumentJobs:
                 raise DocumentDraftError("מסמך לא נמצא.")
             job = json.loads(path.read_text(encoding="utf-8"))
             active = self.active == job_id
+            waiting = job_id in self._waiting
+        if job["status"] == "waiting" and not waiting:
+            job["status"], job["error"] = "interrupted", "התוכנה נסגרה לפני שהגיע תורו של המסמך. המשיכו אותו, והוא ייכנס שוב לתור."
         if job["status"] in ("queued", "reading", "translating", "reviewing", "rebuilding") and not active:
             job["status"], job["error"] = "interrupted", "ההרצה הופסקה. התוצאות שכבר נשמרו זמינות; לא בוצע ניסיון אוטומטי נוסף."
         controls = self._folder(job_id) / 'controls.sqlite3'
@@ -514,6 +520,39 @@ class DocumentJobs:
     def _persist(self, job):
         with self.lock:
             _write_json(self._folder(job["job_id"]) / "job.json", job)
+
+    def queue_position(self, job_id):
+        """``(place in line or None, how many documents wait)``."""
+        with self.lock:
+            return (self._waiting.index(job_id) + 1 if job_id in self._waiting else None), len(self._waiting)
+
+    def _launch(self, job):
+        """Run ``job`` now, or put it in line (the lock is held). A stopped document that is about to
+        resume by itself keeps the slot."""
+        job_id = job["job_id"]
+        if self.active or job_id not in self._auto_retries and (self._auto_retries or self._waiting):
+            job["status"], job["stage_label"] = "waiting", "ממתין בתור"
+            self._persist(job)
+            self._waiting.append(job_id)
+        else:
+            self._begin(job)
+
+    def _begin(self, job):
+        job_id = job["job_id"]
+        self._persist(job)
+        self.active = job_id
+        threading.Thread(target=self._run, args=(job, self.source_path(job_id, job["source_kind"])), daemon=True).start()
+
+    def _start_next(self):
+        with self.lock:
+            while self._waiting and not self.active and not self._auto_retries:
+                job_id = self._waiting.pop(0)
+                try:
+                    job = json.loads((self._folder(job_id) / "job.json").read_text(encoding="utf-8"))
+                    job["status"], job["stage_label"] = "queued" if job["structure"] is None else "translating", None
+                    self._begin(job)
+                except (OSError, ValueError, KeyError):
+                    continue        # a damaged record does not hold the others
 
     def start(self, path, settings, paid_confirm=False, adapter_factory=None):
         settings = validate_settings(settings)
@@ -536,8 +575,6 @@ class DocumentJobs:
             except user_glossary.UserGlossaryError as exc:
                 raise DocumentDraftError(str(exc)) from None
         with self.lock:
-            if self.active:
-                raise DocumentDraftError("מסמך אחר מתורגם כרגע. המתינו לסיום.")
             job_id = secrets.token_hex(16)
             folder = self._folder(job_id)
             folder.mkdir(parents=True, exist_ok=False)
@@ -559,10 +596,8 @@ class DocumentJobs:
                 "export_limitations": [], "export_page_count": 0, "review_notes": [],
                 "chapter_qa_results": [], "document_state": None, "user_terms": user_terms,
             }
-            self._persist(job)
-            self.active = job_id
             self._job_adapter_factories[job_id] = adapter_factory or self.adapter_factory
-        threading.Thread(target=self._run, args=(job, source_path), daemon=True).start()
+            self._launch(job)
         return {"job_id": job_id}
 
     def source_path(self, job_id, source_kind):
@@ -675,6 +710,7 @@ class DocumentJobs:
                 with self.lock:
                     self.active = None
         self._auto_continue(job)
+        self._start_next()
 
     def _read_scanned_pages(self, job, path, document):
         """OCR stage for scanned PDF pages (None when every page has digital text):
@@ -799,7 +835,7 @@ class DocumentJobs:
         folder = self._folder(job_id)
         controls, journal_path = folder / "controls.sqlite3", folder / "journal.sqlite3"
         with self.lock:
-            if self.active is not None:
+            if self.active == job_id:
                 raise DocumentDraftError("מסמך מתורגם כרגע. המתינו לסיום או השהו אותו.")
             job = self.get(job_id)
             if job["status"] == "completed" or not controls.is_file() or not journal_path.is_file():
@@ -930,6 +966,8 @@ class DocumentJobs:
                 raise DocumentDraftError("מסמך לא נמצא.")
             if folder.resolve().parent != self.root.resolve():
                 raise DocumentDraftError("מסמך לא נמצא.")
+            if job_id in self._waiting:
+                self._waiting.remove(job_id)
             self._job_adapter_factories.pop(job_id, None)
             self._delete_uploaded_copies(folder)
             shutil.rmtree(folder)
@@ -957,11 +995,14 @@ class DocumentJobs:
         self._auto_retries.pop(job_id, None)
         with self.lock:
             job = self.get(job_id)   # again: the worker may have finished meanwhile
+            if job_id in self._waiting:
+                self._waiting.remove(job_id)
             if self.active != job_id and job["status"] in (
-                "queued", "reading", "translating", "reviewing",
+                "waiting", "queued", "reading", "translating", "reviewing",
             ):
                 job["status"], job["stage_label"] = "paused", "הופסק"
                 self._persist(job)
+        self._start_next()       # an automatic retry that was cancelled freed the slot
         return self.get(job_id)
 
     def resume(self, job_id, path=None, adapter_factory=None):
@@ -975,6 +1016,8 @@ class DocumentJobs:
             job = self.get(job_id)
             if job["status"] == "completed":
                 return job
+            if self.active == job_id or job_id in self._waiting:
+                raise DocumentDraftError("המסמך כבר מתורגם או ממתין בתור.")
             if job["settings"]["model"] != "configured" or not job["settings"].get("automation"):
                 raise DocumentDraftError("ניתן להמשיך רק עבודת אוטומציה שהתחילה עם מודל מוגדר.")
             journal_path = self._folder(job_id) / "journal.sqlite3"
@@ -983,8 +1026,6 @@ class DocumentJobs:
             rerun_reading = job["structure"] is None
             if not rerun_reading and not journal_path.is_file():
                 raise DocumentDraftError("לא נמצא יומן עבודה להמשך.")
-            if self.active:
-                raise DocumentDraftError("מסמך אחר מתורגם כרגע. המתינו לסיום.")
             if journal_path.is_file():
                 with WorkJournal(journal_path, create=False) as journal:
                     journal.resume(job_id)
@@ -1002,10 +1043,7 @@ class DocumentJobs:
             if adapter_factory is not None:
                 self._job_adapter_factories[job_id] = adapter_factory
             job["status"], job["error"] = "translating", None
-            self._persist(job)
-            self.active = job_id
-        source_path = self.source_path(job_id, job["source_kind"])
-        threading.Thread(target=self._run, args=(job, source_path), daemon=True).start()
+            self._launch(job)
         return {"job_id": job_id}
 
     def auto_retry_pending(self, job_id):
@@ -1071,6 +1109,7 @@ class DocumentJobs:
         finally:
             if self._auto_retries.get(job_id) == token:
                 self._auto_retries.pop(job_id, None)
+            self._start_next()
 
     def preview(self, path, settings):
         """Thin cost/plan preview for a prospective automation run: no job

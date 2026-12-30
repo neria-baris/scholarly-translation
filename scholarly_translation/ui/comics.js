@@ -3,12 +3,12 @@ const $=id=>document.getElementById(id);
 const LANGUAGES={ja:'יפנית',en:'אנגלית',fr:'צרפתית',es:'ספרדית'};
 const MODEL_NAMES={'gpt-6-luna':'Luna','gpt-6.1-sol':'Sol'};
 const MAX_BYTES=500*1024*1024;
-const STATUS={new:'מוכן להתחלה',running:'בתרגום',paused:'מושהה',done:'הסתיים'};
+const STATUS={new:'מוכן להתחלה',waiting:'ממתין בתור',running:'בתרגום',paused:'מושהה',done:'הסתיים'};
 const REASONS={
   user:'העבודה הושהתה. העמודים שהסתיימו נשמרו.',
   closed:'התוכנה נסגרה באמצע. העמודים שהסתיימו נשמרו, ואפשר להמשיך.',
   budget:'התקציב לא הספיק לקריאה הבאה. העמודים שהסתיימו נשמרו; הגדילו את התקציב והמשיכו.',
-  credentials:'הספק לא קיבל את המפתח או את הגדרת המודל. בדקו את המפתח במסך הראשי והמשיכו.',
+  credentials:'הספק דחה את המפתח, או שאין לחשבון הרשאה או יתרה לשימוש במודל. בדקו את המפתח במסך הראשי ואת החשבון אצל הספק, והמשיכו.',
   disk:'השמירה בדיסק נכשלה. בדקו שיש מקום פנוי והמשיכו.',
   error:'העבודה נעצרה בגלל תקלה. העמודים שהסתיימו נשמרו, ואפשר לנסות שוב.',
   failed_pages:'חלק מהעמודים לא הצליחו, ובקובץ להורדה הם מופיעים כמו במקור. אפשר לנסות אותם שוב; על עמודים שהסתיימו לא משלמים שוב.'};
@@ -18,7 +18,7 @@ const ERRORS={
   too_large:'הקובץ ריק או גדול מ־500 MB.',
   unreadable_file:'לא ניתן לפתוח את הקובץ. ייתכן שהוא פגום או מוגן בסיסמה.',
   no_pages:'לא נמצאו תמונות בקובץ.',
-  busy:'קומיקס אחר נמצא עכשיו בתרגום. המתינו שיסתיים, או השהו אותו.',
+  busy:'הקומיקס הזה כבר בתרגום או בתור.',
   missing_api_key:'חסר מפתח API למודל שבחרתם. הזינו אותו במסך הראשי ונסו שוב.',
   invalid_budget:'הזינו תקציב חיובי, שאינו נמוך מהתקציב הקודם.',
   invalid_pages:'טווח העמודים אינו תקין. לדוגמה: 1-20 או 3,7,10-12.',
@@ -51,7 +51,7 @@ async function load(){
   clearTimeout(timer);
   try{state=await request('/comics/state');render()}
   catch(error){showError(error);timer=setTimeout(load,5000);return}
-  if(state.comics.some(comic=>comic.status==='running'))timer=setTimeout(load,3000);
+  if(state.comics.some(comic=>['running','waiting'].includes(comic.status)))timer=setTimeout(load,3000);
 }
 function render(){
   const list=$('comics-list'),ids=new Set(state.comics.map(comic=>comic.id));
@@ -77,7 +77,7 @@ function comicItem(first){
     comic=next;
     const done=comic.done.filter(n=>comic.selected.includes(n)).length,total=comic.selected.length,failed=Object.keys(comic.failed);
     node.dataset.status=badge.dataset.status=comic.status;
-    badge.textContent=comic.stopping?'נעצר בסוף העמוד הנוכחי':comic.status==='done'&&failed.length?'הסתיים חלקית':STATUS[comic.status];
+    badge.textContent=comic.stopping?'נעצר בסוף העמוד הנוכחי':comic.status==='done'&&failed.length?'הסתיים חלקית':STATUS[comic.status]+(comic.queue_position?` (מקום ${comic.queue_position})`:'');
     meta.textContent=comic.status==='new'?`${comic.page_count} עמודים בקובץ`:
       `${done} מתוך ${total} עמודים · ${LANGUAGES[comic.source_language]} · ${ltr(modelLabel(comic.model))}${comic.reading==='sol'?`, והקריאה ב־${ltr('Sol')}`:''} · עלות ${ltr(dollars(comic.spent_usd))} מתוך ${ltr(dollars(comic.budget_usd))}`;
     bar.hidden=comic.status==='new';fill.style.width=(total?100*done/total:0)+'%';
@@ -89,13 +89,14 @@ function comicItem(first){
     if(nextShape!==shape){
       shape=nextShape;actions.replaceChildren();body.replaceChildren();
       if(comic.status==='running'){if(!comic.stopping)actions.append(button('השהיה','secondary-button',async()=>{await request('/comics/pause',{id:comic.id});await load()}))}
+      else if(comic.status==='waiting')actions.append(button('הוצאה מהתור','secondary-button',async()=>{await request('/comics/pause',{id:comic.id});await load()}));
       else actions.append(button('מחיקה','quiet-button',async()=>{
         if(!confirm(`למחוק את "${comic.title}"? הקובץ והעמודים שתורגמו יימחקו מהתוכנה, ואי אפשר לשחזר אותם.`))return;
         await request('/comics/delete',{id:comic.id});await load()}));
       if(comic.done.length){const row=el('div','book-meta');
         row.append(button('צפייה','secondary-button',()=>openViewer(comic)),button('הורדת PDF','secondary-button',()=>download(comic,'pdf')),
           button('הורדת CBZ','secondary-button',()=>download(comic,'cbz')));body.append(row)}
-      if(comic.status!=='running')body.append(form.node);
+      if(!['running','waiting'].includes(comic.status))body.append(form.node);
     }
     form.update();
   }
@@ -132,7 +133,7 @@ function comicForm(current){
     budget.min=comic.budget_usd||.01;
     const provider=(state.models.find(m=>m.model===chosenModel)||{}).provider;
     keyNote.hidden=!!state.keys_available[provider]&&(chosenReading!=='sol'||!!state.keys_available.openai);
-    submit.textContent=!fixed?'התחלת התרגום':Object.keys(comic.failed).length?'לנסות שוב את העמודים שלא הצליחו':'המשך התרגום';
+    submit.textContent=state.comics.some(other=>other.status==='running')?'הוספה לתור':!fixed?'התחלת התרגום':Object.keys(comic.failed).length?'לנסות שוב את העמודים שלא הצליחו':'המשך התרגום';
     submit.disabled=!keyNote.hidden||left===0;
   }
   for(const control of [language,pages,model,reading])control.addEventListener('input',update);
@@ -147,18 +148,23 @@ function comicForm(current){
 // ---- upload
 $('comic-choose').onclick=()=>$('comic-file').click();
 $('comic-file').onchange=async()=>{
-  const file=$('comic-file').files[0],line=$('upload-progress');$('comic-file').value='';
-  if(!file)return;
+  const files=[...$('comic-file').files],line=$('upload-progress');$('comic-file').value='';
+  if(!files.length)return;
   clearError();
-  if(!/\.(cbz|zip|pdf|png|jpe?g|webp)$/i.test(file.name)){showError(Error(ERRORS.unsupported_file));return}
-  if(!file.size||file.size>MAX_BYTES){showError(Error(ERRORS.too_large));return}
-  $('comic-choose').disabled=true;line.textContent='הקובץ נטען ונבדק…';line.hidden=false;
-  try{
-    const response=await fetch('/comics/upload?name='+encodeURIComponent(file.name),{method:'POST',headers:{'X-UI-Token':token},body:file});
-    if(!response.ok)throw Error(ERRORS[(await response.json()).code]||'טעינת הקובץ לא הושלמה.');
-    await load();
-  }catch(error){showError(error instanceof TypeError?Error('טעינת הקובץ נקטעה. נסו שוב.'):error)}
-  finally{$('comic-choose').disabled=false;line.hidden=true}
+  const problem=file=>!/\.(cbz|zip|pdf|png|jpe?g|webp)$/i.test(file.name)?ERRORS.unsupported_file:!file.size||file.size>MAX_BYTES?ERRORS.too_large:'';
+  const failed=[];
+  $('comic-choose').disabled=true;line.hidden=false;
+  for(const [index,file] of files.entries()){
+    line.textContent=files.length>1?`קובץ ${index+1} מתוך ${files.length} נטען ונבדק…`:'הקובץ נטען ונבדק…';
+    try{
+      if(problem(file))throw Error(problem(file));
+      const response=await fetch('/comics/upload?name='+encodeURIComponent(file.name),{method:'POST',headers:{'X-UI-Token':token},body:file});
+      if(!response.ok)throw Error(ERRORS[(await response.json()).code]||'טעינת הקובץ לא הושלמה.');
+    }catch(error){failed.push((files.length>1?file.name+': ':'')+(error instanceof TypeError?'טעינת הקובץ נקטעה. נסו שוב.':error.message))}
+  }
+  $('comic-choose').disabled=false;line.hidden=true;
+  await load();
+  if(failed.length)showError(Error(failed.join(' ')));
 };
 
 // ---- viewing and downloading

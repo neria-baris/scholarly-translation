@@ -1,15 +1,16 @@
 const {token}=window.UI_CONFIG;
 const $=id=>document.getElementById(id);
 function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let uploaded=null,currentJob=null,unitIndex=0,busy=false,pollTimer=null,modelConfigAvailable=false;
+let uploaded=null,alsoUploaded=[],currentJob=null,unitIndex=0,busy=false,pollTimer=null,modelConfigAvailable=false;
 let modelCatalog=[],pdfFonts=[],keyProvidersAvailable={},keyProvidersSaved={},keyProvidersExternal={},keyRememberSupported=false;
 let resolvedProviders=[];
 let roleSelections={translator:null,semantic_reviewer:null,chapter_qa:null};
 let qaTouched=false,chapterQaTouched=false;
 let previewCounter=0,previewTimer=null;
 let previewState={fingerprint:null,valid:false,withinBudget:false};
+function uploadedFiles(){return uploaded?[uploaded,...alsoUploaded]:[]}
 function previewFingerprint(chosen){
-  return JSON.stringify([uploaded&&uploaded.path,chosen.use_server_config,chosen.role_selections,chosen.quality,chosen.profile,chosen.budget_usd,chosen.language,chosen.ocr_review,chosen.target_language,chosen.overlap_chapters]);
+  return JSON.stringify([uploadedFiles().map(file=>file.path),chosen.use_server_config,chosen.role_selections,chosen.quality,chosen.profile,chosen.budget_usd,chosen.language,chosen.ocr_review,chosen.target_language,chosen.overlap_chapters]);
 }
 function isReal(){return $('model').value!=='auto'}
 function isServer(){return $('model').value==='server'}
@@ -33,9 +34,9 @@ const catReact=(type,detail)=>{try{window.libraryCat?.react(type,detail)}catch(_
 let targetWanted=LANG==='en'?'en':'he';
 let previewView=null,manualEdit=false,resultError='',reviewSaved=false,libraryData=null,recentName=null;
 /*I18N-BEGIN*/
-const EN={ "grpHow": "How to translate", "grpModel": "Model and cost", "grpScan": "Scanned books and font", "grpTerms": "My terms", "brandAria": "Document translation — home", "brand": "Document translation", "help": "Help", "learning": "Language learning", "comics": "Manga and comics", "whatsNew": "What's new", "library": "Library", "heroEyebrow": "PDF / EPUB · to English", "heroTitle": "The document - <span>in English</span>", "heroText": "Upload a PDF or EPUB, choose how to translate it, and download it translated in the same format.<br class=\"desktop-break\"> You can review and edit it — if you want.", "fileAria": "Choose a PDF or EPUB", "dropAria": "Choose a PDF or EPUB file, or drag it here", "dropTitle": "Choose a file or drag it here", "chooseFile": "Choose a file <span aria-hidden=\"true\">→</span>", "uploadNote": "PDF with embedded text, or EPUB · up to 25 MB", "changeFile": "Change", "optionsLabel": "Options <span class=\"chevron\" aria-hidden=\"true\">⌄</span>", "lblProfile": "Translation profile", "optScholarly": "Academic (precise; notes and terminology preserved)", "optLiterary": "Literary (fluent, faithful to style)", "lblQuality": "Review level", "optFast": "Fast — no extra review", "optChecked": "Checked — every segment except short headings + chapter review (recommended)", "optThorough": "In-depth — every segment + chapter review", "lblModel": "Model", "optAuto": "Auto — trial preview (simulated), no cost and no real translation", "optConfigured": "My own model (API key)", "lblTarget": "Target language", "optTgtHe": "Hebrew", "optTgtEn": "English", "noteTarget": "English is available with your own model (API key). Auto mode previews Hebrew.", "lblLanguage": "Source language", "optLangAuto": "Detect automatically", "optEn": "English", "optFr": "French", "optJa": "Japanese", "lblBudget": "Maximum budget per document ($)", "phBudget": "e.g. 5", "overlapTitle": "Fast translation for books: several chapters at once", "overlapNote": "At the Checked or In-depth review level, a book of four chapters or more should take about half the time, at almost the same cost. Each chapter starts once the draft of the previous one is ready, and sees its ending, the name table and an outline of the last chapters; all reviews and corrections stay. The price: a new expression from the last chapters may be translated less consistently.", "overlapNeedsModel": "Available with your own model (API key); choose it under Options.", "noteBudget": "Required with my own model: there is no built-in cap; your limit is enforced as a hard stop.", "lblOcr": "Scanned books (OCR)", "optOcrVision": "Local recognition + model check against the page image", "optOcrOff": "Local recognition only (free)", "noteOcr": "Pages without embedded text are recognized with Tesseract on your computer. The model check compares each page with its image and fixes mistakes and formulas; it needs a model that reads images.", "lblFontBefore": "PDF font (before translation)", "noteFontBefore": "Relevant to PDF files only; an EPUB keeps its original design.", "noteKeys": "Own model: API keys are entered, saved on this computer and deleted only in the key window (the key icon in the header). A key saved on this computer is stored encrypted in the Windows Credential Manager under your user account, not in project files, the settings file or the browser.", "rememberKeys": "Remember on this computer (Windows Credential Manager)", "forgetKeys": "Delete the saved keys from this computer", "keyDlgTitle": "API key", "keysGuideLink": "How do I get a key? <span aria-hidden=\"true\">↗</span>", "roleTranslator": "Translator", "roleQa": "Quality review (QA) <small>— Luna with extra-high reasoning by default</small>", "advRoles": "Advanced chapter reviewer selection (chapter_qa)", "saveKeys": "Save API keys", "accessKeys": "Manage keys", "accessProfile": "Profile window", "resumeEnterKey": "Enter a key…", "previewTitle": "Cost estimate (before anything is sent)", "sampleBtn": "Try a sample PDF, free", "libraryStart": "Library: all finished translations <span aria-hidden=\"true\">→</span>", "formatNote": "We translate the document structure (paragraphs, headings). A PDF is rebuilt and does not reproduce the original layout; an EPUB keeps its original chapter structure and design.", "progressAria": "Translation progress", "noteResumeKeys": "The server restarted and lost the temporary API keys held in memory. To continue, enter them again in the key window (tick \"Remember on this computer\" there so you will not need to next time).", "decisionTitle": "A decision from you is needed to continue", "decisionNote": "The decision is recorded in the cost log. No call is sent to the provider until the work continues.", "recheckTitle": "Saved review answers that were not used", "recheckBtn": "Re-check them (no provider call)", "recheckNote": "The check re-reads the saved answers. Chapters with substantive findings are reopened, and the fixes themselves are sent to the provider only when the work continues.", "crossTitle": "Cross-chapter review of the book", "crossText": "First a name table is built: the model reads the original book, passage by passage, and collects invented names, titles and terms; in a scholarly book also thinkers and authors, cited works and key terms (vowel marks allowed); the table is locked. Then the review compares the source with the translation in windows of 8 chapters with one overlapping chapter (1–8, 8–15, 15–22 …); the overlapping chapter, which has already been reviewed, is the authority. Inconsistent names, terms, references and continuity are corrected automatically and re-checked, and the previous Hebrew text is kept.", "crossNote": "Paid provider calls start only when you click Resume. A re-run re-sends only text that changed.", "crossDone": "The review was prepared. Click Resume to run it.", "sugTitle": "The review's suggested corrections", "sugBtn": "Prepare applying the corrections", "sugNote": "The previous text is kept, and segments you edited yourself are not changed. Paid provider calls start only when you click Resume.", "sugDone": "Applying was prepared. Click Resume to run it.", "pauseBtn": "Pause", "resumeBtn": "Resume", "draftBadge": "Draft", "detailsSummary": "Details about the review and the file", "nbTitle": "Book notebook (optional)", "nbText": "During translation the model records names, terms and translation choices to keep them consistent. You don't need to do anything; you can download it for reference. The download also includes the table of names and terms.", "nbDownload": "Download the notebook (Markdown) <span aria-hidden=\"true\">↓</span>", "nbTermsText": "The terms in this document. Click \"Correct\" to change a term in this book, and in future translations.", "termFixBtn": "Correct a name or term", "termDlgTitle": "Correct a name or term in this book", "termDlgText": "The correction applies to the chapters not translated yet and to what is already translated. You first see what will change.", "termSource": "The name or term in the source language", "termTarget": "The translation you want", "termRemember": "Also save in My terms, for future translations", "termCheck": "What will change?", "termApply": "Apply the correction", "lblTerms": "My terms (binding in every translation)", "phTerms": "無尽蔵性 | inexhaustibility = non-exhaustibility", "noteTerms": "One term per line: source = translation. Separate other source forms of the term with |, and write a note after #. The list is stored on this computer, separately for each target language. A term that occurs in the document binds the model, overrides the model's choices, and is checked in the translation.", "saveTerms": "Save the terms", "lblFontAfter": "PDF font (after translation)", "noteFontAfter": "Changing the font rebuilds the PDF only; it sends no call to the model.", "downloadBtn": "Download the translated file <span aria-hidden=\"true\">↓</span>", "reviewBtn": "Review and edit (optional) <span aria-hidden=\"true\">→</span>", "reviewTitle": "Source beside translation", "unitAria": "Choose a segment to review", "closeReviewAria": "Close the review", "srcHead": "Source", "tgtHead": "Translation · editable", "editAria": "Edit the translation", "saveEditBtn": "Save changes", "reviewNote": "Saving updates the downloadable file.", "newDoc": "← Translate another document", "draftNote": "An automatic draft; you can download it right away, or review it first.", "libTitle": "Your translations", "libTabsAria": "Type of documents in the library", "tabDone": "Ready", "tabProgress": "In progress", "back": "← Back", "footerNote": "The file and the result are stored on your computer.", "consentTitle": "Approve sending to providers", "consentText": "The translation and the checks share one budget per document. This is a local estimate limit based on the price list, not a billing limit on the provider account.", "consentOk": "Approve and start translating", "cancel": "Cancel", "connTitle": "Translation model", "closeAria": "Close", "close": "Close", "roleChoose": "Choose a model…", "roleOther": "Other (custom model/provider)…", "roleCompat": "OpenAI-compatible (custom address)", "phModelId": "Model ID", "phBaseUrl": "https://… (OpenAI-compatible only)", "phContext": "Context window (tokens)", "phMaxOut": "Output cap (up to 128,000 tokens)", "phUsable": "Usable window (optional)", "phRateIn": "Input rate ($/1M, optional)", "phRateOut": "Output rate ($/1M, optional)", "phRateCached": "Cache read ($/1M, optional)", "phRateWrite": "Short cache write ($/1M, optional)", "phRateWrite1h": "Hourly cache write ($/1M, optional)", "roleRateNote": "If no rate is entered, a conservative assumption marked \"unofficial\" is used for estimation only.", "signIn": "Sign in with Google", "accountAria": "Google account", "syncNow": "Sync now", "signOut": "Sign out",  "autoUpdate": "Automatic updates" };
-const STAGE_EN={"תיקון מונח בספר": "Correcting a term in the book","ממתין לתיקון מונח": "Waiting to correct a term","קריאת המסמך": "Reading the document", "מתרגם": "Translating", "בניית המסמך המתורגם": "Building the translated document", "הושלם": "Completed", "מושהה — התוצאות נשמרו": "Paused — results saved", "זיהוי טקסט (OCR) בעמודים סרוקים": "Recognizing text (OCR) on scanned pages", "בדיקת ה־OCR בעזרת המודל": "Checking the OCR with the model", "בבדיקה": "Reviewing", "בבדיקת פרקים": "Reviewing chapters", "ממתין לבדיקה רוחבית": "Waiting for the cross-chapter review", "הופסק": "Stopped", "בניית טבלת השמות של הספר": "Building the book's name table", "בניית טבלת השמות והמונחים": "Building the table of names and terms", "תרגום פרק / קבוצת יחידות": "Translating a chapter / group of units", "ביקורת מקטעים ו־QA פרקי": "Segment review and chapter QA"};
-const IN_PROGRESS_EN={"failed": "Stopped", "paused": "Paused", "interrupted": "Interrupted", "queued": "Waiting", "reading": "Reading", "translating": "Translating now", "reviewing": "Reviewing", "rebuilding": "Building the file"};
+const EN={ "grpHow": "How to translate", "grpModel": "Model and cost", "grpScan": "Scanned books and font", "grpTerms": "My terms", "brandAria": "Document translation — home", "brand": "Document translation", "help": "Help", "learning": "Language learning", "comics": "Manga and comics", "whatsNew": "What's new", "library": "Library", "heroEyebrow": "PDF / EPUB · to English", "heroTitle": "The document - <span>in English</span>", "heroText": "Upload a PDF or EPUB, choose how to translate it, and download it translated in the same format.<br class=\"desktop-break\"> You can review and edit it — if you want.", "fileAria": "Choose a PDF or EPUB", "dropAria": "Choose a PDF or EPUB file, or drag it here", "dropTitle": "Choose a file or drag it here", "chooseFile": "Choose a file <span aria-hidden=\"true\">→</span>", "uploadNote": "PDF with embedded text, or EPUB · up to 25 MB · several files are translated one after another", "changeFile": "Change", "optionsLabel": "Options <span class=\"chevron\" aria-hidden=\"true\">⌄</span>", "lblProfile": "Translation profile", "optScholarly": "Academic (precise; notes and terminology preserved)", "optLiterary": "Literary (fluent, faithful to style)", "lblQuality": "Review level", "optFast": "Fast — no extra review", "optChecked": "Checked — every segment except short headings + chapter review (recommended)", "optThorough": "In-depth — every segment + chapter review", "lblModel": "Model", "optAuto": "Auto — trial preview (simulated), no cost and no real translation", "optConfigured": "My own model (API key)", "lblTarget": "Target language", "optTgtHe": "Hebrew", "optTgtEn": "English", "noteTarget": "English is available with your own model (API key). Auto mode previews Hebrew.", "lblLanguage": "Source language", "optLangAuto": "Detect automatically", "optEn": "English", "optFr": "French", "optJa": "Japanese", "lblBudget": "Maximum budget per document ($)", "phBudget": "e.g. 5", "overlapTitle": "Fast translation for books: several chapters at once", "overlapNote": "At the Checked or In-depth review level, a book of four chapters or more should take about half the time, at almost the same cost. Each chapter starts once the draft of the previous one is ready, and sees its ending, the name table and an outline of the last chapters; all reviews and corrections stay. The price: a new expression from the last chapters may be translated less consistently.", "overlapNeedsModel": "Available with your own model (API key); choose it under Options.", "noteBudget": "Required with my own model: there is no built-in cap; your limit is enforced as a hard stop.", "lblOcr": "Scanned books (OCR)", "optOcrVision": "Local recognition + model check against the page image", "optOcrOff": "Local recognition only (free)", "noteOcr": "Pages without embedded text are recognized with Tesseract on your computer. The model check compares each page with its image and fixes mistakes and formulas; it needs a model that reads images.", "lblFontBefore": "PDF font (before translation)", "noteFontBefore": "Relevant to PDF files only; an EPUB keeps its original design.", "noteKeys": "Own model: API keys are entered, saved on this computer and deleted only in the key window (the key icon in the header). A key saved on this computer is stored encrypted in the Windows Credential Manager under your user account, not in project files, the settings file or the browser.", "rememberKeys": "Remember on this computer (Windows Credential Manager)", "forgetKeys": "Delete the saved keys from this computer", "keyDlgTitle": "API key", "keysGuideLink": "How do I get a key? <span aria-hidden=\"true\">↗</span>", "roleTranslator": "Translator", "roleQa": "Quality review (QA) <small>— Luna with extra-high reasoning by default</small>", "advRoles": "Advanced chapter reviewer selection (chapter_qa)", "saveKeys": "Save API keys", "accessKeys": "Manage keys", "accessProfile": "Profile window", "resumeEnterKey": "Enter a key…", "previewTitle": "Cost estimate (before anything is sent)", "sampleBtn": "Try a sample PDF, free", "libraryStart": "Library: all finished translations <span aria-hidden=\"true\">→</span>", "formatNote": "We translate the document structure (paragraphs, headings). A PDF is rebuilt and does not reproduce the original layout; an EPUB keeps its original chapter structure and design.", "progressAria": "Translation progress", "noteResumeKeys": "The server restarted and lost the temporary API keys held in memory. To continue, enter them again in the key window (tick \"Remember on this computer\" there so you will not need to next time).", "decisionTitle": "A decision from you is needed to continue", "decisionNote": "The decision is recorded in the cost log. No call is sent to the provider until the work continues.", "recheckTitle": "Saved review answers that were not used", "recheckBtn": "Re-check them (no provider call)", "recheckNote": "The check re-reads the saved answers. Chapters with substantive findings are reopened, and the fixes themselves are sent to the provider only when the work continues.", "crossTitle": "Cross-chapter review of the book", "crossText": "First a name table is built: the model reads the original book, passage by passage, and collects invented names, titles and terms; in a scholarly book also thinkers and authors, cited works and key terms (vowel marks allowed); the table is locked. Then the review compares the source with the translation in windows of 8 chapters with one overlapping chapter (1–8, 8–15, 15–22 …); the overlapping chapter, which has already been reviewed, is the authority. Inconsistent names, terms, references and continuity are corrected automatically and re-checked, and the previous Hebrew text is kept.", "crossNote": "Paid provider calls start only when you click Resume. A re-run re-sends only text that changed.", "crossDone": "The review was prepared. Click Resume to run it.", "sugTitle": "The review's suggested corrections", "sugBtn": "Prepare applying the corrections", "sugNote": "The previous text is kept, and segments you edited yourself are not changed. Paid provider calls start only when you click Resume.", "sugDone": "Applying was prepared. Click Resume to run it.", "pauseBtn": "Pause", "resumeBtn": "Resume", "draftBadge": "Draft", "detailsSummary": "Details about the review and the file", "nbTitle": "Book notebook (optional)", "nbText": "During translation the model records names, terms and translation choices to keep them consistent. You don't need to do anything; you can download it for reference. The download also includes the table of names and terms.", "nbDownload": "Download the notebook (Markdown) <span aria-hidden=\"true\">↓</span>", "nbTermsText": "The terms in this document. Click \"Correct\" to change a term in this book, and in future translations.", "termFixBtn": "Correct a name or term", "termDlgTitle": "Correct a name or term in this book", "termDlgText": "The correction applies to the chapters not translated yet and to what is already translated. You first see what will change.", "termSource": "The name or term in the source language", "termTarget": "The translation you want", "termRemember": "Also save in My terms, for future translations", "termCheck": "What will change?", "termApply": "Apply the correction", "lblTerms": "My terms (binding in every translation)", "phTerms": "無尽蔵性 | inexhaustibility = non-exhaustibility", "noteTerms": "One term per line: source = translation. Separate other source forms of the term with |, and write a note after #. The list is stored on this computer, separately for each target language. A term that occurs in the document binds the model, overrides the model's choices, and is checked in the translation.", "saveTerms": "Save the terms", "lblFontAfter": "PDF font (after translation)", "noteFontAfter": "Changing the font rebuilds the PDF only; it sends no call to the model.", "downloadBtn": "Download the translated file <span aria-hidden=\"true\">↓</span>", "reviewBtn": "Review and edit (optional) <span aria-hidden=\"true\">→</span>", "reviewTitle": "Source beside translation", "unitAria": "Choose a segment to review", "closeReviewAria": "Close the review", "srcHead": "Source", "tgtHead": "Translation · editable", "editAria": "Edit the translation", "saveEditBtn": "Save changes", "reviewNote": "Saving updates the downloadable file.", "newDoc": "← Translate another document", "draftNote": "An automatic draft; you can download it right away, or review it first.", "libTitle": "Your translations", "libTabsAria": "Type of documents in the library", "tabDone": "Ready", "tabProgress": "In progress", "back": "← Back", "footerNote": "The file and the result are stored on your computer.", "consentTitle": "Approve sending to providers", "consentText": "The translation and the checks share one budget per document. This is a local estimate limit based on the price list, not a billing limit on the provider account.", "consentOk": "Approve and start translating", "cancel": "Cancel", "connTitle": "Translation model", "closeAria": "Close", "close": "Close", "roleChoose": "Choose a model…", "roleOther": "Other (custom model/provider)…", "roleCompat": "OpenAI-compatible (custom address)", "phModelId": "Model ID", "phBaseUrl": "https://… (OpenAI-compatible only)", "phContext": "Context window (tokens)", "phMaxOut": "Output cap (up to 128,000 tokens)", "phUsable": "Usable window (optional)", "phRateIn": "Input rate ($/1M, optional)", "phRateOut": "Output rate ($/1M, optional)", "phRateCached": "Cache read ($/1M, optional)", "phRateWrite": "Short cache write ($/1M, optional)", "phRateWrite1h": "Hourly cache write ($/1M, optional)", "roleRateNote": "If no rate is entered, a conservative assumption marked \"unofficial\" is used for estimation only.", "signIn": "Sign in with Google", "accountAria": "Google account", "syncNow": "Sync now", "signOut": "Sign out",  "autoUpdate": "Automatic updates" };
+const STAGE_EN={"ממתין בתור": "Waiting in the queue","תיקון מונח בספר": "Correcting a term in the book","ממתין לתיקון מונח": "Waiting to correct a term","קריאת המסמך": "Reading the document", "מתרגם": "Translating", "בניית המסמך המתורגם": "Building the translated document", "הושלם": "Completed", "מושהה — התוצאות נשמרו": "Paused — results saved", "זיהוי טקסט (OCR) בעמודים סרוקים": "Recognizing text (OCR) on scanned pages", "בדיקת ה־OCR בעזרת המודל": "Checking the OCR with the model", "בבדיקה": "Reviewing", "בבדיקת פרקים": "Reviewing chapters", "ממתין לבדיקה רוחבית": "Waiting for the cross-chapter review", "הופסק": "Stopped", "בניית טבלת השמות של הספר": "Building the book's name table", "בניית טבלת השמות והמונחים": "Building the table of names and terms", "תרגום פרק / קבוצת יחידות": "Translating a chapter / group of units", "ביקורת מקטעים ו־QA פרקי": "Segment review and chapter QA"};
+const IN_PROGRESS_EN={"failed": "Stopped", "paused": "Paused", "interrupted": "Interrupted", "waiting": "In the queue", "queued": "Waiting", "reading": "Reading", "translating": "Translating now", "reviewing": "Reviewing", "rebuilding": "Building the file"};
 const LIMITATION_EN={"missing_translation": "Segments left in the source language", "inline_markup_flattened": "Inline formatting (emphasis/links) simplified", "units_merged_multiple_blocks": "Segments merged from several paragraphs", "missing_glyphs": "Characters the available fonts cannot draw"};
 const SERVER_EN={
 "החיבור לחשבון OpenAI אינו זמין בגרסה זו.": "OpenAI account sign-in is not available in this version.",
@@ -138,6 +139,7 @@ const SERVER_EN={
 "התרגום נעצר: {1}": "The translation stopped: {1}",
 "התרגום האוטומטי נעצר: {1}": "The automatic translation stopped: {1}",
 "תצורת הספק שגויה: {1}": "The provider configuration is wrong: {1}",
+"הספק דחה את המפתח, או שאין לחשבון הרשאה או יתרה לשימוש במודל. בדקו את מפתח ה־API ואת החשבון אצל הספק והמשיכו; על הקריאה הזו לא חויבתם.": "The provider refused the key, or the account has no permission or credit for this model. Check the API key and the account at the provider, then continue; you were not charged for this call.",
 "בקרת התקציב/המטמון נכשלה: {1}": "The budget/cache control failed: {1}",
 "לא ניתן לתכנן את התרגום עם המודלים שנבחרו: {1}": "Cannot plan the translation with the selected models: {1}",
 "יש להגדיר תקציב מרבי למסמך (מספר חיובי) לפני תרגום בתשלום.": "Set a maximum budget per document (a positive number) before a paid translation.",
@@ -186,7 +188,9 @@ const SERVER_EN={
 "מקטע זה אינו זמין לעריכה.": "This segment is not available for editing.",
 "המסמך השתנה. רעננו את התוצאה לפני שמירה.": "The document has changed. Refresh the result before saving.",
 "יש להזין טקסט תקין עד 30,000 תווים למקטע.": "Enter valid text of up to 30,000 characters per segment.",
-"מסמך אחר מתורגם כרגע. המתינו לסיום.": "Another document is being translated right now. Wait for it to finish.",
+"ממתין בתור": "Waiting in the queue",
+"המסמך כבר מתורגם או ממתין בתור.": "This document is already being translated or waiting in the queue.",
+"התוכנה נסגרה לפני שהגיע תורו של המסמך. המשיכו אותו, והוא ייכנס שוב לתור.": "The program was closed before this document's turn came. Continue it, and it joins the queue again.",
 "מושהה — התוצאות נשמרו": "Paused — results saved",
 "התרגום לא הושלם. בדקו חיבור, הרשאת המודל ומפתח API. התוצאה החלקית נשמרה.": "The translation did not complete. Check your connection, the model's permission and your API key. The partial result was saved.",
 "תפקיד chapter_qa אינו מוגדר; בדיקת פרקים נדלגה.": "The chapter_qa role is not configured; the chapter review was skipped.",
@@ -650,13 +654,14 @@ async function runPreview(){
     for(const provider of resolvedProviders)keyProvidersAvailable[provider.id]=provider.key_available;
     renderKeyFields();updateSettings();
     if(!uploaded){$('preview-card').hidden=true;return}
-    const preview=await request('/document-preview',{path:uploaded.path,settings:chosen});
+    const files=uploadedFiles(),previews=[];
+    for(const file of files){previews.push(await request('/document-preview',{path:file.path,settings:chosen}));if(id!==previewCounter)return}
     if(id!==previewCounter)return; // stale response, ignore: input changed since this request started
     const currentFingerprint=previewFingerprint(settings());
     if(fingerprint!==currentFingerprint)return; // input changed mid-flight
-    previewState={fingerprint,valid:!preview.scanned||preview.ocr_ready,
-      withinBudget:preview.conservative_total_ceiling_usd<=chosen.budget_usd};
-    renderPreview(preview);
+    previewState={fingerprint,valid:previews.every(preview=>!preview.scanned||preview.ocr_ready),
+      withinBudget:previews.every(preview=>preview.conservative_total_ceiling_usd<=chosen.budget_usd)};
+    if(previews.length>1)renderPreviews(files,previews);else renderPreview(previews[0]);
     updateSettings();
   }catch(error){if(id!==previewCounter)return;$('preview-card').hidden=false;
     const detail=error.message;previewView=()=>{$('preview-body').textContent=t('אומדן לא זמין: ','Estimate unavailable: ')+serverText(detail)};previewView()}
@@ -671,6 +676,16 @@ function duration(seconds){
 function timeRange(preview){
   return t(`זמן משוער: כ־${duration(preview.expected_total_seconds)} (בדרך כלל בין ${duration(preview.low_total_seconds)} ל־${duration(preview.high_total_seconds)}).`,
     `Estimated time: about ${duration(preview.expected_total_seconds)} (usually between ${duration(preview.low_total_seconds)} and ${duration(preview.high_total_seconds)}).`);
+}
+function renderPreviews(files,previews){
+  previewView=()=>renderPreviews(files,previews);
+  $('preview-card').hidden=false;
+  const sum=key=>previews.reduce((total,preview)=>total+Number(preview[key]||0),0),usd4=value=>'$'+Number(value).toFixed(4);
+  $('preview-body').innerHTML=`<div class="table-scroll"><table><thead><tr>${t('<th>קובץ</th><th>צפוי</th><th>תקרה לפי ההנחות</th><th>זמן צפוי</th>','<th>File</th><th>Expected</th><th>Ceiling under the assumptions</th><th>Expected time</th>')}</tr></thead>
+    <tbody>${previews.map((preview,i)=>`<tr><td dir="auto">${esc(files[i].name)}${preview.scanned?t(' (סרוק: בלי עלות התרגום עצמו)',' (scanned: without the cost of the translation itself)'):''}${preview.scanned&&!preview.ocr_ready?'<br>'+esc(serverText(preview.ocr_problem)):''}</td>
+      <td dir="ltr">${usd4(preview.expected_total_cost_usd)}</td><td dir="ltr">${usd4(preview.conservative_total_ceiling_usd)}</td><td>${esc(duration(preview.expected_total_seconds))}</td></tr>`).join('')}</tbody></table></div>
+    <p>${t('סה״כ צפוי: ','Expected total: ')}<bdi>${usd4(sum('expected_total_cost_usd'))}</bdi>${t(', בזה אחר זה כ־',', one after another in about ')}${esc(duration(sum('expected_total_seconds')))}.</p>
+    <p class="advanced-note">${t('הקבצים יתורגמו בזה אחר זה, באותן הגדרות. התקציב שהגדרתם חל על כל קובץ בנפרד.','The files are translated one after another, with the same settings. Your budget applies to each file separately.')}</p>`;
 }
 function renderPreview(preview){
   previewView=()=>renderPreview(preview);
@@ -747,9 +762,10 @@ function updateSettings(){
     chosen.quality==='checked'?t('בדיקת כל מקטע פרט לכותרות ותוויות של עד שלוש מילים, ובדיקת פרקים בסוף כל פרק.',"Review of every segment except headings and labels of up to three words, and a chapter review at the end of each chapter."):
     t('בדיקת כל מקטע ובדיקת פרקים; המקיף והיקר ביותר.',"Review of every segment and a chapter review; the most thorough and most expensive.");
 }
-function setUploaded(file){
-  uploaded=file;$('upload-empty').hidden=!!file;$('upload-selected').hidden=!file;
+function setUploaded(file,others=[]){
+  uploaded=file;alsoUploaded=others;$('upload-empty').hidden=!!file;$('upload-selected').hidden=!file;
   if(file){$('filename').textContent=file.name;$('file-size').textContent=(file.size/1024/1024<1?Math.ceil(file.size/1024)+' KB':(file.size/1024/1024).toFixed(1)+' MB')+' · '+file.name.split('.').pop().toUpperCase()}
+  if(others.length){$('filename').textContent=t(`${others.length+1} קבצים, בזה אחר זה`,`${others.length+1} files, one after another`);$('file-size').textContent=uploadedFiles().map(f=>f.name).join(' · ')}
   updatePdfFontVisibility();updateSettings();schedulePreview();
   if(file)catReact('file-selected',{perch:'dropzone'});
 }
@@ -757,13 +773,18 @@ function updatePdfFontVisibility(){
   const isPdf=uploaded&&/\.pdf$/i.test(uploaded.name);
   $('font-before').closest('.field').hidden=!isPdf;
 }
-async function uploadFile(file){
-  if(!file||busy)return;
-  if(!/\.(pdf|epub)$/i.test(file.name)||file.size===0||file.size>25*1024*1024){message(t('בחרו קובץ PDF או EPUB עד 25 MB.',"Choose a PDF or EPUB file up to 25 MB."));return}
+async function uploadFiles(list){
+  const files=[...list];
+  if(!files.length||busy)return;
+  const bad=files.find(file=>!/\.(pdf|epub)$/i.test(file.name)||file.size===0||file.size>25*1024*1024);
+  if(bad){message(t('בחרו קובץ PDF או EPUB עד 25 MB.',"Choose a PDF or EPUB file up to 25 MB.")+(files.length>1?' ('+bad.name+')':''));return}
   setBusy(true);message('');
-  try{const response=await fetch('/upload?name='+encodeURIComponent(file.name),{method:'POST',headers:{'X-UI-Token':token},body:file}).catch(()=>{throw serverUnreachable()});
-    const result=await response.json();if(!response.ok)throw Error(result.error||t('העלאת הקובץ נכשלה',"File upload failed"));
-    setUploaded({name:file.name,size:file.size,path:result.path});
+  try{const done=[];
+    for(const file of files){
+      const response=await fetch('/upload?name='+encodeURIComponent(file.name),{method:'POST',headers:{'X-UI-Token':token},body:file}).catch(()=>{throw serverUnreachable()});
+      const result=await response.json();if(!response.ok)throw Error(result.error||t('העלאת הקובץ נכשלה',"File upload failed"));
+      done.push({name:file.name,size:file.size,path:result.path})}
+    setUploaded(done[0],done.slice(1));
   }catch(error){message(error.message)}finally{setBusy(false)}
 }
 function showConnection(){if(!$('connection-dialog').open)$('connection-dialog').showModal()}
@@ -776,9 +797,9 @@ function renderConnection(){
 function askProviderConsent(chosen){
   const dialog=$('provider-consent');
   const providers=resolvedProviders.map(p=>p.id+(p.endpoint?' ('+p.endpoint+')':'')).join(', ');
-  $('provider-consent-detail').textContent=t('הטקסט של ',"The text of ")+uploaded.name+t(' יישלח לספקים: '," will be sent to the providers: ")+providers+
+  $('provider-consent-detail').textContent=t('הטקסט של ',"The text of ")+uploadedFiles().map(file=>file.name).join(', ')+t(' יישלח לספקים: '," will be sent to the providers: ")+providers+
     t('. פרופיל: ',". Profile: ")+$('profile-summary').textContent+t('. רמת בדיקה: ',". Review level: ")+$('quality-summary').textContent+(chosen.overlap_chapters?t('. כמה פרקים במקביל',". Several chapters at once"):'')+
-    t('. תקציב מרבי לפי האומדן: $',". Maximum budget according to the estimate: $")+chosen.budget_usd+'.';
+    t('. תקציב מרבי לפי האומדן: $',". Maximum budget according to the estimate: $")+chosen.budget_usd+(alsoUploaded.length?t(' לכל קובץ'," for each file"):'')+'.';
   return new Promise(resolve=>{
     let accepted=false;
     $('confirm-provider-send').onclick=()=>{accepted=true;dialog.close()};
@@ -851,15 +872,18 @@ async function translate(event){
   if(!auto&&!previewState.withinBudget){message(t('האומדן השמרני חורג מהתקציב שנבחר; הגדילו תקציב או שנו הגדרות.',"The conservative estimate exceeds the chosen budget; raise the budget or change the settings."));$('translation-options').open=true;$('budget').focus();return}
   if(!auto&&!await askProviderConsent(chosen))return;
   setBusy(true);
-  try{const result=await request('/document-translate',{path:uploaded.path,settings:chosen,paid_confirm:!auto});remember('document-last-job',result.job_id);
-    currentJob={job_id:result.job_id,filename:uploaded.name,status:'queued',stage_label:'',completed_units:0,total_units:0,settings:chosen};show('processing-panel');renderProcessing();await poll(result.job_id);
+  try{const result=await request('/document-translate',{path:uploaded.path,settings:chosen,paid_confirm:!auto}),first=uploaded,refused=[];
+    for(const file of alsoUploaded)await request('/document-translate',{path:file.path,settings:chosen,paid_confirm:!auto}).catch(error=>refused.push(file.name+': '+serverText(error.message)));
+    if(refused.length)alert(t('הקבצים האלה לא נכנסו לתור:',"These files did not enter the queue:")+'\n'+refused.join('\n'));
+    remember('document-last-job',result.job_id);
+    currentJob={job_id:result.job_id,filename:first.name,status:'queued',stage_label:'',completed_units:0,total_units:0,settings:chosen};show('processing-panel');renderProcessing();await poll(result.job_id);
   }catch(error){show('start-panel');message(error.message);setBusy(false)}
 }
 function bookPhaseFor(job){
   if(['paused','interrupted'].includes(job.status))return'paused';
   if(job.status==='failed')return'error';
   if(job.status==='completed')return'finished';
-  if(['queued','reading'].includes(job.status))return'start';
+  if(['waiting','queued','reading'].includes(job.status))return'start';
   return'open';
 }
 function renderBook(inResult=false){
@@ -906,7 +930,8 @@ function renderProcessing(){
   const pct=renderBook();
   progress.value=pct;$('processing-percentage').textContent=pct+'%';
   let detail;
-  if(currentJob.ocr_progress){
+  if(currentJob.status==='waiting'){detail=t('מקום ',"Place ")+currentJob.queue_position+t(' בתור. התרגום יתחיל לבד כשיגיע תורו.'," in the queue. The translation starts by itself when its turn comes.");
+  } else if(currentJob.ocr_progress){
     const ocr=currentJob.ocr_progress;
     detail=(ocr.phase==='vision'?t('בדיקת המודל מול תמונות העמודים: ',"Model check against page images: "):t('זיהוי טקסט בעמודים סרוקים: ',"Recognizing text on scanned pages: "))+ocr.done+t(' מתוך '," of ")+ocr.total+t(' עמודים.'," pages.");
   } else if(currentJob.progress&&currentJob.progress.total_chapters){
@@ -915,15 +940,16 @@ function renderProcessing(){
     detail=currentJob.completed_units+t(' מתוך '," of ")+currentJob.total_units+t(' מקטעים הושלמו.'," segments completed.");
     if(currentJob.chapter_progress)detail=t('פרק ',"Chapter ")+currentJob.chapter_progress.current+t(' מתוך '," of ")+currentJob.chapter_progress.total+'. '+detail;
   } else detail=t('מחלצים את הטקסט ומכינים את התרגום.',"Extracting the text and preparing the translation.");
+  if(currentJob.status!=='waiting'&&currentJob.queue_length)detail+=t(' ממתינים בתור: '," Waiting in the queue: ")+currentJob.queue_length+'.';
   const blocker=currentJob.blocker;
   $('processing-detail').textContent=(currentJob.error&&!blocker?serverText(currentJob.error)+' ':'')+detail+t(' אפשר לחזור לחלון הזה בהמשך.'," You can come back to this window later.");
   renderDecision(blocker);
   renderUsage('processing-usage');renderResumeKeyFields();
   renderStats();
   const canPauseResume=currentJob.settings&&currentJob.settings.automation;
-  $('pause-button').hidden=!(canPauseResume&&(['translating','reviewing','queued','reading'].includes(currentJob.status)||currentJob.auto_retry_pending));
+  $('pause-button').hidden=!(canPauseResume&&(['waiting','translating','reviewing','queued','reading'].includes(currentJob.status)||currentJob.auto_retry_pending));
   $('resume-button').hidden=!(canPauseResume&&!blocker&&['paused','interrupted','failed'].includes(currentJob.status));
-  $('processing-new-document').hidden=!['paused','interrupted','failed'].includes(currentJob.status);
+  $('processing-new-document').hidden=!!currentJob.placeholder;      // a document added meanwhile waits in the queue
   renderRecheck(canPauseResume);renderCrossReview(canPauseResume);renderSuggestions(canPauseResume);
   $('processing-term-button').hidden=!(canPauseResume&&currentJob.name_table&&['paused','interrupted','failed'].includes(currentJob.status));
   renderResumeKeyFields();
@@ -1049,7 +1075,7 @@ function stopPolling(){clearTimeout(pollTimer);pollSerial++}
 async function poll(jobId){
   stopPolling();const serial=pollSerial;
   try{const result=await request('/document-job',{job_id:jobId});if(serial!==pollSerial)return;currentJob={...result,settings:result.settings||currentJob?.settings};
-    if(['queued','reading','translating','reviewing','rebuilding'].includes(result.status)){show('processing-panel');renderProcessing();pollOpenAIDuringJob();pollTimer=setTimeout(()=>poll(jobId),1400)}
+    if(['waiting','queued','reading','translating','reviewing','rebuilding'].includes(result.status)){show('processing-panel');renderProcessing();pollOpenAIDuringJob();pollTimer=setTimeout(()=>poll(jobId),1400)}
     else if(['paused','interrupted','failed'].includes(result.status)&&result.settings?.automation){show('processing-panel');renderProcessing();
       if(result.auto_retry_pending)pollTimer=setTimeout(()=>poll(jobId),3000)}
     else{setBusy(false);show('result-panel');renderResult();window.scrollTo({top:0,behavior:'smooth'})}
@@ -1259,7 +1285,7 @@ function renderLibrary(documents){
   $('library-empty').hidden=documents.length>0||driveOnly>0;
   applyAutoDirs();window.libraryShelf?.build();
 }
-const IN_PROGRESS_STATUS={failed:'נעצר',paused:'מושהה',interrupted:'הופסק',queued:'ממתין',reading:'קורא',translating:'מתרגם כעת',reviewing:'בבדיקה',rebuilding:'בונה את הקובץ'};
+const IN_PROGRESS_STATUS={failed:'נעצר',paused:'מושהה',interrupted:'הופסק',waiting:'בתור',queued:'ממתין',reading:'קורא',translating:'מתרגם כעת',reviewing:'בבדיקה',rebuilding:'בונה את הקובץ'};
 function renderInProgress(documents){
   const list=$('library-list');list.replaceChildren();
   $('library-empty').hidden=documents.length>0;
@@ -1268,8 +1294,9 @@ function renderInProgress(documents){
     const item=document.createElement('li');item.className='library-item in-progress';item.dataset.jobId=doc.job_id;
     item.dataset.date=doc.updated_at||'';item.dataset.size=doc.total_units||0;item.dataset.progress=doc.total_units?Math.round(100*doc.translated_units/doc.total_units):0;
     const parts=[(LANG==='en'?IN_PROGRESS_EN:IN_PROGRESS_STATUS)[doc.status]||doc.status];
+    if(doc.queue_position)parts[0]+=t(' (מקום '," (place ")+doc.queue_position+')';
     if(doc.total_chapters)parts.push(t('פרק ',"Chapter ")+doc.completed_chapters+t(' מתוך '," of ")+doc.total_chapters);
-    parts.push(doc.translated_units+t(' מתוך '," of ")+doc.total_units+t(' מקטעים'," segments"));
+    if(doc.total_units)parts.push(doc.translated_units+t(' מתוך '," of ")+doc.total_units+t(' מקטעים'," segments"));
     if(doc.spent_usd!=null)parts.push('$'+Number(doc.spent_usd).toFixed(4)+(doc.budget_usd?t(' מתוך $'," of $")+Number(doc.budget_usd).toFixed(2):''));
     const notice=doc.blocker?`<p class="library-blocker">${esc(serverText(doc.blocker.message))}</p>`:(doc.error?`<p class="library-blocker">${esc(serverText(doc.error))}</p>`:'');
     const fontField=kind==='pdf'&&doc.formats.length?`<div class="field library-font"><label for="library-font-${index}">${t(`גופן להורדה`,`Download font`)}</label><select id="library-font-${index}" class="library-font-select">${libraryFontOptions(null)}</select></div>`:'';
@@ -1400,9 +1427,9 @@ async function initialize(){
 $('drop-zone').onclick=()=>{if(!busy)$('document-file').click()};
 $('drop-zone').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!busy)$('document-file').click()}};
 // Cleared at once, so choosing the same file again after a failure is still a change.
-$('document-file').onchange=()=>{const file=$('document-file').files[0];$('document-file').value='';uploadFile(file)};
+$('document-file').onchange=()=>{const files=[...$('document-file').files];$('document-file').value='';uploadFiles(files)};
 for(const kind of ['dragenter','dragover'])$('drop-zone').addEventListener(kind,event=>{event.preventDefault();$('drop-zone').classList.add('dragging')});
-for(const kind of ['dragleave','drop'])$('drop-zone').addEventListener(kind,event=>{event.preventDefault();$('drop-zone').classList.remove('dragging');if(kind==='drop')uploadFile(event.dataTransfer.files[0])});
+for(const kind of ['dragleave','drop'])$('drop-zone').addEventListener(kind,event=>{event.preventDefault();$('drop-zone').classList.remove('dragging');if(kind==='drop')uploadFiles(event.dataTransfer.files)});
 $('translation-form').onsubmit=translate;$('connection-button').onclick=showConnection;
 $('close-connection').onclick=()=>$('connection-dialog').close();
 $('close-connection-ok').onclick=()=>$('connection-dialog').close();

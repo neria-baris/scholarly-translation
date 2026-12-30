@@ -192,7 +192,10 @@ def _document_in_progress(document_jobs) -> list[dict]:
         try:
             job = document_jobs.get(candidate.parent.name)
             settings = job.get("settings") if isinstance(job.get("settings"), dict) else {}
-            if job.get("status") == "completed" or not settings.get("automation") or not job.get("structure"):
+            if job.get("status") == "completed" or not settings.get("automation"):
+                continue
+            # Never read: shown only while it waits in line, or when the program closed before its turn.
+            if not job.get("structure") and job.get("status") not in ("waiting", "interrupted"):
                 continue
             source_kind = job.get("source_kind", "pdf")
             units = job.get("units") if isinstance(job.get("units"), list) else []
@@ -202,8 +205,9 @@ def _document_in_progress(document_jobs) -> list[dict]:
             documents.append({
                 "job_id": job["job_id"], "filename": Path(job.get("filename") or "document").name,
                 "source_kind": source_kind, "status": job.get("status"), "updated_at": mtime,
+                "queue_position": document_jobs.queue_position(job["job_id"])[0],
                 "error": None if blocker else job.get("error"),
-                "translated_units": len(units), "total_units": len(job["structure"].get("units", [])),
+                "translated_units": len(units), "total_units": len((job.get("structure") or {}).get("units", [])),
                 "completed_chapters": progress.get("completed_chapters"), "total_chapters": progress.get("total_chapters"),
                 "spent_usd": budget.get("list_estimated_spent_usd"), "budget_usd": settings.get("budget_usd"),
                 "blocker": {"kind": blocker["kind"], "message": blocker["message"]} if blocker else None,
@@ -534,6 +538,7 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
         """The job as the page shows it. Every answer that replaces the page's job goes through here."""
         job["blocker"] = document_jobs.blocker(job["job_id"], job)
         job["auto_retry_pending"] = document_jobs.auto_retry_pending(job["job_id"])
+        job["queue_position"], job["queue_length"] = document_jobs.queue_position(job["job_id"])
         job["recheck_candidates"] = sum(review_salvage.candidates(job))
         job["cross_review_available"] = chapter_pipeline.cross_review_available(job)
         job["review_suggestions"] = sum(chapter_pipeline.review_suggestions(job).values())

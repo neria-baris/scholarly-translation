@@ -1333,3 +1333,6 @@ Overlapping chapters (contract audit/contracts/overlapping_chapters.md) written 
 
 ## 2026-12-30T19:39:43Z | COMICS-LOGIC, COMICS-SCREEN, WHATS-NEW
 Contract audit/contracts/comics_screen.md. Conductor: Claude Code. Commits d69b724 (logic, incremental run), 8917507 (window, what's new) and the one that follows. Forty saved pages of the Spanish test book rendered again offline and one drawn Japanese page; the window driven in the built-in browser on an isolated data folder with a fake model. No provider call was made.
+
+## 2026-12-30T20:15:22Z | QUEUE and REFUSED-KEY
+Contract audit/contracts/queue_and_refused_key.md. Conductor: Claude Code. The user approved a paid try of the comics window on five pages (ceiling 0.50 USD): the provider refused the saved key (401), so no page was translated and no usage was reported. The refusal was handled as a lost connection; corrected. Queue added to documents and comics. Review levels compared from saved jobs only.

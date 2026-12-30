@@ -1,5 +1,6 @@
 """Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start,
-pause, go on, page view and download. One comic is translated at a time; the work itself is
+pause, go on, page view and download. One comic is translated at a time and the others wait in line
+(status "waiting"; in memory only, like the keys); the work itself is
 ``pipeline.run_comic(incremental=True)``. A comic's folder: ``job.json``, ``source.<ext>`` and
 ``work/`` (what the pipeline writes). Keys never reach it."""
 from __future__ import annotations
@@ -65,6 +66,7 @@ class ComicJobs:
         self.root = Path(root)
         self._lock = threading.RLock()
         self._running = {}              # job id -> pause event
+        self._waiting = {}              # job id -> (configuration, adapter factory), the next one first
         self._jobs = {}
         for path in sorted(self.root.glob("*/job.json")):
             try:
@@ -74,7 +76,7 @@ class ComicJobs:
             except (OSError, ValueError, KeyError, TypeError):
                 continue                # a damaged record hides one comic, not the screen
         for job in self._jobs.values():
-            if job["status"] == "running":      # the program was closed meanwhile
+            if job["status"] in ("running", "waiting"):      # the program was closed meanwhile
                 self._update(job, status="paused", reason="closed")
 
     # ---- records
@@ -121,6 +123,7 @@ class ComicJobs:
         return dict({key: job[key] for key in ("id", "title", "page_count", "source_language", "pages", "model",
                                                "reading", "budget_usd", "status", "reason", "failed")},
                     selected=selected, done=done, spent_usd=round(self._spent(job), 4),
+                    queue_position=list(self._waiting).index(job["id"]) + 1 if job["id"] in self._waiting else None,
                     stopping=job["status"] == "running" and self._running[job["id"]].is_set())
 
     def state(self):
@@ -177,10 +180,11 @@ class ComicJobs:
     def start(self, job_id, configuration, adapter_factory, *, source_language=None, model=None, reading=None,
               pages="", budget_usd=None):
         """First start, going on after a pause, repeating failed pages, or adding pages. The language,
-        the model and the reader are those of the first start; the budget may only grow."""
+        the model and the reader are those of the first start; the budget may only grow. While another
+        comic is translated this one waits in line."""
         with self._lock:
             job = self._job(job_id)
-            require(not self._running, "busy")
+            require(job["status"] not in ("running", "waiting"), "busy")
             language = job["source_language"] or source_language
             require(language in comic_model.LANGUAGE_NAMES, "invalid_language")
             require(type(budget_usd) in (int, float) and math.isfinite(budget_usd) and budget_usd > 0
@@ -190,19 +194,32 @@ class ComicJobs:
                 pipeline.parse_pages(pages, job["page_count"])
             except pipeline.ComicPipelineError:
                 raise ComicServiceError("invalid_pages") from None
-            before = {key: job[key] for key in ("source_language", "model", "reading", "pages", "budget_usd")}
-            pause = self._running[job_id] = threading.Event()
+            before = dict(job)
             try:
                 self._update(job, source_language=language, model=job["model"] or model,
                              reading=job["reading"] if job["model"] else reading, pages=pages,
-                             budget_usd=budget_usd, status="running", reason=None, failed={})
-                threading.Thread(target=self._run, args=(job, configuration, adapter_factory, pause),
-                                 name="comic", daemon=True).start()
+                             budget_usd=budget_usd, status="waiting", reason=None, failed={})
             except BaseException:
-                del self._running[job_id]
-                job.update(before, status="paused")
+                job.update(before)
                 raise
+            self._waiting[job_id] = configuration, adapter_factory
+            self._start_next()
             return self.view(job)
+
+    def _start_next(self):
+        with self._lock:
+            while self._waiting and not self._running:
+                job_id = next(iter(self._waiting))
+                configuration, adapter_factory = self._waiting.pop(job_id)
+                job, pause = self._jobs[job_id], threading.Event()
+                self._running[job_id] = pause
+                try:
+                    self._update(job, status="running")
+                    threading.Thread(target=self._run, args=(job, configuration, adapter_factory, pause),
+                                     name="comic", daemon=True).start()
+                except (OSError, RuntimeError):     # this one stops; the next in line gets its turn
+                    del self._running[job_id]
+                    job.update(status="paused", reason="disk")
 
     def _run(self, job, configuration, adapter_factory, pause):
         fields = {"status": "paused", "reason": "error"}
@@ -236,19 +253,25 @@ class ComicJobs:
         finally:
             with self._lock:
                 del self._running[job["id"]]
-                self._update(job, failed=dict(failed), **fields)
+                try:
+                    self._update(job, failed=dict(failed), **fields)
+                finally:
+                    self._start_next()
 
     def pause(self, job_id):
         with self._lock:
             job = self._job(job_id)
-            require(job["status"] == "running", "not_running")
-            self._running[job_id].set()      # takes effect when the current page is finished
+            require(job["status"] in ("running", "waiting"), "not_running")
+            if self._waiting.pop(job_id, None):
+                self._update(job, status="paused", reason="user")
+            else:
+                self._running[job_id].set()      # takes effect when the current page is finished
             return self.view(job)
 
     def delete(self, job_id):
         with self._lock:
             job = self._job(job_id)
-            require(job["status"] != "running", "busy")
+            require(job["status"] not in ("running", "waiting"), "busy")
             del self._jobs[job_id]
         shutil.rmtree(self.root / job_id, ignore_errors=True)
         return {"deleted": job_id}

@@ -103,6 +103,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
 <p>ניתן לבחור גופן לפני התרגום ואחריו (רק ל-PDF; EPUB משתמש בעיצוב המקורי שלו). החלפת גופן בתוצאה בונה מחדש את ה-PDF בלבד ואינה שולחת שום קריאה למודל.</p>
 <ul>__FONT_LIST__</ul>
 <h2 id="resume">השהיה, חידוש ותוצאות</h2>
+<p><strong>תור</strong>: אפשר לבחור כמה קבצים יחד, או להוסיף מסמך בזמן שאחר מתורגם. הם מתורגמים בזה אחר זה, והתקציב חל על כל קובץ בנפרד. מסמך שנעצר או הושהה מפנה את מקומו לבא בתור; כשממשיכים אותו הוא נכנס לסוף התור. התור נמשך כל עוד התוכנה פתוחה: אם היא נסגרה, המסמכים שחיכו נמצאים בספרייה, ב״בתהליך עבודה״, וממשיכים אותם משם.</p>
 <p><strong>השהיה</strong> שומרת את תשובת הקריאה הפעילה ועוצרת לפני בקשה נוספת. <strong>המשך</strong> משתמש במקור, בתוכנית ובתוצאות השמורות: שלבים שכבר הושלמו אינם נשלחים ואינם מחויבים שוב. בקשה שתוצאתה לא ידועה אינה נשלחת שוב אוטומטית; היא מוצגת ב<a href="#blocks">תיבת החלטה</a> כדי שתבחרו בעצמכם אם לשלוח שוב.</p>
 <p><strong>הורדה</strong> בונה את המסמך מהטיוטה השמורה. <strong>בדיקה ועריכה</strong> מציגה מקור לצד יעד ושומרת גרסה קודמת. אחרי עריכה, בדיקת האיכות הישנה מסומנת כלא מעודכנת; העריכה אינה אישור מחקרי.</p>
 <p>האחוזים תחת הספר משקפים השלמת שלבים ופרקים, ואינם תחזית זמן. בהשהיה ובכשל הספר מפסיק להתדפדף. כל התוצאות הן טיוטות לא מאושרות, גם לאחר בדיקות אוטומטיות.</p>
@@ -167,7 +168,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
 
 <h2 id="comics">מנגה וקומיקס</h2>
 <p>הכפתור <strong>מנגה וקומיקס</strong> בראש המסך פותח חלון לתרגום קובצי CBZ, ZIP או PDF ותמונות בודדות, עד 500 MB, מיפנית, אנגלית, צרפתית וספרדית לעברית. הטקסט המתורגם נכתב בתוך הבלונים. צלילים וכיתובים שהם חלק מהציור נשארים, והתרגום מופיע לידם או בתחתית העמוד.</p>
-<p>אפשר לבחור טווח עמודים, להתחיל בכמה עמודים ולהוסיף אחר כך. כל עמוד נשמר כשהוא מסתיים, גם אם משהים, אם התקציב נגמר או אם התוכנה נסגרת, ולא משלמים עליו שוב. עמוד שנכשל אפשר לנסות שוב לבדו. ברגע נתון מתורגם קומיקס אחד.</p>
+<p>אפשר לבחור טווח עמודים, להתחיל בכמה עמודים ולהוסיף אחר כך. כל עמוד נשמר כשהוא מסתיים, גם אם משהים, אם התקציב נגמר או אם התוכנה נסגרת, ולא משלמים עליו שוב. עמוד שנכשל אפשר לנסות שוב לבדו. קומיקס שמתחילים בזמן שאחר מתורגם נכנס לתור ומתחיל לבד כשיגיע תורו.</p>
 <p><strong>עלות.</strong> לפי ספר אחד שתורגם: כסנט אחד לעמוד כש־Luna קורא ומתרגם, וכחמישה סנט לעמוד כש־Sol קורא את העמוד. קריאה של Sol מדויקת יותר. העלות בפועל תלויה בכמות הטקסט. תמונות העמודים נשלחות לספק המודל.</p>
 <p><strong>מגבלות.</strong> מנגה יפנית נבדקה בעמודים מצוירים לבדיקה בלבד; כדאי להתחיל בכמה עמודים. בלון קטן מאוד עלול לקבל טקסט צפוף, והוא מסומן ברשימת הטקסטים של העמוד. מודל עלול לטעות בקריאה או בסדר הבלונים.</p>
 
@@ -250,6 +251,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
 <p>You can choose a font before and after translation (PDF only; EPUB uses its own original styling). Changing the font in the result rebuilds the PDF only and sends no call to the model.</p>
 <ul>__FONT_LIST__</ul>
 <h2 id="en-resume">Pause, resume and results</h2>
+<p><strong>Queue</strong>: choose several files together, or add a document while another is being translated. They are translated one after another, and the budget applies to each file separately. A document that stopped or was paused gives its place to the next one; when you continue it, it joins the end of the queue. The queue goes on as long as the program is open: if it was closed, the documents that were waiting are in the library, under "In progress", and you continue them from there.</p>
 <p><strong>Pause</strong> saves the response of the active call and stops before another request. <strong>Resume</strong> uses the saved source, plan and results: stages already completed are not sent or billed again. A request whose outcome is unknown is not automatically re-sent; it is shown in the <a href="#en-blocks">decision box</a> so you can choose yourself whether to send again.</p>
 <p><strong>Download</strong> builds the document from the saved draft. <strong>Review and edit</strong> shows source beside target and keeps a previous version. After an edit, the old quality review is marked as out of date; editing is not research approval.</p>
 <p>The percentages under the book reflect completed stages and chapters, and are not a time forecast. On pause and on failure the book stops flipping pages. All results are unapproved drafts, even after automatic checks.</p>
@@ -313,7 +315,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
 
 <h2 id="en-comics">Manga and comics</h2>
 <p>The <strong>Manga and comics</strong> button at the top of the screen opens a window that translates CBZ, ZIP or PDF files and single images, up to 500 MB, from Japanese, English, French and Spanish into Hebrew. The window itself is in Hebrew. The translated text is written inside the balloons. Sound effects and lettering that are part of the drawing stay, with the translation beside them or at the bottom of the page.</p>
-<p>You can choose a page range, start with a few pages and add more later. Every page is saved when it is finished, also when you pause, the budget runs out or the app is closed, and it is not paid for again. A page that failed can be repeated on its own. One comic is translated at a time.</p>
+<p>You can choose a page range, start with a few pages and add more later. Every page is saved when it is finished, also when you pause, the budget runs out or the app is closed, and it is not paid for again. A page that failed can be repeated on its own. A comic started while another is being translated waits in the queue and starts by itself when its turn comes.</p>
 <p><strong>Cost.</strong> Measured on one book: about one cent per page when Luna reads and translates, and about five cents per page when Sol reads the page. Sol reads more accurately. The actual cost depends on the amount of text. The page images are sent to the model's provider.</p>
 <p><strong>Limits.</strong> Japanese manga was checked only on pages drawn for testing, so start with a few pages. A very small balloon may get crowded text; it is marked in the page's list of texts. A model may misread a balloon or their order.</p>
 

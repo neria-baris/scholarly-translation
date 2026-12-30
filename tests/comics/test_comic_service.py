@@ -7,6 +7,7 @@ import json
 import re
 import tempfile
 import threading
+import time
 import unittest
 import zipfile
 from http.server import ThreadingHTTPServer
@@ -56,10 +57,12 @@ class ServiceTests(unittest.TestCase):
         return self.job(job_id, jobs)
 
     def wait(self, jobs=None):
-        for thread in threading.enumerate():
-            if thread.name == "comic":
-                thread.join(60)
-        self.assertFalse((jobs or self.jobs)._running)
+        jobs, deadline = jobs or self.jobs, time.monotonic() + 60
+        while (jobs._running or jobs._waiting) and time.monotonic() < deadline:
+            for thread in threading.enumerate():        # each one starts the next in line as it ends
+                if thread.name == "comic":
+                    thread.join(60)
+        self.assertFalse(jobs._running)
 
     def job(self, job_id, jobs=None):
         return next(c for c in (jobs or self.jobs).state()["comics"] if c["id"] == job_id)
@@ -116,13 +119,18 @@ class ServiceTests(unittest.TestCase):
         self.model.generate = slow
         self.start(job_id, wait=False)
         self.assertTrue(reading.wait(20))
-        self.refused("busy", self.start, self.add())                 # one comic at a time
+        self.refused("busy", self.start, job_id)
+        second, third = self.add(name="b.cbz"), self.add(name="c.cbz")      # the others wait in line
+        self.assertEqual([self.start(other, wait=False)["queue_position"] for other in (second, third)], [1, 2])
+        self.refused("busy", self.jobs.delete, third)
+        self.assertEqual((self.jobs.pause(third)["status"], self.job(second)["status"]), ("paused", "waiting"))
         self.refused("busy", self.jobs.delete, job_id)
         self.assertTrue(self.jobs.pause(job_id)["stopping"])
         go.set()
         self.wait()
         job = self.job(job_id)
         self.assertEqual((job["status"], job["reason"], job["done"]), ("paused", "user", [1]))
+        self.assertEqual((self.job(second)["status"], self.job(third)["status"]), ("done", "paused"))   # its turn came
         self.assertEqual(self.start(job_id)["done"], [1, 2, 3])
 
     def test_the_budget_pauses_and_can_only_grow(self):

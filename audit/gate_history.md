@@ -743,3 +743,6 @@ Whole suite on a clean copy of ea9f368 in nine parts (interrupted once by an app
 
 ## 2026-12-30T19:39:43Z | COMICS-LOGIC, COMICS-SCREEN, WHATS-NEW | software acceptance PASS
 One test per logic fix (tests/comics/test_comic_logic.py), service and route tests (tests/comics/test_comic_service.py), notes and release tests. Forty pages: texts that do not fit 9 -> 4; the final code changes only the footnotes of pages 35 and 37 against the reviewed render, as intended. First whole-suite run found one server text without English, corrected. Not covered: a paid run, real manga.
+
+## 2026-12-30T20:15:22Z | QUEUE and REFUSED-KEY | software acceptance PASS
+Tests: refused key (401, 403, insufficient_quota) in tests/translate/test_rejection_retry.py, and the real SDK against a local server; the documents' line in tests/translate/test_document_draft.py; the comics' line in tests/comics/test_comic_service.py. Browser, offline: three PDFs and two comics in line, refusal message, continuing joins the line. Not covered: a live translated page through the window.

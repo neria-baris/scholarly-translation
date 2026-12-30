@@ -5,7 +5,7 @@ import unittest
 from types import SimpleNamespace
 
 from scholarly_translation.models.adapter import (
-    AnthropicTextGenerationAdapter, OpenAITextGenerationAdapter, REJECTION_RETRY_DELAYS,
+    AnthropicTextGenerationAdapter, OpenAITextGenerationAdapter, ProviderRefusedError, REJECTION_RETRY_DELAYS,
 )
 
 
@@ -71,11 +71,19 @@ class RejectionRetryTests(unittest.TestCase):
         self.assertEqual(self.create.sent, len(REJECTION_RETRY_DELAYS) + 1)
 
     def test_ambiguous_and_client_errors_are_never_resent(self):
-        for error in (ConnectionError("reset"), TimeoutError("read"), StatusError(400), StatusError(401)):
+        for error in (ConnectionError("reset"), TimeoutError("read"), StatusError(400)):
             result = self.adapter(error, openai_response()).generate("p", "gpt-6-luna")
             self.assertEqual(result.status, "failed_transport")
             self.assertEqual(self.create.sent, 1, error)
             self.assertEqual(self.slept, [])
+
+    def test_a_refused_key_or_an_empty_account_stops_at_once(self):
+        empty = StatusError(429)
+        empty.code = "insufficient_quota"
+        for error in (StatusError(401), StatusError(403), empty):
+            with self.assertRaises(ProviderRefusedError):
+                self.adapter(error, openai_response()).generate("p", "gpt-6-luna")
+            self.assertEqual((self.create.sent, self.slept), (1, []))
 
     def test_connection_that_never_opened_is_resent(self):
         for name in ("ConnectError", "ConnectTimeout"):
