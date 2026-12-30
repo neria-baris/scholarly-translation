@@ -19,11 +19,6 @@ Two context-selection branches exist for a single translation unit:
   unit by unit. With no model capabilities supplied at all, this reduces
   exactly to the historical one-previous/one-next-unit behavior so existing
   callers are unaffected.
-
-A third, explicitly separate mode - translating an entire chapter *as the
-target* in one request, for comparing against per-unit translation - is
-``build_whole_chapter_translation_request`` in ``translation.py``; nothing
-in this module makes that the default.
 """
 from __future__ import annotations
 

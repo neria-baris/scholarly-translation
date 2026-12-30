@@ -1,3 +1,12 @@
+# Current state - REVIEW-FIXES-3 done, release 1.0.2 being prepared (Claude Code conductor, 2026-12-30)
+The rest of the code review is fixed and the superfluous code removed (contract audit/contracts/review_fixes_3.md, evidence in run_history and gate_history). The user asked for a new version when this is finished; 1.0.2 carries everything since 1.0.1.
+Partly done: learning cursor() still renders the chapter; learning service.json still grows. Without a control store the semantic-review command counts its default budget at Luna rates.
+User decisions: several chapters at once (20-26% of the former time with four, some risk to continuity); removing the documented command-line approval chain; 23 old upload folders; abandoning a prepared learning book.
+Not verified on a live model (no paid calls): prompt wording and real speed.
+Uncommitted: only the untracked comic PDF (do not commit).
+Next action: build, trial-install and publish 1.0.2 (memory: public release channel); stop and tell the user before anything goes out if a check fails.
+
+---
 # Current state - TRANSLATION-LOGIC A-D, SPEED-1, CLEAN-TEXT-1 done (Claude Code conductor, 2026-12-30)
 All eleven translation-logic items (contract audit/contracts/translation_logic.md), including correcting a name or term inside a book (translate/term_correction.py). SPEED-1 (audit/contracts/parallel_calls.md): the independent calls of a chapter run up to six at a time with unchanged prompts; replayed on saved call durations a book takes 56-78% of the former time, a single-chapter article 34-37%. CLEAN-TEXT-1 (audit/contracts/clean_text.md): one form for each mark in new books, typing defects corrected.
 Not verified on a live model (no paid calls were made): the new prompt wording and the real speed; with ChatGPT-plan billing, six calls at once could reach the plan's limit sooner.

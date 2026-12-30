@@ -1318,3 +1318,6 @@ User: the program in 20% of today's time, better and cleaner translations, witho
 
 ## 2026-12-30T16:58:57Z | CLEAN-TEXT-1
 User: cleaner translations. Contract audit/contracts/clean_text.md. Conductor alone. Mechanical clean-up of new books, typing defects sent with the chapter's corrections, time estimate adjusted to the parallel calls. Tried read-only on eight saved books. No paid provider calls.
+
+## 2026-12-30T17:39:25Z | REVIEW-FIXES-3
+User: the rest of the review list (bugs, slowness, superfluous code) and then a new version. Contract audit/contracts/review_fixes_3.md. Conductor plus four builders in own worktrees (learning+comics, intake+export+core, review+terminology, updater+account+budget), reviewed and merged one by one. No provider calls.
