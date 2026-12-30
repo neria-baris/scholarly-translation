@@ -45,22 +45,19 @@
 
 ## Imported by
 
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 13, import)
 - [scholarly_translation/core/segmentation.py](segmentation.py.md) (line 9, import)
 - [scholarly_translation/core/source_reading.py](source_reading.py.md) (line 15, import)
-- [scholarly_translation/core/store.py](store.py.md) (line 9, import)
 - [scholarly_translation/sources/epub_extract.py](../sources/epub_extract.py.md) (line 30, import)
 - [scholarly_translation/sources/ocr.py](../sources/ocr.py.md) (line 18, import)
-- [scholarly_translation/sources/pdf_extract.py](../sources/pdf_extract.py.md) (line 17, import)
+- [scholarly_translation/sources/pdf_extract.py](../sources/pdf_extract.py.md) (line 16, import)
 - [tests/_long_docs_synth.py](../../tests/_long_docs_synth.py.md) (line 5, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 18, import)
-- [tests/core/test_data_spine.py](../../tests/core/test_data_spine.py.md) (line 11, import)
-- [tests/core/test_skeleton.py](../../tests/core/test_skeleton.py.md) (line 21, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 16, import)
+- [tests/core/test_data_spine.py](../../tests/core/test_data_spine.py.md) (line 6, import)
+- [tests/core/test_skeleton.py](../../tests/core/test_skeleton.py.md) (line 3, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 369, import)
-- [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 21, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 20, import)
-- [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 14, import)
-- [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 27, import)
+- [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 12, import)
+- [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 25, import)
 
 ## Top-level constants
 

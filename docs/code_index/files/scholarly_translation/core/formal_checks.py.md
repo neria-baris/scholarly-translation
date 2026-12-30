@@ -45,17 +45,13 @@
 
 - [scholarly_translation/core/article_layout.py](article_layout.py.md) (line 399, import)
 - [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 26, import)
-- [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 20, import)
-- [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 24, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 24, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 52, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 22, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 10, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 19, import)
-- [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 10, import)
-- [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 12, import)
 - [tests/translate/test_scholarly_math.py](../../tests/translate/test_scholarly_math.py.md) (line 26, import)
-- [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 15, import)
+- [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 13, import)
 
 ## Top-level constants
 

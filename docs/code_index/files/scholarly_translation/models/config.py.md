@@ -46,17 +46,14 @@
 
 ## Imported by
 
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 630, import)
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 762, import)
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 41, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 466, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 509, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 760, import)
-- [scholarly_translation/models/adapter.py](adapter.py.md) (line 19, import)
+- [scholarly_translation/models/adapter.py](adapter.py.md) (line 15, import)
 - [scholarly_translation/models/settings.py](settings.py.md) (line 20, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 35, import)
 - [scholarly_translation/review/review_salvage.py](../review/review_salvage.py.md) (line 17, import)
-- [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 33, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 31, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 58, import)
 - [scholarly_translation/translate/job_blocks.py](../translate/job_blocks.py.md) (line 16, import)
@@ -68,7 +65,6 @@
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 22, import)
 - [tests/models/test_model_config.py](../../tests/models/test_model_config.py.md) (line 23, import)
 - [tests/models/test_reasoning_choice.py](../../tests/models/test_reasoning_choice.py.md) (line 17, import)
-- [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 22, import)
 - [tests/review/test_review_salvage.py](../../tests/review/test_review_salvage.py.md) (line 16, import)
 - [tests/review/test_review_suggestions.py](../../tests/review/test_review_suggestions.py.md) (line 14, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 27, import)

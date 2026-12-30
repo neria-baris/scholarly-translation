@@ -2,7 +2,7 @@
 
 - Source: [tests/ocr_fixture.py](../../../../tests/ocr_fixture.py)
 - Kind: python
-- Lines: 130
+- Lines: 139
 
 ## Module docstring
 
@@ -12,12 +12,12 @@
 
 ### Internal (repo files)
 
-- none
+- `from scholarly_translation.sources import scanned_ocr` -> [scholarly_translation/sources/scanned_ocr.py](../scholarly_translation/sources/scanned_ocr.py.md) (line 20, via unique basename)
 
 ### External (third-party)
 
-- `PIL` (lines 14)
-- `reportlab` (lines 15, 16, 17)
+- `PIL` (lines 15)
+- `reportlab` (lines 16, 17, 18)
 
 ### Standard library
 
@@ -25,6 +25,7 @@
 - `io` (lines 10)
 - `pathlib` (lines 12)
 - `sys` (lines 11)
+- `unittest` (lines 13)
 
 ### Unresolved internal-looking imports
 
@@ -44,8 +45,8 @@
 
 ## Imported by
 
-- [tests/core/test_structure.py](core/test_structure.py.md) (line 19, import)
-- [tests/sources/test_ocr.py](sources/test_ocr.py.md) (line 18, import)
+- [tests/core/test_structure.py](core/test_structure.py.md) (line 14, import)
+- [tests/sources/test_ocr.py](sources/test_ocr.py.md) (line 12, import)
 
 ## Top-level constants
 
@@ -55,11 +56,12 @@
 
 ## Classes and functions
 
-- **function `_render_text_image`** [L24-34]: `def _render_text_image(text: str, size=(900, 220), blur: bool = False, font_path='arial.ttf') -> Image.Image`
-- **function `_embed_image_page`** [L37-46]: `def _embed_image_page(c: canvas.Canvas, image: Image.Image, page_width: float, page_height: float) -> None`
-- **function `build_image_only_fixture`** [L49-54]: `def build_image_only_fixture(path) -> None` - Single clear image-only English page, no text layer.
-- **function `build_multi_page_mixed_fixture`** [L57-63]: `def build_multi_page_mixed_fixture(path) -> None` - Page 1 clear image-only English, page 2 blurred image-only French.
-- **function `build_language_fixture`** [L66-75]: `def build_language_fixture(path, language='en') -> None` - Original clear/degraded synthetic pages; no claim about real scholarly accuracy.
-- **function `build_digital_plus_image_fixture`** [L78-86]: `def build_digital_plus_image_fixture(path) -> None` - Page 1 real digital text, page 2 image-only: selection/skip producer-consumer fixture.
-- **function `write_fake_tesseract`** [L89-130]: `def write_fake_tesseract(tmp_dir: Path, behavior: str) -> Path` - Write a tiny local fake engine implementing (image, 'stdout', '-l', lang, 'tsv') -> stdout/exit.
+- **function `_render_text_image`** [L27-37]: `def _render_text_image(text: str, size=(900, 220), blur: bool = False, font_path='arial.ttf') -> Image.Image`
+- **function `_embed_image_page`** [L40-49]: `def _embed_image_page(c: canvas.Canvas, image: Image.Image, page_width: float, page_height: float) -> None`
+- **function `build_image_only_fixture`** [L52-57]: `def build_image_only_fixture(path) -> None` - Single clear image-only English page, no text layer.
+- **function `build_multi_page_mixed_fixture`** [L60-66]: `def build_multi_page_mixed_fixture(path) -> None` - Page 1 clear image-only English, page 2 blurred image-only French.
+- **function `build_language_fixture`** [L69-78]: `def build_language_fixture(path, language='en') -> None` - Original clear/degraded synthetic pages; no claim about real scholarly accuracy.
+- **function `build_digital_plus_image_fixture`** [L81-89]: `def build_digital_plus_image_fixture(path) -> None` - Page 1 real digital text, page 2 image-only: selection/skip producer-consumer fixture.
+- **function `write_fake_tesseract`** [L92-133]: `def write_fake_tesseract(tmp_dir: Path, behavior: str) -> Path` - Write a tiny local fake engine implementing (image, 'stdout', '-l', lang, 'tsv') -> stdout/exit.
+- **function `run_ocr_with`** [L136-139]: `def run_ocr_with(engine, pdf_path, document, folder) -> dict` - The app's local OCR of the scanned pages, with ``engine`` as the Tesseract executable.
 

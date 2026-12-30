@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_lit_budget_prompts.py](../../../../../tests/translate/test_lit_budget_prompts.py)
 - Kind: python
-- Lines: 192
+- Lines: 187
 
 ## Module docstring
 
@@ -17,7 +17,6 @@
 - `from scholarly_translation.translate.document_draft import DocumentDraftError, DocumentJobs, validate_settings` -> [scholarly_translation/translate/document_draft.py](../../scholarly_translation/translate/document_draft.py.md) (line 9, via unique basename)
 - `from scholarly_translation.models.adapter import TextGenerationResult` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 12, via unique basename)
 - `from scholarly_translation.translate.translation_profiles import PROMPT_VERSIONS, style_profile_text` -> [scholarly_translation/translate/translation_profiles.py](../../scholarly_translation/translate/translation_profiles.py.md) (line 13, via unique basename)
-- `from scholarly_translation.review.human_review import REVIEW_REQUIRED_TRIGGER_TYPES` -> [scholarly_translation/review/human_review.py](../../scholarly_translation/review/human_review.py.md) (line 181, via unique basename) (inside a function)
 
 ### External (third-party)
 
@@ -75,12 +74,11 @@
 - **test `PromptRenderTests.test_notebook_must_be_string`** [L112-114]: `def test_notebook_must_be_string(self)`
 - **test `PromptRenderTests.test_prompt_texts_mention_new_checks`** [L116-123]: `def test_prompt_texts_mention_new_checks(self)`
 - **test `PromptRenderTests.test_literary_style_guidance_and_version_bump`** [L125-154]: `def test_literary_style_guidance_and_version_bump(self)`
-- **class `LiteraryTriggerTests(unittest.TestCase)`** [L157-188]
+- **class `LiteraryTriggerTests(unittest.TestCase)`** [L157-183]
 - **method `LiteraryTriggerTests._types`** [L161-162]: `def _types(self, unit, profile)`
 - **test `LiteraryTriggerTests.test_literary_triggers_fire_on_dialogue_and_markers`** [L164-166]: `def test_literary_triggers_fire_on_dialogue_and_markers(self)`
 - **test `LiteraryTriggerTests.test_deterministic`** [L168-171]: `def test_deterministic(self)`
 - **test `LiteraryTriggerTests.test_plain_prose_has_no_literary_triggers`** [L173-174]: `def test_plain_prose_has_no_literary_triggers(self)`
 - **test `LiteraryTriggerTests.test_scholarly_and_default_unchanged`** [L176-178]: `def test_scholarly_and_default_unchanged(self)`
-- **test `LiteraryTriggerTests.test_literary_types_are_not_human_review_required`** [L180-183]: `def test_literary_types_are_not_human_review_required(self)`
-- **test `LiteraryTriggerTests.test_bounded`** [L185-188]: `def test_bounded(self)`
+- **test `LiteraryTriggerTests.test_bounded`** [L180-183]: `def test_bounded(self)`
 

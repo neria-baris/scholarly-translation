@@ -43,9 +43,9 @@
 ## Imported by
 
 - [scholarly_translation/budget/reasoning_budget.py](../budget/reasoning_budget.py.md) (line 6, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 599, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 661, import)
-- [scholarly_translation/models/adapter.py](adapter.py.md) (line 18, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 598, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 660, import)
+- [scholarly_translation/models/adapter.py](adapter.py.md) (line 14, import)
 - [scholarly_translation/models/chatgpt_plan.py](chatgpt_plan.py.md) (line 16, import)
 - [scholarly_translation/models/config.py](config.py.md) (line 15, import)
 - [scholarly_translation/models/settings.py](settings.py.md) (line 19, import)
@@ -53,7 +53,7 @@
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 36, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 527, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 1132, import)
-- [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 710, import)
+- [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 691, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 833, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1143, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 18, import)

@@ -46,12 +46,12 @@
 
 ## Imported by
 
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 511, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 747, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 510, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 746, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 78, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 477, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 497, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 706, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 469, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 489, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 649, import)
 - [tests/models/test_chatgpt_plan.py](../../tests/models/test_chatgpt_plan.py.md) (line 13, import)
 
 ## Top-level constants

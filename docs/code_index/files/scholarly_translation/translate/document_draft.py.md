@@ -92,7 +92,7 @@
 - [tests/review/test_review_salvage.py](../../tests/review/test_review_salvage.py.md) (line 22, import)
 - [tests/review/test_review_suggestions.py](../../tests/review/test_review_suggestions.py.md) (line 19, import)
 - [tests/sources/test_long_docs_input.py](../../tests/sources/test_long_docs_input.py.md) (line 13, import)
-- [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 71, import)
+- [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 68, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 22, import)
 - [tests/translate/test_article_notes.py](../../tests/translate/test_article_notes.py.md) (line 18, import)
 - [tests/translate/test_chapter_pipeline.py](../../tests/translate/test_chapter_pipeline.py.md) (line 15, import)

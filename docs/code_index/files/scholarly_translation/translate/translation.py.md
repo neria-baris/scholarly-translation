@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/translation.py](../../../../../scholarly_translation/translate/translation.py)
 - Kind: python
-- Lines: 715
+- Lines: 696
 
 ## Module docstring
 
@@ -18,11 +18,11 @@
 - `from ..core.formal_checks import run_formal_checks` -> [scholarly_translation/core/formal_checks.py](../core/formal_checks.py.md) (line 22, via relative)
 - `from .glossary import GlossaryError, effective_fingerprint, resolve_applicable, validate_glossary` -> [scholarly_translation/translate/glossary.py](glossary.py.md) (line 23, via relative)
 - `from ..models.adapter import OPENAI_MAX_OUTPUT_TOKENS, PRICING_VERSION, RATES_PER_MILLION, OpenAIConfigurationError, build_translation_adapter, compute_estimate, estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 24, via relative)
-- `from ..models.config import ModelCapabilities, ModelConfiguration, ProviderDefinition` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 33, via relative)
+- `from ..models.config import ModelCapabilities, ProviderDefinition` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 33, via relative)
 - `from ..core.segmentation import validate_structure` -> [scholarly_translation/core/segmentation.py](../core/segmentation.py.md) (line 34, via relative)
 - `from ..core.source_reading import StructureError, fingerprint, text_hash` -> [scholarly_translation/core/source_reading.py](../core/source_reading.py.md) (line 35, via relative)
 - `from .translation_profiles import CONFIG_VERSIONS, PROMPT_VERSIONS, ProfileError, SUPPORTED_PROFILE_IDS, render_prompt, style_profile_text, validate_approved_decisions, validate_local_state, validate_source_context` -> [scholarly_translation/translate/translation_profiles.py](translation_profiles.py.md) (line 36, via relative)
-- `from ..models.catalog import estimate_cost, CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 710, via relative) (inside a function)
+- `from ..models.catalog import estimate_cost, CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 691, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -56,26 +56,21 @@
 
 ## Imported by
 
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 626, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 597, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 623, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 662, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 596, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 622, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 661, import)
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 43, import)
-- [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 35, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 32, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 60, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 17, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 36, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 533, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 30, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 22, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 356, import)
 - [tests/models/test_model_config.py](../../tests/models/test_model_config.py.md) (line 29, import)
-- [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 27, import)
-- [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 30, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 24, import)
 - [tests/translate/test_context_strategy.py](../../tests/translate/test_context_strategy.py.md) (line 24, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 22, import)
-- [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 31, import)
+- [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 29, import)
 - [tests/ui/test_automation_1_contract.py](../../tests/ui/test_automation_1_contract.py.md) (line 12, import)
 
 ## Top-level constants
@@ -109,6 +104,5 @@
 - **class `TranslationRequest`** [L319-428] decorators: @dataclass(frozen=True) - Resolved, provider-independent translation job. Not yet a result.
 - **method `TranslationRequest.to_metadata_dict`** [L368-428]: `def to_metadata_dict(self) -> dict`
 - **function `build_translation_request`** [L431-564]: `def build_translation_request(structure, glossary, unit_id, profile_id, provider, model, provider_definition=None, capabilities=None, approved_decisions=None, local_state=None, source_context=None, context_headroom_fraction=None, document_state=None) -> TranslationRequest` - Validate and resolve a translation job before any network call.
-- **function `build_translation_request_for_role`** [L567-583]: `def build_translation_request_for_role(structure, glossary, unit_id, profile_id, configuration: ModelConfiguration, role='translator', context_headroom_fraction=None, document_state=None) -> TranslationRequest` - Resolve an explicit role selection before constructing the core request.
-- **function `run_translation`** [L586-715]: `def run_translation(request: TranslationRequest, adapter=None, budget=None, cache=None) -> dict` - Run the resolved request through a text-generation adapter and formal checks.
+- **function `run_translation`** [L567-696]: `def run_translation(request: TranslationRequest, adapter=None, budget=None, cache=None) -> dict` - Run the resolved request through a text-generation adapter and formal checks.
 

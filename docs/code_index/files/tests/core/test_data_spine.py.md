@@ -2,7 +2,7 @@
 
 - Source: [tests/core/test_data_spine.py](../../../../../tests/core/test_data_spine.py)
 - Kind: python
-- Lines: 61
+- Lines: 40
 
 ## Module docstring
 
@@ -12,9 +12,7 @@
 
 ### Internal (repo files)
 
-- `from scholarly_translation.__main__ import cmd_demo` -> [scholarly_translation/__main__.py](../../scholarly_translation/__main__.py.md) (line 10, via unique basename)
-- `from scholarly_translation.core.records import Document, RecordValidationError` -> [scholarly_translation/core/records.py](../../scholarly_translation/core/records.py.md) (line 11, via unique basename)
-- `from scholarly_translation.core.store import load_document, save_document` -> [scholarly_translation/core/store.py](../../scholarly_translation/core/store.py.md) (line 12, via unique basename)
+- `from scholarly_translation.core.records import Document, Page, RecordValidationError, Segment` -> [scholarly_translation/core/records.py](../../scholarly_translation/core/records.py.md) (line 6, via unique basename)
 
 ### External (third-party)
 
@@ -25,11 +23,7 @@
 - `copy` (lines 1)
 - `hashlib` (lines 2)
 - `json` (lines 3)
-- `pathlib` (lines 8)
-- `subprocess` (lines 4)
-- `sys` (lines 5)
-- `tempfile` (lines 6)
-- `unittest` (lines 7)
+- `unittest` (lines 4)
 
 ### Unresolved internal-looking imports
 
@@ -57,8 +51,8 @@
 
 ## Classes and functions
 
-- **class `DataSpineTests(unittest.TestCase)`** [L15-61]
-- **test `DataSpineTests.test_producer_consumer_source_and_metadata`** [L16-29]: `def test_producer_consumer_source_and_metadata(self)`
-- **test `DataSpineTests.test_legacy_reading_never_invents_input_hash`** [L31-46]: `def test_legacy_reading_never_invents_input_hash(self)`
-- **test `DataSpineTests.test_cli_errors_do_not_echo_provider_or_model_values`** [L48-61]: `def test_cli_errors_do_not_echo_provider_or_model_values(self)`
+- **function `_document`** [L9-19]: `def _document()`
+- **class `DataSpineTests(unittest.TestCase)`** [L22-40]
+- **test `DataSpineTests.test_json_round_trip_keeps_source_and_metadata`** [L23-25]: `def test_json_round_trip_keeps_source_and_metadata(self)`
+- **test `DataSpineTests.test_legacy_reading_never_invents_input_hash`** [L27-40]: `def test_legacy_reading_never_invents_input_hash(self)`
 

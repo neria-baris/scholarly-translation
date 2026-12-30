@@ -6,7 +6,7 @@
 
 ## Module docstring
 
-> Gate 1 offline skeleton: synthetic document persistence and inspection.
+> Scholarly Translation: local document translation, learning books and comics.
 
 ## Imports
 

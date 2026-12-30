@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/glossary.py](../../../../../scholarly_translation/translate/glossary.py)
 - Kind: python
-- Lines: 300
+- Lines: 271
 
 ## Module docstring
 
@@ -43,34 +43,22 @@
 
 ## Imported by
 
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 375, import)
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 376, import)
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 621, import)
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 753, import)
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 918, import)
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 975, import)
-- [scholarly_translation/__main__.py](../__main__.py.md) (line 1045, import)
-- [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 21, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 28, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 55, import)
 - [scholarly_translation/translate/translation.py](translation.py.md) (line 23, import)
-- [scholarly_translation/translate/translation_memory.py](translation_memory.py.md) (line 12, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 12, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 13, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 359, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 377, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 398, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 417, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 451, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 498, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 532, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 353, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 369, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 390, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 409, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 443, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 490, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 17, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 20, import)
 - [tests/models/test_timing.py](../../tests/models/test_timing.py.md) (line 12, import)
-- [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 11, import)
 - [tests/review/test_review_salvage.py](../../tests/review/test_review_salvage.py.md) (line 14, import)
 - [tests/review/test_review_suggestions.py](../../tests/review/test_review_suggestions.py.md) (line 12, import)
-- [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 13, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 19, import)
 - [tests/translate/test_article_notes.py](../../tests/translate/test_article_notes.py.md) (line 22, import)
 - [tests/translate/test_chapter_pipeline.py](../../tests/translate/test_chapter_pipeline.py.md) (line 16, import)
@@ -81,8 +69,8 @@
 - [tests/translate/test_names_crossqa_integration.py](../../tests/translate/test_names_crossqa_integration.py.md) (line 15, import)
 - [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 19, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 14, import)
-- [tests/translate/test_terminology.py](../../tests/translate/test_terminology.py.md) (line 12, import)
-- [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 16, import)
+- [tests/translate/test_terminology.py](../../tests/translate/test_terminology.py.md) (line 9, import)
+- [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 14, import)
 - [tests/ui/test_automation_1_contract.py](../../tests/ui/test_automation_1_contract.py.md) (line 13, import)
 - [tests/ui/test_automation_2_contract.py](../../tests/ui/test_automation_2_contract.py.md) (line 9, import)
 
@@ -105,5 +93,4 @@
 - **function `review_rule`** [L177-210]: `def review_rule(store, rule_id, expected_version, expected_rule_fingerprint, actor, actor_kind, reason, status, target_term=None, scope=None)`
 - **function `resolve_applicable`** [L213-264]: `def resolve_applicable(store, structure, unit_id)` - Return applicable approved/proposed rules for a real, validated unit.
 - **function `effective_fingerprint`** [L267-271]: `def effective_fingerprint(rules)` - Only applied terminology meaning/scope; review metadata is not a dependency.
-- **function `validate_resolution`** [L274-300]: `def validate_resolution(resolution, unit)`
 
