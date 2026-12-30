@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 560 tracked files; 253 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 561 tracked files; 253 code files (linked to their pages).
 
 ## (repo root)
 
@@ -126,6 +126,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 560 tracked file
 | `single_server_instance.md` | markdown | 22 lines | SINGLE-INSTANCE — one local server per data folder |
 | `target_languages.md` | markdown | 48 lines | TARGET-LANGUAGES — target-language packs, deterministic output checks, target choice in the UI |
 | `topic_layout.md` | markdown | 31 lines | Contract: TOPIC-LAYOUT (package and tests by topic/role) |
+| `translation_logic.md` | markdown | 42 lines | TRANSLATION-LOGIC — fixes to the translation process itself |
 | `ui_decisions.md` | markdown | 9 lines | UI source and terminology decisions |
 | `ui_library_redesign.md` | markdown | 14 lines | UI-LIBRARY-REDESIGN — the library design in the real application |
 | `ui_local.md` | markdown | 10 lines | Local UI shell contract |
@@ -662,12 +663,12 @@ The generated index itself (`docs/code_index/`) is not indexed. 560 tracked file
 
 | File | Kind | Size | Purpose |
 |---|---|---|---|
-| `04_independent_semantic_review.md` | markdown | 80 lines | Independent Semantic Review Runtime Prompt |
+| `04_independent_semantic_review.md` | markdown | 81 lines | Independent Semantic Review Runtime Prompt |
 | `05_candidate_comparison.md` | markdown | 53 lines | Candidate Translation Comparison Runtime Prompt |
-| `06_chapter_level_qa.md` | markdown | 101 lines | Chapter-Level QA Runtime Prompt |
+| `06_chapter_level_qa.md` | markdown | 102 lines | Chapter-Level QA Runtime Prompt |
 | `07_book_notebook_keeper.md` | markdown | 45 lines | Book Notebook Keeper Runtime Prompt |
 | `08_ocr_vision_review.md` | markdown | 20 lines | OCR Vision Review Runtime Prompt |
-| `09_name_table.md` | markdown | 32 lines |  |
+| `09_name_table.md` | markdown | 33 lines |  |
 | `10_cross_chapter_qa.md` | markdown | 47 lines | Cross-Chapter QA Runtime Prompt |
 | `14_comic_recognition.md` | markdown | 28 lines | Comic Text Recognition Runtime Prompt |
 | `15_comic_translation.md` | markdown | 54 lines | Comic Translation Runtime Prompt |
@@ -694,12 +695,12 @@ The generated index itself (`docs/code_index/`) is not indexed. 560 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 698 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2345 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2348 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 296 lines | Session D: semantic-unit, chapter-aware translation context selection. |
 | [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1511 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 300 lines | Versioned scholarly terminology glossary. |
 | [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 331 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
-| [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 510 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
+| [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 517 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
 | [translation.py](files/scholarly_translation/translate/translation.py.md) | python | 906 lines | Gate 7: smallest source-bound scholarly translation job. |
 | [translation_memory.py](files/scholarly_translation/translate/translation_memory.py.md) | python | 163 lines | Exact source-bound, human-approved translation memory. |
 | [translation_profiles.py](files/scholarly_translation/translate/translation_profiles.py.md) | python | 215 lines | Gate 12: versioned scholarly/literary translation profile prompts. |
@@ -958,10 +959,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 560 tracked file
 | [test_document_draft.py](files/tests/translate/test_document_draft.py.md) | python | 813 lines |  |
 | [test_job_blocks.py](files/tests/translate/test_job_blocks.py.md) | python | 393 lines | BLOCK-DECISIONS: user-decided budget/stop blocks (audit/contracts/user_decided_blocks.md). |
 | [test_lit_budget_prompts.py](files/tests/translate/test_lit_budget_prompts.py.md) | python | 195 lines | LIT-NOTEBOOK component D: mandatory budget, sharper literary prompts, literary risk triggers. |
-| [test_lit_notebook_integration.py](files/tests/translate/test_lit_notebook_integration.py.md) | python | 391 lines | LIT-NOTEBOOK integration: rolling book notebook wired into the chapter engine, |
+| [test_lit_notebook_integration.py](files/tests/translate/test_lit_notebook_integration.py.md) | python | 406 lines | LIT-NOTEBOOK integration: rolling book notebook wired into the chapter engine, |
 | [test_long_docs_integration.py](files/tests/translate/test_long_docs_integration.py.md) | python | 148 lines | LONG-DOCS integration: structural chapters + size fitting + unit policy wired |
 | [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 403 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
-| [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 362 lines |  |
+| [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 377 lines |  |
 | [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 388 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
 | [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 410 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |

@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/chapter_pipeline.py](../../../../../scholarly_translation/translate/chapter_pipeline.py)
 - Kind: python
-- Lines: 2345
+- Lines: 2348
 
 ## Module docstring
 
@@ -39,9 +39,9 @@
 - `from ..core.work_journal import WorkJournal, step_identity` -> [scholarly_translation/core/work_journal.py](../core/work_journal.py.md) (line 35, via relative)
 - `from ..core import target_languages` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 36, via relative)
 - `from ..core.target_languages import localize` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 37, via relative)
-- `from ..models.catalog import resolve` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 444, via relative) (inside a function)
-- `from ..core.document_structure import DEFAULT_MAX_UNIT_WORDS` -> [scholarly_translation/core/document_structure.py](../core/document_structure.py.md) (line 1574, via relative) (inside a function)
-- `from .document_draft import chapter_groups` -> [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 2041, via relative) (inside a function)
+- `from ..models.catalog import resolve` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 447, via relative) (inside a function)
+- `from ..core.document_structure import DEFAULT_MAX_UNIT_WORDS` -> [scholarly_translation/core/document_structure.py](../core/document_structure.py.md) (line 1577, via relative) (inside a function)
+- `from .document_draft import chapter_groups` -> [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 2044, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -58,7 +58,7 @@
 - `pathlib` (lines 10)
 - `re` (lines 6)
 - `time` (lines 7)
-- `types` (lines 1607, 2010)
+- `types` (lines 1610, 2013)
 
 ### Unresolved internal-looking imports
 
@@ -179,115 +179,115 @@
 - **function `_text_at_review`** [L119-122]: `def _text_at_review(record)` - The text unit reviews and chapter QA saw: they run before any correction.
 - **function `_issue_still_present`** [L124-129]: `def _issue_still_present(issue, record)` - False once a later correction or edit rewrote the span the issue cites.
 - **function `_sent_issue_keys`** [L131-137]: `def _sent_issue_keys(record, located)`
-- **function `_chapter_issue_plan`** [L139-170]: `def _chapter_issue_plan(job, key, records, chapter)` - Pure. ``({unit_id: (issues to send, keys already sent)}, exceptions)`` for one chapter's
-- **function `review_suggestions`** [L172-188]: `def review_suggestions(job)` - ``{chapter index: unit count}``: finished chapters whose stored reviews hold suggestions
-- **function `enable_review_suggestions`** [L192-205]: `def enable_review_suggestions(job)` - Reopen the finished chapters with unsent review suggestions; the normal resume corrects
-- **class `ChapterPipelineError(ValueError)`** [L207-208]
-- **class `PipelinePaused(ChapterPipelineError)`** [L210-211]
-- **function `_require`** [L213-215]: `def _require(condition, message)`
-- **function `estimate_output_token_cap`** [L217-218]: `def estimate_output_token_cap(source_chars)`
-- **function `_units_by_id`** [L220-221]: `def _units_by_id(structure)`
-- **function `_tok`** [L235-245]: `def _tok(text, model=None)`
-- **function `_ub`** [L248-262]: `def _ub(text, model=None)` - ``_tok(text, model)['upper_bound']`` without encoding text whose bound is the byte bound.
-- **function `_count_prompt`** [L265-273]: `def _count_prompt(prompt, model=None)` - Same contract as ``count_tokens`` (``upper_bound`` never below the exact
-- **function `_prompt_ub`** [L276-280]: `def _prompt_ub(prompt, model=None)` - ``_count_prompt(prompt, model)['upper_bound']``, counted the same way through ``_ub``.
-- **class `_TermResolver`** [L283-346] - Per-plan terminology resolution with the semantics of
-- **method `_TermResolver.__init__`** [L288-307]: `def __init__(self, structure, glossary, structure_fingerprint=None, glossary_fingerprint=None)`
-- **method `_TermResolver.unit`** [L309-311]: `def unit(self, uid)`
-- **method `_TermResolver.line`** [L313-318]: `def line(self, uid)`
-- **method `_TermResolver.terms`** [L320-346]: `def terms(self, uid)` - Effective approved rules for one unit as ``[(rule_id, term_dict)]``.
-- **function `_prefix_head`** [L351-353]: `def _prefix_head(language, profile)`
-- **function `_prefix`** [L355-364]: `def _prefix(structure, glossary, ids, profile, _resolver=None)`
-- **function `_batch_suffix`** [L366-377]: `def _batch_suffix(unit_ids, document_state)`
-- **function `build_batch_translation_prompt`** [L388-404]: `def build_batch_translation_prompt(structure, glossary, unit_ids, profile_id, document_state=None, source_unit_ids=None, _resolver=None, _prefix_text=None)`
-- **function `_envelope_tokens`** [L406-407]: `def _envelope_tokens(unit_id)`
-- **function `_translation_cap`** [L409-411]: `def _translation_cap(units)`
-- **function `_review_cap`** [L413-415]: `def _review_cap(selection, count=1)`
-- **function `_unit_review_cap`** [L417-419]: `def _unit_review_cap(selection, record)`
-- **function `_short_unit`** [L423-426]: `def _short_unit(record)` - Headings and labels (at most three words): chapter QA still sees them, but the
-- **function `_fits`** [L433-437]: `def _fits(prompt, selection, cap)`
-- **function `_resolve_required_roles`** [L439-453]: `def _resolve_required_roles(configuration, quality)`
-- **function `_dummy_target`** [L455-458]: `def _dummy_target()` - One target-script letter for planner placeholders (Hebrew: alef).
-- **function `_synthetic_target`** [L460-465]: `def _synthetic_target(source)`
-- **function `_review_request`** [L467-477]: `def _review_request(role, records, configuration, profile, cap, policy='all', book_notebook='')`
-- **function `_render_review`** [L479-494]: `def _render_review(request, role, unit_notebook='')`
-- **function `_review_focus`** [L524-529]: `def _review_focus(flag_types)`
-- **function `_review_transport`** [L531-535]: `def _review_transport(prompt, request, role, prefix, ids)`
-- **function `_quote`** [L537-552]: `def _quote(selection, definition, prompt, cap)`
-- **function `_pack_fast`** [L554-606]: `def _pack_fast(items, weights, verdict, exact_fits, message='one semantic unit cannot fit this role including prompt and output')` - Greedy contiguous packing with the same decisions as exact repacking.
-- **function `_verdict_for`** [L609-620]: `def _verdict_for(selection, base_tokens, base_bytes, cap_of)`
-- **function `_translation_cap_of`** [L622-623]: `def _translation_cap_of(size, sums)`
-- **function `_terms_piece`** [L625-627]: `def _terms_piece(resolver, uid)`
-- **function `_translation_weights`** [L629-642]: `def _translation_weights(units, model, resolver, full)`
-- **function `_translation_base`** [L644-652]: `def _translation_base(selection, units, resolver, profile_id, document_state, full, full_prefix)`
-- **function `_full_reading_fits`** [L654-670]: `def _full_reading_fits(units, translator, resolver, full_prefix, document_state, translation_prompt)` - ``all(_fits(prompt([u])) for u in units)`` without rendering and counting
-- **function `_pack_translation`** [L672-677]: `def _pack_translation(units, translator, resolver, profile_id, document_state, full, full_prefix, translation_prompt)`
-- **function `_pack_qa`** [L679-712]: `def _pack_qa(records, qa_selection, configuration, profile_id, resolver, full_prefix, qa_prompt, book_notebook='')`
-- **function `is_notebook_job`** [L738-740]: `def is_notebook_job(job)` - Single predicate: jobs planned with a book notebook; legacy jobs keep document_state.
-- **function `resolve_keeper_role`** [L742-749]: `def resolve_keeper_role(configuration)`
-- **function `keeper_output_cap`** [L751-756]: `def keeper_output_cap(selection, override=None)` - Keeper output bound; ``override`` is a user decision (job setting) that may
-- **function `_middle_trim`** [L758-763]: `def _middle_trim(text, limit)`
-- **function `_bounded_keeper_prompt`** [L765-777]: `def _bounded_keeper_prompt(source, hebrew, excerpt, chapter_index, profile_id, selection, cap, story_words=DEFAULT_STORY_WORDS, names_text='')` - Keeper prompt that fits the keeper role; the middle of the chapter source and
-- **function `notebook_budget`** [L779-781]: `def notebook_budget(selection)` - Notebook excerpt budget: up to 60000 tokens, at most 1/10 of the role's usable context.
-- **function `names_budget`** [L783-785]: `def names_budget(selection)` - NAMES block budget: up to 8000 tokens, at most 1/20 of the role's usable context.
-- **function `_keeper_reserve`** [L787-790]: `def _keeper_reserve(selection)` - Planning reserve for the keeper's notebook input (excerpt incl. story, and the name table); the
-- **function `_names_text`** [L792-797]: `def _names_text(job, text, selection, budget=None)` - Binding NAMES block for ``text`` (every name when ``text`` is None); empty without a table.
-- **function `_join_context`** [L799-800]: `def _join_context(*parts)`
-- **function `bridge_chars`** [L802-804]: `def bridge_chars(selection)` - Per-side bridge size: 4000 chars, less for small-context models.
-- **function `_filler`** [L806-813]: `def _filler(char, length)` - ``char * length`` with every 64th char replaced by whitespace of the same UTF-8
-- **function `_synthetic_notebook_excerpt`** [L815-816]: `def _synthetic_notebook_excerpt(budget=BOOK_NOTEBOOK_TOKEN_BUDGET)`
-- **function `_synthetic_book_context`** [L818-820]: `def _synthetic_book_context(budget=BOOK_NOTEBOOK_TOKEN_BUDGET, bridge=BRIDGE_CHARS, names=NAMES_TOKEN_BUDGET)`
-- **function `_tail_at_boundary`** [L822-831]: `def _tail_at_boundary(text, limit=BRIDGE_CHARS)` - Last <= ``limit`` chars of ``text`` starting at a paragraph or sentence boundary when one exists.
-- **function `_book_context`** [L833-847]: `def _book_context(job, groups, index, selection)` - Rendered translation context for chapter ``index``: notebook excerpt plus a bounded
-- **function `_has_role`** [L849-854]: `def _has_role(configuration, role)`
-- **function `_keeper_note`** [L856-858]: `def _keeper_note(job, text)`
-- **function `_clear_keeper_notes`** [L860-866]: `def _clear_keeper_notes(job, index, partial=True)` - A successful keeper update of chapter ``index`` retires that chapter's earlier failure notes.
-- **function `_merge_names`** [L868-875]: `def _merge_names(job, entries, chapter_index, origin)` - Add-only merge into the job's name table; identical Hebrew for different names is noted.
-- **function `_run_keeper`** [L879-944]: `def _run_keeper(job, key, index, records, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, tail_usd, prefix=None)` - Update the book notebook from chapter ``index``. Never fails the job for the keeper:
-- **function `_remaining_reserve`** [L948-951]: `def _remaining_reserve(job)` - Conservative ceiling of the chapters not completed yet (protected from table/window calls).
-- **function `_source_prompt`** [L953-960]: `def _source_prompt(job, groups, first, last, selection, profile, language, ask_voice=False)` - Source-pass prompt for chapters ``first..last`` of the ORIGINAL book and the names so far;
-- **function `_source_chunk`** [L962-977]: `def _source_chunk(job, groups, first, selection, profile, language, cap, ask_voice=False)` - Last chapter of the next chunk from ``first``: consecutive chapters within
-- **function `_seed_user_terms`** [L979-995]: `def _seed_user_terms(job, structure)` - USER-TERMS: the personal-glossary terms of the job's snapshot that occur in the document
-- **function `_run_name_table`** [L997-1054]: `def _run_name_table(job, groups, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory)` - Build the book's name table before chapter 1 by reading the whole ORIGINAL book in chunks
-- **function `_unit_notebook`** [L1056-1060]: `def _unit_notebook(job, record, selection)` - Unit-review context: the names in the unit, then the notebook entries matching it.
-- **function `_window_records`** [L1062-1068]: `def _window_records(job, groups, start, end)`
-- **function `_cross_reference`** [L1070-1073]: `def _cross_reference(window_start, low)` - The overlap chapter of a window/part: already checked with the chapters before it, so it
-- **function `_cross_prompt`** [L1075-1083]: `def _cross_prompt(job, groups, start, end, selection, profile, reference=None)`
-- **function `_cross_parts`** [L1085-1098]: `def _cross_parts(job, groups, start, end, selection, profile, cap)` - Contiguous parts of a window (at least two chapters, one chapter of overlap) whose prompt
-- **function `_run_cross_windows`** [L1100-1125]: `def _run_cross_windows(job, groups, structure, glossary, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, save, format_repaired)` - Run every due cross-chapter QA window once, in order: chapters 1-8, 8-15, 15-22, ...
-- **function `_cross_skip`** [L1127-1130]: `def _cross_skip(job, state, start, end, reason, save)`
-- **function `_exception_once`** [L1132-1134]: `def _exception_once(job, exception)`
-- **function `_run_cross_window`** [L1136-1245]: `def _run_cross_window(job, groups, structure, glossary, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, save, format_repaired, key, state, qa_selection, cap)` - One window; returns False when the window was skipped because of a failed call or budget
-- **function `cross_review_available`** [L1247-1260]: `def cross_review_available(job)` - True when the cross-chapter review can be prepared for this job (see enable_cross_review).
-- **function `enable_cross_review`** [L1262-1286]: `def enable_cross_review(job)` - Prepare the name table and the cross-chapter QA windows for an existing notebook job; the
-- **function `plan_chapter`** [L1288-1438]: `def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_id, document_state=None, headroom_fraction=None, keeper=False)`
-- **function `_passthrough_plan`** [L1440-1457]: `def _passthrough_plan(structure, glossary, configuration, quality, profile_id, keeper)` - Plan for a chapter group holding only passthrough units: no provider call.
-- **function `estimate_preview`** [L1459-1462]: `def estimate_preview(*args, **kwargs)`
-- **function `_balanced_cuts`** [L1468-1502]: `def _balanced_cuts(chars, preferred, parts, limit)` - Cut positions (indices where a new part starts) splitting ``chars`` into
-- **function `_heading_boundaries`** [L1504-1511]: `def _heading_boundaries(structure, unit_ids)` - Indices of units whose first linked node is not a plain paragraph.
-- **function `fit_chapter_groups`** [L1513-1562]: `def fit_chapter_groups(structure, glossary, groups, configuration, quality, profile_id)` - Split any chapter group that exceeds ``MAX_CHAPTER_SOURCE_CHARS`` or whose
-- **function `unit_policy_for`** [L1568-1589]: `def unit_policy_for(configuration)` - ``None`` when the default unit size keeps a worst-case unit's output cap
-- **function `units_fit_translator`** [L1591-1597]: `def units_fit_translator(structure, configuration)` - True when every actual unit's worst-case output stays within half the
-- **function `repartition_qa_groups`** [L1599-1622]: `def repartition_qa_groups(unit_records, capabilities, headroom_fraction=None, *, selection=None)`
-- **function `_split_until_fits`** [L1624-1633]: `def _split_until_fits(groups, fits)` - Halve only the groups that do not fit; the others (and their saved results) keep their place.
-- **function `_qa_group_fits`** [L1635-1639]: `def _qa_group_fits(group, configuration, profile, selection, notebook, prefix)` - The group with everything its real call carries: notebook, names and source units.
-- **function `detect_risk_triggers`** [L1641-1652]: `def detect_risk_triggers(record, profile=None)`
-- **function `_correction_prompt`** [L1654-1662]: `def _correction_prompt(record, issues)`
-- **function `_correction_issue_limit`** [L1664-1669]: `def _correction_issue_limit(record, selection, cap)`
-- **function `_json_items`** [L1676-1698]: `def _json_items(raw_text)` - ``(value, repaired)``. Strict JSON first. Otherwise the answer is read as a
-- **function `_item_stream`** [L1701-1717]: `def _item_stream(text, pos)`
-- **function `_copies_source`** [L1720-1723]: `def _copies_source(source, translation)` - True when a target in the source's own script is the untranslated source (six or more words).
-- **function `_untranslatable_passthrough`** [L1726-1728]: `def _untranslatable_passthrough(record)`
-- **function `_unit_record`** [L1731-1752]: `def _unit_record(job, structure, unit, translated, state_version, passthrough=None, glossary=None)` - A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit
-- **function `parse_batch_translation_response`** [L1755-1837]: `def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=None, on_format_repair=None, context_unit_ids=())` - Batch translation parse: rejects missing/duplicate/unknown/out-of-order
-- **function `_state_candidates_from_chapter_qa`** [L1842-1863]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
-- **class `ResolvedCall`** [L1869-1875] decorators: @dataclass(frozen=True)
-- **function `_raw`** [L1877-1878]: `def _raw(result)`
-- **function `_controlled`** [L1880-1968]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
-- **function `dispatch_batch_translation`** [L1970-1982]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)`
-- **function `_run_review`** [L1984-2003]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')` - ``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
-- **function `_resolved_review_prompt`** [L2005-2017]: `def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')`
-- **function `_issue_unit`** [L2019-2026]: `def _issue_unit(issue, records)`
-- **function `_job_chapter_groups`** [L2028-2042]: `def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)` - Chapter groups for this job. Once planned, a job's grouping is fixed:
-- **function `execute_document_chapters`** [L2044-2345]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
+- **function `_chapter_issue_plan`** [L139-171]: `def _chapter_issue_plan(job, key, records, chapter)` - Pure. ``({unit_id: (issues to send, keys already sent)}, exceptions)`` for one chapter's
+- **function `review_suggestions`** [L173-189]: `def review_suggestions(job)` - ``{chapter index: unit count}``: finished chapters whose stored reviews hold suggestions
+- **function `enable_review_suggestions`** [L193-206]: `def enable_review_suggestions(job)` - Reopen the finished chapters with unsent review suggestions; the normal resume corrects
+- **class `ChapterPipelineError(ValueError)`** [L208-209]
+- **class `PipelinePaused(ChapterPipelineError)`** [L211-212]
+- **function `_require`** [L214-216]: `def _require(condition, message)`
+- **function `estimate_output_token_cap`** [L218-219]: `def estimate_output_token_cap(source_chars)`
+- **function `_units_by_id`** [L221-222]: `def _units_by_id(structure)`
+- **function `_tok`** [L236-246]: `def _tok(text, model=None)`
+- **function `_ub`** [L249-263]: `def _ub(text, model=None)` - ``_tok(text, model)['upper_bound']`` without encoding text whose bound is the byte bound.
+- **function `_count_prompt`** [L266-274]: `def _count_prompt(prompt, model=None)` - Same contract as ``count_tokens`` (``upper_bound`` never below the exact
+- **function `_prompt_ub`** [L277-281]: `def _prompt_ub(prompt, model=None)` - ``_count_prompt(prompt, model)['upper_bound']``, counted the same way through ``_ub``.
+- **class `_TermResolver`** [L284-347] - Per-plan terminology resolution with the semantics of
+- **method `_TermResolver.__init__`** [L289-308]: `def __init__(self, structure, glossary, structure_fingerprint=None, glossary_fingerprint=None)`
+- **method `_TermResolver.unit`** [L310-312]: `def unit(self, uid)`
+- **method `_TermResolver.line`** [L314-319]: `def line(self, uid)`
+- **method `_TermResolver.terms`** [L321-347]: `def terms(self, uid)` - Effective approved rules for one unit as ``[(rule_id, term_dict)]``.
+- **function `_prefix_head`** [L352-354]: `def _prefix_head(language, profile)`
+- **function `_prefix`** [L356-365]: `def _prefix(structure, glossary, ids, profile, _resolver=None)`
+- **function `_batch_suffix`** [L367-378]: `def _batch_suffix(unit_ids, document_state)`
+- **function `build_batch_translation_prompt`** [L389-405]: `def build_batch_translation_prompt(structure, glossary, unit_ids, profile_id, document_state=None, source_unit_ids=None, _resolver=None, _prefix_text=None)`
+- **function `_envelope_tokens`** [L407-408]: `def _envelope_tokens(unit_id)`
+- **function `_translation_cap`** [L410-412]: `def _translation_cap(units)`
+- **function `_review_cap`** [L414-416]: `def _review_cap(selection, count=1)`
+- **function `_unit_review_cap`** [L418-420]: `def _unit_review_cap(selection, record)`
+- **function `_short_unit`** [L424-429]: `def _short_unit(record)` - Headings and labels (at most three words; a Japanese character counts as a word):
+- **function `_fits`** [L436-440]: `def _fits(prompt, selection, cap)`
+- **function `_resolve_required_roles`** [L442-456]: `def _resolve_required_roles(configuration, quality)`
+- **function `_dummy_target`** [L458-461]: `def _dummy_target()` - One target-script letter for planner placeholders (Hebrew: alef).
+- **function `_synthetic_target`** [L463-468]: `def _synthetic_target(source)`
+- **function `_review_request`** [L470-480]: `def _review_request(role, records, configuration, profile, cap, policy='all', book_notebook='')`
+- **function `_render_review`** [L482-497]: `def _render_review(request, role, unit_notebook='')`
+- **function `_review_focus`** [L527-532]: `def _review_focus(flag_types)`
+- **function `_review_transport`** [L534-538]: `def _review_transport(prompt, request, role, prefix, ids)`
+- **function `_quote`** [L540-555]: `def _quote(selection, definition, prompt, cap)`
+- **function `_pack_fast`** [L557-609]: `def _pack_fast(items, weights, verdict, exact_fits, message='one semantic unit cannot fit this role including prompt and output')` - Greedy contiguous packing with the same decisions as exact repacking.
+- **function `_verdict_for`** [L612-623]: `def _verdict_for(selection, base_tokens, base_bytes, cap_of)`
+- **function `_translation_cap_of`** [L625-626]: `def _translation_cap_of(size, sums)`
+- **function `_terms_piece`** [L628-630]: `def _terms_piece(resolver, uid)`
+- **function `_translation_weights`** [L632-645]: `def _translation_weights(units, model, resolver, full)`
+- **function `_translation_base`** [L647-655]: `def _translation_base(selection, units, resolver, profile_id, document_state, full, full_prefix)`
+- **function `_full_reading_fits`** [L657-673]: `def _full_reading_fits(units, translator, resolver, full_prefix, document_state, translation_prompt)` - ``all(_fits(prompt([u])) for u in units)`` without rendering and counting
+- **function `_pack_translation`** [L675-680]: `def _pack_translation(units, translator, resolver, profile_id, document_state, full, full_prefix, translation_prompt)`
+- **function `_pack_qa`** [L682-715]: `def _pack_qa(records, qa_selection, configuration, profile_id, resolver, full_prefix, qa_prompt, book_notebook='')`
+- **function `is_notebook_job`** [L741-743]: `def is_notebook_job(job)` - Single predicate: jobs planned with a book notebook; legacy jobs keep document_state.
+- **function `resolve_keeper_role`** [L745-752]: `def resolve_keeper_role(configuration)`
+- **function `keeper_output_cap`** [L754-759]: `def keeper_output_cap(selection, override=None)` - Keeper output bound; ``override`` is a user decision (job setting) that may
+- **function `_middle_trim`** [L761-766]: `def _middle_trim(text, limit)`
+- **function `_bounded_keeper_prompt`** [L768-780]: `def _bounded_keeper_prompt(source, hebrew, excerpt, chapter_index, profile_id, selection, cap, story_words=DEFAULT_STORY_WORDS, names_text='')` - Keeper prompt that fits the keeper role; the middle of the chapter source and
+- **function `notebook_budget`** [L782-784]: `def notebook_budget(selection)` - Notebook excerpt budget: up to 60000 tokens, at most 1/10 of the role's usable context.
+- **function `names_budget`** [L786-788]: `def names_budget(selection)` - NAMES block budget: up to 8000 tokens, at most 1/20 of the role's usable context.
+- **function `_keeper_reserve`** [L790-793]: `def _keeper_reserve(selection)` - Planning reserve for the keeper's notebook input (excerpt incl. story, and the name table); the
+- **function `_names_text`** [L795-800]: `def _names_text(job, text, selection, budget=None)` - Binding NAMES block for ``text`` (every name when ``text`` is None); empty without a table.
+- **function `_join_context`** [L802-803]: `def _join_context(*parts)`
+- **function `bridge_chars`** [L805-807]: `def bridge_chars(selection)` - Per-side bridge size: 4000 chars, less for small-context models.
+- **function `_filler`** [L809-816]: `def _filler(char, length)` - ``char * length`` with every 64th char replaced by whitespace of the same UTF-8
+- **function `_synthetic_notebook_excerpt`** [L818-819]: `def _synthetic_notebook_excerpt(budget=BOOK_NOTEBOOK_TOKEN_BUDGET)`
+- **function `_synthetic_book_context`** [L821-823]: `def _synthetic_book_context(budget=BOOK_NOTEBOOK_TOKEN_BUDGET, bridge=BRIDGE_CHARS, names=NAMES_TOKEN_BUDGET)`
+- **function `_tail_at_boundary`** [L825-834]: `def _tail_at_boundary(text, limit=BRIDGE_CHARS)` - Last <= ``limit`` chars of ``text`` starting at a paragraph or sentence boundary when one exists.
+- **function `_book_context`** [L836-850]: `def _book_context(job, groups, index, selection)` - Rendered translation context for chapter ``index``: notebook excerpt plus a bounded
+- **function `_has_role`** [L852-857]: `def _has_role(configuration, role)`
+- **function `_keeper_note`** [L859-861]: `def _keeper_note(job, text)`
+- **function `_clear_keeper_notes`** [L863-869]: `def _clear_keeper_notes(job, index, partial=True)` - A successful keeper update of chapter ``index`` retires that chapter's earlier failure notes.
+- **function `_merge_names`** [L871-878]: `def _merge_names(job, entries, chapter_index, origin)` - Add-only merge into the job's name table; identical Hebrew for different names is noted.
+- **function `_run_keeper`** [L882-947]: `def _run_keeper(job, key, index, records, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, tail_usd, prefix=None)` - Update the book notebook from chapter ``index``. Never fails the job for the keeper:
+- **function `_remaining_reserve`** [L951-954]: `def _remaining_reserve(job)` - Conservative ceiling of the chapters not completed yet (protected from table/window calls).
+- **function `_source_prompt`** [L956-963]: `def _source_prompt(job, groups, first, last, selection, profile, language, ask_voice=False)` - Source-pass prompt for chapters ``first..last`` of the ORIGINAL book and the names so far;
+- **function `_source_chunk`** [L965-980]: `def _source_chunk(job, groups, first, selection, profile, language, cap, ask_voice=False)` - Last chapter of the next chunk from ``first``: consecutive chapters within
+- **function `_seed_user_terms`** [L982-998]: `def _seed_user_terms(job, structure)` - USER-TERMS: the personal-glossary terms of the job's snapshot that occur in the document
+- **function `_run_name_table`** [L1000-1057]: `def _run_name_table(job, groups, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory)` - Build the book's name table before chapter 1 by reading the whole ORIGINAL book in chunks
+- **function `_unit_notebook`** [L1059-1063]: `def _unit_notebook(job, record, selection)` - Unit-review context: the names in the unit, then the notebook entries matching it.
+- **function `_window_records`** [L1065-1071]: `def _window_records(job, groups, start, end)`
+- **function `_cross_reference`** [L1073-1076]: `def _cross_reference(window_start, low)` - The overlap chapter of a window/part: already checked with the chapters before it, so it
+- **function `_cross_prompt`** [L1078-1086]: `def _cross_prompt(job, groups, start, end, selection, profile, reference=None)`
+- **function `_cross_parts`** [L1088-1101]: `def _cross_parts(job, groups, start, end, selection, profile, cap)` - Contiguous parts of a window (at least two chapters, one chapter of overlap) whose prompt
+- **function `_run_cross_windows`** [L1103-1128]: `def _run_cross_windows(job, groups, structure, glossary, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, save, format_repaired)` - Run every due cross-chapter QA window once, in order: chapters 1-8, 8-15, 15-22, ...
+- **function `_cross_skip`** [L1130-1133]: `def _cross_skip(job, state, start, end, reason, save)`
+- **function `_exception_once`** [L1135-1137]: `def _exception_once(job, exception)`
+- **function `_run_cross_window`** [L1139-1248]: `def _run_cross_window(job, groups, structure, glossary, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, save, format_repaired, key, state, qa_selection, cap)` - One window; returns False when the window was skipped because of a failed call or budget
+- **function `cross_review_available`** [L1250-1263]: `def cross_review_available(job)` - True when the cross-chapter review can be prepared for this job (see enable_cross_review).
+- **function `enable_cross_review`** [L1265-1289]: `def enable_cross_review(job)` - Prepare the name table and the cross-chapter QA windows for an existing notebook job; the
+- **function `plan_chapter`** [L1291-1441]: `def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_id, document_state=None, headroom_fraction=None, keeper=False)`
+- **function `_passthrough_plan`** [L1443-1460]: `def _passthrough_plan(structure, glossary, configuration, quality, profile_id, keeper)` - Plan for a chapter group holding only passthrough units: no provider call.
+- **function `estimate_preview`** [L1462-1465]: `def estimate_preview(*args, **kwargs)`
+- **function `_balanced_cuts`** [L1471-1505]: `def _balanced_cuts(chars, preferred, parts, limit)` - Cut positions (indices where a new part starts) splitting ``chars`` into
+- **function `_heading_boundaries`** [L1507-1514]: `def _heading_boundaries(structure, unit_ids)` - Indices of units whose first linked node is not a plain paragraph.
+- **function `fit_chapter_groups`** [L1516-1565]: `def fit_chapter_groups(structure, glossary, groups, configuration, quality, profile_id)` - Split any chapter group that exceeds ``MAX_CHAPTER_SOURCE_CHARS`` or whose
+- **function `unit_policy_for`** [L1571-1592]: `def unit_policy_for(configuration)` - ``None`` when the default unit size keeps a worst-case unit's output cap
+- **function `units_fit_translator`** [L1594-1600]: `def units_fit_translator(structure, configuration)` - True when every actual unit's worst-case output stays within half the
+- **function `repartition_qa_groups`** [L1602-1625]: `def repartition_qa_groups(unit_records, capabilities, headroom_fraction=None, *, selection=None)`
+- **function `_split_until_fits`** [L1627-1636]: `def _split_until_fits(groups, fits)` - Halve only the groups that do not fit; the others (and their saved results) keep their place.
+- **function `_qa_group_fits`** [L1638-1642]: `def _qa_group_fits(group, configuration, profile, selection, notebook, prefix)` - The group with everything its real call carries: notebook, names and source units.
+- **function `detect_risk_triggers`** [L1644-1655]: `def detect_risk_triggers(record, profile=None)`
+- **function `_correction_prompt`** [L1657-1665]: `def _correction_prompt(record, issues)`
+- **function `_correction_issue_limit`** [L1667-1672]: `def _correction_issue_limit(record, selection, cap)`
+- **function `_json_items`** [L1679-1701]: `def _json_items(raw_text)` - ``(value, repaired)``. Strict JSON first. Otherwise the answer is read as a
+- **function `_item_stream`** [L1704-1720]: `def _item_stream(text, pos)`
+- **function `_copies_source`** [L1723-1726]: `def _copies_source(source, translation)` - True when a target in the source's own script is the untranslated source (six or more words).
+- **function `_untranslatable_passthrough`** [L1729-1731]: `def _untranslatable_passthrough(record)`
+- **function `_unit_record`** [L1734-1755]: `def _unit_record(job, structure, unit, translated, state_version, passthrough=None, glossary=None)` - A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit
+- **function `parse_batch_translation_response`** [L1758-1840]: `def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=None, on_format_repair=None, context_unit_ids=())` - Batch translation parse: rejects missing/duplicate/unknown/out-of-order
+- **function `_state_candidates_from_chapter_qa`** [L1845-1866]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
+- **class `ResolvedCall`** [L1872-1878] decorators: @dataclass(frozen=True)
+- **function `_raw`** [L1880-1881]: `def _raw(result)`
+- **function `_controlled`** [L1883-1971]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
+- **function `dispatch_batch_translation`** [L1973-1985]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)`
+- **function `_run_review`** [L1987-2006]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')` - ``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
+- **function `_resolved_review_prompt`** [L2008-2020]: `def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')`
+- **function `_issue_unit`** [L2022-2029]: `def _issue_unit(issue, records)`
+- **function `_job_chapter_groups`** [L2031-2045]: `def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)` - Chapter groups for this job. Once planned, a job's grouping is fixed:
+- **function `execute_document_chapters`** [L2047-2348]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
 

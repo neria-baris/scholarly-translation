@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/name_table.py](../../../../../scholarly_translation/translate/name_table.py)
 - Kind: python
-- Lines: 510
+- Lines: 517
 
 ## Module docstring
 
@@ -16,7 +16,7 @@
 - `from ..core.target_languages import localize` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 18, via relative)
 - `from . import book_notebook` -> [scholarly_translation/translate/book_notebook.py](book_notebook.py.md) (line 341, via relative) (inside a function)
 - `from . import book_notebook` -> [scholarly_translation/translate/book_notebook.py](book_notebook.py.md) (line 350, via relative) (inside a function)
-- `from ..budget import token_counting` -> [scholarly_translation/budget/token_counting.py](../budget/token_counting.py.md) (line 437, via relative) (inside a function)
+- `from ..budget import token_counting` -> [scholarly_translation/budget/token_counting.py](../budget/token_counting.py.md) (line 444, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -112,13 +112,13 @@
 - **function `parse_prepass_response`** [L340-345]: `def parse_prepass_response(raw)`
 - **function `parse_voice`** [L348-380]: `def parse_voice(raw)` - The optional ``voice`` of a first source-pass answer -> cleaned dict or ``None``; never raises.
 - **function `_add_warning`** [L385-388]: `def _add_warning(table, text)`
-- **function `merge_names`** [L391-431]: `def merge_names(table, entries, chapter_index, origin)` - Add-only merge; returns ``(new_table, report)`` and never mutates the inputs.
-- **function `_default_count`** [L436-438]: `def _default_count(text)`
-- **function `_occurs`** [L441-448]: `def _occurs(form, text)` - ``form`` in ``text`` as a whole word. CJK text has no spaces (ゲーデルの, 形式主義を), so a
-- **function `_line`** [L451-454]: `def _line(e, hebrew)`
-- **function `_alike_key`** [L457-460]: `def _alike_key(hebrew)`
-- **function `_shown_forms`** [L463-469]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
-- **function `render_names`** [L472-493]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
-- **function `_cell`** [L496-497]: `def _cell(value)`
-- **function `render_markdown`** [L500-510]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
+- **function `merge_names`** [L391-438]: `def merge_names(table, entries, chapter_index, origin)` - Add-only merge; returns ``(new_table, report)`` and never mutates the inputs.
+- **function `_default_count`** [L443-445]: `def _default_count(text)`
+- **function `_occurs`** [L448-455]: `def _occurs(form, text)` - ``form`` in ``text`` as a whole word. CJK text has no spaces (ゲーデルの, 形式主義を), so a
+- **function `_line`** [L458-461]: `def _line(e, hebrew)`
+- **function `_alike_key`** [L464-467]: `def _alike_key(hebrew)`
+- **function `_shown_forms`** [L470-476]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
+- **function `render_names`** [L479-500]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
+- **function `_cell`** [L503-504]: `def _cell(value)`
+- **function `render_markdown`** [L507-517]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
 

@@ -53,7 +53,7 @@
 - [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 523, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 30, import)
 - [scholarly_translation/translate/context_strategy.py](../translate/context_strategy.py.md) (line 30, import)
-- [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 437, import)
+- [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 444, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 21, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 17, import)
 - [tests/translate/test_book_notebook.py](../../tests/translate/test_book_notebook.py.md) (line 234, import)

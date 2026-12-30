@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_lit_notebook_integration.py](../../../../../tests/translate/test_lit_notebook_integration.py)
 - Kind: python
-- Lines: 391
+- Lines: 406
 
 ## Module docstring
 
@@ -76,7 +76,7 @@
 
 - **function `config_dict`** [L44-53]: `def config_dict(with_state_builder=False)`
 - **function `keeper_json`** [L56-60]: `def keeper_json(chapter)`
-- **class `LitNotebookTests(unittest.TestCase)`** [L63-387]
+- **class `LitNotebookTests(unittest.TestCase)`** [L63-402]
 - **method `LitNotebookTests.setUpClass`** [L65-71]: `def setUpClass(cls)` decorators: @classmethod
 - **method `LitNotebookTests.tearDownClass`** [L74-75]: `def tearDownClass(cls)` decorators: @classmethod
 - **method `LitNotebookTests.setUp`** [L77-80]: `def setUp(self)`
@@ -100,6 +100,8 @@
 - **test `LitNotebookTests.test_format_repairs_are_counted_once_per_accepted_answer`** [L291-306]: `def test_format_repairs_are_counted_once_per_accepted_answer(self)`
 - **test `LitNotebookTests.test_checked_reviews_every_unit_but_short_headings_with_notebook_entries`** [L308-320]: `def test_checked_reviews_every_unit_but_short_headings_with_notebook_entries(self)`
 - **test `LitNotebookTests.test_qa_corrects_automatically_only_consistency_and_continuity`** [L322-329]: `def test_qa_corrects_automatically_only_consistency_and_continuity(self)`
-- **test `LitNotebookTests.test_proper_names_are_kept_once_and_never_trigger_review`** [L331-340]: `def test_proper_names_are_kept_once_and_never_trigger_review(self)`
-- **test `LitNotebookTests.test_notebook_markdown_download_route`** [L343-387]: `def test_notebook_markdown_download_route(self)`
+- **test `LitNotebookTests.test_unit_review_issue_belongs_to_the_reviewed_unit`** [L331-339]: `def test_unit_review_issue_belongs_to_the_reviewed_unit(self)`
+- **test `LitNotebookTests.test_short_japanese_sentences_are_reviewed`** [L341-344]: `def test_short_japanese_sentences_are_reviewed(self)`
+- **test `LitNotebookTests.test_proper_names_are_kept_once_and_never_trigger_review`** [L346-355]: `def test_proper_names_are_kept_once_and_never_trigger_review(self)`
+- **test `LitNotebookTests.test_notebook_markdown_download_route`** [L358-402]: `def test_notebook_markdown_download_route(self)`
 
