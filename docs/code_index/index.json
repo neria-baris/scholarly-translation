@@ -6628,9 +6628,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 131,
-   "purpose": "Current state - TRANSLATION-LOGIC A-D done; SPEED + QUALITY started (Claude Code conductor, 2026-12-30)",
-   "sha256": "8e2ca70e718c3b8389e1ff6005a14992929ddc1988e57c4cec07500e4e340dd0"
+   "lines": 132,
+   "purpose": "Current state - TRANSLATION-LOGIC A-D, SPEED-1, CLEAN-TEXT-1 done (Claude Code conductor, 2026-12-30)",
+   "sha256": "058d27264a26a2f0c5d59c771add756ee47b390069e470948b1cae3670fb9872"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6652,9 +6652,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 727,
+   "lines": 730,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "25369a65018a226a41344534e2e19b2e05b3a43b27b16accd6fce73770306d71"
+   "sha256": "d3d527fc96e4b2fde31257612dfb70a467b6dee578ecbf4135ed036341e8402f"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6694,9 +6694,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1317,
+   "lines": 1320,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "6cf1ba5c2beb5f5be8e14636f8d9f01b8659dcc40041f51f8f2d71a3f06743e0"
+   "sha256": "1f3dbc53dccf5fcd2e90aec8df799672305bb43a51e23f67229c06515459dba1"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -104228,5 +104228,5 @@
    "invokes": []
   }
  },
- "sources_digest": "e54ea8f174facf65f661f81dd3e976fb7b9151ec8533a96ff75bce2c94ccda9a"
+ "sources_digest": "07a9e1068e100d04108a8d1a930f6146bdbd093f3b4fc545dbadf17a7cf45048"
 }
