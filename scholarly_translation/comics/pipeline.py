@@ -84,6 +84,7 @@ def default_stages():
     return SimpleNamespace(
         DETECT_VERSION=comic_detect.DETECT_VERSION, TYPESET_VERSION=comic_typeset.TYPESET_VERSION,
         detect_candidates=comic_detect.detect_candidates, snap_region=comic_detect.snap_region,
+        Balloons=comic_detect.Balloons,
         font_for=comic_typeset.font_for, min_font_px=comic_typeset.min_font_px,
         erase_balloons=comic_typeset.erase_balloons, trim_to_ink=comic_typeset.trim_to_ink,
         capacity=comic_typeset.capacity, fit=comic_typeset.fit, render_page=comic_typeset.render_page)
@@ -490,17 +491,97 @@ def check_placement(ctx, stages, page, image, base_deps):
         region["warnings"].append("placement_fixed")
 
 
-def drop_duplicate_boxes(page, limit=0.5):
-    """A region whose box almost coincides with an earlier region's (the recogniser placed two
-    texts on one balloon) is not typeset over it: it keeps its translation for the review page
-    but gets no layout area, and warns ``overlapping_region``."""
+def join_same_place(page, limit=0.5):
+    """Two texts the recogniser placed on the same lettering are one balloon read in two parts:
+    they become one text, so neither is lost. A repeated text is dropped."""
     kept = []
     for region in page["regions"]:
-        if any(_iou(region["bbox"], other["bbox"]) >= limit for other in kept):
-            region["warnings"].append("overlapping_region")
-            region["skip_layout"] = True
+        first = next((k for k in kept if _iou(region["bbox"], k["bbox"]) >= limit), None)
+        if first is None:
+            kept.append(region)
             continue
-        kept.append(region)
+        first["warnings"].append("joined_region")
+        if records.wordless(region["source_text"]) or region["source_text"] in first["source_text"]:
+            continue
+        if records.wordless(first["source_text"]):
+            first["source_text"], first["kind"] = region["source_text"], region["kind"]
+        else:
+            first["source_text"] += " " + region["source_text"]
+    _renumber(page, kept)
+
+
+def _renumber(page, regions):
+    for number, region in enumerate(regions, 1):
+        region["order"], region["region_id"] = number, records.region_id(page["index"], number)
+    page["regions"] = regions
+
+
+def split_joined_balloons(page, balloons):
+    """One text the recogniser read across two drawn balloons is shared between them: it is cut at
+    the sentence end nearest to the share of the letters in the first balloon. With no sentence
+    end near it the region stays whole."""
+    out = []
+    for region in page["regions"]:
+        out.append(region)
+        if not _in_balloon(region):
+            continue
+        held = balloons.holding(region["bbox"])
+        boxes = {area: balloons.text_box(area) for area, n in held.items() if n >= 6}
+        parts = sorted(((box, balloons.length(area)) for area, box in boxes.items() if box
+                        and _inside(box, region["bbox"]) >= 0.7
+                        and not any(o is not region and _inside(o["bbox"], box) >= 0.5 or
+                                    o is not region and _inside(box, o["bbox"]) >= 0.5 for o in page["regions"])),
+                       key=lambda p: p[0][1] + p[0][3])
+        text, total = region["source_text"], sum(n for _, n in parts)
+        # one balloon holds letters enough for the whole text: the other area is drawn art
+        if len(parts) != 2 or max(held.values()) >= 0.75 * len("".join(text.split())):
+            continue
+        ends = [m.end() for m in re.finditer(r"[.!?\u2026]+[\"\u00bb\u201d)]*(?=\s)", text)]
+        aim = len(text) * parts[0][1] / total
+        cut = min(ends, key=lambda e: abs(e - aim), default=None)
+        if cut is None or abs(cut - aim) > 0.15 * len(text):
+            region["warnings"].append("two_balloons")
+            continue
+        second = copy.deepcopy(region)
+        for item, part, (box, _) in ((region, text[:cut], parts[0]), (second, text[cut:], parts[1])):
+            item["source_text"], item["bbox"], item["source_box"] = part.strip(), list(box), list(box)
+            item["warnings"].append("split_region")
+        out.append(second)
+    _renumber(page, out)
+
+
+def _in_balloon(region):
+    return region["plain_background"] and region["kind"] not in ("sfx", "sign") \
+        and not records.wordless(region["source_text"])
+
+
+def _inside(small, big):
+    """Share of ``small`` that lies in ``big``."""
+    ix = max(0, min(small[2], big[2]) - max(small[0], big[0]))
+    iy = max(0, min(small[3], big[3]) - max(small[1], big[1]))
+    return ix * iy / max(1, (small[2] - small[0]) * (small[3] - small[1]))
+
+
+def measure_balloons(stages, page, image):
+    """Regions of balloons measured from the drawn balloons, not from the model's boxes alone."""
+    join_same_place(page)
+    if not hasattr(stages, "Balloons") or not any(
+            r["plain_background"] and r["kind"] != "sign" for r in page["regions"]):
+        return
+    balloons = stages.Balloons(image)
+    for region in page["regions"]:             # a cry or a sound in a balloon of its own is balloon text
+        held = balloons.holding(region["bbox"]) if region["kind"] == "sfx" and region["plain_background"] else {}
+        box = balloons.text_box(max(held, key=held.get), least=3) if held else None
+        if box and _inside(box, region["bbox"]) >= 0.7:
+            region["kind"] = "speech"
+    split_joined_balloons(page, balloons)
+    regions = [r for r in page["regions"] if r["plain_background"] and r["kind"] not in ("sfx", "sign")]
+    for region in balloons.measure(regions):   # its lettering is known now, wherever the model put it
+        region["source_box"] = _union([region.get("source_box") or region["bbox"], region["bbox"]])
+
+
+def _union(boxes):
+    return [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
 
 
 def _iou(a, b):
@@ -824,7 +905,7 @@ def _render(stages, image, regions, mirror, editor=None, pack=None, locate=None,
     else:
         out = stages.render_page(base, shown)
     notes = [(r, s) for r, s in zip(regions, shown) if (r.get("translation") or {}).get("keep_original")
-             and not r.get("as_drawn")]
+             and not r.get("as_drawn") and r["translation"]["text"] != r["source_text"]]   # else it says nothing
     if notes:
         out = draw_footnotes(out, notes, pack)
     return out
@@ -864,7 +945,7 @@ def recognise_page(ctx, stages, number, name, image, raw, source_language, targe
         if ctx.placement_check and page["regions"]:
             check_placement(ctx, stages, page, image, base_deps)
         apply_kinds(page["regions"])
-        drop_duplicate_boxes(page)
+        measure_balloons(stages, page, image)
         resolve_shared_words(page["regions"])
         separate_regions(page["regions"])
         make_room(page["regions"])

@@ -15,7 +15,7 @@ import statistics
 from bisect import bisect_right
 from collections import Counter
 
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 DETECT_VERSION = "comic-detect@7"  # part of every paid call's identity: raise it when detect_candidates changes
 WORK_EDGE = 1200          # long edge of the analysis copy
@@ -31,6 +31,8 @@ SNAP_MARGIN = 0.012       # crop margin around a model box, share of the page's 
 SNAP_DARK = (60, 200)     # full-resolution ink threshold limits (Otsu of the crop between them)
 RING_LIGHT = 0.6          # share of light pixels in a thin ring around the lettering for a plain background
 RING_BALLOON = 0.35       # lower share still taken as a balloon with a busy or jagged edge (ink-only erase)
+BALLOON_INK = 180         # gray below it is a drawn line or a letter when balloons are measured
+LETTER_MAX = 0.05         # letter height limit there, as a share of the long edge
 _RUN = re.compile(b"\xff+")
 
 
@@ -626,6 +628,239 @@ def snap_region(image, bbox):
                     "balloon": balloon, "words": words}
     return {"bbox": tight, "interior": None, "background": ring["colour"], "plain_background": False,
             "line_height": line_height, "confidence": 0.6}
+
+
+class Balloons:
+    """The balloons of a page, measured from the drawing itself: closed areas between the drawn
+    lines, with the lettering taken as part of the area. Tells where a balloon really is, also when
+    the box the model gave for its lettering is off or covers a part of it."""
+
+    def __init__(self, image):
+        gray = image.convert("L")
+        self.width, self.height = gray.size
+        scale = min(1.0, WORK_EDGE / max(gray.size))
+        self.w, self.h = max(1, round(self.width * scale)), max(1, round(self.height * scale))
+        self.sx, self.sy = self.width / self.w, self.height / self.h
+        small = gray.resize((self.w, self.h), Image.BOX)
+        ink = small.point(lambda v: 255 if v < BALLOON_INK else 0)
+        self._divide(ink)
+        heavy = self._heavy(small)
+        for box, letters in heavy:             # without the grey rim that joins them to other ink
+            ink.paste(0, box, letters.filter(ImageFilter.MaxFilter(5)))
+        for box, letters in heavy:
+            ink.paste(255, box, letters)
+        if heavy:
+            self._divide(ink)
+
+    def _divide(self, ink):
+        """The areas between the drawn lines of ``ink``, and the letters each of them holds."""
+        runs = _runs(ink)
+        ids, stats = _label(runs, True)
+        edge = max(self.w, self.h)
+        marks = {root: st for root, st in stats.items()
+                 if st[2] - st[0] <= GLYPH_MAX * edge and st[3] - st[1] <= LETTER_MAX * edge}
+        for root in [r for r, st in marks.items() if st[2] - st[0] > 20 and st[3] - st[1] > 20]:
+            a = marks[root]                    # a small balloon's own (thin) outline holds its letters
+            if a[4] < 0.3 * (a[2] - a[0]) * (a[3] - a[1]) and sum(
+                    a[0] < b[0] and a[1] < b[1] and a[2] > b[2] and a[3] > b[3] for b in marks.values()) >= 3:
+                del marks[root]
+        lines = Image.new("L", (self.w, self.h), 255)
+        draw = ImageDraw.Draw(lines)
+        for y, (row, row_ids) in enumerate(zip(runs, ids)):
+            for (a, b), root in zip(row, row_ids):
+                if root not in marks:
+                    draw.line([(a, y), (b - 1, y)], fill=0)
+        self.rows = _runs(lines.filter(ImageFilter.MinFilter(3)))
+        self.ids, self.areas = _label(self.rows, False)
+        self.letters = {}                      # area -> its letters (page coordinates)
+        for x0, y0, x1, y1, size in marks.values():
+            area = self._area((x0 + x1) // 2, (y0 + y1) // 2)
+            if area is not None and size >= 2:
+                self.letters.setdefault(area, []).append(
+                    (math.floor(x0 * self.sx), math.floor(y0 * self.sy),
+                     min(self.width, math.ceil(x1 * self.sx)), min(self.height, math.ceil(y1 * self.sy))))
+
+    def _heavy(self, small):
+        """``[(box, mask)]`` per area: heavy letters well inside it, which ran together or into the
+        outline. One next to another area may be the outline itself and is left alone."""
+        runs = _runs(small.point(lambda v: 255 if v < MAX_DARK else 0))
+        ids, stats = _label(runs, True)
+        edge = max(self.w, self.h)
+        inside = {}
+        for root, (x0, y0, x1, y1, size) in stats.items():
+            w, h = x1 - x0, y1 - y0
+            if min(w, h) < 8 or w > GLYPH_MAX * edge or h > LETTER_MAX * edge or size < 0.28 * w * h:
+                continue
+            area = self._around(x0, y0, x1, y1)
+            if area is not None:
+                inside.setdefault(area, set()).add(root)
+        found = []
+        for area, roots in inside.items():
+            x0, y0, x1, y1, _ = self.areas[area]
+            box = (max(0, x0 - 8), max(0, y0 - 8), min(self.w, x1 + 8), min(self.h, y1 + 8))
+            size = (box[2] - box[0], box[3] - box[1])
+            letters, others = Image.new("L", size, 0), Image.new("L", size, 0)
+
+            def paint(mask, rows, row_ids, wanted):
+                draw = ImageDraw.Draw(mask)
+                for y in range(box[1], box[3]):
+                    for (a, b), i in zip(rows[y], row_ids[y]):
+                        if wanted(i):
+                            draw.line([(a - box[0], y - box[1]), (b - 1 - box[0], y - box[1])], fill=255)
+            paint(others, self.rows, self.ids, lambda i: i != area and self.areas[i][4] >= 200)
+            near = others.filter(ImageFilter.MaxFilter(7)).load()
+            touching = {i for y in range(box[1], box[3]) for (a, b), i in zip(runs[y], ids[y])
+                        if i in roots and any(
+                            near[x - box[0], y - box[1]] for x in range(max(a, box[0]), min(b, box[2])))}
+            paint(letters, runs, ids, lambda i: i in roots and i not in touching)
+            found.append((box, letters))
+        return found
+
+    def _around(self, x0, y0, x1, y1):
+        """The area that a box (working pixels) lies in, judged by the points around it, or None."""
+        around = Counter()
+        for k in range(6):
+            x, y = x0 - 4 + (x1 - x0 + 7) * k // 5, y0 - 4 + (y1 - y0 + 7) * k // 5
+            around.update(self._area(*p) for p in ((x, y0 - 4), (x, y1 + 3), (x0 - 4, y), (x1 + 3, y))
+                          if 0 <= p[0] < self.w and 0 <= p[1] < self.h)
+        around.pop(None, None)
+        area = max(around, key=around.get, default=None)
+        return area if around[area] >= 8 else None
+
+    def _area(self, x, y):
+        """The closed area at a point of the working copy; None on a line, for an area open to the
+        page's edge and for one too large to be a balloon."""
+        for (a, b), area in zip(self.rows[y], self.ids[y]):
+            if a <= x < b:
+                x0, y0, x1, y1, size = self.areas[area]
+                closed = x0 > 1 and y0 > 1 and x1 < self.w - 1 and y1 < self.h - 1
+                return area if closed and size <= REGION_SHARE * self.w * self.h else None
+        return None
+
+    def holding(self, box):
+        """``{area: number of its letters in box}``."""
+        found = {area: len(_within(letters, box)) for area, letters in self.letters.items()}
+        return {area: n for area, n in found.items() if n}
+
+    def text_box(self, area, least=6):
+        """The lettering of an area no larger than a balloon or caption around it, else None."""
+        text = _main_text(self.letters[area])
+        box, sizes = _union(text), [(g[2] - g[0]) * (g[3] - g[1]) for g in text]
+        room = (box[2] - box[0]) * (box[3] - box[1])
+        # drawn figures: scattered marks, or one big shape among specks
+        if len(text) < least or sum(sizes) < 0.42 * room or max(sizes) > 0.5 * sum(sizes):
+            return None
+        return list(box) if self.areas[area][4] * self.sx * self.sy <= 4 * room else None
+
+    def length(self, area):
+        """About how many letters the area holds, also when some of them touch."""
+        text = _main_text(self.letters[area])
+        heights = sorted(g[3] - g[1] for g in text)
+        return sum(g[2] - g[0] for g in text) / max(1, heights[len(heights) * 3 // 4])
+
+    def measure(self, regions):
+        """Give every region of a balloon all the lettering that belongs to it: the letters in its
+        box and those that follow them inside the same balloon, each to the nearest region. A
+        region whose balloon is not found keeps its own measurement. Returns the measured ones."""
+        members, measured = {}, []
+        for region in regions:
+            votes = self.holding(region["bbox"])
+            if votes:
+                members.setdefault(max(votes, key=lambda a: (votes[a], self.areas[a][4])), []).append(region)
+        for area, group in members.items():
+            taken = {}
+            for i, region in enumerate(group):
+                b = region["bbox"]
+                for g in _within(self.letters[area], b):
+                    away = abs(g[1] + g[3] - b[1] - b[3])
+                    if g not in taken or away < taken[g][1]:
+                        taken[g] = (i, away)
+            taken = {g: i for g, (i, _) in taken.items()}
+            sizes = []
+            for i in range(len(group)):
+                heights = sorted(g[3] - g[1] for g, k in taken.items() if k == i)
+                sizes.append(max(statistics.median(heights), 0.4 * heights[-1]) if heights else 0)
+            edge = list(taken)
+            while edge:                        # line after line, away from the letters already held
+                reached = {}
+                for g in self.letters[area]:
+                    if g in taken:
+                        continue
+                    near = [(max(t[0] - g[2], g[0] - t[2], t[1] - g[3], g[1] - t[3]), taken[t]) for t in edge]
+                    near = [(gap, i) for gap, i in near if gap <= sizes[i] and g[3] - g[1] <= 3 * sizes[i] + 2]
+                    if near:
+                        reached[g] = min(near)[1]
+                taken.update(reached)
+                edge = list(reached)
+            held = []
+            for i, region in enumerate(group):
+                letters = sorted(g for g, k in taken.items() if k == i)
+                first = _within(letters, region["bbox"])
+                added = [g for g in letters if g not in first]
+                if first and added:            # scattered or uneven marks: it grew into the art
+                    like = [g for g in added if 0.6 * sizes[i] <= g[3] - g[1] <= 1.6 * sizes[i]]
+                    if _size(added) < 0.3 * (_size([_union(letters)]) - _size([_union(first)])) \
+                            or _size(like) < 0.2 * _size(added):
+                        letters = first
+                held.append(letters)
+            stray = _size(self.letters[area]) - sum(map(_size, held))
+            for region, letters in zip(group, held):
+                if self._apply(area, region, letters, stray > 0.1 * sum(map(_size, held))):
+                    measured.append(region)
+        return measured
+
+    def _apply(self, area, region, letters, shared):
+        if len(letters) < 2:
+            return False
+        height = round(max(1.0, _letter_pitch(letters)), 1)
+        box = _union(letters)
+        step = max(2, int(round(height / 6)))
+        across, up = max(0.3 * (box[2] - box[0]), 1.5 * height), height
+        if shared or self.areas[area][4] * self.sx * self.sy > 5 * _size([box]):   # open to the art: the text's place
+            across = up = 0.3 * height
+        rows = []
+        for y in range(max(0, int(box[1] - up)), min(self.height, int(box[3] + up)), step):
+            row = min(self.h - 1, int(y / self.sy))
+            runs = [run for run, i in zip(self.rows[row], self.ids[row]) if i == area]
+            if not runs:
+                continue
+            a, b = max(runs, key=lambda r: min(r[1] * self.sx, box[2]) - max(r[0] * self.sx, box[0]))
+            a = max(math.ceil(a * self.sx) + 1, int(box[0] - across))
+            b = min(math.floor(b * self.sx) - 1, int(box[2] + across))
+            if b > a:
+                rows.append([y, a, b])
+        if not rows:
+            return False
+        balloon = {"step": step, "rows": rows}
+        lines = [(line[0], line[1], min(g[0] for g in line[2]), max(g[2] for g in line[2]))
+                 for line in _group_lines(letters)]
+        interior = _shaped(balloon, lines, height)
+        if interior is None:
+            return False
+        words = _letter_words(_words(letters, (0, 0)), height)
+        # letters that touch each other or the outline are not found here: those of the first measurement stay
+        words += [w for w in region.get("words") or []
+                  if w[3] - w[1] <= 4 * height and _covered(w, words) < 0.9 and (_within([w], box) or self._around(
+                      int(w[0] / self.sx), int(w[1] / self.sy), int(w[2] / self.sx), int(w[3] / self.sy)) == area)]
+        if _size(words) < 0.5 * _size(_within(region.get("words") or [], region["bbox"])):
+            return False                       # the first measurement holds more of the text
+        region.update(bbox=list(_union(words + [box])), line_height=height, balloon=balloon, interior=interior,
+                      words=words)
+        return True
+
+
+def _size(boxes):
+    return sum((b[2] - b[0]) * (b[3] - b[1]) for b in boxes)
+
+
+def _covered(box, others):
+    """Share of ``box`` that ``others`` cover (their overlaps counted twice)."""
+    return sum(max(0, min(box[2], o[2]) - max(box[0], o[0])) * max(0, min(box[3], o[3]) - max(box[1], o[1]))
+               for o in others) / max(1, _size([box]))
+
+
+def _within(letters, box):
+    return [g for g in letters if box[0] <= (g[0] + g[2]) / 2 < box[2] and box[1] <= (g[1] + g[3]) / 2 < box[3]]
 
 
 def _ring(gray, rgb, box, band):

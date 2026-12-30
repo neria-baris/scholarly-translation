@@ -18,8 +18,23 @@ manage to solve". Base: main 20cb27a. No paid call.
 | A full stop left under a column of kana | small punctuation beside the region's own words is erased with them |
 | A text page took minutes to fit | widths are remembered and sizes that cannot hold the text are skipped |
 
-Open: a recognised box that covers only the first line of a balloon leaves the other lines (page 37);
-the placement check is there for it. Real Japanese pages have not been tried.
+## COMICS-BALLOONS - defects of the first paid run (pages 3, 37-40)
+
+`detect.Balloons` finds the closed light areas between the drawn lines and the letters in each; the
+model's box only says which area a text belongs to.
+
+| Found | Fix |
+|---|---|
+| Spanish left in about ten balloons: the model's box held a part of the text | all the letters that follow the box inside the same area belong to the text. Marks that are scattered or of another size are art; in an area open to the art only the text's own place is erased |
+| Heavy letters that touch each other or the outline stayed | they are taken apart at a darker ink level |
+| One text read over two balloons: one stayed empty | cut at the sentence end nearest to the letters' share; not when one balloon already holds enough letters for all of it; no sentence end there: `two_balloons` warning |
+| One balloon read as two texts: the second was not drawn | the texts are joined (`joined_region`) |
+| A cry in a balloon of its own was captioned outside it | it is balloon text |
+| Empty squares for the copyright sign and for a quoted kanji | written "(C)"; no footnote that only repeats the original |
+| A "shortened" text that only cut a word | refused |
+
+Open: art strokes that touch a balloon's broken outline can lose a few pixels. Real Japanese pages have
+not been tried.
 
 ## COMICS-SCREEN
 - `comics/pipeline.py`: `run_comic(..., incremental=True)`: every finished page is saved with the notebook

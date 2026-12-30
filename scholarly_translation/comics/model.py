@@ -545,6 +545,8 @@ def parse_shorten(text, ids, target_code, current=None, kinds=None, sources=None
     for item in _translations(data, list(ids), target_code, kinds, False, sources):
         if current and len(item["text"]) > len(current[item["id"]]):
             _fail("%s: the rewrite is longer than the current text" % item["id"])
+        if current and re.match(re.escape(item["text"]) + r"[\w'\u05f3]", current[item["id"]]):
+            _fail("%s: the rewrite stops in the middle of a word" % item["id"])
         result[item["id"]] = item["text"]
     return result
 

@@ -10,7 +10,7 @@ from unittest import mock
 
 from PIL import Image, ImageDraw, ImageFont
 
-from scholarly_translation.comics import detect, pipeline as cp, records, review, typeset as ts
+from scholarly_translation.comics import detect, model, pipeline as cp, records, review, typeset as ts
 from scholarly_translation.models.adapter import TextGenerationResult
 from tests.comic_fixtures import LATIN_FONT
 from tests.comics.test_comic_pipeline import ConfiguredTests, FakeConfigured, png, stub_stages
@@ -20,6 +20,85 @@ def region(bbox, source="HOLA", **extra):
     return dict({"region_id": "p001-r01", "bbox": bbox, "source_box": bbox, "source_text": source, "kind": "speech",
                  "plain_background": True, "warnings": [], "translation": {"text": "שלום", "status": "ok", "note": ""}},
                 **extra)
+
+
+def drawn_page(*balloons, size=(900, 700)):
+    """White page with ``(ellipse box, text position, lines)`` balloons in a comic's capitals."""
+    image = Image.new("RGB", size, "white")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.truetype(str(LATIN_FONT), 26)
+    for box, (x, y), lines in balloons:
+        draw.ellipse(box, fill="white", outline="black", width=3)
+        for k, line in enumerate(lines):
+            draw.text((x, y + 34 * k), line, font=font, fill="black")
+    return image
+
+
+def snapped(image, box, source, **extra):
+    found = detect.snap_region(image, box)
+    return region(found["bbox"], source, **dict(
+        {k: found.get(k) for k in ("interior", "balloon", "words", "line_height")},
+        source_box=list(box), background=[255, 255, 255], **extra))
+
+
+def ink(image, box):
+    return sum(image.convert("L").crop(box).histogram()[:128])
+
+
+class BalloonTests(unittest.TestCase):
+    STAGES = cp.default_stages()
+
+    def measured(self, image, *regions):
+        page = {"index": 1, "regions": list(regions)}
+        cp.measure_balloons(self.STAGES, page, image)
+        return page["regions"]
+
+    def test_the_whole_text_of_a_balloon_is_erased_when_the_model_boxed_a_part_of_it(self):
+        image = drawn_page(((100, 60, 520, 340), (190, 120), ["PODEMOS LANZAR", "UN PELOTON TRAS", "ELLOS SHOGUN", "AHORA MISMO"]))
+        out = image.copy()
+        regions = self.measured(image, snapped(image, [185, 118, 420, 182], "PODEMOS LANZAR UN PELOTON TRAS ELLOS"))
+        ts.erase_balloons(out, regions)
+        self.assertGreater(ink(image, (180, 115, 440, 262)), 1000)
+        self.assertEqual(ink(out, (180, 115, 440, 262)), 0)
+        self.assertGreater(ink(out, (90, 50, 530, 350)), 1000)      # the outline stays
+
+    def test_drawn_marks_near_a_text_with_no_closed_balloon_stay(self):
+        image = drawn_page(((-900, -900, 2000, 2000), (190, 60), ["PODEMOS LANZAR", "UN PELOTON"]))
+        draw = ImageDraw.Draw(image)
+        for x in range(150, 480, 45):                               # a row of small figures under the text
+            draw.line((x, 150 + x % 4 * 6, x + 9, 190), fill="black", width=3)
+        out = image.copy()
+        ts.erase_balloons(out, self.measured(image, snapped(image, [185, 58, 420, 122], "PODEMOS LANZAR UN PELOTON")))
+        self.assertEqual(ink(out, (185, 58, 420, 125)), 0)
+        self.assertEqual(ink(out, (140, 140, 500, 200)), ink(image, (140, 140, 500, 200)))
+
+    def test_one_text_read_over_two_balloons_is_shared_between_them(self):
+        image = drawn_page(((90, 60, 400, 210), (130, 100), ["INTENTA QUE NO", "SE DERRUMBE..."]),
+                           ((410, 320, 710, 470), (450, 360), ["OYE NO SOY DE", "POR AQUI AMIGO"]))
+        whole = region([125, 98, 700, 432], "INTENTA QUE NO SE DERRUMBE... OYE NO SOY DE POR AQUI AMIGO",
+                       interior=None, balloon=None, words=None, line_height=30.0)
+        parts = self.measured(image, whole)
+        self.assertEqual([p["source_text"] for p in parts],
+                         ["INTENTA QUE NO SE DERRUMBE...", "OYE NO SOY DE POR AQUI AMIGO"])
+        self.assertEqual([p["region_id"] for p in parts], ["p001-r01", "p001-r02"])
+        self.assertLess(parts[0]["bbox"][3], 250)
+        self.assertGreater(parts[1]["bbox"][1], 300)
+
+    def test_a_cry_in_a_balloon_of_its_own_is_balloon_text_and_a_sound_on_the_page_is_not(self):
+        image = drawn_page(((152, 98, 268, 156), (170, 108), ["UMPF!"]))
+        cry = snapped(image, [165, 104, 270, 140], "UMPF!", kind="sfx")
+        self.assertEqual(self.measured(image, cry)[0]["kind"], "speech")
+        open_page = drawn_page(((-900, -900, 2000, 2000), (170, 108), ["UMPF!"]))
+        sound = snapped(open_page, [165, 104, 270, 140], "UMPF!", kind="sfx")
+        self.assertEqual(self.measured(open_page, sound)[0]["kind"], "sfx")
+
+    def test_a_shorter_text_that_only_cuts_a_word_is_refused(self):
+        answer = json.dumps({"translations": [{"id": "a", "text": "טמגו"}]}, ensure_ascii=False)
+        with self.assertRaisesRegex(model.ComicModelError, "middle of a word"):
+            model.parse_shorten(answer, ["a"], "he", {"a": "טמגוצ'י! בורחים"})
+
+    def test_a_glyph_the_font_lacks_is_written_out(self):
+        self.assertIn("(C)", ts._visual("© 2001", False))
 
 
 class DetectionTests(unittest.TestCase):
@@ -230,7 +309,7 @@ class IncrementalTests(ConfiguredTests):
 def load_tests(loader, tests, pattern):
     """The classes built on ConfiguredTests add tests; those they inherit run in its own module."""
     suite = unittest.TestSuite()
-    for case in (DetectionTests, RegionTests, RenderTests, ShortenTests, IncrementalTests):
+    for case in (DetectionTests, BalloonTests, RegionTests, RenderTests, ShortenTests, IncrementalTests):
         names = [n for n in case.__dict__ if n.startswith("test")]
         suite.addTests(case(n) for n in names)
     return suite

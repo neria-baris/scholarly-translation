@@ -45,7 +45,7 @@ def _line_height(font):
     return ascent + descent
 
 
-_GLYPH_FALLBACKS = {"…": "...", "—": "-", "–": "-"}   # glyphs the Hebrew font lacks
+_GLYPH_FALLBACKS = {"…": "...", "—": "-", "–": "-", "©": "(C)"}   # glyphs the Hebrew font lacks
 
 
 def _visual(text, rtl):
@@ -406,7 +406,7 @@ def _erase_balloon(image, region, protected=()):
     the lettering box or got a translation: every dark component that lies wholly inside the
     area (and does not touch the crop edge) is painted with the background. Outlines, tails and
     art reach outside the area and stay."""
-    from .detect import _label, _otsu, _runs
+    from .detect import MAX_DARK, _label, _otsu, _runs
     area = region.get("balloon")
     if not area:
         _erase_ink(image, region)
@@ -454,17 +454,23 @@ def _erase_balloon(image, region, protected=()):
             outside = outside - {root}
     for root, st in stats.items():           # ink of protected art lettering stays
         gx0, gy0, gx1, gy1 = st[0] + box[0], st[1] + box[1], st[2] + box[0], st[3] + box[1]
-        if any(gx0 < p[2] and gx1 > p[0] and gy0 < p[3] and gy1 > p[1] for p in protected):
+        if any(gx0 < p[2] and gx1 > p[0] and gy0 < p[3] and gy1 > p[1] for p in protected) and not any(
+                st[0] >= w[0] and st[1] >= w[1] and st[2] <= w[2] and st[3] <= w[3] for w in own):
             keep.add(root)
-    erase = set(stats) - outside - keep
-    if not erase:
-        return
     mask = Image.new("L", crop.size, 0)
     draw = ImageDraw.Draw(mask)
-    for y, (row, row_ids) in enumerate(zip(runs, ids)):
-        for (a, b), root in zip(row, row_ids):
-            if root in erase:
-                draw.line([(a, y), (b - 1, y)], fill=255)
+
+    def paint(runs, ids, erase):
+        for y, (row, row_ids) in enumerate(zip(runs, ids)):
+            for (a, b), root in zip(row, row_ids):
+                if root in erase:
+                    draw.line([(a, y), (b - 1, y)], fill=255)
+    paint(runs, ids, set(stats) - outside - keep)
+    # own letters whose grey rim runs into the outline come apart from it at a darker level
+    runs = _runs(crop.point(lambda v: 255 if v < min(threshold, MAX_DARK) else 0))
+    ids, stats = _label(runs, True)
+    paint(runs, ids, {root for root, st in stats.items() if any(
+        st[0] >= w[0] and st[1] >= w[1] and st[2] <= w[2] and st[3] <= w[3] for w in own)})
     mask = mask.filter(ImageFilter.MaxFilter(5))
     image.paste(tuple(region["background"]), box, mask)
 
