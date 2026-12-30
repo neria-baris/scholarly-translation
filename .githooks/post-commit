@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keeps the code index current (X:/shared-tools/code-index/auto.mjs). Never blocks git.
+node "X:/shared-tools/code-index/auto.mjs" post-commit || true
