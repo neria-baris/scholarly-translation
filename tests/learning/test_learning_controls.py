@@ -22,6 +22,14 @@ class LearningControlRecoveryTests(unittest.TestCase):
         self.service.select_language('de')
         self.service._add_source(butterfly_book())
 
+    def test_a_page_that_shows_another_language_is_refused(self):
+        for call in (lambda: self.service.set_effort('1', 'fr'),
+                     lambda: self.service.start('butterflies', 1, configuration(), None, language='fr')):
+            with self.assertRaises(LearningError) as caught:
+                call()
+            self.assertEqual(caught.exception.code, 'language_changed')
+        self.assertEqual(self.service.set_effort('1', 'de')['level_id'], '1')
+
     def test_budget_increase_over_100_resumes_without_erasing_previous_accounting(self):
         adapter = ProposalAdapter(self.service)
         failed = self.service.start('butterflies', .000001, configuration(), adapter.factory, background=False)

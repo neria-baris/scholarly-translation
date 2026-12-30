@@ -416,9 +416,15 @@ class LearningService:
                    ('attempted_calls', 'list_estimated_spent_usd', 'held_usd')},
                 'stopped': self._data['jobs'][sid]['status'] == 'failed'}
 
-    def set_effort(self, level_id):
+    def _page_language(self, shown):
+        """The selected language; refuses a page that still shows another one (it was changed in another window)."""
+        language = self._data['selected_language']
+        require(shown in (None, language), 'language_changed')
+        return language
+
+    def set_effort(self, level_id, language=None):
         with self._lock:
-            language = self._data['selected_language']
+            language = self._page_language(language)
             learner = self.store.get_learner(language)
             require(learner['active_book_id'] is None, 'active_book_conflict')
             level = next((x for x in load_catalog(language)['levels'] if x['level_id'] == level_id), None)
@@ -430,14 +436,14 @@ class LearningService:
             return learner
 
     def start(self, book_id, budget_usd, configuration, adapter_factory, *, background=True,
-              context_chars=None, output_tokens=None, skip_initial_chapters=0):
+              context_chars=None, output_tokens=None, skip_initial_chapters=0, language=None):
         # Omitted limits are automatic: context sized per passage, answer
         # length sized per passage and grown after a cut-off answer.
         output_tokens = 6000 if output_tokens is None else output_tokens
         validate_options(budget_usd, 0 if context_chars is None else context_chars, output_tokens)
         with self._lock:
             source = self.store.get_source(check_id(book_id))
-            language = self._data['selected_language']
+            language = self._page_language(language)
             saved = self.store.get_learner(language)
             if not saved['active_book_id']:
                 saved = self._upgrade_inactive_learner(saved, effective_catalog(load_catalog(language), saved.get('vocabulary', [])))

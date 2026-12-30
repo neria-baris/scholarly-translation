@@ -39,6 +39,7 @@ const ERROR_MESSAGES={
   invalid_title:'יש להזין שם באורך 1 עד 500 תווים.',
   invalid_model:'המודל או רמת האיכות שנבחרו אינם זמינים ללמידה.',
   book_in_use:'הספר נמצא בלמידה פעילה. יש לסיים או לנטוש אותו לפני מחיקה.',
+  language_changed:'שפת הלימוד הוחלפה בחלון אחר. רעננו את הדף ונסו שוב.',
   invalid_cursor:'מיקום קריאה לא תקין.',
   unknown_action:'פעולה לא מוכרת.',
   unsupported_format:'יש להעלות קובץ EPUB.',
@@ -144,7 +145,7 @@ function renderEffort(){
     button.textContent=labels[level.level_id]||('רמה '+level.level_id);
     button.disabled=active;
     button.onclick=async()=>{
-      try{await request('/learning/effort',{level_id:level.level_id});await loadState()}
+      try{await request('/learning/effort',{level_id:level.level_id,language:state.selected_language});await loadState()}
       catch(error){showError(error)}
     };
     host.append(button);
@@ -363,7 +364,7 @@ function modelLabel(model){
   return name.charAt(0).toUpperCase()+name.slice(1);
 }
 function prepareForm(book){
-  const form=element('form','prepare-form');
+  const form=element('form','prepare-form'),language=state.selected_language; // as shown when the form was opened
   const models=state.models||[];
   const cheapest=Math.min(...models.map(m=>m.rates_per_million.output));
   const options=models.map(m=>{const ratio=m.rates_per_million.output/cheapest;
@@ -408,7 +409,7 @@ function prepareForm(book){
     act(form,async()=>{
       if(!form.querySelector('.key-field').hidden&&key.value)await request('/model-keys',{keys:{[entry.provider]:key.value}});
       key.value='';
-      await request('/learning/prepare',{book_id:book.book_id,budget_usd:Number(form.querySelector('[name=budget]').value),
+      await request('/learning/prepare',{book_id:book.book_id,language,budget_usd:Number(form.querySelector('[name=budget]').value),
         skip_initial_chapters:Number(startChapter.value||0),model:entry.model,...(entry.reasoning_values.length?{reasoning:reasoning.value}:{})});
     });
   };

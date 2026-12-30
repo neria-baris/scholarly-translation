@@ -357,12 +357,13 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
         if path == "/learning/delete-book":
             return service.delete_book(data.get("book_id"))
         if path == "/learning/effort":
-            return service.set_effort(data.get("level_id"))
+            return service.set_effort(data.get("level_id"), data.get("language"))
         if path == "/learning/prepare":
             configuration, factory = _learning_adapter(data.get("model"), data.get("reasoning"))
             return service.start(data.get("book_id"), data.get("budget_usd"), configuration, factory,
                                  context_chars=data.get('context_chars'), output_tokens=data.get('output_tokens'),
-                                 skip_initial_chapters=data.get('skip_initial_chapters', 0))
+                                 skip_initial_chapters=data.get('skip_initial_chapters', 0),
+                                 language=data.get('language'))
         if path == "/learning/resume":
             _configuration, factory = _learning_adapter(configuration=service.job_configuration(data.get("session_id")))
             return service.resume(data.get("session_id"), factory, budget_usd=data.get("budget_usd"),
