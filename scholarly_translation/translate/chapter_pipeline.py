@@ -2006,7 +2006,8 @@ class ResolvedCall:
     max_output_tokens: int
 
 def _raw(result):
-    return {key: getattr(result, key) for key in ('status', 'text', 'token_usage', 'observed_model', 'error')}
+    return {key: getattr(result, key) for key in ('status', 'text', 'token_usage', 'observed_model', 'error',
+                                                'observed_provider')}
 
 PARALLEL_CALLS = 6
 _HAS_PEERS = contextvars.ContextVar('has_peers', default=False)   # calls of the same group are in flight

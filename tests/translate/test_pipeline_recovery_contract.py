@@ -87,6 +87,16 @@ class PipelineRecoveryAcceptanceTests(unittest.TestCase):
         answer = '{"unit_id": "u1", "translation": "שלום", "translation_note": null}'
         self.assertEqual(pipeline.parse_batch_translation_response(answer, ["u1"])["u1"]["translation"], "שלום")
 
+    def test_the_journal_keeps_who_served_the_call(self):
+        served = TextGenerationResult("completed", "x", {"input": 1, "output": 1}, "m", 0,
+                                      observed_provider="openai-chatgpt-plan")
+        with tempfile.TemporaryDirectory() as tmp, WorkJournal(Path(tmp) / "j.sqlite3", create=True) as journal:
+            journal.plan_step("s", job_id="job", role="translator", stage="translate", model="m",
+                              call_output_cap=100, prompt_text="p", dependencies=[])
+            journal.mark_dispatched("s")
+            journal.mark_received("s", pipeline._raw(served))
+            self.assertEqual(TextGenerationResult(**journal.read_raw("s"), duration_seconds=0), served)
+
     def test_received_raw_survives_accounting_crash_and_settles_original_event_once(self):
         controls, journal_path = self.folder / "controls.sqlite3", self.folder / "journal.sqlite3"
         with ControlStore(controls) as store, WorkJournal(journal_path) as journal:

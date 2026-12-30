@@ -109,13 +109,12 @@ class StaticUpdateUiTests(unittest.TestCase):
     def test_everything_is_hidden_by_default(self):
         self.assertRegex(self.html, r'<div id="update-notice"[^>]*\bhidden\b')
         self.assertRegex(self.html, r'<span id="update-settings"[^>]*\bhidden\b')
-        self.assertRegex(self.html, r'<span id="update-ready"[^>]*data-i18n="updateReady"[^>]*\bhidden\b')
+        self.assertRegex(self.html, r'<span id="update-ready"[^>]*\bhidden\b')
 
     def test_auto_update_checkbox_has_a_localised_label(self):
         self.assertRegex(self.html, r'<input id="auto-update" type="checkbox">')
         self.assertIn('data-i18n="autoUpdate"', self.html)
         self.assertIn('"autoUpdate": "Automatic updates"', self.en_block)
-        self.assertIn('"updateReady": "An update is ready', self.en_block)
 
     def test_notice_is_dismissible_and_remembered_safely(self):
         self.assertIn("localStorage.getItem('update-seen')", self.js)

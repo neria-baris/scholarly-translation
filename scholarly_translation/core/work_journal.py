@@ -202,7 +202,7 @@ class WorkJournal:
             self._conn.execute("UPDATE steps SET status='unknown', updated_at=? WHERE identity=?", (_now(), identity))
 
     def mark_received(self, identity, raw: dict):
-        if not isinstance(raw, dict) or set(raw) != RAW_RESULT_FIELDS:
+        if not isinstance(raw, dict) or set(raw) - {"observed_provider"} != RAW_RESULT_FIELDS:
             raise WorkJournalError("invalid raw result shape")
         raw_json = json.dumps(raw, sort_keys=True, ensure_ascii=False)
         raw_hash = fingerprint(raw)

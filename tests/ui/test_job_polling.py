@@ -62,6 +62,19 @@ request('/x').catch(e=>console.log(JSON.stringify([calls,e.message])));
         self.assertEqual(out[0], [False, "start-panel", "start-panel"])
         self.assertIn("לא ניתן להתחבר לשרת המקומי", out[1])
 
+    def test_the_footer_says_what_is_known_about_an_update(self):
+        out = _node("""
+const line={},$=()=>line,t=he=>he,LANG='he',out=[];let updateStatus;
+FUNCTION
+const base={current:'1.0.1',auto_update:true};
+for(updateStatus of [base,{...base,staged:'1.0.2',available:'1.0.2'},{...base,available:'1.0.2',notes_he:'n'},{...base,available:'1.0.2',last_error:'offline'}]){renderUpdateState();out.push([line.hidden,line.textContent,line.title])}
+console.log(JSON.stringify(out));
+""".replace("FUNCTION", _function(_read("ui.js"), "renderUpdateState")))
+        self.assertEqual(out[0], [True, "", ""])
+        self.assertIn("עדכון מוכן", out[1][1])
+        self.assertEqual((out[2][1].startswith("גרסה 1.0.2 זמינה"), out[2][2]), (True, "n"))
+        self.assertEqual((out[3][0], out[3][2]), (False, "offline"))
+
     def test_the_learning_page_keeps_polling_after_one_failed_answer(self):
         out = _node("""
 let pollTimer=null,pollFailed=false;const timers=[],errors=[];
