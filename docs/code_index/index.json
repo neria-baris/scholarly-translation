@@ -5500,9 +5500,9 @@
   },
   "README.md": {
    "kind": "markdown",
-   "lines": 415,
+   "lines": 421,
    "purpose": "Scholarly translation",
-   "sha256": "6b70bcf1bf892f005e36ab89a33fe274e26aa422ee6bde9bcf0fe3164eb6a1fe"
+   "sha256": "b3a2b422234b4a0c107160494090c03c8f275a239a80c57bf41c587d9ad3fb9d"
   },
   "Run Scholarly Translation.vbs": {
    "kind": "vbs",
@@ -97599,5 +97599,5 @@
    "invokes": []
   }
  },
- "sources_digest": "2a28061cdc5f495b3eb57a8c98127cc9442fb176538dab3a521d27fb97ed5c93"
+ "sources_digest": "a1340a8d4f37ed819aafc606340a0270a8e331d246ccae3d90f1a7a81eeee4bd"
 }

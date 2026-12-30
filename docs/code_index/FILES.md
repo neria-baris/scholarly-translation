@@ -13,7 +13,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 559 tracked file
 | `AGENTS.md` | markdown | 22 lines | Repository execution contract |
 | `CLAUDE.md` | markdown | 36 lines | Claude Code in this repository |
 | `Install.bat` | bat | 32 lines |  |
-| `README.md` | markdown | 415 lines | Scholarly translation |
+| `README.md` | markdown | 421 lines | Scholarly translation |
 | `Run Scholarly Translation.vbs` | vbs | 23 lines |  |
 | [install.ps1](files/install.ps1.md) | powershell | 491 lines |  |
 | `model_config.example.json` | json | 31 lines |  |
