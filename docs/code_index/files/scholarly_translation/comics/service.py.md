@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/comics/service.py](../../../../../scholarly_translation/comics/service.py)
 - Kind: python
-- Lines: 299
+- Lines: 301
 
 ## Module docstring
 
@@ -76,7 +76,7 @@
 - **function `require`** [L38-40]: `def require(condition, code)`
 - **function `page_estimates`** [L43-51]: `def page_estimates()` - ``{model: {"own": usd, "sol": usd}}``: the list price of a page, by who reads it.
 - **function `build_configuration`** [L54-60]: `def build_configuration(model, reading)` - The model translates and reviews; it also reads the page, or Sol does.
-- **class `ComicJobs`** [L63-292]
+- **class `ComicJobs`** [L63-294]
 - **method `ComicJobs.__init__`** [L64-78]: `def __init__(self, root)`
 - **method `ComicJobs._update`** [L81-85]: `def _update(self, job, **fields)`
 - **method `ComicJobs._job`** [L87-90]: `def _job(self, job_id)`
@@ -95,6 +95,6 @@
 - **method `ComicJobs.delete`** [L248-254]: `def delete(self, job_id)`
 - **method `ComicJobs.page`** [L257-268]: `def page(self, job_id, number)` - The texts of a finished page and the marks a person should look at.
 - **method `ComicJobs.image`** [L270-273]: `def image(self, job_id, number, original=False)`
-- **method `ComicJobs.download`** [L275-292]: `def download(self, job_id, kind)` - ``(path, file name, media type)`` of the finished pages as one file.
-- **function `_reason`** [L295-299]: `def _reason(page)`
+- **method `ComicJobs.download`** [L275-294]: `def download(self, job_id, kind)` - ``(path, file name, media type)`` of the finished pages as one file; a page that failed
+- **function `_reason`** [L297-301]: `def _reason(page)`
 

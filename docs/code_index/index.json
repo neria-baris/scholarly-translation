@@ -6,7 +6,7 @@
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 567,
-  "functions and methods (incl. tests)": 4076,
+  "functions and methods (incl. tests)": 4077,
   "import cycles (strongly connected components)": 4,
   "import statements, external": 151,
   "import statements, internal ambiguous": 40,
@@ -6166,9 +6166,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 154,
-   "purpose": "Current state - OVERLAP-1 and CLI-CHAIN-REMOVED done, not yet released (Claude Code conductor, 2026-12-30)",
-   "sha256": "a535cb7e6adce04598bdb777459db7ca5838581ffe794c991118f18f719ed5e8"
+   "lines": 165,
+   "purpose": "Current state - COMICS-LOGIC, COMICS-SCREEN and WHATS-NEW done, not yet released (Claude Code conductor, 2026-12-30)",
+   "sha256": "0450cff1174f6766d268b92746ed38965ab3c45ab74907eac83b8df2d3626bce"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6190,9 +6190,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 742,
+   "lines": 745,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "060fd67a3a4445aeedc35bfd6c803e59a4563be5c753bf262c8de05a3564124e"
+   "sha256": "dfa75a8f1b990887e4c3c9bbe42b74fc57cdd100413b946650a0f446695d7f12"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6232,9 +6232,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1332,
+   "lines": 1335,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "cd70eee13cadf4dca71d8a3854c033a654e298464d89e773515e8cc7adad0b2a"
+   "sha256": "72b9bb9698b5f384ad69b1d42a8debc6f5919ad57398ff3b60bbe1496479cc9c"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -7180,9 +7180,9 @@
   },
   "scholarly_translation/comics/service.py": {
    "kind": "python",
-   "lines": 299,
+   "lines": 301,
    "purpose": "Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start,",
-   "sha256": "7f55075d8c65a8746033b994c2ca6910362b5f64b10699e4569f758c661d89d7"
+   "sha256": "538903a1adeb298938133c7adf5ec45c5fc71d7b2291cf0b299f2a351adbe2a8"
   },
   "scholarly_translation/comics/typeset.py": {
    "kind": "python",
@@ -7836,7 +7836,7 @@
    "kind": "js",
    "lines": 211,
    "purpose": "",
-   "sha256": "a48aa9a36f54ecbf971a3a47d711e0eef2525ebe57bcb2544ceb39835571fa7a"
+   "sha256": "dcbbd4cc85a9b63d14d0862edf42c1ecd1f0b34addbd2b255cbdb036146ff489"
   },
   "scholarly_translation/ui/help.html": {
    "kind": "html",
@@ -7924,9 +7924,9 @@
   },
   "scholarly_translation/ui/ui.js": {
    "kind": "js",
-   "lines": 1674,
+   "lines": 1675,
    "purpose": "",
-   "sha256": "c917f6ce261ede87d49e2d506a59aaff10bb33b031b72ba68b90685390e06aeb"
+   "sha256": "43c7f3808e3ffe7e8df50a1d846bbac467b4a388fdd99d0a3dc338bb5772a774"
   },
   "scholarly_translation/ui/web_ui.py": {
    "kind": "python",
@@ -8194,9 +8194,9 @@
   },
   "tests/comics/test_comic_service.py": {
    "kind": "python",
-   "lines": 215,
+   "lines": 224,
    "purpose": "COMICS-SCREEN (audit/contracts/comics_screen.md): the service behind the comics window and its",
-   "sha256": "3774cffabd56fdd0d7828fbde80b04cc84be780e7a82351c86b760d15bd109c0"
+   "sha256": "393ee6376915a370a010ac36facd8d8d68ea397350883894f7bef734823cce09"
   },
   "tests/comics/test_comic_typeset.py": {
    "kind": "python",
@@ -17679,7 +17679,7 @@
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 292,
+     "end": 294,
      "kind": "class",
      "name": "ComicJobs",
      "qual": "ComicJobs",
@@ -17867,8 +17867,8 @@
     },
     {
      "decorators": [],
-     "doc": "``(path, file name, media type)`` of the finished pages as one file.",
-     "end": 292,
+     "doc": "``(path, file name, media type)`` of the finished pages as one file; a page that failed",
+     "end": 294,
      "kind": "method",
      "name": "download",
      "qual": "ComicJobs.download",
@@ -17878,12 +17878,12 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 299,
+     "end": 301,
      "kind": "function",
      "name": "_reason",
      "qual": "_reason",
      "sig": "def _reason(page)",
-     "start": 295
+     "start": 297
     }
    ],
    "syspath": []
@@ -51265,7 +51265,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 156,
+     "end": 165,
      "kind": "class",
      "name": "ServiceTests",
      "qual": "ServiceTests",
@@ -51354,52 +51354,62 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 117,
+     "end": 105,
      "kind": "test",
-     "name": "test_pause_after_the_current_page_and_go_on",
-     "qual": "ServiceTests.test_pause_after_the_current_page_and_go_on",
-     "sig": "def test_pause_after_the_current_page_and_go_on(self)",
+     "name": "test_a_failed_page_is_downloaded_as_in_the_source",
+     "qual": "ServiceTests.test_a_failed_page_is_downloaded_as_in_the_source",
+     "sig": "def test_a_failed_page_is_downloaded_as_in_the_source(self)",
      "start": 98
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 124,
+     "end": 126,
+     "kind": "test",
+     "name": "test_pause_after_the_current_page_and_go_on",
+     "qual": "ServiceTests.test_pause_after_the_current_page_and_go_on",
+     "sig": "def test_pause_after_the_current_page_and_go_on(self)",
+     "start": 107
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 133,
      "kind": "test",
      "name": "test_the_budget_pauses_and_can_only_grow",
      "qual": "ServiceTests.test_the_budget_pauses_and_can_only_grow",
      "sig": "def test_the_budget_pauses_and_can_only_grow(self)",
-     "start": 119
+     "start": 128
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 134,
+     "end": 143,
      "kind": "test",
      "name": "test_a_program_closed_in_the_middle_leaves_a_paused_comic",
      "qual": "ServiceTests.test_a_program_closed_in_the_middle_leaves_a_paused_comic",
      "sig": "def test_a_program_closed_in_the_middle_leaves_a_paused_comic(self)",
-     "start": 126
+     "start": 135
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 150,
+     "end": 159,
      "kind": "test",
      "name": "test_refusals",
      "qual": "ServiceTests.test_refusals",
      "sig": "def test_refusals(self)",
-     "start": 136
+     "start": 145
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 156,
+     "end": 165,
      "kind": "test",
      "name": "test_estimates_follow_the_reader",
      "qual": "ServiceTests.test_estimates_follow_the_reader",
      "sig": "def test_estimates_follow_the_reader(self)",
-     "start": 152
+     "start": 161
     },
     {
      "bases": [
@@ -51407,61 +51417,61 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 211,
+     "end": 220,
      "kind": "class",
      "name": "RouteTests",
      "qual": "RouteTests",
-     "start": 159
+     "start": 168
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 171,
+     "end": 180,
      "kind": "method",
      "name": "setUp",
      "qual": "RouteTests.setUp",
      "sig": "def setUp(self)",
-     "start": 160
+     "start": 169
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 179,
+     "end": 188,
      "kind": "method",
      "name": "post",
      "qual": "RouteTests.post",
      "sig": "def post(self, route, body, token='token')",
-     "start": 173
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 189,
-     "kind": "test",
-     "name": "test_every_reason_has_words_on_the_screen",
-     "qual": "RouteTests.test_every_reason_has_words_on_the_screen",
-     "sig": "def test_every_reason_has_words_on_the_screen(self)",
-     "start": 181
+     "start": 182
     },
     {
      "decorators": [],
      "doc": "",
      "end": 198,
      "kind": "test",
-     "name": "test_page_and_its_files",
-     "qual": "RouteTests.test_page_and_its_files",
-     "sig": "def test_page_and_its_files(self)",
-     "start": 191
+     "name": "test_every_reason_has_words_on_the_screen",
+     "qual": "RouteTests.test_every_reason_has_words_on_the_screen",
+     "sig": "def test_every_reason_has_words_on_the_screen(self)",
+     "start": 190
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 211,
+     "end": 207,
+     "kind": "test",
+     "name": "test_page_and_its_files",
+     "qual": "RouteTests.test_page_and_its_files",
+     "sig": "def test_page_and_its_files(self)",
+     "start": 200
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 220,
      "kind": "test",
      "name": "test_upload_state_start_without_a_key_and_delete",
      "qual": "RouteTests.test_upload_state_start_without_a_key_and_delete",
      "sig": "def test_upload_state_start_without_a_key_and_delete(self)",
-     "start": 200
+     "start": 209
     }
    ],
    "syspath": []
@@ -99521,5 +99531,5 @@
    "invokes": []
   }
  },
- "sources_digest": "6cbaac9ab51d49a40fd67a1df052d14793608901536fdbc7e15c9bf68299815d"
+ "sources_digest": "c7841c4ec86b34e06573c0f9094fe784bcaa2df6a32564d8928d597bb3788cd4"
 }

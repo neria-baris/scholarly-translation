@@ -33,13 +33,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 154 lines | Current state - OVERLAP-1 and CLI-CHAIN-REMOVED done, not yet released (Claude Code conductor, 2026-12-30) |
+| `current_state.md` | markdown | 165 lines | Current state - COMICS-LOGIC, COMICS-SCREEN and WHATS-NEW done, not yet released (Claude Code conductor, 2026-12-30) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 742 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 745 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1332 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1335 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -541,7 +541,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1642 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
 | [records.py](files/scholarly_translation/comics/records.py.md) | python | 248 lines | COMIC data spine (audit/contracts/comic_translation.md). |
 | [review.py](files/scholarly_translation/comics/review.py.md) | python | 319 lines | COMIC review on the literary engine's mechanism (audit/contracts/comic_review.md). |
-| [service.py](files/scholarly_translation/comics/service.py.md) | python | 299 lines | Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start, |
+| [service.py](files/scholarly_translation/comics/service.py.md) | python | 301 lines | Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start, |
 | [typeset.py](files/scholarly_translation/comics/typeset.py.md) | python | 554 lines | COMIC-B: typeset translated text into comic regions and render the page |
 
 ## scholarly_translation/core/
@@ -730,7 +730,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | `ui-theme.css` | css | 351 lines |  |
 | `ui.css` | css | 65 lines |  |
 | `ui.html` | html | 183 lines |  |
-| `ui.js` | js | 1674 lines |  |
+| `ui.js` | js | 1675 lines |  |
 | [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1389 lines | The local browser interface. No runtime service beyond localhost. |
 | `whats_new.json` | json | 25 lines |  |
 
@@ -843,7 +843,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | [test_comic_pipeline.py](files/tests/comics/test_comic_pipeline.py.md) | python | 710 lines | COMIC pipeline (audit/contracts/comic_translation.md): input loading, mock end-to-end, |
 | [test_comic_records.py](files/tests/comics/test_comic_records.py.md) | python | 79 lines | COMIC-0 data spine and fixture (audit/contracts/comic_translation.md). |
 | [test_comic_review.py](files/tests/comics/test_comic_review.py.md) | python | 106 lines | COMIC review on the literary mechanism (audit/contracts/comic_review.md). |
-| [test_comic_service.py](files/tests/comics/test_comic_service.py.md) | python | 215 lines | COMICS-SCREEN (audit/contracts/comics_screen.md): the service behind the comics window and its |
+| [test_comic_service.py](files/tests/comics/test_comic_service.py.md) | python | 224 lines | COMICS-SCREEN (audit/contracts/comics_screen.md): the service behind the comics window and its |
 | [test_comic_typeset.py](files/tests/comics/test_comic_typeset.py.md) | python | 239 lines | COMIC-B acceptance tests (audit/contracts/comic_translation.md), offline. |
 
 ## tests/core/
