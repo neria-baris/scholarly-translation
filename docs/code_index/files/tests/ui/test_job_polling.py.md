@@ -2,7 +2,7 @@
 
 - Source: [tests/ui/test_job_polling.py](../../../../../tests/ui/test_job_polling.py)
 - Kind: python
-- Lines: 70
+- Lines: 84
 
 ## Module docstring
 
@@ -57,8 +57,10 @@
 - **method `AutoRetryPollingTests.poll`** [L20-30]: `def poll(self, job)`
 - **test `AutoRetryPollingTests.test_waiting_for_an_automatic_retry_keeps_polling`** [L32-36]: `def test_waiting_for_an_automatic_retry_keeps_polling(self)`
 - **test `AutoRetryPollingTests.test_pause_button_is_offered_while_waiting`** [L38-44]: `def test_pause_button_is_offered_while_waiting(self)`
-- **class `LearningKeyTests(unittest.TestCase)`** [L48-66] decorators: @unittest.skipUnless(shutil.which('node'), 'node not installed')
-- **method `LearningKeyTests.save`** [L49-57]: `def save(self, value)`
-- **test `LearningKeyTests.test_blank_key_is_not_sent_so_the_saved_key_survives`** [L59-63]: `def test_blank_key_is_not_sent_so_the_saved_key_survives(self)`
-- **test `LearningKeyTests.test_real_key_is_sent`** [L65-66]: `def test_real_key_is_sent(self)`
+- **class `DecisionBoxTests(unittest.TestCase)`** [L48-58] decorators: @unittest.skipUnless(shutil.which('node'), 'node not installed')
+- **test `DecisionBoxTests.test_same_decision_is_drawn_again_after_the_box_was_cleared`** [L49-58]: `def test_same_decision_is_drawn_again_after_the_box_was_cleared(self)`
+- **class `LearningKeyTests(unittest.TestCase)`** [L62-80] decorators: @unittest.skipUnless(shutil.which('node'), 'node not installed')
+- **method `LearningKeyTests.save`** [L63-71]: `def save(self, value)`
+- **test `LearningKeyTests.test_blank_key_is_not_sent_so_the_saved_key_survives`** [L73-77]: `def test_blank_key_is_not_sent_so_the_saved_key_survives(self)`
+- **test `LearningKeyTests.test_real_key_is_sent`** [L79-80]: `def test_real_key_is_sent(self)`
 

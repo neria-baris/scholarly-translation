@@ -50,7 +50,7 @@
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 11, import)
 - [scholarly_translation/translate/name_table.py](name_table.py.md) (line 341, import)
 - [scholarly_translation/translate/name_table.py](name_table.py.md) (line 350, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1332, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1337, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 10, import)
 - [tests/translate/test_book_notebook.py](../../tests/translate/test_book_notebook.py.md) (line 6, import)
 - [tests/translate/test_job_blocks.py](../../tests/translate/test_job_blocks.py.md) (line 9, import)

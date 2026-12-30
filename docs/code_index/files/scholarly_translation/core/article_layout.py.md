@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/core/article_layout.py](../../../../../scholarly_translation/core/article_layout.py)
 - Kind: python
-- Lines: 498
+- Lines: 500
 
 ## Module docstring
 
@@ -103,5 +103,5 @@
 - **function `repair_marks`** [L436-457]: `def repair_marks(source, target)` - Make ``target`` hold exactly the marks of ``source`` (each once). Returns
 - **function `display_marks`** [L460-463]: `def display_marks(text)` - ``[^12]`` -> superscript ¹² for plain-text displays.
 - **function `strip_note_label`** [L466-471]: `def strip_note_label(text, label)` - Hebrew note text without its leading number (the export prints the label itself).
-- **function `footnotes`** [L474-498]: `def footnotes(structure, text_of)` - Notes that have a mark in the body, joined with their continuations.
+- **function `footnotes`** [L474-500]: `def footnotes(structure, text_of)` - Notes that have a mark in the body, joined with their continuations.
 

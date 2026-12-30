@@ -56,7 +56,7 @@
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 18, import)
 - [tests/core/test_data_spine.py](../../tests/core/test_data_spine.py.md) (line 11, import)
 - [tests/core/test_skeleton.py](../../tests/core/test_skeleton.py.md) (line 21, import)
-- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 303, import)
+- [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 342, import)
 - [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 21, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 20, import)
 - [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 13, import)

@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/review/review_qa.py](../../../../../scholarly_translation/review/review_qa.py)
 - Kind: python
-- Lines: 886
+- Lines: 897
 
 ## Module docstring
 
@@ -54,7 +54,7 @@
 - [scholarly_translation/review/cross_chapter_qa.py](cross_chapter_qa.py.md) (line 11, import)
 - [scholarly_translation/review/review_salvage.py](review_salvage.py.md) (line 15, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 14, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 58, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 59, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 9, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 16, import)
 - [tests/models/test_model_config.py](../../tests/models/test_model_config.py.md) (line 17, import)
@@ -87,6 +87,7 @@
 - `_CHAPTER_ISSUE_RE`
 - `_DIFFERENCE_LINE_RE`
 - `_HEBREW_RE`
+- `_ISSUE_START_RE`
 - `_OUTPUT_CONTRACTS`
 - `_PROMPT_DIR`
 - `_PROMPT_FILENAMES`
@@ -117,20 +118,21 @@
 - **function `_unwrap`** [L316-322]: `def _unwrap(text)`
 - **function `_json_unescaped`** [L325-327]: `def _json_unescaped(text)` - ``text`` with the JSON string escapes a model copies from a JSON-quoted source.
 - **function `ground_span`** [L330-342]: `def ground_span(span, *texts)` - The span as it literally occurs in one of ``texts``: exact first, else after
-- **function `_issue_slices`** [L345-350]: `def _issue_slices(block, matches)` - (match, stray) per structured issue; ``stray`` is any non-blank text between this
-- **function `_parse_unit_review_response`** [L353-394]: `def _parse_unit_review_response(raw_text, request: UnitReviewRequest)`
-- **function `run_unit_review`** [L397-464]: `def run_unit_review(request: UnitReviewRequest, generate=None) -> dict` - Run the unit-review workflow. Returns an unapproved schema-1 `unit-review@1` dict.
-- **class `CandidateComparisonRequest`** [L471-479] decorators: @dataclass(frozen=True)
-- **function `build_candidate_comparison_request`** [L482-512]: `def build_candidate_comparison_request(source_text, candidates, source_context=(), glossary_decisions=(), provider='mock', model='mock-review-1', provider_definition=None, capabilities=None) -> CandidateComparisonRequest`
-- **function `build_candidate_comparison_request_for_role`** [L515-525]: `def build_candidate_comparison_request_for_role(source_text, candidates, configuration: ModelConfiguration, source_context=(), glossary_decisions=()) -> CandidateComparisonRequest`
-- **function `_candidates_text`** [L528-529]: `def _candidates_text(candidates) -> str`
-- **function `_parse_section`** [L536-541]: `def _parse_section(raw_text, header, next_headers)`
-- **function `_parse_candidate_comparison_response`** [L544-611]: `def _parse_candidate_comparison_response(raw_text, request: CandidateComparisonRequest)`
-- **function `run_candidate_comparison`** [L614-666]: `def run_candidate_comparison(request: CandidateComparisonRequest, generate=None) -> dict` - Run the candidate-comparison workflow. Returns an unapproved schema-1 `candidate-comparison@1` dict.
-- **class `ChapterQARequest`** [L673-683] decorators: @dataclass(frozen=True)
-- **function `build_chapter_qa_request`** [L686-711]: `def build_chapter_qa_request(source_chapter, hebrew_chapter, profile='', glossary_decisions=(), policy='off', provider='mock', model='mock-review-1', provider_definition=None, capabilities=None, book_notebook='') -> ChapterQARequest`
-- **function `build_chapter_qa_request_for_role`** [L714-725]: `def build_chapter_qa_request_for_role(source_chapter, hebrew_chapter, configuration: ModelConfiguration, profile='', glossary_decisions=(), policy='off', book_notebook='') -> ChapterQARequest`
-- **function `_parse_state_updates_block`** [L741-766]: `def _parse_state_updates_block(block, source_chapter)` - Proposed state items, one per line. A malformed, non-allowlisted, ``established``
-- **function `_parse_chapter_qa_response`** [L769-814]: `def _parse_chapter_qa_response(raw_text, request: ChapterQARequest)`
-- **function `run_chapter_qa`** [L817-886]: `def run_chapter_qa(request: ChapterQARequest, generate=None) -> dict` - Run the chapter-level QA workflow. Returns an unapproved schema-1 `chapter-qa@1` dict.
+- **function `_issue_slices`** [L348-354]: `def _issue_slices(block, matches)` - (match, stray) per structured issue; ``stray`` is any non-blank text between this
+- **function `_malformed_issues`** [L357-359]: `def _malformed_issues(block, matches)` - How many numbered issues of ``block`` do not have the required fields.
+- **function `_parse_unit_review_response`** [L362-404]: `def _parse_unit_review_response(raw_text, request: UnitReviewRequest)`
+- **function `run_unit_review`** [L407-474]: `def run_unit_review(request: UnitReviewRequest, generate=None) -> dict` - Run the unit-review workflow. Returns an unapproved schema-1 `unit-review@1` dict.
+- **class `CandidateComparisonRequest`** [L481-489] decorators: @dataclass(frozen=True)
+- **function `build_candidate_comparison_request`** [L492-522]: `def build_candidate_comparison_request(source_text, candidates, source_context=(), glossary_decisions=(), provider='mock', model='mock-review-1', provider_definition=None, capabilities=None) -> CandidateComparisonRequest`
+- **function `build_candidate_comparison_request_for_role`** [L525-535]: `def build_candidate_comparison_request_for_role(source_text, candidates, configuration: ModelConfiguration, source_context=(), glossary_decisions=()) -> CandidateComparisonRequest`
+- **function `_candidates_text`** [L538-539]: `def _candidates_text(candidates) -> str`
+- **function `_parse_section`** [L546-551]: `def _parse_section(raw_text, header, next_headers)`
+- **function `_parse_candidate_comparison_response`** [L554-621]: `def _parse_candidate_comparison_response(raw_text, request: CandidateComparisonRequest)`
+- **function `run_candidate_comparison`** [L624-676]: `def run_candidate_comparison(request: CandidateComparisonRequest, generate=None) -> dict` - Run the candidate-comparison workflow. Returns an unapproved schema-1 `candidate-comparison@1` dict.
+- **class `ChapterQARequest`** [L683-693] decorators: @dataclass(frozen=True)
+- **function `build_chapter_qa_request`** [L696-721]: `def build_chapter_qa_request(source_chapter, hebrew_chapter, profile='', glossary_decisions=(), policy='off', provider='mock', model='mock-review-1', provider_definition=None, capabilities=None, book_notebook='') -> ChapterQARequest`
+- **function `build_chapter_qa_request_for_role`** [L724-735]: `def build_chapter_qa_request_for_role(source_chapter, hebrew_chapter, configuration: ModelConfiguration, profile='', glossary_decisions=(), policy='off', book_notebook='') -> ChapterQARequest`
+- **function `_parse_state_updates_block`** [L751-776]: `def _parse_state_updates_block(block, source_chapter)` - Proposed state items, one per line. A malformed, non-allowlisted, ``established``
+- **function `_parse_chapter_qa_response`** [L779-825]: `def _parse_chapter_qa_response(raw_text, request: ChapterQARequest)`
+- **function `run_chapter_qa`** [L828-897]: `def run_chapter_qa(request: ChapterQARequest, generate=None) -> dict` - Run the chapter-level QA workflow. Returns an unapproved schema-1 `chapter-qa@1` dict.
 

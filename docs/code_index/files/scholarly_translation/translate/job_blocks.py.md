@@ -48,7 +48,7 @@
 
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 37, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 745, import)
-- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 39, import)
+- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 40, import)
 - [tests/learning/test_learning_salvage.py](../../tests/learning/test_learning_salvage.py.md) (line 251, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 19, import)
 - [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 14, import)

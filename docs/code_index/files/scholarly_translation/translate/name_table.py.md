@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/name_table.py](../../../../../scholarly_translation/translate/name_table.py)
 - Kind: python
-- Lines: 508
+- Lines: 510
 
 ## Module docstring
 
@@ -51,10 +51,10 @@
 - [scholarly_translation/review/cross_chapter_qa.py](../review/cross_chapter_qa.py.md) (line 8, import)
 - [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 16, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 17, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1333, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1338, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 14, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 19, import)
-- [tests/translate/test_name_table.py](../../tests/translate/test_name_table.py.md) (line 5, import)
+- [tests/translate/test_name_table.py](../../tests/translate/test_name_table.py.md) (line 6, import)
 - [tests/translate/test_prompt_fixes.py](../../tests/translate/test_prompt_fixes.py.md) (line 8, import)
 - [tests/translate/test_scholarly_math.py](../../tests/translate/test_scholarly_math.py.md) (line 18, import)
 - [tests/translate/test_user_terms.py](../../tests/translate/test_user_terms.py.md) (line 14, import)
@@ -114,11 +114,11 @@
 - **function `_add_warning`** [L385-388]: `def _add_warning(table, text)`
 - **function `merge_names`** [L391-431]: `def merge_names(table, entries, chapter_index, origin)` - Add-only merge; returns ``(new_table, report)`` and never mutates the inputs.
 - **function `_default_count`** [L436-438]: `def _default_count(text)`
-- **function `_occurs`** [L441-446]: `def _occurs(form, text)` - ``form`` in ``text`` as a whole word. CJK text has no spaces (ゲーデルの, 形式主義を), so a
-- **function `_line`** [L449-452]: `def _line(e, hebrew)`
-- **function `_alike_key`** [L455-458]: `def _alike_key(hebrew)`
-- **function `_shown_forms`** [L461-467]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
-- **function `render_names`** [L470-491]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
-- **function `_cell`** [L494-495]: `def _cell(value)`
-- **function `render_markdown`** [L498-508]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
+- **function `_occurs`** [L441-448]: `def _occurs(form, text)` - ``form`` in ``text`` as a whole word. CJK text has no spaces (ゲーデルの, 形式主義を), so a
+- **function `_line`** [L451-454]: `def _line(e, hebrew)`
+- **function `_alike_key`** [L457-460]: `def _alike_key(hebrew)`
+- **function `_shown_forms`** [L463-469]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
+- **function `render_names`** [L472-493]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
+- **function `_cell`** [L496-497]: `def _cell(value)`
+- **function `render_markdown`** [L500-510]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
 

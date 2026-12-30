@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/chapter_pipeline.py](../../../../../scholarly_translation/translate/chapter_pipeline.py)
 - Kind: python
-- Lines: 2322
+- Lines: 2345
 
 ## Module docstring
 
@@ -40,8 +40,8 @@
 - `from ..core import target_languages` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 36, via relative)
 - `from ..core.target_languages import localize` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 37, via relative)
 - `from ..models.catalog import resolve` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 444, via relative) (inside a function)
-- `from ..core.document_structure import DEFAULT_MAX_UNIT_WORDS` -> [scholarly_translation/core/document_structure.py](../core/document_structure.py.md) (line 1570, via relative) (inside a function)
-- `from .document_draft import chapter_groups` -> [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 2020, via relative) (inside a function)
+- `from ..core.document_structure import DEFAULT_MAX_UNIT_WORDS` -> [scholarly_translation/core/document_structure.py](../core/document_structure.py.md) (line 1574, via relative) (inside a function)
+- `from .document_draft import chapter_groups` -> [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 2041, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -58,7 +58,7 @@
 - `pathlib` (lines 10)
 - `re` (lines 6)
 - `time` (lines 7)
-- `types` (lines 1603, 1989)
+- `types` (lines 1607, 2010)
 
 ### Unresolved internal-looking imports
 
@@ -82,7 +82,7 @@
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 526, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 789, import)
 - [scholarly_translation/review/review_salvage.py](../review/review_salvage.py.md) (line 14, import)
-- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 38, import)
+- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 39, import)
 - [scholarly_translation/translate/job_blocks.py](job_blocks.py.md) (line 14, import)
 - [scholarly_translation/translate/job_blocks.py](job_blocks.py.md) (line 15, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 330, import)
@@ -257,35 +257,37 @@
 - **function `_run_cross_windows`** [L1100-1125]: `def _run_cross_windows(job, groups, structure, glossary, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, save, format_repaired)` - Run every due cross-chapter QA window once, in order: chapters 1-8, 8-15, 15-22, ...
 - **function `_cross_skip`** [L1127-1130]: `def _cross_skip(job, state, start, end, reason, save)`
 - **function `_exception_once`** [L1132-1134]: `def _exception_once(job, exception)`
-- **function `_run_cross_window`** [L1136-1241]: `def _run_cross_window(job, groups, structure, glossary, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, save, format_repaired, key, state, qa_selection, cap)` - One window; returns False when the window was skipped because of a failed call or budget
-- **function `cross_review_available`** [L1243-1256]: `def cross_review_available(job)` - True when the cross-chapter review can be prepared for this job (see enable_cross_review).
-- **function `enable_cross_review`** [L1258-1282]: `def enable_cross_review(job)` - Prepare the name table and the cross-chapter QA windows for an existing notebook job; the
-- **function `plan_chapter`** [L1284-1434]: `def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_id, document_state=None, headroom_fraction=None, keeper=False)`
-- **function `_passthrough_plan`** [L1436-1453]: `def _passthrough_plan(structure, glossary, configuration, quality, profile_id, keeper)` - Plan for a chapter group holding only passthrough units: no provider call.
-- **function `estimate_preview`** [L1455-1458]: `def estimate_preview(*args, **kwargs)`
-- **function `_balanced_cuts`** [L1464-1498]: `def _balanced_cuts(chars, preferred, parts, limit)` - Cut positions (indices where a new part starts) splitting ``chars`` into
-- **function `_heading_boundaries`** [L1500-1507]: `def _heading_boundaries(structure, unit_ids)` - Indices of units whose first linked node is not a plain paragraph.
-- **function `fit_chapter_groups`** [L1509-1558]: `def fit_chapter_groups(structure, glossary, groups, configuration, quality, profile_id)` - Split any chapter group that exceeds ``MAX_CHAPTER_SOURCE_CHARS`` or whose
-- **function `unit_policy_for`** [L1564-1585]: `def unit_policy_for(configuration)` - ``None`` when the default unit size keeps a worst-case unit's output cap
-- **function `units_fit_translator`** [L1587-1593]: `def units_fit_translator(structure, configuration)` - True when every actual unit's worst-case output stays within half the
-- **function `repartition_qa_groups`** [L1595-1618]: `def repartition_qa_groups(unit_records, capabilities, headroom_fraction=None, *, selection=None)`
-- **function `detect_risk_triggers`** [L1620-1631]: `def detect_risk_triggers(record, profile=None)`
-- **function `_correction_prompt`** [L1633-1641]: `def _correction_prompt(record, issues)`
-- **function `_correction_issue_limit`** [L1643-1648]: `def _correction_issue_limit(record, selection, cap)`
-- **function `_json_items`** [L1655-1677]: `def _json_items(raw_text)` - ``(value, repaired)``. Strict JSON first. Otherwise the answer is read as a
-- **function `_item_stream`** [L1680-1696]: `def _item_stream(text, pos)`
-- **function `_copies_source`** [L1699-1702]: `def _copies_source(source, translation)` - True when a target in the source's own script is the untranslated source (six or more words).
-- **function `_untranslatable_passthrough`** [L1705-1707]: `def _untranslatable_passthrough(record)`
-- **function `_unit_record`** [L1710-1731]: `def _unit_record(job, structure, unit, translated, state_version, passthrough=None, glossary=None)` - A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit
-- **function `parse_batch_translation_response`** [L1734-1816]: `def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=None, on_format_repair=None, context_unit_ids=())` - Batch translation parse: rejects missing/duplicate/unknown/out-of-order
-- **function `_state_candidates_from_chapter_qa`** [L1821-1842]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
-- **class `ResolvedCall`** [L1848-1854] decorators: @dataclass(frozen=True)
-- **function `_raw`** [L1856-1857]: `def _raw(result)`
-- **function `_controlled`** [L1859-1947]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
-- **function `dispatch_batch_translation`** [L1949-1961]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)`
-- **function `_run_review`** [L1963-1982]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')` - ``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
-- **function `_resolved_review_prompt`** [L1984-1996]: `def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')`
-- **function `_issue_unit`** [L1998-2005]: `def _issue_unit(issue, records)`
-- **function `_job_chapter_groups`** [L2007-2021]: `def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)` - Chapter groups for this job. Once planned, a job's grouping is fixed:
-- **function `execute_document_chapters`** [L2023-2322]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
+- **function `_run_cross_window`** [L1136-1245]: `def _run_cross_window(job, groups, structure, glossary, configuration, profile, store, journal, hard, max_calls, shared_cap, adapter_factory, save, format_repaired, key, state, qa_selection, cap)` - One window; returns False when the window was skipped because of a failed call or budget
+- **function `cross_review_available`** [L1247-1260]: `def cross_review_available(job)` - True when the cross-chapter review can be prepared for this job (see enable_cross_review).
+- **function `enable_cross_review`** [L1262-1286]: `def enable_cross_review(job)` - Prepare the name table and the cross-chapter QA windows for an existing notebook job; the
+- **function `plan_chapter`** [L1288-1438]: `def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_id, document_state=None, headroom_fraction=None, keeper=False)`
+- **function `_passthrough_plan`** [L1440-1457]: `def _passthrough_plan(structure, glossary, configuration, quality, profile_id, keeper)` - Plan for a chapter group holding only passthrough units: no provider call.
+- **function `estimate_preview`** [L1459-1462]: `def estimate_preview(*args, **kwargs)`
+- **function `_balanced_cuts`** [L1468-1502]: `def _balanced_cuts(chars, preferred, parts, limit)` - Cut positions (indices where a new part starts) splitting ``chars`` into
+- **function `_heading_boundaries`** [L1504-1511]: `def _heading_boundaries(structure, unit_ids)` - Indices of units whose first linked node is not a plain paragraph.
+- **function `fit_chapter_groups`** [L1513-1562]: `def fit_chapter_groups(structure, glossary, groups, configuration, quality, profile_id)` - Split any chapter group that exceeds ``MAX_CHAPTER_SOURCE_CHARS`` or whose
+- **function `unit_policy_for`** [L1568-1589]: `def unit_policy_for(configuration)` - ``None`` when the default unit size keeps a worst-case unit's output cap
+- **function `units_fit_translator`** [L1591-1597]: `def units_fit_translator(structure, configuration)` - True when every actual unit's worst-case output stays within half the
+- **function `repartition_qa_groups`** [L1599-1622]: `def repartition_qa_groups(unit_records, capabilities, headroom_fraction=None, *, selection=None)`
+- **function `_split_until_fits`** [L1624-1633]: `def _split_until_fits(groups, fits)` - Halve only the groups that do not fit; the others (and their saved results) keep their place.
+- **function `_qa_group_fits`** [L1635-1639]: `def _qa_group_fits(group, configuration, profile, selection, notebook, prefix)` - The group with everything its real call carries: notebook, names and source units.
+- **function `detect_risk_triggers`** [L1641-1652]: `def detect_risk_triggers(record, profile=None)`
+- **function `_correction_prompt`** [L1654-1662]: `def _correction_prompt(record, issues)`
+- **function `_correction_issue_limit`** [L1664-1669]: `def _correction_issue_limit(record, selection, cap)`
+- **function `_json_items`** [L1676-1698]: `def _json_items(raw_text)` - ``(value, repaired)``. Strict JSON first. Otherwise the answer is read as a
+- **function `_item_stream`** [L1701-1717]: `def _item_stream(text, pos)`
+- **function `_copies_source`** [L1720-1723]: `def _copies_source(source, translation)` - True when a target in the source's own script is the untranslated source (six or more words).
+- **function `_untranslatable_passthrough`** [L1726-1728]: `def _untranslatable_passthrough(record)`
+- **function `_unit_record`** [L1731-1752]: `def _unit_record(job, structure, unit, translated, state_version, passthrough=None, glossary=None)` - A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit
+- **function `parse_batch_translation_response`** [L1755-1837]: `def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=None, on_format_repair=None, context_unit_ids=())` - Batch translation parse: rejects missing/duplicate/unknown/out-of-order
+- **function `_state_candidates_from_chapter_qa`** [L1842-1863]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
+- **class `ResolvedCall`** [L1869-1875] decorators: @dataclass(frozen=True)
+- **function `_raw`** [L1877-1878]: `def _raw(result)`
+- **function `_controlled`** [L1880-1968]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
+- **function `dispatch_batch_translation`** [L1970-1982]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)`
+- **function `_run_review`** [L1984-2003]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')` - ``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
+- **function `_resolved_review_prompt`** [L2005-2017]: `def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')`
+- **function `_issue_unit`** [L2019-2026]: `def _issue_unit(issue, records)`
+- **function `_job_chapter_groups`** [L2028-2042]: `def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)` - Chapter groups for this job. Once planned, a job's grouping is fixed:
+- **function `execute_document_chapters`** [L2044-2345]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
 

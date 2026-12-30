@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_document_draft.py](../../../../../tests/translate/test_document_draft.py)
 - Kind: python
-- Lines: 780
+- Lines: 813
 
 ## Module docstring
 
@@ -20,6 +20,7 @@
 - `import pdf_fixture` -> [tests/pdf_fixture.py](../pdf_fixture.py.md) (line 19, via unique basename)
 - `from scholarly_translation.translate import document_draft` -> [scholarly_translation/translate/document_draft.py](../../scholarly_translation/translate/document_draft.py.md) (line 114, via unique basename) (inside a function)
 - `from scholarly_translation.budget.runtime_controls import ControlStore` -> [scholarly_translation/budget/runtime_controls.py](../../scholarly_translation/budget/runtime_controls.py.md) (line 406, via unique basename) (inside a function)
+- `from scholarly_translation.translate.document_draft import _detect_language` -> [scholarly_translation/translate/document_draft.py](../../scholarly_translation/translate/document_draft.py.md) (line 561, via unique basename) (inside a function)
 
 ### External (third-party)
 
@@ -31,6 +32,7 @@
 - `pathlib` (lines 5)
 - `tempfile` (lines 2)
 - `time` (lines 3)
+- `types` (lines 560)
 - `unittest` (lines 4, 6, 113)
 
 ### Unresolved internal-looking imports
@@ -73,7 +75,7 @@
 - **method `FakeChapterQAAdapter.generate`** [L83-90]: `def generate(self, prompt_text, model)`
 - **class `JobFileDurabilityTests(unittest.TestCase)`** [L109-127]
 - **test `JobFileDurabilityTests.test_job_file_is_flushed_to_disk_before_it_replaces_the_old_one`** [L110-127]: `def test_job_file_is_flushed_to_disk_before_it_replaces_the_old_one(self)`
-- **class `DocumentDraftTests(unittest.TestCase)`** [L130-600]
+- **class `DocumentDraftTests(unittest.TestCase)`** [L130-633]
 - **method `DocumentDraftTests.setUp`** [L131-136]: `def setUp(self)`
 - **method `DocumentDraftTests.make_adapter_factory`** [L138-143]: `def make_adapter_factory(self, translator=None, reviewer=None, chapter_qa=None)`
 - **method `DocumentDraftTests.run_job`** [L145-158]: `def run_job(self, settings, manager=None, adapter_factory=None, paid_confirm=None)`
@@ -100,24 +102,26 @@
 - **test `DocumentDraftTests.test_automation_defaults_to_false_and_is_boolean`** [L430-434]: `def test_automation_defaults_to_false_and_is_boolean(self)`
 - **test `DocumentDraftTests.test_automation_fast_mode_end_to_end_batched_translation`** [L436-500]: `def test_automation_fast_mode_end_to_end_batched_translation(self)`
 - **test `DocumentDraftTests.test_automation_disconnect_below_one_dollar_resumes_without_asking`** [L502-557]: `def test_automation_disconnect_below_one_dollar_resumes_without_asking(self)` - A dropped call (unknown usage, held < $1) is settled at its held amount and
-- **test `DocumentDraftTests.test_pause_cancels_the_pending_automatic_resend`** [L559-570]: `def test_pause_cancels_the_pending_automatic_resend(self)`
-- **test `DocumentDraftTests.test_automatic_resend_waits_for_a_pause_the_user_pressed`** [L572-589]: `def test_automatic_resend_waits_for_a_pause_the_user_pressed(self)`
-- **test `DocumentDraftTests.test_automation_false_keeps_the_legacy_per_unit_path`** [L591-600]: `def test_automation_false_keeps_the_legacy_per_unit_path(self)`
-- **class `_StatefulChapterQAAdapter`** [L603-620] - A FakeChapterQAAdapter stand-in that returns a different scripted
-- **method `_StatefulChapterQAAdapter.__init__`** [L608-611]: `def __init__(self, responses)`
-- **method `_StatefulChapterQAAdapter.generate`** [L613-620]: `def generate(self, prompt_text, model)`
-- **class `ChapterQAPersistentStateTests(unittest.TestCase)`** [L623-776] - End-to-end coverage of the 2026-10-05 addendum's ten required test
-- **method `ChapterQAPersistentStateTests.setUp`** [L629-632]: `def setUp(self)`
-- **method `ChapterQAPersistentStateTests.make_adapter_factory`** [L634-639]: `def make_adapter_factory(self, translator=None, reviewer=None, chapter_qa=None)`
-- **method `ChapterQAPersistentStateTests._run_two_chapter_job`** [L654-674]: `def _run_two_chapter_job(self, quality='checked')`
-- **test `ChapterQAPersistentStateTests.test_01_terminology_choice_carries_into_the_next_chapter`** [L676-686]: `def test_01_terminology_choice_carries_into_the_next_chapter(self)`
-- **test `ChapterQAPersistentStateTests.test_02_literary_character_register_persists_the_same_way`** [L688-693]: `def test_02_literary_character_register_persists_the_same_way(self)`
-- **test `ChapterQAPersistentStateTests.test_03_chapter_qa_can_propose_a_state_update`** [L695-698]: `def test_03_chapter_qa_can_propose_a_state_update(self)`
-- **test `ChapterQAPersistentStateTests.test_04_state_item_retains_source_provenance`** [L700-707]: `def test_04_state_item_retains_source_provenance(self)`
-- **test `ChapterQAPersistentStateTests.test_05_unresolved_ambiguity_is_never_promoted_to_established`** [L709-713]: `def test_05_unresolved_ambiguity_is_never_promoted_to_established(self)`
-- **test `ChapterQAPersistentStateTests.test_06_contradiction_with_existing_state_is_surfaced_not_overwritten`** [L715-727]: `def test_06_contradiction_with_existing_state_is_surfaced_not_overwritten(self)`
-- **test `ChapterQAPersistentStateTests.test_07_each_translation_records_the_state_version_it_used`** [L729-735]: `def test_07_each_translation_records_the_state_version_it_used(self)`
-- **test `ChapterQAPersistentStateTests.test_08_updating_state_does_not_rewrite_earlier_chapters_recorded_version`** [L737-743]: `def test_08_updating_state_does_not_rewrite_earlier_chapters_recorded_version(self)`
-- **test `ChapterQAPersistentStateTests.test_09_the_next_chapter_receives_the_updated_state`** [L745-747]: `def test_09_the_next_chapter_receives_the_updated_state(self)`
-- **test `ChapterQAPersistentStateTests.test_10_arbitrary_chapter_summary_category_is_not_accepted`** [L749-776]: `def test_10_arbitrary_chapter_summary_category_is_not_accepted(self)`
+- **test `DocumentDraftTests.test_language_detection_goes_by_share_not_by_a_few_words`** [L559-572]: `def test_language_detection_goes_by_share_not_by_a_few_words(self)`
+- **test `DocumentDraftTests.test_permanent_delete_removes_the_uploaded_copies_too`** [L574-590]: `def test_permanent_delete_removes_the_uploaded_copies_too(self)`
+- **test `DocumentDraftTests.test_pause_cancels_the_pending_automatic_resend`** [L592-603]: `def test_pause_cancels_the_pending_automatic_resend(self)`
+- **test `DocumentDraftTests.test_automatic_resend_waits_for_a_pause_the_user_pressed`** [L605-622]: `def test_automatic_resend_waits_for_a_pause_the_user_pressed(self)`
+- **test `DocumentDraftTests.test_automation_false_keeps_the_legacy_per_unit_path`** [L624-633]: `def test_automation_false_keeps_the_legacy_per_unit_path(self)`
+- **class `_StatefulChapterQAAdapter`** [L636-653] - A FakeChapterQAAdapter stand-in that returns a different scripted
+- **method `_StatefulChapterQAAdapter.__init__`** [L641-644]: `def __init__(self, responses)`
+- **method `_StatefulChapterQAAdapter.generate`** [L646-653]: `def generate(self, prompt_text, model)`
+- **class `ChapterQAPersistentStateTests(unittest.TestCase)`** [L656-809] - End-to-end coverage of the 2026-10-05 addendum's ten required test
+- **method `ChapterQAPersistentStateTests.setUp`** [L662-665]: `def setUp(self)`
+- **method `ChapterQAPersistentStateTests.make_adapter_factory`** [L667-672]: `def make_adapter_factory(self, translator=None, reviewer=None, chapter_qa=None)`
+- **method `ChapterQAPersistentStateTests._run_two_chapter_job`** [L687-707]: `def _run_two_chapter_job(self, quality='checked')`
+- **test `ChapterQAPersistentStateTests.test_01_terminology_choice_carries_into_the_next_chapter`** [L709-719]: `def test_01_terminology_choice_carries_into_the_next_chapter(self)`
+- **test `ChapterQAPersistentStateTests.test_02_literary_character_register_persists_the_same_way`** [L721-726]: `def test_02_literary_character_register_persists_the_same_way(self)`
+- **test `ChapterQAPersistentStateTests.test_03_chapter_qa_can_propose_a_state_update`** [L728-731]: `def test_03_chapter_qa_can_propose_a_state_update(self)`
+- **test `ChapterQAPersistentStateTests.test_04_state_item_retains_source_provenance`** [L733-740]: `def test_04_state_item_retains_source_provenance(self)`
+- **test `ChapterQAPersistentStateTests.test_05_unresolved_ambiguity_is_never_promoted_to_established`** [L742-746]: `def test_05_unresolved_ambiguity_is_never_promoted_to_established(self)`
+- **test `ChapterQAPersistentStateTests.test_06_contradiction_with_existing_state_is_surfaced_not_overwritten`** [L748-760]: `def test_06_contradiction_with_existing_state_is_surfaced_not_overwritten(self)`
+- **test `ChapterQAPersistentStateTests.test_07_each_translation_records_the_state_version_it_used`** [L762-768]: `def test_07_each_translation_records_the_state_version_it_used(self)`
+- **test `ChapterQAPersistentStateTests.test_08_updating_state_does_not_rewrite_earlier_chapters_recorded_version`** [L770-776]: `def test_08_updating_state_does_not_rewrite_earlier_chapters_recorded_version(self)`
+- **test `ChapterQAPersistentStateTests.test_09_the_next_chapter_receives_the_updated_state`** [L778-780]: `def test_09_the_next_chapter_receives_the_updated_state(self)`
+- **test `ChapterQAPersistentStateTests.test_10_arbitrary_chapter_summary_category_is_not_accepted`** [L782-809]: `def test_10_arbitrary_chapter_summary_category_is_not_accepted(self)`
 

@@ -41,7 +41,7 @@
 ## Imported by
 
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 34, import)
-- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 77, import)
+- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 78, import)
 - [scholarly_translation/translate/translation.py](translation.py.md) (line 37, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 334, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 19, import)

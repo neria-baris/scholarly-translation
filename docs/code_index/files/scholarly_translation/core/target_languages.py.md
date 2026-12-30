@@ -60,7 +60,7 @@
 - [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 18, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 36, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 37, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 42, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 43, import)
 - [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 17, import)
 - [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 18, import)
 - [scholarly_translation/translate/translation_profiles.py](../translate/translation_profiles.py.md) (line 13, import)
