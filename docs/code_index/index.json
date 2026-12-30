@@ -6178,9 +6178,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 181,
-   "purpose": "Current state - live trial of the comics window done; defects found, nothing changed (Claude Code conductor, 2026-12-31)",
-   "sha256": "516e76129d55ca646f6b119b277ef58784abef3b730495b6012b4bd4c4c19d59"
+   "lines": 190,
+   "purpose": "Current state - COMICS-BALLOONS done, the five pages translated again and better, not yet released (Claude Code conductor, 2026-12-31)",
+   "sha256": "6778da0069ce162105958de5c266fd988a52f31aa1dbd8ff132c61b3d08f2b12"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6202,9 +6202,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 751,
+   "lines": 754,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "6c3f24759ae28dfa1d43bc9bfbc4a650fa77b24d5acf785343135467eea9cb63"
+   "sha256": "d1a3248f1a70144c2bf5f0b58386a56b2192c831c2e322e51672096a49ad938c"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6244,9 +6244,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1341,
+   "lines": 1344,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "6b9ed9c63d3fea27a215314d42c6fd168e07e2c2ad857496dd577e28b302fbb1"
+   "sha256": "7fd23cabc4dcc2db1ea6ff71e6ec4e116b373d88795ba6e7a5abdb9d56ed728e"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -100005,5 +100005,5 @@
    "invokes": []
   }
  },
- "sources_digest": "b3ec29a9d28f18d5bdcab54b59aaa0345dea6c141c3d715c6d0a01c05afd86e0"
+ "sources_digest": "191dd449cec2425abbdabd57364d7a563e4e2f241196d2f611d00cda0493e1bc"
 }
