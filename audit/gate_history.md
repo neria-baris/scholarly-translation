@@ -731,3 +731,6 @@ Full suite on a clean copy: 1940 tests in nine parts, 0 failures, 1 skipped (onl
 
 ## 2026-12-30T17:39:25Z | REVIEW-FIXES-3 | software acceptance PASS
 Full suite on a clean copy of d151e12: 1972 tests in nine parts, 0 failures, 1 skipped (only on the copy), timing test 43.5 s. Read-only against 9ef6cee: all 11 saved documents: HTML and PDF text identical, EPUB differs only where a heading was printed in both languages; 10 uploaded source files: no character lost, PDF pages unchanged, glued headings now separated. The published update manifest was fetched through the new certificate path on Python 3.12 and 3.10.
+
+## 2026-12-30T17:52:02Z | RELEASE-DIST v1.0.2 | software acceptance PASS
+https://github.com/neria-baris/scholarly-translation-app/releases/tag/v1.0.2. Full suite on 0cca768: 1973 tests, 0 failures, 1 skipped (only on the copy), timing test 45.2 s. Isolated install of the zip: verified, all pages 200, bundled OCR ready for en/fr/ja, update check without error. Isolated 1.0.1 install: updated to 1.0.2 by its own code from GitHub (75 files) and switched on launch. Published manifest signature valid, 265/265 files match, downloads 200. Setup.exe itself was built and downloads, but was not run; its SmartScreen prompt was not exercised.

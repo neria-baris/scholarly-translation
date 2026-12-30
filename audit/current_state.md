@@ -1,10 +1,11 @@
-# Current state - REVIEW-FIXES-3 done, release 1.0.2 being prepared (Claude Code conductor, 2026-12-30)
+# Current state - REVIEW-FIXES-3 done, release 1.0.2 published (Claude Code conductor, 2026-12-30)
 The rest of the code review is fixed and the superfluous code removed (contract audit/contracts/review_fixes_3.md, evidence in run_history and gate_history). The user asked for a new version when this is finished; 1.0.2 carries everything since 1.0.1.
 Partly done: learning cursor() still renders the chapter; learning service.json still grows. Without a control store the semantic-review command counts its default budget at Luna rates.
 User decisions: several chapters at once (20-26% of the former time with four, some risk to continuity); removing the documented command-line approval chain; 23 old upload folders; abandoning a prepared learning book.
 Not verified on a live model (no paid calls): prompt wording and real speed.
 Uncommitted: only the untracked comic PDF (do not commit).
-Next action: build, trial-install and publish 1.0.2 (memory: public release channel); stop and tell the user before anything goes out if a check fails.
+Release: https://github.com/neria-baris/scholarly-translation-app/releases/tag/v1.0.2 (from 0cca768; install and the 1.0.1 -> 1.0.2 update from GitHub verified, see gate_history). run-ui.ps1 fixes (launcher 2) reach users only through a new Setup.
+Next action: the user decides about several chapters at once; write a contract for it only on their yes.
 
 ---
 # Current state - TRANSLATION-LOGIC A-D, SPEED-1, CLEAN-TEXT-1 done (Claude Code conductor, 2026-12-30)

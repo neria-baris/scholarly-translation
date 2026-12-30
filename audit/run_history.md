@@ -1321,3 +1321,6 @@ User: cleaner translations. Contract audit/contracts/clean_text.md. Conductor al
 
 ## 2026-12-30T17:39:25Z | REVIEW-FIXES-3
 User: the rest of the review list (bugs, slowness, superfluous code) and then a new version. Contract audit/contracts/review_fixes_3.md. Conductor plus four builders in own worktrees (learning+comics, intake+export+core, review+terminology, updater+account+budget), reviewed and merged one by one. No provider calls.
+
+## 2026-12-30T17:52:02Z | RELEASE-DIST v1.0.2
+User: make a new version when finished. Built from 0cca768, 265 runtime files, dist commit 1e73805, tag v1.0.2, assets Setup.exe, Setup.zip, manifest.json(.sig) and the GPL/LGPL sources. REVIEW-FIXES-3E before it: learning imports keep block walk 1, which the layout-preserving export uses. No provider calls.
