@@ -123,7 +123,7 @@ class LearningService:
     def _save(self):
         temporary = self._path.with_name('.service-' + secrets.token_hex(12) + '.tmp')
         with temporary.open('w', encoding='utf-8') as stream:
-            json.dump(self._data, stream, ensure_ascii=False, allow_nan=False)
+            stream.write(json.dumps(self._data, ensure_ascii=False, allow_nan=False))    # json.dump skips the C encoder
             stream.flush()
             os.fsync(stream.fileno())
         # Windows scanners can briefly hold the destination after a close.
@@ -890,13 +890,15 @@ class LearningService:
                     'items': items, 'archive_warning': archive['warning']}
 
     def cursor(self, session_id, chapter_index):
-        self.reader(session_id, chapter_index)  # Validate against this immutable source.
+        require(type(chapter_index) is int and chapter_index >= 0, 'invalid_cursor')
         with self._lock:
-            previous = self.store.get_session(session_id)['read_cursor'] or {}
+            session = self.store.get_session(check_id(session_id))
+            require(session['status'] in ('ready', 'completed'), 'book_not_ready')
+            require(chapter_index < len(self._chapters(session['book_id'])), 'invalid_cursor')
+            previous = session['read_cursor'] or {}
             furthest = max(previous.get('furthest_chapter_index', previous.get('chapter_index', 0)), chapter_index)
             self.store.save_cursor(session_id, {'chapter_index': chapter_index, 'furthest_chapter_index': furthest})
-            language = self.store.get_session(session_id)['language']
-            archive = self._archive_snapshot(self.store.get_learner(language))
+            archive = self._archive_snapshot(self.store.get_learner(session['language']))
         return {'saved': True, 'archive_warning': archive['warning']}
 
     def export_book(self, session_id, *, format='epub', include_meanings=True, preserve_layout=True):

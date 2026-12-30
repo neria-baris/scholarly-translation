@@ -734,3 +734,6 @@ Full suite on a clean copy of d151e12: 1972 tests in nine parts, 0 failures, 1 s
 
 ## 2026-12-30T17:52:02Z | RELEASE-DIST v1.0.2 | software acceptance PASS
 https://github.com/neria-baris/scholarly-translation-app/releases/tag/v1.0.2. Full suite on 0cca768: 1973 tests, 0 failures, 1 skipped (only on the copy), timing test 45.2 s. Isolated install of the zip: verified, all pages 200, bundled OCR ready for en/fr/ja, update check without error. Isolated 1.0.1 install: updated to 1.0.2 by its own code from GitHub (75 files) and switched on launch. Published manifest signature valid, 265/265 files match, downloads 200. Setup.exe itself was built and downloads, but was not run; its SmartScreen prompt was not exercised.
+
+## 2026-12-30T18:24:20Z | LEARNING-SPEED | software acceptance PASS
+All tests/learning modules and two UI language modules pass. On a copy of the real data (7.2 MB): saving the place 0.06/0.11 s -> 0.02/0.03 s, saving service.json 0.22 s -> 0.09 s.

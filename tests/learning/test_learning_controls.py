@@ -87,7 +87,12 @@ class LearningControlRecoveryTests(unittest.TestCase):
             reader = self.service.reader(ready['session_id'])
         self.assertIn('Schmetterling', reader['html'])
         self.assertEqual(reader['archive_warning'], 'archive_save_failed')
-        self.service.cursor(ready['session_id'], 0)
+        self.service.reader(ready['session_id'])      # opening the chapter again retries the archive
+        with patch('scholarly_translation.learning.service.render_chunk', side_effect=AssertionError('rendered')):
+            self.service.cursor(ready['session_id'], 0)     # saving the place renders nothing
+            for index in (len(original['chapters']), -1, True):
+                with self.assertRaises(LearningError):
+                    self.service.cursor(ready['session_id'], index)
         archive = self.root / 'personal' / 'de'
         self.assertTrue(list((archive / 'grammar').glob('*.json')))
         snapshot = json.loads((archive / 'dictionary.json').read_text(encoding='utf-8'))

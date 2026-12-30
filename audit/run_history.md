@@ -1324,3 +1324,6 @@ User: the rest of the review list (bugs, slowness, superfluous code) and then a 
 
 ## 2026-12-30T17:52:02Z | RELEASE-DIST v1.0.2
 User: make a new version when finished. Built from 0cca768, 265 runtime files, dist commit 1e73805, tag v1.0.2, assets Setup.exe, Setup.zip, manifest.json(.sig) and the GPL/LGPL sources. REVIEW-FIXES-3E before it: learning imports keep block walk 1, which the layout-preserving export uses. No provider calls.
+
+## 2026-12-30T18:24:20Z | LEARNING-SPEED
+User asked about the two learning speed items left partly done. Conductor alone. Saving the reading place renders nothing; service.json is written with the C encoder. Its size still grows with every book: storing only unit ids would be unreadable to an older version after an automatic rollback. No provider calls.
