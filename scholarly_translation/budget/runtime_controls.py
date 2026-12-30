@@ -10,6 +10,7 @@ import json
 import math
 import re
 import sqlite3
+import threading
 import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -115,6 +116,11 @@ def _raw_result(result, provider, status, model=None, custom_rates=None):
         raise StoreCorruptionError("invalid cached usage")
 
 
+# One writer at a time per file inside this process: SQLite's own waiting polls, and under several
+# workers one of them can wait past the timeout.
+_WRITE_LOCKS = {}
+
+
 class ControlStore:
     def __init__(self, path, create=True):
         self.path = Path(path).resolve()
@@ -159,16 +165,17 @@ class ControlStore:
 
     @contextmanager
     def _transaction(self):
-        try:
-            self._conn.execute("BEGIN IMMEDIATE")
-            yield
-            self._conn.execute("COMMIT")
-        except Exception as exc:
-            if self._conn.in_transaction:
-                self._conn.execute("ROLLBACK")
-            if isinstance(exc, sqlite3.Error):
-                raise StoreCorruptionError("control-store transaction failed") from None
-            raise
+        with _WRITE_LOCKS.setdefault(self.path, threading.RLock()):
+            try:
+                self._conn.execute("BEGIN IMMEDIATE")
+                yield
+                self._conn.execute("COMMIT")
+            except Exception as exc:
+                if self._conn.in_transaction:
+                    self._conn.execute("ROLLBACK")
+                if isinstance(exc, sqlite3.Error):
+                    raise StoreCorruptionError("control-store transaction failed") from None
+                raise
 
     def _init_schema(self):
         statements = [
@@ -210,7 +217,23 @@ class ControlStore:
                 and type(hard_list_usd) in (int, float) and math.isfinite(hard_list_usd) and 1e-9 <= hard_list_usd <= 1_000_000
                 and _identifier(pricing_version) and type(output_cap) is int and 1 <= output_cap <= 128000)
 
+    @contextmanager
+    def _snapshot(self):
+        """Several reads of one moment: calls that run together write through other connections."""
+        if self._conn.in_transaction:
+            yield
+            return
+        self._conn.execute("BEGIN")
+        try:
+            yield
+        finally:
+            self._conn.execute("COMMIT")
+
     def _task(self, task_id):
+        with self._snapshot():
+            return self._read_task(task_id)
+
+    def _read_task(self, task_id):
         row = self._conn.execute("SELECT * FROM tasks WHERE task_id=?", (task_id,)).fetchone()
         if row is None:
             raise RuntimeControlsError("unknown task_id")
@@ -481,6 +504,11 @@ class ControlStore:
         row = self._task(task_id)
         return row["hard_list_usd"] - (row["reserved_nanos"] + row["spent_nanos"]) / SCALE
 
+    def settled_cleanly(self, event_id):
+        """True when this call ended with known usage inside its reservation."""
+        return self._conn.execute("SELECT 1 FROM events WHERE parent_event_id=? AND outcome='settled'",
+                                  (event_id,)).fetchone() is not None
+
     def reconcile_received(self, event_id, result, *, task_id, stage, provider, model,
                            prompt_text, pricing_provider, custom_rates=None):
         """Settle exactly the journal's original reservation, never send again."""
@@ -505,6 +533,10 @@ class ControlStore:
             raise RuntimeControlsError('received call retained its reservation; task stopped')
 
     def status(self, task_id):
+        with self._snapshot():
+            return self._read_status(task_id)
+
+    def _read_status(self, task_id):
         row = self._task(task_id)
         events = []
         provider_usage = {}

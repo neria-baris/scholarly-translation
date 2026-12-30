@@ -59,7 +59,7 @@ def _tables():
     js = _read("ui.js")
     block = js[js.index("/*I18N-BEGIN*/"):js.index("/*I18N-END*/")]
     script = block + "\nconsole.log(JSON.stringify({EN,STAGE_EN,IN_PROGRESS_EN,LIMITATION_EN}));"
-    out = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    out = subprocess.run(["node", "-"], input=script, capture_output=True, text=True, encoding="utf-8", check=True).stdout
     return json.loads(out)
 
 

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,6 +28,11 @@ from .source_reading import fingerprint
 
 SCHEMA_VERSION = 2
 RAW_RESULT_FIELDS = {"status", "text", "token_usage", "observed_model", "error"}
+
+
+# One writer at a time per file inside this process: SQLite's own waiting polls, and under several
+# workers one of them can wait past the timeout.
+_WRITE_LOCKS = {}
 
 
 class WorkJournalError(ValueError):
@@ -91,16 +97,17 @@ class WorkJournal:
 
     @contextmanager
     def _transaction(self):
-        try:
-            self._conn.execute("BEGIN IMMEDIATE")
-            yield
-            self._conn.execute("COMMIT")
-        except Exception as exc:
-            if self._conn.in_transaction:
-                self._conn.execute("ROLLBACK")
-            if isinstance(exc, sqlite3.Error):
-                raise StepCorruptionError("journal transaction failed") from None
-            raise
+        with _WRITE_LOCKS.setdefault(self.path, threading.RLock()):
+            try:
+                self._conn.execute("BEGIN IMMEDIATE")
+                yield
+                self._conn.execute("COMMIT")
+            except Exception as exc:
+                if self._conn.in_transaction:
+                    self._conn.execute("ROLLBACK")
+                if isinstance(exc, sqlite3.Error):
+                    raise StepCorruptionError("journal transaction failed") from None
+                raise
 
     def _init_schema(self):
         self._conn.execute("CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL)")

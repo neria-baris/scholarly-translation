@@ -1,11 +1,14 @@
 """Chapter planning and bounded, journalled execution. All outputs are drafts."""
 from __future__ import annotations
+import contextvars
 import hashlib
 import json
 import math
 import re
+import threading
 import time
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path
 from . import book_notebook as bn
@@ -25,7 +28,7 @@ from ..core.segmentation import validate_structure
 from ..models.adapter import CacheablePrompt, TextGenerationResult, build_translation_adapter, OpenAIConfigurationError
 from ..models.config import ModelConfiguration, ModelConfigError
 from .translation import TranslationBudgetError
-from ..budget.runtime_controls import PersistentBudget, RuntimeCache, RuntimeControlsError
+from ..budget.runtime_controls import ControlStore, PersistentBudget, RuntimeCache, RuntimeControlsError
 from ..core.source_reading import fingerprint
 from ..budget.token_counting import count_tokens, upper_bound_tokens
 from ..models.catalog import estimate_cost, CATALOG_VERSION
@@ -165,21 +168,24 @@ def _run_term_corrections(job, structure, configuration, store, journal, hard, m
     correction each; a unit is taken off the list as soon as its answer is saved."""
     records, units = {r['unit_id']: r for r in job['units']}, _units_by_id(structure)
     for row in job.get('term_corrections', []):
-        while row['unit_ids']:
-            record = records[row['unit_ids'][0]]
-            if not record.get('human_edited'):
-                job['status'], job['stage_label'] = 'translating', 'תיקון מונח בספר'
-                uid = record['unit_id']
-                corrected, replay = _controlled(job['job_id'], 'translator', 'term-correction',
+        row['unit_ids'] = [uid for uid in row['unit_ids'] if not records[uid].get('human_edited')]
+        job['status'], job['stage_label'] = 'translating', 'תיקון מונח בספר'
+        tail = _remaining_reserve(job)
+        def task(uid, record):
+            def call(store, journal):
+                return _controlled(job['job_id'], 'translator', 'term-correction',
                     _correction_prompt(record, [row['issue']]), configuration, _translation_cap([units[uid]]), store,
                     journal, hard, max_calls, shared_cap, lambda raw: parse_batch_translation_response(
                         raw.text, [uid], {uid: record['source_text']}, format_repaired),
-                    {'unit_id': uid, 'term': row['source']}, adapter_factory, _remaining_reserve(job))
-                job['local_replays'] = job.get('local_replays', 0) + int(replay)
-                set_corrected_term(job, record, corrected[uid]['translation'])
+                    {'unit_id': uid, 'term': row['source']}, adapter_factory, tail)
+            def apply(result):
+                job['local_replays'] = job.get('local_replays', 0) + int(result[1])
+                set_corrected_term(job, record, result[0][uid]['translation'])
                 job['revision'] += 1
-            row['unit_ids'].pop(0)
-            save()
+                row['unit_ids'].remove(uid)
+                save()
+            return call, apply
+        _parallel(job['job_id'], [task(uid, records[uid]) for uid in row['unit_ids']], store, journal)
     job.pop('term_corrections', None)
 
 def _sent_issue_keys(record, located):
@@ -1283,6 +1289,42 @@ def _run_cross_window(job, groups, structure, glossary, configuration, profile, 
     tail = _remaining_reserve(job)
     chapter_of = {u['unit_id']: index for index in range(start, end + 1) for u in groups[index]}
     prefixes = {}
+    def correction(uid, record, material, cap):
+        def call(store, journal):
+            return _controlled(job['job_id'], 'translator', 'cross-correction',
+                _correction_prompt(record, material), configuration, cap, store, journal, hard,
+                max_calls, shared_cap, lambda raw: parse_batch_translation_response(
+                    raw.text, [uid], {uid: record['source_text']}, format_repaired),
+                {'unit_id': uid, 'issues': material, 'window': key}, adapter_factory, tail)
+        def apply(result):
+            job['local_replays'] = job.get('local_replays', 0) + int(result[1])
+            record['target_versions'].append(_correction_version(record, 'cross_chapter_correction', material))
+            record['target_text'] = result[0][uid]['translation']
+            record['findings'] = _unit_findings(record['source_text'], record['target_text'], record['source_language'],
+                                                job, structure, glossary, uid)
+            job['revision'] += 1
+            state['corrected'].append(uid)
+            save()
+        return call, apply
+    def recheck(uid, record):
+        prefix = prefixes.get(chapter_of[uid])
+        if prefix is None:
+            prefix = prefixes[chapter_of[uid]] = _prefix(
+                structure, glossary, [u['unit_id'] for u in groups[chapter_of[uid]]], profile)
+        notebook = _unit_notebook(job, record, reviewer)
+        def call(store, journal):
+            return _run_review(job['job_id'], 'semantic_reviewer', [record], configuration, profile,
+                store, journal, hard, max_calls, shared_cap, adapter_factory, prefix, tail,
+                stage='cross-recheck', policy='all', book_notebook=notebook)
+        def apply(result):
+            job['local_replays'] = job.get('local_replays', 0) + int(result[1])
+            record['recheck'] = result[0]
+            record['unresolved'] = result[0]['status'] != 'completed' or result[0].get('verdict') != 'PASS'
+            _undo_worse_correction(job, record, result[0], structure, glossary)
+            state['rechecked'].append(uid)
+            save()
+        return call, apply
+    corrections, rechecks = [], []
     for _, records in _window_records(job, groups, start, end):
         for record in records:
             uid = record['unit_id']
@@ -1301,32 +1343,11 @@ def _run_cross_window(job, groups, structure, glossary, configuration, profile, 
                     state['rechecked'].append(uid)
                     save()
                     continue
-                corrected, replay = _controlled(job['job_id'], 'translator', 'cross-correction',
-                    _correction_prompt(record, material), configuration, correction_cap, store, journal, hard,
-                    max_calls, shared_cap, lambda raw, u=uid, src=record['source_text']: parse_batch_translation_response(
-                        raw.text, [u], {u: src}, format_repaired),
-                    {'unit_id': uid, 'issues': material, 'window': key}, adapter_factory, tail)
-                job['local_replays'] = job.get('local_replays', 0) + int(replay)
-                record['target_versions'].append(_correction_version(record, 'cross_chapter_correction', material))
-                record['target_text'] = corrected[uid]['translation']
-                record['findings'] = _unit_findings(record['source_text'], record['target_text'], record['source_language'],
-                                                    job, structure, glossary, uid)
-                job['revision'] += 1
-                state['corrected'].append(uid)
-                save()
+                corrections.append(correction(uid, record, material, correction_cap))
             if uid not in state['rechecked']:
-                index = chapter_of[uid]
-                if index not in prefixes:
-                    prefixes[index] = _prefix(structure, glossary, [u['unit_id'] for u in groups[index]], profile)
-                result, replay = _run_review(job['job_id'], 'semantic_reviewer', [record], configuration, profile,
-                    store, journal, hard, max_calls, shared_cap, adapter_factory, prefixes[index], tail,
-                    stage='cross-recheck', policy='all', book_notebook=_unit_notebook(job, record, reviewer))
-                job['local_replays'] = job.get('local_replays', 0) + int(replay)
-                record['recheck'] = result
-                record['unresolved'] = result['status'] != 'completed' or result.get('verdict') != 'PASS'
-                _undo_worse_correction(job, record, result, structure, glossary)
-                state['rechecked'].append(uid)
-                save()
+                rechecks.append((uid, record))
+    _parallel(job['job_id'], corrections, store, journal)
+    _parallel(job['job_id'], [recheck(uid, record) for uid, record in rechecks], store, journal)
     state['status'] = 'completed'
     save()
     return True
@@ -1967,6 +1988,56 @@ class ResolvedCall:
 def _raw(result):
     return {key: getattr(result, key) for key in ('status', 'text', 'token_usage', 'observed_model', 'error')}
 
+PARALLEL_CALLS = 6
+_HAS_PEERS = contextvars.ContextVar('has_peers', default=False)   # calls of the same group are in flight
+
+def _parallel(job_id, tasks, store, journal, first_alone=False):
+    """Run ``[(function(store, journal), apply(result))]``: calls that do not read each other's
+    results, up to PARALLEL_CALLS at a time. ``apply`` runs here, in order; only it changes the job.
+    After a failure no waiting call starts, the running ones finish and are applied, and then the
+    first error is raised (a pause only when nothing failed)."""
+    tasks = list(tasks)
+    if first_alone and len(tasks) > 2:
+        function, apply = tasks.pop(0)
+        apply(function(store, journal))
+    if len(tasks) < 2 or PARALLEL_CALLS < 2:
+        for function, apply in tasks:
+            apply(function(store, journal))
+        return
+    # A call left in flight by an earlier run still blocks every new one.
+    peers = not any(step['status'] == 'dispatched' for step in journal.job_steps(job_id))
+    errors, no_room, stop = [], [], threading.Event()
+    def run(function):
+        if stop.is_set():
+            return None
+        _HAS_PEERS.set(peers)
+        try:
+            # SQLite connections stay in their thread; the files do the locking.
+            with ControlStore(store.path) as own_store, WorkJournal(journal.path, create=False) as own_journal:
+                return (function(own_store, own_journal),)
+        except TranslationBudgetError:
+            return no_room   # the peers' reservations may be what fills the budget: again, alone, below
+        except Exception as exc:
+            errors.append(exc)
+            stop.set()
+            return None
+    alone = []
+    with ThreadPoolExecutor(min(PARALLEL_CALLS, len(tasks))) as pool:
+        futures = [pool.submit(contextvars.copy_context().run, run, function) for function, _ in tasks]
+        try:
+            for (function, apply), future in zip(tasks, futures):
+                result = future.result()
+                if result is no_room:
+                    alone.append((function, apply))
+                elif result is not None:
+                    apply(result[0])
+        finally:
+            stop.set()
+    if errors:
+        raise next((e for e in errors if not isinstance(e, PipelinePaused)), errors[0])
+    for function, apply in alone:
+        apply(function(store, journal))
+
 def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal,
                 hard_list_usd, max_calls, shared_output_cap, validator, dependencies,
                 adapter_factory=None, protect_tail_usd=0.0):
@@ -2017,7 +2088,8 @@ def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal,
     else:
         if journal.is_paused(job_id):
             raise PipelinePaused('paused before another provider request')
-        if any(step['status'] in ('unknown', 'dispatched') for step in journal.job_steps(job_id)):
+        blocking = ('unknown',) if _HAS_PEERS.get() else ('unknown', 'dispatched')
+        if any(step['status'] in blocking for step in journal.job_steps(job_id)):
             raise ChapterPipelineError('an earlier dispatch has an unknown outcome; new calls refused')
         descriptor = ResolvedCall(role, selection.provider, selection.model, definition,
                                  replace(selection.capabilities, max_output_tokens=cap), cap)
@@ -2044,7 +2116,10 @@ def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal,
         if hit:
             journal.receive_reused(identity, _raw(result))
         replay = hit
-    if result.status not in ('completed', 'mock_placeholder') or store.status(job_id)['stopped']:
+    # A peer's lost call stops the store too, but does not spoil this answer.
+    stopped = store.status(job_id)['stopped'] and not (
+        _HAS_PEERS.get() and store.settled_cleanly(journal.get(identity)['event_id']))
+    if result.status not in ('completed', 'mock_placeholder') or stopped:
         journal.mark_failed(identity, 'provider response failed or usage is uncertain')
         raise ChapterPipelineError('provider response failed, truncated, or usage is uncertain; raw result preserved')
     try:
@@ -2339,42 +2414,51 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 for qa_index in range(len(qa_groups)):
                     if key+':'+str(qa_index) in job.get('automation_qa', {}):
                         pending.pop('qa:'+str(qa_index), None)
-                def tail(step):
-                    return future + max(sum(pending.values()) - pending.get(step, 0.0), 0.0)
+                def tail(steps):
+                    # The calls that run together reserve their own cost in the store.
+                    return future + max(sum(pending.values()) - sum(pending.get(step, 0.0) for step in steps), 0.0)
                 _require(store.remaining_list_usd(job_id) + 1e-8 >= future + sum(pending.values()),
                          'actual Hebrew QA needs more reserved funds; renew budget explicitly before further calls')
                 job['status'], job['stage_label'] = 'reviewing', 'ביקורת מקטעים ו־QA פרקי'
                 persist(job)
+                entries = job.setdefault('automation_qa', {})
                 for record in records:
                     if record['review'] is None and quality == 'checked' and _short_unit(record):
                         record['review'] = {'status': 'skipped', 'skip_reason': 'short_unit_chapter_qa_only',
                                             'verdict': None, 'issues': []}
                         pending.pop('review:'+record['unit_id'], None)
                         save()
-                    if record['review'] is None:
-                        # 'checked' and 'thorough' review every translatable unit; the
-                        # deterministic risk flags only focus the review.
-                        record['review'], replay = _run_review(job_id, 'semantic_reviewer', [record], configuration,
-                            profile, store, journal, hard, max_calls, shared_cap, adapter_factory, prefix,
-                            tail('review:'+record['unit_id']), policy='all', book_notebook=unit_notebook(record))
-                        pending.pop('review:'+record['unit_id'], None)
-                        job['local_replays'] = job.get('local_replays', 0) + int(replay)
+                def review_task(role, group, step, held, notebook, keep, stage='pass'):
+                    def call(store, journal):
+                        return _run_review(job_id, role, group, configuration, profile, store, journal, hard, max_calls,
+                            shared_cap, adapter_factory, prefix, held, stage=stage, policy='all', book_notebook=notebook)
+                    def apply(result):
+                        pending.pop(step, None)
+                        keep(group, result[0])
+                        job['local_replays'] = job.get('local_replays', 0) + int(result[1])
                         save()
-                entries = job.setdefault('automation_qa', {})
-                for qa_index, qa_group in enumerate(qa_groups):
-                    qa_key = key + ':' + str(qa_index)
-                    if qa_key not in entries:
-                        result, replay = _run_review(job_id, 'chapter_qa', qa_group, configuration, profile,
-                            store, journal, hard, max_calls, shared_cap, adapter_factory, prefix, tail('qa:'+str(qa_index)),
-                            book_notebook=qa_notebook)
-                        pending.pop('qa:'+str(qa_index), None)
+                    return call, apply
+                def keep_review(group, result):
+                    group[0]['review'] = result
+                def keep_qa(qa_key):
+                    def keep(group, result):
                         entries[qa_key] = result
-                        job['local_replays'] = job.get('local_replays', 0) + int(replay)
-                        job['chapter_qa_results'].append(dict(result, unit_ids=[r['unit_id'] for r in qa_group]))
-                        save()
+                        job['chapter_qa_results'].append(dict(result, unit_ids=[r['unit_id'] for r in group]))
+                    return keep
+                # 'checked' and 'thorough' review every translatable unit; the
+                # deterministic risk flags only focus the review.
+                waiting = [r for r in records if r['review'] is None]
+                held = tail(['review:'+r['unit_id'] for r in waiting] + ['qa:'+str(i) for i in range(len(qa_groups))])
+                _parallel(job_id, [review_task('semantic_reviewer', [r], 'review:'+r['unit_id'], held, unit_notebook(r),
+                                               keep_review) for r in waiting] +
+                          [review_task('chapter_qa', qa_group, 'qa:'+str(i), held, qa_notebook, keep_qa(key+':'+str(i)))
+                           for i, qa_group in enumerate(qa_groups) if key+':'+str(i) not in entries], store, journal,
+                          # Another model than the translator's: the first review writes the chapter to its prompt cache.
+                          first_alone=len(waiting) > 1 and (reviewer.provider, reviewer.model) != (translator.provider, translator.model))
                 issue_plan, exceptions = _chapter_issue_plan(job, key, records, index+1)
                 for exception in exceptions:
                     _exception_once(job, exception)
+                corrections = []
                 for record in records:
                     material, sent = issue_plan[record['unit_id']]
                     if not material and not record.get('correction_pending_recheck'):
@@ -2394,30 +2478,37 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                             pending.pop('recheck:'+record['unit_id'], None)
                             save()
                             continue
-                        corrected, replay = _controlled(job_id, 'translator', 'local-correction',
+                        corrections.append((record, material, applied, cap))
+                def correction_task(record, material, applied, cap, held):
+                    uid = record['unit_id']
+                    def call(store, journal):
+                        return _controlled(job_id, 'translator', 'local-correction',
                             _correction_prompt(record, material), configuration, cap, store, journal, hard, max_calls,
-                            shared_cap, lambda raw: parse_batch_translation_response(raw.text, [record['unit_id']],
-                                {record['unit_id']: record['source_text']}, format_repaired),
-                            {'unit_id': record['unit_id'], 'issues': material}, adapter_factory, tail('correct:'+record['unit_id']))
-                        pending.pop('correct:'+record['unit_id'], None)
+                            shared_cap, lambda raw: parse_batch_translation_response(raw.text, [uid],
+                                {uid: record['source_text']}, format_repaired),
+                            {'unit_id': uid, 'issues': material}, adapter_factory, held)
+                    def apply(result):
+                        pending.pop('correct:'+uid, None)
                         record['target_versions'].append(_correction_version(record, 'bounded_model_correction', material))
-                        record['target_text'] = corrected[record['unit_id']]['translation']
+                        record['target_text'] = result[0][uid]['translation']
                         record['findings'] = _unit_findings(record['source_text'], record['target_text'],
-                                                            record['source_language'], job, structure, glossary,
-                                                            record['unit_id'])
+                                                            record['source_language'], job, structure, glossary, uid)
                         record['correction_done'], record['correction_pending_recheck'] = True, True
                         record['applied_issues'] = applied
                         job['revision'] += 1
                         save()
-                    if record.get('correction_pending_recheck'):
-                        result, replay = _run_review(job_id, 'semantic_reviewer', [record], configuration,
-                            profile, store, journal, hard, max_calls, shared_cap, adapter_factory, prefix, tail('recheck:'+record['unit_id']),
-                            stage='focused-recheck', policy='all', book_notebook=unit_notebook(record))
-                        record['recheck'], record['correction_pending_recheck'] = result, False
-                        pending.pop('recheck:'+record['unit_id'], None)
-                        record['unresolved'] = result['status'] != 'completed' or result.get('verdict') != 'PASS'
-                        _undo_worse_correction(job, record, result, structure, glossary)
-                        save()
+                    return call, apply
+                held = tail(['correct:'+row[0]['unit_id'] for row in corrections])
+                _parallel(job_id, [correction_task(*row, held) for row in corrections], store, journal)
+                def keep_recheck(group, result):
+                    record = group[0]
+                    record['recheck'], record['correction_pending_recheck'] = result, False
+                    record['unresolved'] = result['status'] != 'completed' or result.get('verdict') != 'PASS'
+                    _undo_worse_correction(job, record, result, structure, glossary)
+                corrected = [r for r in records if r.get('correction_pending_recheck')]
+                held = tail(['recheck:'+r['unit_id'] for r in corrected])
+                _parallel(job_id, [review_task('semantic_reviewer', [r], 'recheck:'+r['unit_id'], held, unit_notebook(r),
+                                               keep_recheck, 'focused-recheck') for r in corrected], store, journal)
                 # Only grounded/nonconflicting source-backed provisional state.
                 for qa_index, qa_group in enumerate(qa_groups):
                     result = entries[key+':'+str(qa_index)]
