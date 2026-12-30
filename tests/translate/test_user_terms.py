@@ -26,6 +26,12 @@ class UserGlossaryTests(unittest.TestCase):
         self.assertEqual(terms[1]["forms"], [])
         self.assertEqual(ug.parse_text(ug.format_text(terms), "he"), terms)
 
+    def test_a_term_may_hold_the_dividing_signs(self):
+        terms = ug.parse_text("F=ma law = חוק ניוטון\nC# = סי שארפ  # שפה\nart=אמנות", "he")
+        self.assertEqual([(t["source"], t["target"], t["note"]) for t in terms],
+                         [("F=ma law", "חוק ניוטון", ""), ("C#", "סי שארפ", "שפה"), ("art", "אמנות", "")])
+        self.assertEqual(ug.parse_text(ug.format_text(terms), "he"), terms)
+
     def test_invalid_lines_name_their_line(self):
         with self.assertRaisesRegex(ug.UserGlossaryError, "^שורה 2"):
             ug.parse_text("本稿 = מאמר זה\nno equals sign here", "he")
@@ -54,6 +60,7 @@ class UserGlossaryTests(unittest.TestCase):
         self.assertEqual(ug.applicable([TERM], "ゲーデルの数学の無尽蔵性のテーゼ"), [TERM])
         self.assertEqual(ug.applicable([TERM], "the Inexhaustibility thesis"), [TERM])
         self.assertEqual(ug.applicable([TERM], "inexhaustibilityness"), [])
+        self.assertTrue(ug.occurs("g\u00f6del", "Go\u0308del spoke"))      # an accent as a separate character
 
 
 class NotebookTests(unittest.TestCase):
@@ -74,6 +81,14 @@ class NotebookTests(unittest.TestCase):
         self.assertNotIn("אי התכלות", excerpt)          # the model entry shares 無尽蔵性
         self.assertIn("מאמר זה", excerpt)                # unrelated model entries stay
         self.assertIn("overridden by a user term", bn.render_markdown(nb))
+
+    def test_terms_that_differ_by_case_are_both_kept(self):
+        pair = [dict(TERM, source="Will", forms=[], target="ויל"), dict(TERM, source="will", forms=[], target="רצון")]
+        nb, _ = bn.add_user_terms(bn.new_notebook("doc"), pair)
+        bn.validate_notebook(nb)
+        self.assertEqual(bn.user_terms(nb), [(["Will"], "ויל"), (["will"], "רצון")])
+        nb, rep = bn.add_user_terms(nb, [dict(pair[1], target="צוואה")])        # a later correction of one of them
+        self.assertEqual((rep["updated"], bn.user_terms(nb)), (1, [(["Will"], "ויל"), (["will"], "צוואה")]))
 
     def test_keeper_cannot_change_a_user_term(self):
         nb = self._notebook()

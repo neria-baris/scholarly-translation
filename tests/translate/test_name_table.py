@@ -32,7 +32,7 @@ class TableTests(unittest.TestCase):
             lambda t: t["entries"][0].update(gender="x"),
             lambda t: t["entries"][0].update(origin="x"),
             lambda t: t["entries"][0].update(first_chapter=-1),
-            lambda t: t["entries"][0].update(source="x" * 81),
+            lambda t: t["entries"][0].update(source="x" * (nt.MAX_SOURCE + 1)),
             lambda t: t["entries"][0].update(aliases=["Shae"]),
             lambda t: t["entries"][0].update(note="x" * 301),
         ):
@@ -55,7 +55,6 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(got["Shae-jen"]["count"], 2)
         self.assertEqual(got["Wen"]["count"], 2)
         self.assertEqual(got["Woon"]["count"], 2)
-        self.assertIn("Kaul Shae walked", got["Kaul Shae"]["snippet"])
 
     def test_sentence_initial_common_word_dropped(self):
         got = {c["name"] for c in nt.name_candidates(["the jade. The end. The"], "en", min_count=2)}
@@ -86,11 +85,6 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(nt.name_candidates(["Shae Shae"], None), [])
         self.assertTrue(nt.name_candidates(["x Shae y Shae"], "fr-CA"))
 
-    def test_snippet_bounded(self):
-        got = nt.name_candidates(["word " * 100 + "Shae " + "word " * 100 + "Shae"], "en", snippet_chars=40)
-        self.assertLessEqual(len(got[0]["snippet"]), 40)
-        self.assertIn("Shae", got[0]["snippet"])
-
 
 class PromptTests(unittest.TestCase):
     CH = [{"index": 0, "source": "Wen ran."}, {"index": 1, "source": "Woon sat."}]
@@ -118,9 +112,7 @@ class PromptTests(unittest.TestCase):
         self.assertIn("=== CHAPTER 5 ===\nText {{NAMES_SO_FAR}} and {{CANDIDATES}} {{PROFILE_ID}}", p)
 
     def test_candidates_without_snippet_and_old_function_gone(self):
-        got = nt.name_candidates(["x Shae y Shae"], "en", snippet_chars=0)
-        self.assertEqual(got[0]["name"], "Shae")
-        self.assertEqual(got[0].get("snippet", ""), "")
+        self.assertEqual(nt.name_candidates(["x Shae y Shae"], "en", snippet_chars=0), [{"name": "Shae", "count": 2}])
         self.assertFalse(hasattr(nt, "build_prepass_prompt"))
 
 
@@ -229,6 +221,23 @@ class OccursTests(unittest.TestCase):
         with mock.patch.object(nt.re, "search") as search:
             self.assertFalse(nt._occurs("Ayt Yugontin", text))
         search.assert_not_called()
+
+
+    def test_other_accent_characters_and_a_later_whole_word(self):
+        self.assertTrue(nt._occurs("G\u00f6del", "Then Go\u0308del spoke."))
+        self.assertTrue(nt._occurs("Go\u0308del", "Then G\u00f6del spoke."))
+        self.assertFalse(nt._occurs("cafe", "a cafe\u0301 here"))
+        self.assertTrue(nt._occurs("Wen", "Wenzel met Wen"))
+        self.assertTrue(nt.render_names(merged({"source": "G\u00f6del", "hebrew": "גדל", "kind": "person"}),
+                                        "Go\u0308del's theorem"))
+
+
+class LongTitleTests(unittest.TestCase):
+    def test_a_long_title_is_not_cut(self):
+        title = "Philosophical Transactions of the Royal Society of London for Improving Natural Knowledge, Series A"
+        hebrew = "הרשומות הפילוסופיות של החברה המלכותית של לונדון לקידום ידע הטבע ומדעיו השונים, סדרה ראשונה"
+        entry = merged({"source": title, "hebrew": hebrew, "kind": "work"})["entries"][0]
+        self.assertEqual((entry["source"], entry["hebrew"]), (title, hebrew))
 
 
 class RenderTests(unittest.TestCase):

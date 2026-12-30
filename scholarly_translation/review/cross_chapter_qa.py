@@ -9,7 +9,8 @@ from ..translate.name_table import plain_form
 from ..budget.reasoning_budget import review_output_cap
 from ..core.target_languages import localize
 from .review_qa import (
-    SEVERITIES, VERDICTS, _CHAPTER_ISSUE_RE, _issue_slices, _malformed_issues, _unwrap, ground_span,
+    SEVERITIES, VERDICTS, _CHAPTER_ISSUE_RE, _changes_nothing, _issue_slices, _malformed_issues,
+    _unwrap, ground_span,
 )
 
 WINDOW_CHAPTERS = 8
@@ -145,7 +146,7 @@ def parse_cross_qa_response(raw, source_text, hebrew_text):
             span = ground_span(match.group("span"), source_text, hebrew_text)
             correction = match.group("correction").strip()
             if (stray or category not in CROSS_ISSUE_CATEGORIES or severity not in SEVERITIES
-                    or span is None or not correction or _unwrap(correction) == span
+                    or span is None or not correction or _changes_nothing(correction, span, match.group("span"))
                     or _adds_niqqud_only(span, _unwrap(correction))):
                 dropped += 1
                 continue

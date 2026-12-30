@@ -3,10 +3,9 @@ import unittest
 from scholarly_translation.models.adapter import TextGenerationResult
 from scholarly_translation.review.review_qa import (
     ReviewQARequestError,
-    build_candidate_comparison_request,
     build_chapter_qa_request,
     build_unit_review_request,
-    run_candidate_comparison,
+    ground_span,
     run_chapter_qa,
     run_unit_review,
 )
@@ -188,6 +187,23 @@ class UnitReviewTests(unittest.TestCase):
         self.assertEqual(review["issues"][0]["source_span"], "is not valid")
         self.assertEqual(review["issues"][0]["translation_span"], "תקפה")
 
+    def test_span_cited_with_other_line_breaks_case_or_an_ellipsis(self):
+        text = "The theory\nis not valid in this case, as far as we can tell today."
+        for cited, real in (("theory is not valid", "theory\nis not valid"), ("the theory", "The theory"),
+                            ("The theory ... in this case", "The theory\nis not valid in this case"),
+                            ("“in this case … can tell”", "in this case, as far as we can tell")):
+            self.assertEqual(ground_span(cited, text), real)
+        for absent in ("the proof", "the ... today", "in this case ... The theory", ""):
+            self.assertIsNone(ground_span(absent, text), absent)
+
+    def test_repeating_a_loosely_cited_span_is_no_correction(self):
+        request = build_unit_review_request(SOURCE, "התיאוריה\nתקפה במקרה זה.", policy="all")
+        issue = ("VERDICT: REVISE\n\nISSUES:\n1. Severity: MAJOR\n   Source span: not valid\n"
+                 "   Translation span: התיאוריה תקפה\n   Problem: x\n   Suggested correction: %s\n")
+        self.assertEqual(run_unit_review(request, _fake_generate(issue % "התיאוריה תקפה"))["status"], "needs_human")
+        review = run_unit_review(request, _fake_generate(issue % "התיאוריה אינה תקפה"))
+        self.assertEqual(review["issues"][0]["translation_span"], "התיאוריה\nתקפה")
+
     def test_ungrounded_or_no_op_issues_never_survive(self):
         request = build_unit_review_request(SOURCE, TRANSLATION_ISSUE, policy="all")
         for source_span, translation_span, correction in (
@@ -270,107 +286,6 @@ class UnitReviewTests(unittest.TestCase):
     def test_malformed_risk_flags_rejected(self):
         with self.assertRaises(ReviewQARequestError):
             build_unit_review_request(SOURCE, TRANSLATION_PASS, policy="risk_based", risk_flags={"unknown_flag": True})
-
-
-class CandidateComparisonTests(unittest.TestCase):
-    def test_requires_two_or_three_candidates(self):
-        with self.assertRaises(ReviewQARequestError):
-            build_candidate_comparison_request(SOURCE, {"A": TRANSLATION_PASS})
-        with self.assertRaises(ReviewQARequestError):
-            build_candidate_comparison_request(
-                SOURCE, {"A": TRANSLATION_PASS, "B": TRANSLATION_PASS, "C": TRANSLATION_PASS, "D": TRANSLATION_PASS},
-            )
-
-    def test_three_candidates_are_allowed(self):
-        request = build_candidate_comparison_request(
-            SOURCE, {"A": TRANSLATION_PASS, "B": TRANSLATION_PASS, "C": TRANSLATION_PASS},
-        )
-        response = (
-            "MATERIAL_DIFFERENCES:\nnone\n"
-            "CANDIDATE_ASSESSMENTS:\nA: faithful\nB: faithful\nC: faithful\n"
-            "BEST_SUPPORTED_TRANSLATION:\nNO_CLEAR_WINNER\n"
-            "REASON:\nequivalent\nUNCERTAINTIES:\nnone\n"
-        )
-        comparison = run_candidate_comparison(request, _fake_generate(response))
-        self.assertEqual(comparison["status"], "completed")
-        self.assertEqual(comparison["candidate_ids"], ["A", "B", "C"])
-        self.assertRegex(comparison["input_hash"], r"^[0-9a-f]{64}$")
-
-    def test_winner_selected(self):
-        request = build_candidate_comparison_request(SOURCE, {"A": TRANSLATION_PASS, "B": TRANSLATION_ISSUE})
-        response = (
-            "MATERIAL_DIFFERENCES:\n"
-            "- [likely_translation_error] candidate B drops the negation\n"
-            "CANDIDATE_ASSESSMENTS:\n"
-            "A: faithful and complete\n"
-            "B: drops a negation, materially changes the claim\n"
-            "BEST_SUPPORTED_TRANSLATION:\n"
-            "A\n"
-            "REASON:\n"
-            "A preserves the negated claim; B does not.\n"
-            "UNCERTAINTIES:\n"
-            "none\n"
-        )
-        comparison = run_candidate_comparison(request, _fake_generate(response))
-        self.assertEqual(comparison["status"], "completed")
-        self.assertEqual(comparison["result"]["best_supported_translation"], "A")
-        self.assertEqual(len(comparison["result"]["material_differences"]), 1)
-        self.assertFalse(comparison["approved"])
-
-    def test_no_clear_winner_allowed(self):
-        request = build_candidate_comparison_request(SOURCE, {"A": TRANSLATION_PASS, "B": TRANSLATION_PASS})
-        response = (
-            "MATERIAL_DIFFERENCES:\n"
-            "none\n"
-            "CANDIDATE_ASSESSMENTS:\n"
-            "A: faithful\n"
-            "B: equally faithful\n"
-            "BEST_SUPPORTED_TRANSLATION:\n"
-            "NO_CLEAR_WINNER\n"
-            "REASON:\n"
-            "Both candidates are equivalently supported.\n"
-            "UNCERTAINTIES:\n"
-            "none\n"
-        )
-        comparison = run_candidate_comparison(request, _fake_generate(response))
-        self.assertEqual(comparison["result"]["best_supported_translation"], "NO_CLEAR_WINNER")
-
-    def test_unknown_winner_id_rejected(self):
-        request = build_candidate_comparison_request(SOURCE, {"A": TRANSLATION_PASS, "B": TRANSLATION_PASS})
-        response = (
-            "MATERIAL_DIFFERENCES:\n"
-            "none\n"
-            "CANDIDATE_ASSESSMENTS:\n"
-            "A: faithful\n"
-            "B: faithful\n"
-            "BEST_SUPPORTED_TRANSLATION:\n"
-            "Z\n"
-            "REASON:\n"
-            "bogus\n"
-            "UNCERTAINTIES:\n"
-            "none\n"
-        )
-        comparison = run_candidate_comparison(request, _fake_generate(response))
-        self.assertEqual(comparison["status"], "needs_human")
-
-    def test_duplicate_candidate_assessment_rejected(self):
-        request = build_candidate_comparison_request(SOURCE, {"A": TRANSLATION_PASS, "B": TRANSLATION_PASS})
-        response = (
-            "MATERIAL_DIFFERENCES:\nnone\n"
-            "CANDIDATE_ASSESSMENTS:\nA: faithful\nA: repeated\nB: faithful\n"
-            "BEST_SUPPORTED_TRANSLATION:\nNO_CLEAR_WINNER\n"
-            "REASON:\nequivalent\nUNCERTAINTIES:\nnone\n"
-        )
-        comparison = run_candidate_comparison(request, _fake_generate(response))
-        self.assertEqual(comparison["status"], "needs_human")
-
-    def test_duplicate_candidate_ids_rejected(self):
-        with self.assertRaises(ReviewQARequestError):
-            build_candidate_comparison_request(SOURCE, {"": TRANSLATION_PASS, "B": TRANSLATION_PASS})
-
-    def test_candidate_id_with_format_delimiter_is_rejected(self):
-        with self.assertRaises(ReviewQARequestError):
-            build_candidate_comparison_request(SOURCE, {"A: injected": TRANSLATION_PASS, "B": TRANSLATION_PASS})
 
 
 class ChapterQATests(unittest.TestCase):

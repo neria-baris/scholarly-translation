@@ -27,8 +27,8 @@ from ..models.adapter import (
     PRICING_VERSION,
     RequestValidationError,
     TextGenerationResult,
-    compute_estimate,
     build_translation_adapter,
+    estimate_model_cost,
 )
 from ..models.config import ModelCapabilities, ModelConfiguration, ProviderDefinition
 from ..core.source_reading import fingerprint, text_hash
@@ -46,9 +46,11 @@ REVIEW_POLICY_VERSION = "scholarly-semantic-review@1"
 _HEBREW_RE = re.compile(r"[֐-׿]")
 
 NEGATION_WORDS = {
-    "en": ["not", "no", "never", "none", "cannot", "without", "neither", "nor"],
-    "fr": ["ne", "pas", "jamais", "rien", "aucun", "aucune", "personne"],
+    "en": ["not", "no", "never", "none", "cannot", "without", "neither", "nor",
+           "nothing", "nobody", "nowhere"],
+    "fr": ["ne", "pas", "jamais", "rien", "aucun", "aucune", "personne", "guère", "ni", "n'", "n’"],
 }
+_CONTRACTED_NOT_RE = re.compile(r"\b\w+n['’]t\b", re.IGNORECASE)     # don't, isn't
 QUANTIFIER_WORDS = {
     "en": ["all", "every", "some", "any", "none", "only", "each", "most"],
     "fr": ["tous", "toutes", "chaque", "quelques", "seulement"],
@@ -121,7 +123,7 @@ _ACADEMIC_PATTERNS = {
         "(?<![\\w*])\\*[^\\s*][^*\\n]{0,40}\\*(?![\\w*])|<i>[^<\\n]{1,60}</i>"
         "|[‘“\"«]\\s?[\\wÀ-ɏ'\\-]+(?:\\s[\\wÀ-ɏ'\\-]+){0,2}\\s?[’”\"»]"),
     "footnote_marker": re.compile(
-        "[¹²³⁰⁴-⁹†‡]|(?<=[a-z\\.,;:\\)”\"])\\d{1,3}(?=\\s|$)"),
+        "[¹²³⁰⁴-⁹†‡]|(?<=[a-z\\.,;:\\)”\"])(?<!\\d[.,])\\d{1,3}(?=\\s|$)"),
 }
 _QUOTE_RES = tuple(re.compile(pattern) for pattern in (
     "\u201c[^\u201d\n]+\u201d", '"[^"\n]+"', "\u00ab[^\u00bb\n]+\u00bb",
@@ -223,6 +225,9 @@ def detect_risk_triggers(unit, source_language, draft_findings, reading_origin=N
     triggers = []
     for start, end, token in _word_hits(NEGATION_WORDS.get(source_language, []), text):
         triggers.append(_trigger("negation", start, end, token))
+    if source_language == "en":
+        for match in _CONTRACTED_NOT_RE.finditer(text):
+            triggers.append(_trigger("negation", match.start(), match.end(), match.group(0)))
     for start, end, token in _word_hits(QUANTIFIER_WORDS.get(source_language, []), text):
         triggers.append(_trigger("quantifier", start, end, token))
     for start, end, token in _word_hits(MODALITY_WORDS.get(source_language, []), text):
@@ -273,6 +278,21 @@ class SemanticReviewRequest:
     capabilities: ModelCapabilities | None = None
 
 
+def stored_model(provider, definition, capabilities):
+    """The provider definition and capabilities a record stores as plain data (``None``: stored none)."""
+    return (None if definition is None else ProviderDefinition.from_dict(provider, definition),
+            None if capabilities is None else ModelCapabilities.from_dict(capabilities))
+
+
+def canonical_draft_request(structure, glossary, draft):
+    """The translation request a draft claims to come from, rebuilt with the model it stores."""
+    return build_translation_request(
+        structure, glossary, draft.get("unit_id"), draft.get("profile_id"),
+        draft.get("provider"), draft.get("model"),
+        *stored_model(draft.get("provider"), draft.get("provider_definition"), draft.get("model_capabilities")),
+    )
+
+
 def build_semantic_review_request(structure, glossary, draft, provider="mock", model=None,
                                   provider_definition=None, capabilities=None) -> SemanticReviewRequest:
     """Bind a Gate-7 draft to its canonical source/policy identity before any provider call.
@@ -306,19 +326,7 @@ def build_semantic_review_request(structure, glossary, draft, provider="mock", m
              "invalid review capability metadata")
 
     try:
-        translation_definition = None
-        if draft.get("provider_definition") is not None:
-            translation_definition = ProviderDefinition.from_dict(
-                draft.get("provider"), draft["provider_definition"],
-            )
-        translation_capabilities = None
-        if draft.get("model_capabilities") is not None:
-            translation_capabilities = ModelCapabilities.from_dict(draft["model_capabilities"])
-        canonical = build_translation_request(
-            structure, glossary, draft.get("unit_id"), draft.get("profile_id"),
-            draft.get("provider"), draft.get("model"),
-            translation_definition, translation_capabilities,
-        )
+        canonical = canonical_draft_request(structure, glossary, draft)
     except (TranslationRequestError, ValueError):
         raise SemanticReviewRequestError(
             "draft is not bound to a valid canonical source/policy request"
@@ -592,12 +600,13 @@ def _cached_provider_call(cache, suffix, call, request, prompt_text, model, budg
     return result, hit
 
 
-def _call_record(result, prompt_text, requested_provider, requested_model,
-                 provider_type, cache_hit=False):
-    estimate = compute_estimate(result.token_usage) if provider_type == "openai" else "not_metered"
+def _call_record(result, prompt_text, request, requested_model, provider_type, cache_hit=False):
+    custom_rates = request.capabilities.custom_pricing if request.capabilities else None
+    estimate = (estimate_model_cost(provider_type, requested_model, result.token_usage, custom_rates=custom_rates)
+                if request.provider != "mock" else "not_metered")
     return {
-        "prompt_hash": text_hash(prompt_text), "provider": requested_provider,
-        "model": requested_model, "observed_provider": result.observed_provider or requested_provider,
+        "prompt_hash": text_hash(prompt_text), "provider": request.provider,
+        "model": requested_model, "observed_provider": result.observed_provider or request.provider,
         "observed_model": result.observed_model,
         "token_usage": result.token_usage, "pricing_version": PRICING_VERSION,
         "estimated_cost_usd": estimate, "status": result.status, "error": result.error,
@@ -648,6 +657,10 @@ def run_semantic_review(
         "translation_model": request.draft["model"],
         "review_provider": request.provider,
         "review_model": request.model,
+        "review_provider_definition": (
+            request.provider_definition.to_dict() if request.provider_definition else None
+        ),
+        "review_capabilities": request.capabilities.to_dict() if request.capabilities else None,
         "risk_triggers": [dict(t) for t in request.risk_triggers],
         "before_findings": request.draft["findings"],
         "after_findings": None,
@@ -693,7 +706,7 @@ def run_semantic_review(
     if critic_cache_hit:
         base["cache_hit"] = True
     critic_record = _call_record(
-        critic_result, critic_prompt, request.provider, request.model, provider_type, critic_cache_hit,
+        critic_result, critic_prompt, request, request.model, provider_type, critic_cache_hit,
     )
 
     if critic_result.status not in ("completed", "mock_placeholder"):
@@ -733,7 +746,7 @@ def run_semantic_review(
     if corrector_cache_hit:
         base["cache_hit"] = True
     corrector_record = _call_record(
-        correction_result, corrector_prompt, request.provider,
+        correction_result, corrector_prompt, request,
         (MOCK_CORRECTOR_MODEL if request.provider == "mock" else request.model),
         provider_type, corrector_cache_hit,
     )

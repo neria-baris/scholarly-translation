@@ -49,8 +49,6 @@ def all_prompt_texts():
             "book_notebook": "NB"})
     texts["unit"] = rq._render(rq.UNIT_REVIEW_PROMPT_ID, {
         "source_text": "S", "translation": "H", "source_context": "C", "glossary_and_decisions": "G"})
-    texts["compare"] = rq._render(rq.CANDIDATE_COMPARISON_PROMPT_ID, {
-        "source_context": "C", "source_text": "S", "glossary_and_decisions": "G", "candidates": "A"})
     texts["correction"] = pipeline._correction_prompt({"unit_id": "u", "source_text": "S", "target_text": "H"}, [])
     texts["head"] = pipeline._prefix_head("fr", "literary") + pipeline._batch_suffix(["u"], "CTX")
     texts["names_header"] = tl.localize(nt.HEADER)

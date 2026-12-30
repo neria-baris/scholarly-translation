@@ -23,12 +23,11 @@ from ..core.segmentation import validate_structure
 from .semantic_review import (
     BYPASS_TRIGGER_TYPES,
     CRITIC_TRIGGER_TYPES,
-    SemanticReviewRequestError,
     build_semantic_review_request,
-    detect_risk_triggers,
+    canonical_draft_request,
+    stored_model,
 )
 from ..core.source_reading import StructureError, fingerprint, text_hash
-from ..translate.translation import TranslationRequestError, build_translation_request
 
 SCHEMA_VERSION = 1
 STAGE = "human-review@1"
@@ -95,22 +94,23 @@ def resolve_review_unit(structure, glossary, draft, review=None) -> ReviewUnit:
               and draft.get("stage") == "translation-draft@1",
               "draft must be a schema-1 translation-draft@1 record")
     try:
-        canonical = build_translation_request(
-            structure, glossary, draft.get("unit_id"), draft.get("profile_id"),
-            draft.get("provider"), draft.get("model"),
-        )
-    except TranslationRequestError:
+        canonical = canonical_draft_request(structure, glossary, draft)
+    except ValueError:
         raise HumanReviewRequestError(
             "draft is not bound to a valid canonical source/policy request"
         ) from None
     for key, value in canonical.to_metadata_dict().items():
         _require(draft.get(key) == value, "draft does not match canonical source/policy identity")
 
+    reviewed_by = review if isinstance(review, dict) else {}
+    provider = reviewed_by.get("review_provider", "mock")
     try:
         semantic_request = build_semantic_review_request(
-            structure, glossary, draft, review.get("review_provider", "mock") if isinstance(review, dict) else "mock",
+            structure, glossary, draft, provider, reviewed_by.get("review_model"),
+            *stored_model(provider, reviewed_by.get("review_provider_definition"),
+                          reviewed_by.get("review_capabilities")),
         )
-    except SemanticReviewRequestError:
+    except ValueError:
         raise HumanReviewRequestError("draft is not a completed unapproved source-bound Hebrew draft") from None
 
     if review is not None:

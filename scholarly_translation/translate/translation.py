@@ -33,7 +33,6 @@ from ..models.adapter import (
 from ..models.config import ModelCapabilities, ModelConfiguration, ProviderDefinition
 from ..core.segmentation import validate_structure
 from ..core.source_reading import StructureError, fingerprint, text_hash
-from ..core.store import deterministic_id
 from .translation_profiles import (
     CONFIG_VERSIONS,
     PROMPT_VERSIONS,
@@ -192,8 +191,8 @@ def _check_prompt_fits(prompt_text, model, capabilities):
 
 
 def _build_context_and_decision(structure, unit, capabilities, headroom_fraction):
-    """Shared Session D context resolution for ``build_context`` and
-    ``build_translation_request``. With no model capabilities, this enforces
+    """Session D context resolution for ``build_translation_request``.
+    With no model capabilities, this enforces
     the exact historical MAX_NEIGHBOR_CHARS-bounded one-previous/one-next
     behavior; with capabilities, it defers to the chapter-aware policy in
     ``context_strategy``."""
@@ -221,25 +220,6 @@ def _resolve_document_state(document_state, structure):
              "document_state belongs to a different document than this structure")
     text = document_state_module.render_persistent_state_text(document_state)
     return text, document_state["revision"], document_state_module.effective_fingerprint(document_state)
-
-
-def build_context(structure, unit, capabilities=None, headroom_fraction=None):
-    """Session D context selection for ``unit``.
-
-    With ``capabilities=None`` (the default, for backward compatibility),
-    this is exactly the historical target unit plus at most one previous/one
-    next unit from the same reading, each bounded by MAX_NEIGHBOR_CHARS --
-    never crossing page/document/readings and never sending a whole chapter.
-
-    With model capabilities supplied, this instead returns the semantic-
-    unit, chapter-aware context described in
-    ``audit/contracts/session_d_context_strategy.md``: the whole enclosing
-    chapter (exact target span marked) when it fits the model's usable
-    context budget, else the target plus as much bounded original source as
-    fits. Never a generated summary.
-    """
-    _, segments = _build_context_and_decision(structure, unit, capabilities, headroom_fraction)
-    return segments
 
 
 def _render_prompt(profile_id, segments, source_language, applicable_rules,
@@ -364,8 +344,7 @@ class TranslationRequest:
     # Session D: distinguishes "what exact text was translated" (target_text/
     # target_unit_ids) from "what source/stored context did the model see"
     # (context_segments). All default so pre-Session-D construction keeps
-    # working; build_translation_request/build_whole_chapter_translation_request
-    # always set them explicitly.
+    # working; build_translation_request always sets them explicitly.
     target_text: str = ""
     target_unit_ids: tuple = ()
     context_mode: str = "bounded_fallback"
@@ -604,154 +583,6 @@ def build_translation_request_for_role(structure, glossary, unit_id, profile_id,
     )
 
 
-def build_whole_chapter_translation_request(
-    structure, glossary, unit_id, profile_id, provider, model,
-    provider_definition=None, capabilities=None,
-    approved_decisions=None, local_state=None, source_context=None,
-    context_headroom_fraction=None, document_state=None,
-) -> TranslationRequest:
-    """Session D whole-chapter comparison mode (spec section 7): translate an
-    entire enclosing chapter as one target in a single request, instead of
-    per semantic unit with chapter context. Never the default: callers opt
-    in explicitly, e.g. to compare against `build_translation_request` on
-    the same chapter for quality/completeness/runtime/cost.
-
-    `unit_id` only anchors which chapter to resolve (any real unit inside
-    it); the actual target becomes every unit in that chapter concatenated
-    in document order. Requires `capabilities` so the chapter can be
-    checked against the same budget used by the default per-unit context
-    decision; refuses (raises `TranslationRequestError`) rather than
-    silently truncating or summarizing a chapter that does not fit
-    comfortably, and refuses a flat/short document with no enclosing
-    chapter/part node at all.
-    """
-    try:
-        if profile_id not in SUPPORTED_PROFILE_IDS:
-            raise ProfileError(f"profile_id must be one of {SUPPORTED_PROFILE_IDS}; no fallback profile")
-        approved_decisions = validate_approved_decisions(approved_decisions)
-        local_state = validate_local_state(local_state)
-        source_context = validate_source_context(source_context)
-    except ProfileError as exc:
-        raise TranslationRequestError(str(exc)) from None
-    try:
-        validate_structure(structure)
-        validate_glossary(glossary)
-    except (StructureError, GlossaryError):
-        raise TranslationRequestError("invalid source or glossary for translation") from None
-    _require(not structure["continuity"], "structure has unresolved continuity findings")
-    _require(isinstance(provider, str) and bool(provider.strip()), "unsupported provider")
-    _require(isinstance(model, str) and bool(model.strip()), "unsupported model for provider")
-    if provider == "mock":
-        _require(model == "mock-translation-1", "unsupported model for mock provider")
-    elif provider_definition is None:
-        _require(provider in {"openai", "anthropic", "deepseek"},
-                 "custom provider requires an explicit provider definition")
-    else:
-        _require(isinstance(provider_definition, ProviderDefinition)
-                 and provider_definition.provider_id == provider,
-                 "provider definition does not match selected provider")
-    _require(isinstance(capabilities, ModelCapabilities),
-             "whole-chapter mode requires model capability metadata to check the chapter fits")
-
-    unit = next((u for u in structure["units"] if u["unit_id"] == unit_id), None)
-    _require(unit is not None, "unknown or missing unit for translation job")
-    source_language = unit["language"]
-    _require(source_language in SUPPORTED_SOURCE_LANGUAGES, "unsupported source language")
-
-    effective_headroom = (
-        context_strategy.DEFAULT_HEADROOM_FRACTION if context_headroom_fraction is None else context_headroom_fraction
-    )
-    chapter_node = context_strategy.find_enclosing_chapter_node(structure, unit)
-    _require(chapter_node is not None, "whole-chapter mode requires an enclosing chapter/part node")
-    span_nodes = context_strategy.chapter_node_span(structure, chapter_node)
-    budget = context_strategy.available_chapter_token_budget(capabilities, effective_headroom)
-    estimated = sum(context_strategy.estimate_tokens(n["text"]) for n in span_nodes)
-    _require(estimated <= budget,
-             "chapter too large for whole-chapter mode within the model's usable context budget")
-
-    target_unit_ids = tuple(context_strategy.chapter_unit_ids(structure, span_nodes))
-    _require(target_unit_ids, "no translation units found in enclosing chapter")
-    units_by_id = {u["unit_id"]: u for u in structure["units"]}
-    member_units = [units_by_id[uid] for uid in target_unit_ids if uid in units_by_id]
-    _require(len(member_units) == len(target_unit_ids), "chapter contains units outside the resolved structure")
-    target_text = "\n\n".join(u["text"] for u in member_units)
-
-    approved_by_id, proposed_loaded_by_id = {}, {}
-    for uid in target_unit_ids:
-        resolution = resolve_applicable(glossary, structure, uid)
-        _require(resolution["status"] != "needs_human", "conflicting glossary resolution for unit in chapter")
-        for rule in resolution["approved_rules"]:
-            approved_by_id[rule["rule_id"]] = rule
-        for rule in resolution["proposed_rules"]:
-            if rule["loaded"]:
-                proposed_loaded_by_id[rule["rule_id"]] = rule
-    applicable_rules = sorted(approved_by_id.values(), key=lambda r: r["rule_id"])
-    proposed_loaded_rules = sorted(proposed_loaded_by_id.values(), key=lambda r: r["rule_id"])
-    policy_fingerprint = effective_fingerprint(applicable_rules)
-
-    anchor_unit = member_units[0]
-    context_segments = [{
-        "role": "target", "unit_id": None, "unit_version": None,
-        "node_ids": [n["node_id"] for n in span_nodes], "text": target_text, "text_hash": text_hash(target_text),
-    }]
-    persistent_state_text, document_state_version, document_state_fingerprint = _resolve_document_state(
-        document_state, structure,
-    )
-    prompt_version = PROMPT_VERSIONS[profile_id]
-    config_version = CONFIG_VERSIONS[profile_id]
-    prompt_text = _render_prompt(
-        profile_id, context_segments, source_language, applicable_rules,
-        approved_decisions, local_state, source_context, persistent_state_text,
-    )
-    _check_prompt_fits(prompt_text, model, capabilities)
-
-    caller_context_fingerprint = fingerprint({
-        "approved_decisions": approved_decisions, "local_state": local_state, "source_context": source_context,
-    })
-    composite_unit_id = deterministic_id(
-        "chapter-translation-target", chapter_node["node_id"], *sorted(target_unit_ids),
-    )
-    cache_key = compute_cache_key(
-        profile_id=profile_id, pdf_hash=structure["pdf_hash"], source_uri=structure["source_uri"],
-        document_id=anchor_unit["document_id"], reading_id=anchor_unit["reading_id"],
-        reading_version=anchor_unit["reading_version"], reading_text_hash=anchor_unit["reading_text_hash"],
-        unit_id=composite_unit_id, unit_version=1,
-        source_char_start=anchor_unit["source_char_start"], source_char_end=member_units[-1]["source_char_end"],
-        unit_text_hash=text_hash(target_text), neighbor_fingerprint=fingerprint(context_segments),
-        policy_fingerprint=policy_fingerprint, provider=provider, model=model,
-        prompt_version=prompt_version, config_version=config_version,
-        decoding_params={
-            **DECODING_PARAMS,
-            "provider_definition": provider_definition.to_dict() if provider_definition else None,
-            "capabilities": capabilities.to_dict() if capabilities else None,
-        },
-        caller_context_fingerprint=caller_context_fingerprint,
-        context_policy_version=context_strategy.CONTEXT_POLICY_VERSION,
-        context_mode="whole_chapter_translation",
-        document_state_version=document_state_version, document_state_fingerprint=document_state_fingerprint,
-    )
-
-    return TranslationRequest(
-        profile_id=profile_id, provider=provider, model=model, source_language=source_language,
-        target_language=TARGET_LANGUAGE, structure=structure, glossary_store=glossary,
-        unit=anchor_unit, context_segments=context_segments,
-        applicable_rules=applicable_rules, proposed_loaded_rules=proposed_loaded_rules,
-        policy_fingerprint=policy_fingerprint,
-        approved_decisions=tuple(approved_decisions), local_state=local_state, source_context=source_context,
-        caller_context_fingerprint=caller_context_fingerprint,
-        prompt_version=prompt_version, config_version=config_version,
-        prompt_text=prompt_text, cache_key=cache_key,
-        provider_definition=provider_definition, capabilities=capabilities,
-        target_text=target_text, target_unit_ids=target_unit_ids,
-        context_mode="whole_chapter_translation", context_policy_version=context_strategy.CONTEXT_POLICY_VERSION,
-        chapter_node_id=chapter_node["node_id"],
-        crosses_page_boundary=len({n["page_id"] for n in span_nodes}) > 1,
-        context_headroom_fraction=effective_headroom,
-        document_state=document_state, document_state_version=document_state_version,
-        document_state_fingerprint=document_state_fingerprint,
-    )
-
-
 def run_translation(request: TranslationRequest, adapter=None, budget=None, cache=None) -> dict:
     """Run the resolved request through a text-generation adapter and formal checks.
 
@@ -765,26 +596,15 @@ def run_translation(request: TranslationRequest, adapter=None, budget=None, cach
     """
     if not isinstance(request, TranslationRequest):
         raise TranslationRequestError("run_translation requires a resolved TranslationRequest")
-    if request.context_mode == "whole_chapter_translation":
-        canonical = build_whole_chapter_translation_request(
-            request.structure, request.glossary_store, request.target_unit_ids[0],
-            request.profile_id, request.provider, request.model,
-            provider_definition=request.provider_definition, capabilities=request.capabilities,
-            approved_decisions=list(request.approved_decisions),
-            local_state=request.local_state, source_context=request.source_context,
-            context_headroom_fraction=request.context_headroom_fraction,
-            document_state=request.document_state,
-        )
-    else:
-        canonical = build_translation_request(
-            request.structure, request.glossary_store, request.unit["unit_id"],
-            request.profile_id, request.provider, request.model,
-            provider_definition=request.provider_definition, capabilities=request.capabilities,
-            approved_decisions=list(request.approved_decisions),
-            local_state=request.local_state, source_context=request.source_context,
-            context_headroom_fraction=request.context_headroom_fraction,
-            document_state=request.document_state,
-        )
+    canonical = build_translation_request(
+        request.structure, request.glossary_store, request.unit["unit_id"],
+        request.profile_id, request.provider, request.model,
+        provider_definition=request.provider_definition, capabilities=request.capabilities,
+        approved_decisions=list(request.approved_decisions),
+        local_state=request.local_state, source_context=request.source_context,
+        context_headroom_fraction=request.context_headroom_fraction,
+        document_state=request.document_state,
+    )
     _require(request == canonical, "translation request changed after source/policy resolution")
 
     notices = []
@@ -795,7 +615,6 @@ def run_translation(request: TranslationRequest, adapter=None, budget=None, cach
     # known rate, an explicit custom rate, or its labelled conservative
     # unknown-model assumption) -- never restricted to openai alone, and
     # never silently priced at another model's (e.g. Luna's) rate.
-    priced_provider = live_provider
     if cache is not None:
         adapter = adapter or build_translation_adapter(
             request.provider, request.model, provider_definition=request.provider_definition,
@@ -837,13 +656,9 @@ def run_translation(request: TranslationRequest, adapter=None, budget=None, cach
     token_usage = result.token_usage
     estimate = (estimate_model_cost(request.provider_definition.provider_type if request.provider_definition else request.provider,
                                    request.model, token_usage, custom_rates=custom_rates)
-                if priced_provider else "not_metered")
+                if live_provider else "not_metered")
     if live_provider and cache is None:
-        if priced_provider:
-            notices.extend(budget.record(token_usage))
-        else:
-            budget.stopped = True
-            notices.append("pricing_not_configured_stop")
+        notices.extend(budget.record(token_usage))
     raw_text = result.text if result.status in ("completed", "mock_placeholder") else None
     draft_text, translation_note = _parse_structured_output(raw_text)
 
@@ -856,15 +671,9 @@ def run_translation(request: TranslationRequest, adapter=None, budget=None, cach
             "source_char_start": start_offset, "source_char_end": start_offset + len(term),
             "target_evidence": None, "severity": "needs_human",
         })
-    if priced_provider and estimate == "not_metered":
+    if live_provider and estimate == "not_metered":
         findings.append({
             "type": "usage_not_metered", "source_token": None,
-            "source_char_start": None, "source_char_end": None,
-            "target_evidence": None, "severity": "needs_human",
-        })
-    elif live_provider and not priced_provider:
-        findings.append({
-            "type": "pricing_not_configured", "source_token": None,
             "source_char_start": None, "source_char_end": None,
             "target_evidence": None, "severity": "needs_human",
         })

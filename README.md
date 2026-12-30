@@ -397,15 +397,14 @@ already selected source/context and already produced Hebrew. It is independent
 of `core/segmentation.py`, context selection, Gate-8 correction behavior, provider
 adapters and persistent budget/cache/schema state, and establishes no
 translation quality, model selection or human approval by itself. It faithfully
-renders three versioned runtime prompt assets under `runtime_prompts/`
-(`04_independent_semantic_review.md`, `05_candidate_comparison.md`,
-`06_chapter_level_qa.md`) and calls a minimal injected
+renders two versioned runtime prompt assets under `runtime_prompts/`
+(`04_independent_semantic_review.md`, `06_chapter_level_qa.md`) and calls a minimal injected
 `generate(prompt_text, model)` callable (the same shape as
 `model_adapter.TextGenerationAdapter.generate`); it never calls a paid
 provider itself, makes no network/Git access, and writes no user content; it
-only reads the three bundled prompt assets. The supplied assets remain
-byte-identical; candidate and chapter prompts receive a short
-appended structured-output contract so their free-form `...` sections can be
+only reads the two bundled prompt assets. The supplied assets remain
+byte-identical; the chapter prompt receives a short
+appended structured-output contract so its free-form `...` sections can be
 validated deterministically and fail closed.
 
 **Unit review** (`build_unit_review_request` / `run_unit_review`) takes a
@@ -423,17 +422,6 @@ supplied source/translation text respectively. A `PASS` with issues, a
 and the record's status becomes `needs_human` rather than fabricating a
 verdict.
 
-**Candidate comparison** (`build_candidate_comparison_request` /
-`run_candidate_comparison`) takes a source unit text and exactly 2 or 3
-anonymously identified candidate translations (`{"A": "...", "B": "..."}`),
-always calling the adapter. The result preserves material differences (each
-tagged `stylistic_only`, `genuine_interpretive_difference` or
-`likely_translation_error`), a per-candidate assessment for every known
-candidate id, and a `best_supported_translation` that must be one of the
-known candidate ids or `NO_CLEAR_WINNER`. An unknown winner id, a missing
-per-candidate assessment, or an unparseable response routes the record to
-`needs_human`.
-
 **Chapter-level QA** (`build_chapter_qa_request` / `run_chapter_qa`) takes a
 fully assembled source chapter and Hebrew chapter, an optional profile and
 glossary decisions, and a `policy` of exactly `off` or `on`. `off` always
@@ -443,8 +431,7 @@ with one or more issues, each categorized as `completeness`, `consistency`,
 a literal grounded substring of either the source or Hebrew chapter, and a
 local correction -- never a wholesale retranslation.
 
-All three record types are schema-versioned (`unit-review@1`,
-`candidate-comparison@1`, `chapter-qa@1`), always carry `approved: false`,
+Both record types are schema-versioned (`unit-review@1`, `chapter-qa@1`), always carry `approved: false`,
 and record hashed input identity, the byte hash/version of the prompt asset,
 provider/model identity and a bounded provenance `call`
 entry (prompt hash, observed model, token usage, estimated cost at the
@@ -659,9 +646,9 @@ python -B -m scholarly_translation semantic-review STRUCTURE_JSON \
 The commands resolve `translator` and `semantic_reviewer`, respectively.
 Provider/model/capability identity participates in cache identity. Requested
 and observed provider/model identity is recorded in draft/review provenance.
-Session C's optional unit review, candidate comparison and chapter QA expose
-matching `build_*_request_for_role()` helpers for `semantic_reviewer`,
-`candidate_evaluator` and `chapter_qa`; their records carry the resolved
+Session C's optional unit review and chapter QA expose
+matching `build_*_request_for_role()` helpers for `semantic_reviewer`
+and `chapter_qa` (`candidate_evaluator` is still accepted in the file, but nothing uses it); their records carry the resolved
 provider/model/capabilities. `context_state_builder` remains validated and
 available through `ModelConfiguration.resolve()` because no context-building
 workflow exists yet.
@@ -684,9 +671,7 @@ glossary/local state/output/review metadata) or a bounded fallback window
 expanding outward unit by unit. Every request keeps four layers separately
 labelled, never collapsed into one blob: profile/style instructions,
 persistent document state, current chapter source context, and local
-translation state. A whole-chapter-in-one-request mode exists for
-comparison (`build_whole_chapter_translation_request`) but is not the
-default.
+translation state.
 
 `core/document_state.py` (Session D's 2026-10-05 addendum) is a small, versioned,
 append-only store of only the translation-relevant facts a later chapter may

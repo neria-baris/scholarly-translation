@@ -17,14 +17,15 @@ import re
 import tempfile
 from pathlib import Path
 
+from .name_table import _occurs
+
 SCHEMA = "user-glossary@1"
 MAX_TERMS = 2000
 MAX_FORMS = 8
 MAX_SOURCE = 60      # book_notebook.MAX_MATCH_TERM_LEN
-MAX_TARGET = 80       # name_table.MAX_HEBREW
+MAX_TARGET = 300      # name_table.MAX_HEBREW
 MAX_NOTE = 500
 _LANGUAGE_RE = re.compile(r"^[a-z]{2,3}$")
-_CJK_RE = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
 
 
 class UserGlossaryError(ValueError):
@@ -107,7 +108,8 @@ def for_target(terms, target_language):
 
 def parse_text(text, target_language):
     """Terms from the UI text form: ``source | other form = target  # note`` per line.
-    Blank lines and lines starting with ``#`` are ignored."""
+    Blank lines and lines starting with ``#`` are ignored. A term may itself hold ``=`` or
+    ``#`` (``F=ma = ...``, ``C# = ...``): the signs that divide the line stand after a space."""
     if not isinstance(text, str):
         raise UserGlossaryError("רשימת המונחים אינה תקינה.")
     rows = []
@@ -115,10 +117,10 @@ def parse_text(text, target_language):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        body, _, note = line.partition("#")
+        body, note = (re.split(r"\s#", line, maxsplit=1) + [""])[:2]
         if "=" not in body:
             raise UserGlossaryError(f"שורה {number}: כתבו את המונח בצורה  מקור = תרגום")
-        left, _, target = body.partition("=")
+        left, target = re.split(r"\s=\s" if re.search(r"\s=\s", body) else "=", body, maxsplit=1)
         forms = [f.strip() for f in left.split("|") if f.strip()]
         if not forms:
             raise UserGlossaryError(f"שורה {number}: חסר מונח המקור.")
@@ -140,9 +142,7 @@ def format_text(terms):
 
 def occurs(form, text):
     """``form`` occurs in ``text``: a substring for CJK, otherwise a whole word, ignoring case."""
-    if _CJK_RE.search(form):
-        return form in text
-    return re.search(r"(?<!\w)" + re.escape(form) + r"(?!\w)", text, re.IGNORECASE) is not None
+    return _occurs(form, text, ignore_case=True)
 
 
 def applicable(terms, text):

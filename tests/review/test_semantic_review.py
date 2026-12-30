@@ -23,6 +23,7 @@ from scholarly_translation.core.segmentation import build_structure
 from scholarly_translation.review.semantic_review import (
     SemanticReviewRequestError,
     build_semantic_review_request,
+    detect_risk_triggers,
     run_semantic_review,
 )
 from scholarly_translation.core.source_reading import build_readings
@@ -227,6 +228,21 @@ class CorrectionWorkflowTests(SemanticReviewTestBase):
         self.assertEqual(review["status"], "needs_human")
         self.assertEqual(review["review_disposition"], "correction_unresolved_or_regressed")
         self.assertTrue(any(f["type"] == "missing_number" for f in review["after_findings"]))
+
+
+class TriggerTests(unittest.TestCase):
+    def tokens(self, text, language, kind, **kw):
+        found = detect_risk_triggers({"text": text, "warnings": []}, language, [], **kw)
+        return [t["source_token"] for t in found if t["type"] == kind]
+
+    def test_contracted_and_other_negations(self):
+        self.assertEqual(self.tokens("He didn't agree, and it isn’t true. Nothing changed.", "en", "negation"),
+                         ["Nothing", "didn't", "isn’t"])
+        self.assertEqual(self.tokens("Il n'est guère venu, ni lui.", "fr", "negation"), ["guère", "ni", "n'"])
+        self.assertEqual(self.tokens("The student went.", "en", "negation"), [])
+
+    def test_the_end_of_a_number_is_no_footnote_mark(self):
+        self.assertEqual(self.tokens("About 3.14 of 1,000 cases.12 End", "en", "footnote_marker", academic=True), ["12"])
 
 
 class MalformedAndStaleInputTests(SemanticReviewTestBase):

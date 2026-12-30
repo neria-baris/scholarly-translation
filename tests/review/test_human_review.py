@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,7 +18,8 @@ from scholarly_translation.review.human_review import (
     resolve_review_unit,
     run_human_review,
 )
-from scholarly_translation.models.adapter import PRICING_VERSION
+from scholarly_translation.models.adapter import PRICING_VERSION, TextGenerationResult, estimate_model_cost
+from scholarly_translation.models.config import ModelCapabilities, ProviderDefinition
 from scholarly_translation.sources.pdf_extract import extract_pdf
 from scholarly_translation.core.segmentation import build_structure
 from scholarly_translation.review.semantic_review import build_semantic_review_request, run_semantic_review
@@ -50,8 +52,8 @@ def _build_structure_for_lines(tmp_path, lines, language="en"):
     return build_structure(document, decisions=decisions)
 
 
-def _make_draft(structure, glossary, unit_id, draft_text, provider="mock", model="mock-translation-1"):
-    request = build_translation_request(structure, glossary, unit_id, "scholarly", provider, model)
+def _make_draft(structure, glossary, unit_id, draft_text, provider="mock", model="mock-translation-1", **model_kw):
+    request = build_translation_request(structure, glossary, unit_id, "scholarly", provider, model, **model_kw)
     findings = run_formal_checks(request.unit["text"], draft_text, request.source_language)
     draft = dict(request.to_metadata_dict())
     draft.update({
@@ -97,6 +99,27 @@ class ResolveAndRenderTests(HumanReviewTestBase):
         self.assertIn('dir="ltr"', page)
         self.assertIn('dir="rtl"', page)
         self.assertIn(structure["source_uri"], page)
+
+    def test_draft_and_review_of_configured_models_are_accepted(self):
+        structure = self._structure(["The argument is not valid here."])
+        unit = structure["units"][0]
+        lab = ProviderDefinition.from_dict("lab", {
+            "type": "openai_compatible", "credential_env": "LAB_KEY", "base_url": "https://lab.example.invalid/v1"})
+        limits = ModelCapabilities(context_window=200000, usable_context_tokens=160000, max_output_tokens=4096)
+        draft = _make_draft(structure, self.glossary, unit["unit_id"], "הטיעון אינו תקף כאן.", "lab", "own-model",
+                            provider_definition=lab, capabilities=limits)
+        self.assertEqual(resolve_review_unit(structure, self.glossary, draft).unit, unit)
+        request = build_semantic_review_request(structure, self.glossary, draft, "openai", "gpt-6-sol",
+                                                ProviderDefinition.from_dict("openai", {
+                                                    "type": "openai", "credential_env": "OPENAI_API_KEY"}), limits)
+        usage = {"input": 1000, "output": 1000}
+        critic = SimpleNamespace(generate=lambda prompt, model: TextGenerationResult(
+            "completed", '{"claims": []}', usage, model, 0))
+        review = json.loads(json.dumps(run_semantic_review(request, critic=critic)))
+        self.assertEqual(review["critic"]["estimated_cost_usd"], estimate_model_cost("openai", "gpt-6-sol", usage))
+        self.assertIs(resolve_review_unit(structure, self.glossary, draft, review).review, review)
+        with self.assertRaises(HumanReviewRequestError):
+            resolve_review_unit(structure, self.glossary, draft, dict(review, review_model="gpt-6-luna"))
 
     def test_resolve_rejects_tampered_draft(self):
         structure = self._structure(["A calm and ordinary sentence here."])

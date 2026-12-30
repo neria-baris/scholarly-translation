@@ -15,10 +15,8 @@ from scholarly_translation.models.adapter import (
 )
 from scholarly_translation.budget.runtime_controls import ControlStore, PersistentBudget, RuntimeCache
 from scholarly_translation.review.review_qa import (
-    build_candidate_comparison_request_for_role,
     build_chapter_qa_request_for_role,
     build_unit_review_request_for_role,
-    run_candidate_comparison,
     run_chapter_qa,
     run_unit_review,
 )
@@ -248,34 +246,6 @@ class SessionCRoleIntegrationTests(unittest.TestCase):
         self.assertEqual((record["provider"], record["model"]), ("oa", "reviewer-user-id"))
         self.assertEqual(record["provider_type"], "openai")
         self.assertEqual(record["model_capabilities"]["context_window"], 2000)
-
-    def test_candidate_comparison_resolves_candidate_evaluator_provenance(self):
-        cfg = configuration().to_dict()
-        # Candidate evaluation includes its rubric, both targets and output.
-        cfg['models']['candidate_evaluator']['capabilities'].update(
-            context_window=20000, usable_context_tokens=20000)
-        request = build_candidate_comparison_request_for_role(
-            "Source sentence.", {"A": "תרגום א.", "B": "תרגום ב."}, ModelConfiguration.from_dict(cfg),
-        )
-        response = (
-            "MATERIAL_DIFFERENCES:\nnone\n"
-            "CANDIDATE_ASSESSMENTS:\nA: supported\nB: supported\n"
-            "BEST_SUPPORTED_TRANSLATION:\nNO_CLEAR_WINNER\n"
-            "REASON:\nequivalent\nUNCERTAINTIES:\nnone\n"
-        )
-        record = run_candidate_comparison(
-            request, lambda *_: TextGenerationResult(
-                "completed", response, {"input": 2, "output": 1}, "eval-user-id", 0,
-                observed_provider="lab",
-            ),
-        )
-        from scholarly_translation.models import catalog as model_catalog
-        expected_cost = model_catalog.estimate_cost("lab", "eval-user-id", {"input": 2, "output": 1})["cost_usd"]
-        self.assertEqual((record["provider"], record["model"]), ("lab", "eval-user-id"))
-        self.assertEqual(record["call"]["observed_provider"], "lab")
-        # "lab" / "eval-user-id" is not in the model catalogue: this is a
-        # labelled conservative price estimate, never silently "not_metered".
-        self.assertEqual(record["call"]["estimated_cost_usd"], expected_cost)
 
     def test_chapter_qa_resolves_chapter_role_without_call_when_off(self):
         request = build_chapter_qa_request_for_role(

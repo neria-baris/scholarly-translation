@@ -32,7 +32,6 @@ from scholarly_translation.translate.translation import (
     TranslationBudget,
     TranslationBudgetError,
     TranslationRequestError,
-    build_context,
     build_translation_request,
     compute_cache_key,
     run_translation,
@@ -136,16 +135,6 @@ class ContextAndCacheKeyTests(unittest.TestCase):
                 self.assertEqual(request.source_language, language)
                 self.assertEqual(request.to_metadata_dict()["source_text_hash"], text_hash(text))
                 self.assertFalse(run_translation(request)["approved"])
-
-    def test_context_includes_only_same_reading_neighbors(self):
-        units = sorted(self.structure["units"], key=lambda u: u["source_char_start"])
-        self.assertEqual(len(units), 2)
-        segments = build_context(self.structure, units[0])
-        roles = [s["role"] for s in segments]
-        self.assertEqual(roles, ["target", "next"])
-        segments = build_context(self.structure, units[1])
-        roles = [s["role"] for s in segments]
-        self.assertEqual(roles, ["previous", "target"])
 
     def test_cache_key_changes_on_source_boundary(self):
         unit = self.structure["units"][0]

@@ -22,12 +22,8 @@ from scholarly_translation.sources.pdf_extract import extract_pdf
 from scholarly_translation.core.segmentation import build_structure
 from scholarly_translation.core.source_reading import build_readings
 from scholarly_translation.translate.translation import (
-    TranslationRequestError,
-    build_context,
     build_translation_request,
-    build_whole_chapter_translation_request,
     compute_cache_key,
-    run_translation,
 )
 
 
@@ -256,7 +252,7 @@ class ModelAwareBudgetingTests(unittest.TestCase):
         self.assertNotIn("Chapter One", text)
 
     def test_no_capabilities_keeps_exact_legacy_one_neighbor_each_side(self):
-        segments = build_context(self.structure, self.target)
+        _, segments = context_strategy.plan_context(self.structure, self.target)
         roles = [s["role"] for s in segments]
         self.assertEqual(roles, ["previous", "target", "next"])
 
@@ -360,75 +356,6 @@ class LayeredPromptTests(unittest.TestCase):
         self.assertIn("Beta", context_only_text)
         self.assertIn("Delta", context_only_text)
         self.assertIn("Gamma", request.target_text)
-
-
-class WholeChapterTranslationModeTests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.structure = _single_page_structure(
-            Path(self.tmp.name), CHAPTER_LINES, unit_policy={"max_unit_words": 1},
-        )
-        self.units = _units_by_text_prefix(self.structure)
-        self.glossary = new_glossary_store()
-        self.target = self.units["Gamma"]
-
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def test_whole_chapter_mode_is_distinct_from_default_semantic_unit_mode(self):
-        capabilities = ModelCapabilities(context_window=1_000_000,
-                                         usable_context_tokens=_LARGE_USABLE_CONTEXT_TOKENS)
-        default_request = build_translation_request(
-            self.structure, self.glossary, self.target["unit_id"], "scholarly", "mock", "mock-translation-1",
-            capabilities=capabilities, context_headroom_fraction=0.0,
-        )
-        chapter_request = build_whole_chapter_translation_request(
-            self.structure, self.glossary, self.target["unit_id"], "scholarly", "mock", "mock-translation-1",
-            capabilities=capabilities, context_headroom_fraction=0.0,
-        )
-        self.assertEqual(default_request.context_mode, "whole_chapter")
-        self.assertEqual(chapter_request.context_mode, "whole_chapter_translation")
-        self.assertEqual(default_request.target_text, self.target["text"])
-        self.assertEqual(len(default_request.target_unit_ids), 1)
-        self.assertEqual(len(chapter_request.target_unit_ids), len(self.structure["units"]))
-        self.assertIn("Alpha", chapter_request.target_text)
-        self.assertIn("Epsilon", chapter_request.target_text)
-        self.assertNotEqual(default_request.cache_key, chapter_request.cache_key)
-
-    def test_whole_chapter_mode_is_not_the_default(self):
-        capabilities = ModelCapabilities(context_window=1_000_000,
-                                         usable_context_tokens=_LARGE_USABLE_CONTEXT_TOKENS)
-        request = build_translation_request(
-            self.structure, self.glossary, self.target["unit_id"], "scholarly", "mock", "mock-translation-1",
-            capabilities=capabilities, context_headroom_fraction=0.0,
-        )
-        self.assertNotEqual(request.context_mode, "whole_chapter_translation")
-
-    def test_whole_chapter_mode_requires_capabilities_and_a_chapter(self):
-        with self.assertRaises(TranslationRequestError):
-            build_whole_chapter_translation_request(
-                self.structure, self.glossary, self.target["unit_id"], "scholarly", "mock", "mock-translation-1",
-            )
-
-    def test_whole_chapter_mode_refuses_a_chapter_too_large_for_the_budget(self):
-        tiny = ModelCapabilities(context_window=1000, usable_context_tokens=10)
-        with self.assertRaises(TranslationRequestError):
-            build_whole_chapter_translation_request(
-                self.structure, self.glossary, self.target["unit_id"], "scholarly", "mock", "mock-translation-1",
-                capabilities=tiny, context_headroom_fraction=0.0,
-            )
-
-    def test_whole_chapter_mode_runs_through_run_translation(self):
-        capabilities = ModelCapabilities(context_window=1_000_000,
-                                         usable_context_tokens=_LARGE_USABLE_CONTEXT_TOKENS)
-        request = build_whole_chapter_translation_request(
-            self.structure, self.glossary, self.target["unit_id"], "scholarly", "mock", "mock-translation-1",
-            capabilities=capabilities, context_headroom_fraction=0.0,
-        )
-        draft = run_translation(request)
-        self.assertFalse(draft["approved"])
-        self.assertEqual(draft["context_mode"], "whole_chapter_translation")
-        self.assertEqual(len(draft["target_source"]["unit_ids"]), len(self.structure["units"]))
 
 
 class PageBoundaryContextTests(unittest.TestCase):
