@@ -2,7 +2,7 @@
 
 - Source: [tests/comics/test_comic_review.py](../../../../../tests/comics/test_comic_review.py)
 - Kind: python
-- Lines: 106
+- Lines: 107
 
 ## Module docstring
 
@@ -63,6 +63,6 @@
 - **class `UnitTests(unittest.TestCase)`** [L66-89]
 - **test `UnitTests.test_scopes`** [L67-75]: `def test_scopes(self)`
 - **test `UnitTests.test_unit_image_and_prompt`** [L77-89]: `def test_unit_image_and_prompt(self)`
-- **class `GeometryGuardTests(unittest.TestCase)`** [L96-106]
-- **test `GeometryGuardTests.test_far_mark_is_not_joined_and_duplicate_box_is_not_typeset`** [L97-106]: `def test_far_mark_is_not_joined_and_duplicate_box_is_not_typeset(self)`
+- **class `GeometryGuardTests(unittest.TestCase)`** [L96-107]
+- **test `GeometryGuardTests.test_far_mark_is_not_joined_and_two_texts_on_one_lettering_are`** [L97-107]: `def test_far_mark_is_not_joined_and_two_texts_on_one_lettering_are(self)`
 

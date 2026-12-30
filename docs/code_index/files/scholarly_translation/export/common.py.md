@@ -52,7 +52,7 @@
 ## Imported by
 
 - [scholarly_translation/comics/edit.py](../comics/edit.py.md) (line 394, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 723, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 804, import)
 - [scholarly_translation/comics/typeset.py](../comics/typeset.py.md) (line 20, import)
 - [scholarly_translation/export/epub.py](epub.py.md) (line 54, import)
 - [scholarly_translation/export/html.py](html.py.md) (line 24, import)

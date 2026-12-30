@@ -83,7 +83,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- scholarly_translation/comics/pipeline.py, tests/comics/test_comic_edit.py
 ### `scholarly_translation/comics/model.py`
 - -> scholarly_translation/comics/records.py, scholarly_translation/core/target_languages.py, scholarly_translation/models/adapter.py
-- <- scholarly_translation/comics/pipeline.py, scholarly_translation/comics/review.py, scholarly_translation/comics/service.py, tests/comics/test_comic_model.py, tests/comics/test_comic_pipeline.py, tests/comics/test_comic_review.py
+- <- scholarly_translation/comics/pipeline.py, scholarly_translation/comics/review.py, scholarly_translation/comics/service.py, tests/comics/test_comic_logic.py, tests/comics/test_comic_model.py, tests/comics/test_comic_pipeline.py, tests/comics/test_comic_review.py
 ### `scholarly_translation/comics/pipeline.py`
 - -> scholarly_translation/app_paths.py, scholarly_translation/budget/reasoning_budget.py, scholarly_translation/budget/runtime_controls.py, scholarly_translation/comics/detect.py, scholarly_translation/comics/edit.py, scholarly_translation/comics/model.py, scholarly_translation/comics/records.py, scholarly_translation/comics/review.py, scholarly_translation/comics/typeset.py, scholarly_translation/core/target_languages.py, scholarly_translation/core/work_journal.py, scholarly_translation/export/common.py, scholarly_translation/models/adapter.py, scholarly_translation/models/config.py, scholarly_translation/models/key_store.py, scholarly_translation/models/settings.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/job_blocks.py, scholarly_translation/translate/translation.py
 - <- scholarly_translation/comics/service.py, tests/comics/test_comic_edit.py, tests/comics/test_comic_logic.py, tests/comics/test_comic_pipeline.py, tests/comics/test_comic_review.py, tests/comics/test_comic_service.py
@@ -385,7 +385,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> scholarly_translation/comics/edit.py, scholarly_translation/comics/pipeline.py
 - <- none
 ### `tests/comics/test_comic_logic.py`
-- -> scholarly_translation/comics/detect.py, scholarly_translation/comics/pipeline.py, scholarly_translation/comics/records.py, scholarly_translation/comics/review.py, scholarly_translation/comics/typeset.py, scholarly_translation/models/adapter.py
+- -> scholarly_translation/comics/detect.py, scholarly_translation/comics/model.py, scholarly_translation/comics/pipeline.py, scholarly_translation/comics/records.py, scholarly_translation/comics/review.py, scholarly_translation/comics/typeset.py, scholarly_translation/models/adapter.py
 - <- none
 ### `tests/comics/test_comic_model.py`
 - -> scholarly_translation/comics/model.py, scholarly_translation/comics/records.py
@@ -1749,6 +1749,7 @@ tests/comics/test_comic_edit.py
         scholarly_translation/translate/translation.py (see above)
 tests/comics/test_comic_logic.py
     scholarly_translation/comics/detect.py (see above)
+    scholarly_translation/comics/model.py (see above)
     scholarly_translation/comics/pipeline.py (see above)
     scholarly_translation/comics/records.py (see above)
     scholarly_translation/comics/review.py (see above)

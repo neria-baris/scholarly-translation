@@ -1,19 +1,19 @@
 {
  "counts": {
-  "classes": 540,
+  "classes": 542,
   "code files": 253,
   "dynamic imports, dynamic expression or unresolved": 1,
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 568,
-  "functions and methods (incl. tests)": 4086,
+  "functions and methods (incl. tests)": 4115,
   "import cycles (strongly connected components)": 4,
   "import statements, external": 151,
   "import statements, internal ambiguous": 40,
   "import statements, internal resolved": 904,
   "import statements, internal unresolved": 0,
   "import statements, standard library": 1296,
-  "internal edges (file to file, with kind and line)": 921,
+  "internal edges (file to file, with kind and line)": 922,
   "python files": 250
  },
  "cycles": [
@@ -291,7 +291,7 @@
    "scholarly_translation/comics/pipeline.py",
    "scholarly_translation/comics/typeset.py",
    "import",
-   722
+   803
   ],
   [
    "scholarly_translation/comics/pipeline.py",
@@ -309,7 +309,7 @@
    "scholarly_translation/comics/pipeline.py",
    "scholarly_translation/export/common.py",
    "import",
-   723
+   804
   ],
   [
    "scholarly_translation/comics/pipeline.py",
@@ -327,19 +327,19 @@
    "scholarly_translation/comics/pipeline.py",
    "scholarly_translation/models/key_store.py",
    "import",
-   257
+   258
   ],
   [
    "scholarly_translation/comics/pipeline.py",
    "scholarly_translation/models/key_store.py",
    "import",
-   1546
+   1627
   ],
   [
    "scholarly_translation/comics/pipeline.py",
    "scholarly_translation/models/settings.py",
    "import",
-   1568
+   1649
   ],
   [
    "scholarly_translation/comics/pipeline.py",
@@ -2564,6 +2564,12 @@
   [
    "tests/comics/test_comic_logic.py",
    "scholarly_translation/comics/detect.py",
+   "import",
+   13
+  ],
+  [
+   "tests/comics/test_comic_logic.py",
+   "scholarly_translation/comics/model.py",
    "import",
    13
   ],
@@ -5722,9 +5728,9 @@
   },
   "audit/contracts/comics_screen.md": {
    "kind": "markdown",
-   "lines": 45,
+   "lines": 60,
    "purpose": "COMICS-LOGIC, COMICS-SCREEN and WHATS-NEW",
-   "sha256": "5ffca4b6c98988c72886d0c5d82833ec7b6569070ee10b8a3c96d3a4e11a866d"
+   "sha256": "6c5eb7d27c71ff42041b8a55737f9b2cbf2885cae547c14980b79a1399cc2f12"
   },
   "audit/contracts/data_spine.md": {
    "kind": "markdown",
@@ -7150,9 +7156,9 @@
   },
   "scholarly_translation/comics/detect.py": {
    "kind": "python",
-   "lines": 657,
+   "lines": 892,
    "purpose": "COMIC-A local text/balloon detection (audit/contracts/comic_translation.md).",
-   "sha256": "975f61b585e89cca23ad5b1dffccb773042776377e3fcc6c0299f3ae2396afc7"
+   "sha256": "941225a041616ff38ffb34d770dfdd99cdd1806ff1b6f2dde47555b25dbbd6df"
   },
   "scholarly_translation/comics/edit.py": {
    "kind": "python",
@@ -7162,15 +7168,15 @@
   },
   "scholarly_translation/comics/model.py": {
    "kind": "python",
-   "lines": 598,
+   "lines": 600,
    "purpose": "COMIC model stages (audit/contracts/comic_translation.md): prompts, strict validators,",
-   "sha256": "704cfbb98ec4d7406684fc0b031edda36ff3c1a586a332d65ae1964c87ef3494"
+   "sha256": "96434265aaa25c7a26cc98a4192ec01a37137bb96fc137e1e9889c227da7d5ba"
   },
   "scholarly_translation/comics/pipeline.py": {
    "kind": "python",
-   "lines": 1642,
+   "lines": 1723,
    "purpose": "COMIC pipeline and CLI (audit/contracts/comic_translation.md).",
-   "sha256": "531bd844b1ad2456dadb5bfabe4d852f7934ab50e6c1c0b03248c2a745bb0629"
+   "sha256": "1ec8123ed9fb4c3dd50945a7952e0793926c104f2d92fba9ae05cd040db13d0e"
   },
   "scholarly_translation/comics/records.py": {
    "kind": "python",
@@ -7192,9 +7198,9 @@
   },
   "scholarly_translation/comics/typeset.py": {
    "kind": "python",
-   "lines": 554,
+   "lines": 560,
    "purpose": "COMIC-B: typeset translated text into comic regions and render the page",
-   "sha256": "78b889ffb62f4ef6646f323e4ad436171df66630f7b788e1e77b200da6966c73"
+   "sha256": "994a9d4425de6bae336aa78e256a7d95bd3098fbc94fbb77f238f754d303c53c"
   },
   "scholarly_translation/core/STRUCTURE_SCHEMA.md": {
    "kind": "markdown",
@@ -8170,9 +8176,9 @@
   },
   "tests/comics/test_comic_logic.py": {
    "kind": "python",
-   "lines": 240,
+   "lines": 319,
    "purpose": "COMICS-LOGIC (audit/contracts/comics_screen.md): one test per defect found on real pages, and",
-   "sha256": "0ddd66b7c942ffa5992b93714bc7d2ed26b5c8fca70e41ad956d45ceda1f5dec"
+   "sha256": "f391747542db9871f99e93d92e0a6554ddb002f70ee7ffa746fc78a07b01ca6e"
   },
   "tests/comics/test_comic_model.py": {
    "kind": "python",
@@ -8194,9 +8200,9 @@
   },
   "tests/comics/test_comic_review.py": {
    "kind": "python",
-   "lines": 106,
+   "lines": 107,
    "purpose": "COMIC review on the literary mechanism (audit/contracts/comic_review.md).",
-   "sha256": "11d8b8bf33b9dc096ed05b2abf3e9b9a0150edfb2fa7743d7fc1cb1182915571"
+   "sha256": "9822e86e7bd4c23b1c0b6ef54339a7d266c7d99445d33668e1cf2d378fc8a1fa"
   },
   "tests/comics/test_comic_service.py": {
    "kind": "python",
@@ -13587,9 +13593,11 @@
   "scholarly_translation/comics/detect.py": {
    "constants": [
     "ART_CLUSTER_SHARE",
+    "BALLOON_INK",
     "DETECT_VERSION",
     "GLYPH_FILL",
     "GLYPH_MAX",
+    "LETTER_MAX",
     "LIGHT",
     "MAX_DARK",
     "REGION_SHARE",
@@ -13708,6 +13716,7 @@
      "names": [
       "Image",
       "ImageChops",
+      "ImageDraw",
       "ImageFilter"
      ],
      "status": "external",
@@ -13720,7 +13729,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 472,
+     "line": 474,
      "module": "",
      "names": [
       "statistics"
@@ -13734,354 +13743,494 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 50,
+     "end": 52,
      "kind": "function",
      "name": "_otsu",
      "qual": "_otsu",
      "sig": "def _otsu(histogram)",
-     "start": 37
+     "start": 39
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 56,
+     "end": 58,
      "kind": "function",
      "name": "_runs",
      "qual": "_runs",
      "sig": "def _runs(mask)",
-     "start": 53
+     "start": 55
     },
     {
      "decorators": [],
      "doc": "Connected components of row runs. Returns (run ids per row, {root: [x0, y0, x1, y1, area]}).",
-     "end": 100,
+     "end": 102,
      "kind": "function",
      "name": "_label",
      "qual": "_label",
      "sig": "def _label(rows, eight)",
-     "start": 59
+     "start": 61
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 105,
+     "end": 107,
      "kind": "function",
      "name": "_union",
      "qual": "_union",
      "sig": "def _union(boxes)",
-     "start": 103
+     "start": 105
     },
     {
      "decorators": [],
      "doc": "Glyph boxes -> lines (lists) by vertical overlap, top to bottom.",
-     "end": 121,
+     "end": 123,
      "kind": "function",
      "name": "_group_lines",
      "qual": "_group_lines",
      "sig": "def _group_lines(glyphs)",
-     "start": 108
+     "start": 110
     },
     {
      "decorators": [],
      "doc": "Glyphs of the text block: the fullest line plus lines close below/above it.",
-     "end": 144,
+     "end": 146,
      "kind": "function",
      "name": "_main_text",
      "qual": "_main_text",
      "sig": "def _main_text(glyphs)",
-     "start": 124
+     "start": 126
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 298,
+     "end": 300,
      "kind": "class",
      "name": "_Analysis",
      "qual": "_Analysis",
-     "start": 147
+     "start": 149
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 172,
+     "end": 174,
      "kind": "method",
      "name": "__init__",
      "qual": "_Analysis.__init__",
      "sig": "def __init__(self, image)",
-     "start": 148
+     "start": 150
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 181,
+     "end": 183,
      "kind": "method",
      "name": "light_label",
      "qual": "_Analysis.light_label",
      "sig": "def light_label(self, x, y)",
-     "start": 175
+     "start": 177
     },
     {
      "decorators": [],
      "doc": "Light region around a glyph (majority of samples on a ring 3 px outside its box).",
-     "end": 194,
+     "end": 196,
      "kind": "method",
      "name": "glyph_label",
      "qual": "_Analysis.glyph_label",
      "sig": "def glyph_label(self, g)",
-     "start": 183
+     "start": 185
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 202,
+     "end": 204,
      "kind": "method",
      "name": "region_ok",
      "qual": "_Analysis.region_ok",
      "sig": "def region_ok(self, label, text=None)",
-     "start": 196
+     "start": 198
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 212,
+     "end": 214,
      "kind": "method",
      "name": "row_spans",
      "qual": "_Analysis.row_spans",
      "sig": "def row_spans(self, label)",
-     "start": 204
+     "start": 206
     },
     {
      "decorators": [],
      "doc": "Sampled light spans of the region holding ``text`` (working-copy box); None if they do not.",
-     "end": 242,
+     "end": 244,
      "kind": "method",
      "name": "interior",
      "qual": "_Analysis.interior",
      "sig": "def interior(self, label, text, step)",
-     "start": 214
+     "start": 216
     },
     {
      "decorators": [],
      "doc": "Working-copy box -> original pixels, tightened to the ink (dark pixels within 2 px).",
-     "end": 254,
+     "end": 256,
      "kind": "method",
      "name": "orig_box",
      "qual": "_Analysis.orig_box",
      "sig": "def orig_box(self, box)",
-     "start": 245
+     "start": 247
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 264,
+     "end": 266,
      "kind": "method",
      "name": "line_height",
      "qual": "_Analysis.line_height",
      "sig": "def line_height(self, glyphs)",
-     "start": 256
+     "start": 258
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 272,
+     "end": 274,
      "kind": "method",
      "name": "_median_colour",
      "qual": "_Analysis._median_colour",
      "sig": "def _median_colour(self, points)",
-     "start": 266
+     "start": 268
     },
     {
      "decorators": [
       "property"
      ],
      "doc": "",
-     "end": 278,
+     "end": 280,
      "kind": "method",
      "name": "rgb",
      "qual": "_Analysis.rgb",
      "sig": "def rgb(self)",
-     "start": 275
+     "start": 277
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 286,
+     "end": 288,
      "kind": "method",
      "name": "fill_colour",
      "qual": "_Analysis.fill_colour",
      "sig": "def fill_colour(self, interior)",
-     "start": 280
+     "start": 282
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 298,
+     "end": 300,
      "kind": "method",
      "name": "ring_colour",
      "qual": "_Analysis.ring_colour",
      "sig": "def ring_colour(self, box)",
-     "start": 288
+     "start": 290
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 304,
+     "end": 306,
      "kind": "function",
      "name": "_candidate",
      "qual": "_candidate",
      "sig": "def _candidate(an, glyphs, interior, background, confidence)",
-     "start": 301
+     "start": 303
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 308,
+     "end": 310,
      "kind": "function",
      "name": "_step",
      "qual": "_step",
      "sig": "def _step(an, glyphs)",
-     "start": 307
+     "start": 309
     },
     {
      "decorators": [],
      "doc": "Unassigned glyphs (sorted by their top) -> clusters of row-aligned glyphs (>= 3 in a row),",
-     "end": 348,
+     "end": 350,
      "kind": "function",
      "name": "_row_clusters",
      "qual": "_row_clusters",
      "sig": "def _row_clusters(glyphs)",
-     "start": 311
+     "start": 313
     },
     {
      "decorators": [],
      "doc": "Text candidates of a page image, top to bottom then left to right.",
-     "end": 376,
+     "end": 378,
      "kind": "function",
      "name": "detect_candidates",
      "qual": "detect_candidates",
      "sig": "def detect_candidates(image)",
-     "start": 351
+     "start": 353
     },
     {
      "decorators": [],
      "doc": "Median distance between lettering lines (1.5x the line height for a single line).",
-     "end": 386,
+     "end": 388,
      "kind": "function",
      "name": "_pitch",
      "qual": "_pitch",
      "sig": "def _pitch(glyphs)",
-     "start": 379
+     "start": 381
     },
     {
      "decorators": [],
      "doc": "``(core, grow)``: glyph components of the lettering block in ``box`` (crop",
-     "end": 429,
+     "end": 431,
      "kind": "function",
      "name": "_lettering",
      "qual": "_lettering",
      "sig": "def _lettering(dark, box)",
-     "start": 389
+     "start": 391
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 447,
+     "end": 449,
      "kind": "function",
      "name": "_grow",
      "qual": "_grow",
      "sig": "def _grow(core, parts, height)",
-     "start": 432
+     "start": 434
     },
     {
      "decorators": [],
      "doc": "Line pitch from the letters themselves: 1.5x the median height of the letter-sized",
-     "end": 465,
+     "end": 467,
      "kind": "function",
      "name": "_letter_pitch",
      "qual": "_letter_pitch",
      "sig": "def _letter_pitch(glyphs)",
-     "start": 450
+     "start": 452
     },
     {
      "decorators": [],
      "doc": "Word boxes (page coordinates) of the lettering: glyphs joined when they overlap",
-     "end": 496,
+     "end": 498,
      "kind": "function",
      "name": "_words",
      "qual": "_words",
      "sig": "def _words(glyphs, offset)",
-     "start": 468
+     "start": 470
     },
     {
      "decorators": [],
      "doc": "Words of letter height only: chains of outline strokes (a jagged balloon edge) are far",
-     "end": 503,
+     "end": 505,
      "kind": "function",
      "name": "_letter_words",
      "qual": "_letter_words",
      "sig": "def _letter_words(words, line_height)",
-     "start": 499
+     "start": 501
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 507,
+     "end": 509,
      "kind": "function",
      "name": "_light_runs",
      "qual": "_light_runs",
      "sig": "def _light_runs(row_bytes)",
-     "start": 506
+     "start": 508
     },
     {
      "decorators": [],
      "doc": "Interior rows: per sampled row, the light run around the lettering, inside a window",
-     "end": 556,
+     "end": 558,
      "kind": "function",
      "name": "_free_space",
      "qual": "_free_space",
      "sig": "def _free_space(gray, bbox, line_height, light_level, letters=None)",
-     "start": 510
+     "start": 512
     },
     {
      "decorators": [],
      "doc": "Interior rows narrowed to the SHAPE of the original lettering: each sampled row keeps",
-     "end": 580,
+     "end": 582,
      "kind": "function",
      "name": "_shaped",
      "qual": "_shaped",
      "sig": "def _shaped(interior, lines, line_height)",
-     "start": 559
+     "start": 561
     },
     {
      "decorators": [],
      "doc": "Candidate for a model-supplied lettering box (possibly loose or a little off): the",
-     "end": 628,
+     "end": 630,
      "kind": "function",
      "name": "snap_region",
      "qual": "snap_region",
      "sig": "def snap_region(image, bbox)",
-     "start": 583
+     "start": 585
     },
     {
+     "bases": [],
      "decorators": [],
-     "doc": "Pixels in a band around ``box``: median colour, median light colour, light share.",
-     "end": 647,
-     "kind": "function",
-     "name": "_ring",
-     "qual": "_ring",
-     "sig": "def _ring(gray, rgb, box, band)",
-     "start": 631
+     "doc": "The balloons of a page, measured from the drawing itself: closed areas between the drawn",
+     "end": 849,
+     "kind": "class",
+     "name": "Balloons",
+     "qual": "Balloons",
+     "start": 633
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 657,
+     "end": 653,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "Balloons.__init__",
+     "sig": "def __init__(self, image)",
+     "start": 638
+    },
+    {
+     "decorators": [],
+     "doc": "The areas between the drawn lines of ``ink``, and the letters each of them holds.",
+     "end": 681,
+     "kind": "method",
+     "name": "_divide",
+     "qual": "Balloons._divide",
+     "sig": "def _divide(self, ink)",
+     "start": 655
+    },
+    {
+     "decorators": [],
+     "doc": "``[(box, mask)]`` per area: heavy letters well inside it, which ran together or into the",
+     "end": 717,
+     "kind": "method",
+     "name": "_heavy",
+     "qual": "Balloons._heavy",
+     "sig": "def _heavy(self, small)",
+     "start": 683
+    },
+    {
+     "decorators": [],
+     "doc": "The area that a box (working pixels) lies in, judged by the points around it, or None.",
+     "end": 728,
+     "kind": "method",
+     "name": "_around",
+     "qual": "Balloons._around",
+     "sig": "def _around(self, x0, y0, x1, y1)",
+     "start": 719
+    },
+    {
+     "decorators": [],
+     "doc": "The closed area at a point of the working copy; None on a line, for an area open to the",
+     "end": 738,
+     "kind": "method",
+     "name": "_area",
+     "qual": "Balloons._area",
+     "sig": "def _area(self, x, y)",
+     "start": 730
+    },
+    {
+     "decorators": [],
+     "doc": "``{area: number of its letters in box}``.",
+     "end": 743,
+     "kind": "method",
+     "name": "holding",
+     "qual": "Balloons.holding",
+     "sig": "def holding(self, box)",
+     "start": 740
+    },
+    {
+     "decorators": [],
+     "doc": "The lettering of an area no larger than a balloon or caption around it, else None.",
+     "end": 753,
+     "kind": "method",
+     "name": "text_box",
+     "qual": "Balloons.text_box",
+     "sig": "def text_box(self, area, least=6)",
+     "start": 745
+    },
+    {
+     "decorators": [],
+     "doc": "About how many letters the area holds, also when some of them touch.",
+     "end": 759,
+     "kind": "method",
+     "name": "length",
+     "qual": "Balloons.length",
+     "sig": "def length(self, area)",
+     "start": 755
+    },
+    {
+     "decorators": [],
+     "doc": "Give every region of a balloon all the lettering that belongs to it: the letters in its",
+     "end": 810,
+     "kind": "method",
+     "name": "measure",
+     "qual": "Balloons.measure",
+     "sig": "def measure(self, regions)",
+     "start": 761
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 849,
+     "kind": "method",
+     "name": "_apply",
+     "qual": "Balloons._apply",
+     "sig": "def _apply(self, area, region, letters, shared)",
+     "start": 812
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 853,
+     "kind": "function",
+     "name": "_size",
+     "qual": "_size",
+     "sig": "def _size(boxes)",
+     "start": 852
+    },
+    {
+     "decorators": [],
+     "doc": "Share of ``box`` that ``others`` cover (their overlaps counted twice).",
+     "end": 859,
+     "kind": "function",
+     "name": "_covered",
+     "qual": "_covered",
+     "sig": "def _covered(box, others)",
+     "start": 856
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 863,
+     "kind": "function",
+     "name": "_within",
+     "qual": "_within",
+     "sig": "def _within(letters, box)",
+     "start": 862
+    },
+    {
+     "decorators": [],
+     "doc": "Pixels in a band around ``box``: median colour, median light colour, light share.",
+     "end": 882,
+     "kind": "function",
+     "name": "_ring",
+     "qual": "_ring",
+     "sig": "def _ring(gray, rgb, box, band)",
+     "start": 866
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 892,
      "kind": "function",
      "name": "_flat",
      "qual": "_flat",
      "sig": "def _flat(gray, box)",
-     "start": 650
+     "start": 885
     }
    ],
    "syspath": []
@@ -15297,7 +15446,7 @@
     {
      "decorators": [],
      "doc": "Validator for the shorten answer: exactly ``ids``, non-empty target-script text; when",
-     "end": 549,
+     "end": 551,
      "kind": "function",
      "name": "parse_shorten",
      "qual": "parse_shorten",
@@ -15307,12 +15456,12 @@
     {
      "decorators": [],
      "doc": "Notebook with ``updates`` merged in, and the warnings. Earlier decisions win: an update",
-     "end": 598,
+     "end": 600,
      "kind": "function",
      "name": "merge_notebook",
      "qual": "merge_notebook",
      "sig": "def merge_notebook(notebook, updates)",
-     "start": 554
+     "start": 556
     }
    ],
    "syspath": []
@@ -15899,7 +16048,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 175,
+     "line": 176,
      "module": "",
      "names": [
       "pypdfium2"
@@ -15914,7 +16063,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 257,
+     "line": 258,
      "module": "models.key_store",
      "names": [
       "default_key_store"
@@ -15931,7 +16080,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 721,
+     "line": 802,
      "module": "PIL",
      "names": [
       "ImageDraw"
@@ -15946,7 +16095,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 722,
+     "line": 803,
      "module": "",
      "names": [
       "typeset"
@@ -15963,7 +16112,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 723,
+     "line": 804,
      "module": "export.common",
      "names": [
       "reorder_bidi_line"
@@ -15980,7 +16129,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 1543,
+     "line": 1624,
      "module": "",
      "names": [
       "openai"
@@ -15995,7 +16144,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 1546,
+     "line": 1627,
      "module": "models.key_store",
      "names": [
       "default_key_store"
@@ -16012,7 +16161,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 1568,
+     "line": 1649,
      "module": "models.settings",
      "names": [
       "ModelSettingsError",
@@ -16041,7 +16190,7 @@
     {
      "decorators": [],
      "doc": "The real detection and typesetting modules (imported when first needed).",
-     "end": 89,
+     "end": 90,
      "kind": "function",
      "name": "default_stages",
      "qual": "default_stages",
@@ -16051,764 +16200,824 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 95,
+     "end": 96,
      "kind": "function",
      "name": "natural_key",
      "qual": "natural_key",
      "sig": "def natural_key(name)",
-     "start": 94
+     "start": 95
     },
     {
      "decorators": [],
      "doc": "``\"1-5,8\"`` -> sorted set of 1-based page numbers (None = all pages).",
-     "end": 117,
+     "end": 118,
      "kind": "function",
      "name": "parse_pages",
      "qual": "parse_pages",
      "sig": "def parse_pages(spec, total=None)",
-     "start": 98
+     "start": 99
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 131,
+     "end": 132,
      "kind": "function",
      "name": "_decode_image",
      "qual": "_decode_image",
      "sig": "def _decode_image(raw)",
-     "start": 120
+     "start": 121
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 137,
+     "end": 138,
      "kind": "function",
      "name": "_png_bytes",
      "qual": "_png_bytes",
      "sig": "def _png_bytes(image)",
-     "start": 134
+     "start": 135
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 146,
+     "end": 147,
      "kind": "function",
      "name": "_safe_member",
      "qual": "_safe_member",
      "sig": "def _safe_member(name)",
-     "start": 140
+     "start": 141
     },
     {
      "decorators": [],
      "doc": "List of ``(name, load)`` pages of ``path`` in natural order; ``load()`` returns",
-     "end": 194,
+     "end": 195,
      "kind": "function",
      "name": "open_input",
      "qual": "open_input",
      "sig": "def open_input(path, stack)",
-     "start": 149
+     "start": 150
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 198,
+     "end": 199,
      "kind": "function",
      "name": "_from_file",
      "qual": "_from_file",
      "sig": "def _from_file(path)",
-     "start": 197
+     "start": 198
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 202,
+     "end": 203,
      "kind": "function",
      "name": "_from_bytes",
      "qual": "_from_bytes",
      "sig": "def _from_bytes(raw)",
-     "start": 201
+     "start": 202
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "No network: valid JSON derived from the request. Recognition answers one region per mark",
-     "end": 240,
+     "end": 241,
      "kind": "class",
      "name": "MockComicAdapter",
      "qual": "MockComicAdapter",
-     "start": 207
+     "start": 208
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 212,
+     "end": 213,
      "kind": "method",
      "name": "__init__",
      "qual": "MockComicAdapter.__init__",
      "sig": "def __init__(self)",
-     "start": 211
+     "start": 212
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 240,
+     "end": 241,
      "kind": "method",
      "name": "generate",
      "qual": "MockComicAdapter.generate",
      "sig": "def generate(self, prompt_text, model)",
-     "start": 214
+     "start": 215
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 245,
+     "end": 246,
      "kind": "function",
      "name": "_mock_adapter_factory",
      "qual": "_mock_adapter_factory",
      "sig": "def _mock_adapter_factory()",
-     "start": 243
+     "start": 244
     },
     {
      "decorators": [],
      "doc": "Real provider adapters the way the web UI builds them: the key comes from the provider's",
-     "end": 273,
+     "end": 274,
      "kind": "function",
      "name": "_configured_adapter_factory",
      "qual": "_configured_adapter_factory",
      "sig": "def _configured_adapter_factory()",
-     "start": 248
+     "start": 249
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 449,
+     "end": 450,
      "kind": "class",
      "name": "_Context",
      "qual": "_Context",
-     "start": 278
+     "start": 279
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 293,
+     "end": 294,
      "kind": "method",
      "name": "__init__",
      "qual": "_Context.__init__",
      "sig": "def __init__(self, job_id, configuration, store, journal, budget_usd, adapter_factory, sleep, review=False, review_unit='page', recheck=True)",
-     "start": 279
+     "start": 280
     },
     {
      "decorators": [
       "contextlib.contextmanager"
      ],
      "doc": "This run's context for the thread that reads the next page: its own connections (sqlite's",
-     "end": 302,
+     "end": 303,
      "kind": "method",
      "name": "reading_ahead",
      "qual": "_Context.reading_ahead",
      "sig": "def reading_ahead(self)",
-     "start": 296
+     "start": 297
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 309,
+     "end": 310,
      "kind": "method",
      "name": "spent",
      "qual": "_Context.spent",
      "sig": "def spent(self)",
-     "start": 304
+     "start": 305
     },
     {
      "decorators": [],
      "doc": "The user's standing rule for a failed provider call: while this failure row has cost less",
-     "end": 325,
+     "end": 326,
      "kind": "method",
      "name": "release_stop",
      "qual": "_Context.release_stop",
      "sig": "def release_stop(self, base)",
-     "start": 311
+     "start": 312
     },
     {
      "decorators": [],
      "doc": "A run that was killed, or an adapter that raised, leaves a call without an outcome, which",
-     "end": 343,
+     "end": 344,
      "kind": "method",
      "name": "recover_lost",
      "qual": "_Context.recover_lost",
      "sig": "def recover_lost(self)",
-     "start": 327
+     "start": 328
     },
     {
      "decorators": [],
      "doc": "``(row, dependencies)`` of the journaled steps of one stage, output limit and model.",
-     "end": 349,
+     "end": 350,
      "kind": "method",
      "name": "_steps",
      "qual": "_Context._steps",
      "sig": "def _steps(self, stage, cap, role)",
-     "start": 345
+     "start": 346
     },
     {
      "decorators": [],
      "doc": "``cap`` raised towards ``wanted`` within the model's and the task's limits, when the",
-     "end": 356,
+     "end": 357,
      "kind": "method",
      "name": "_larger_cap",
      "qual": "_Context._larger_cap",
      "sig": "def _larger_cap(self, prompt, role, cap, wanted)",
-     "start": 351
+     "start": 352
     },
     {
      "decorators": [],
      "doc": "The first attempt's output limit, with room for the model's reasoning (it counts as output).",
-     "end": 372,
+     "end": 373,
      "kind": "method",
      "name": "_first_cap",
      "qual": "_Context._first_cap",
      "sig": "def _first_cap(self, stage, prompt, dependencies, wanted_cap, role)",
-     "start": 358
+     "start": 359
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 376,
+     "end": 377,
      "kind": "method",
      "name": "_was_truncated",
      "qual": "_Context._was_truncated",
      "sig": "def _was_truncated(self, stage, cap, role, deps)",
-     "start": 374
+     "start": 375
     },
     {
      "decorators": [],
      "doc": "``_call``; with a page-ahead reader at work, the other thread's open call is only running.",
-     "end": 384,
+     "end": 385,
      "kind": "method",
      "name": "call",
      "qual": "_Context.call",
      "sig": "def call(self, *arguments, **options)",
-     "start": 378
+     "start": 379
     },
     {
      "decorators": [],
      "doc": "One controlled call with the automatic retry rule: a failed, truncated or invalid answer",
-     "end": 449,
+     "end": 450,
      "kind": "method",
      "name": "_call",
      "qual": "_Context._call",
      "sig": "def _call(self, stage, prompt, validator, dependencies, wanted_cap, role=ROLE)",
-     "start": 386
+     "start": 387
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 453,
+     "end": 454,
      "kind": "function",
      "name": "_cap",
      "qual": "_cap",
      "sig": "def _cap(base, count, each)",
-     "start": 452
+     "start": 453
     },
     {
      "decorators": [],
      "doc": "One vision call per page: does each region's frame enclose its own lettering? A region",
-     "end": 490,
+     "end": 491,
      "kind": "function",
      "name": "check_placement",
      "qual": "check_placement",
      "sig": "def check_placement(ctx, stages, page, image, base_deps)",
-     "start": 458
+     "start": 459
     },
     {
      "decorators": [],
-     "doc": "A region whose box almost coincides with an earlier region's (the recogniser placed two",
-     "end": 503,
+     "doc": "Two texts the recogniser placed on the same lettering are one balloon read in two parts:",
+     "end": 510,
      "kind": "function",
-     "name": "drop_duplicate_boxes",
-     "qual": "drop_duplicate_boxes",
-     "sig": "def drop_duplicate_boxes(page, limit=0.5)",
-     "start": 493
+     "name": "join_same_place",
+     "qual": "join_same_place",
+     "sig": "def join_same_place(page, limit=0.5)",
+     "start": 494
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 511,
+     "end": 516,
      "kind": "function",
-     "name": "_iou",
-     "qual": "_iou",
-     "sig": "def _iou(a, b)",
-     "start": 506
+     "name": "_renumber",
+     "qual": "_renumber",
+     "sig": "def _renumber(page, regions)",
+     "start": 513
     },
     {
      "decorators": [],
-     "doc": "Lettering on an object (kind sign) is set on a backing patch, never as a balloon: the",
-     "end": 519,
+     "doc": "One text the recogniser read across two drawn balloons is shared between them: it is cut at",
+     "end": 550,
      "kind": "function",
-     "name": "apply_kinds",
-     "qual": "apply_kinds",
-     "sig": "def apply_kinds(regions)",
-     "start": 514
+     "name": "split_joined_balloons",
+     "qual": "split_joined_balloons",
+     "sig": "def split_joined_balloons(page, balloons)",
+     "start": 519
     },
     {
      "decorators": [],
-     "doc": "A word claimed by several regions (a region's lettering grew into a neighbour's) belongs",
+     "doc": "",
+     "end": 555,
+     "kind": "function",
+     "name": "_in_balloon",
+     "qual": "_in_balloon",
+     "sig": "def _in_balloon(region)",
+     "start": 553
+    },
+    {
+     "decorators": [],
+     "doc": "Share of ``small`` that lies in ``big``.",
+     "end": 562,
+     "kind": "function",
+     "name": "_inside",
+     "qual": "_inside",
+     "sig": "def _inside(small, big)",
+     "start": 558
+    },
+    {
+     "decorators": [],
+     "doc": "Regions of balloons measured from the drawn balloons, not from the model's boxes alone.",
      "end": 580,
      "kind": "function",
-     "name": "resolve_shared_words",
-     "qual": "resolve_shared_words",
-     "sig": "def resolve_shared_words(regions)",
-     "start": 522
+     "name": "measure_balloons",
+     "qual": "measure_balloons",
+     "sig": "def measure_balloons(stages, page, image)",
+     "start": 565
     },
     {
      "decorators": [],
-     "doc": "Split the space between neighbouring regions by their actual lettering: a point of a",
-     "end": 621,
+     "doc": "",
+     "end": 584,
      "kind": "function",
-     "name": "separate_regions",
-     "qual": "separate_regions",
-     "sig": "def separate_regions(regions, gap=4, key='interior')",
+     "name": "_union",
+     "qual": "_union",
+     "sig": "def _union(boxes)",
      "start": 583
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 625,
+     "end": 592,
      "kind": "function",
-     "name": "_gap_y",
-     "qual": "_gap_y",
-     "sig": "def _gap_y(box, y)",
-     "start": 624
+     "name": "_iou",
+     "qual": "_iou",
+     "sig": "def _iou(a, b)",
+     "start": 587
     },
     {
      "decorators": [],
-     "doc": "",
-     "end": 629,
+     "doc": "Lettering on an object (kind sign) is set on a backing patch, never as a balloon: the",
+     "end": 600,
      "kind": "function",
-     "name": "_by_height",
-     "qual": "_by_height",
-     "sig": "def _by_height(boxes, y)",
-     "start": 628
+     "name": "apply_kinds",
+     "qual": "apply_kinds",
+     "sig": "def apply_kinds(regions)",
+     "start": 595
     },
     {
      "decorators": [],
-     "doc": "Distance from ``x`` on a row to the nearest of its boxes (``_by_height``: nearest rows first).",
-     "end": 640,
-     "kind": "function",
-     "name": "_dist",
-     "qual": "_dist",
-     "sig": "def _dist(boxes, x)",
-     "start": 632
-    },
-    {
-     "decorators": [],
-     "doc": "``room``: the whole balloon area, kept off the neighbours, for text that does not fit",
-     "end": 649,
-     "kind": "function",
-     "name": "make_room",
-     "qual": "make_room",
-     "sig": "def make_room(regions)",
-     "start": 643
-    },
-    {
-     "decorators": [],
-     "doc": "``auto``: mirror the page when a left-to-right comic is translated into a right-to-left",
+     "doc": "A word claimed by several regions (a region's lettering grew into a neighbour's) belongs",
      "end": 661,
      "kind": "function",
-     "name": "should_mirror",
-     "qual": "should_mirror",
-     "sig": "def should_mirror(mirror, source_language, target_code)",
-     "start": 652
+     "name": "resolve_shared_words",
+     "qual": "resolve_shared_words",
+     "sig": "def resolve_shared_words(regions)",
+     "start": 603
     },
     {
      "decorators": [],
-     "doc": "Layout in output-page coordinates: on a mirrored page it is fitted to the mirrored region.",
-     "end": 679,
+     "doc": "Split the space between neighbouring regions by their actual lettering: a point of a",
+     "end": 702,
      "kind": "function",
-     "name": "_fit_region",
-     "qual": "_fit_region",
-     "sig": "def _fit_region(stages, region, font, rtl, size, mirror=False)",
+     "name": "separate_regions",
+     "qual": "separate_regions",
+     "sig": "def separate_regions(regions, gap=4, key='interior')",
      "start": 664
     },
     {
      "decorators": [],
+     "doc": "",
+     "end": 706,
+     "kind": "function",
+     "name": "_gap_y",
+     "qual": "_gap_y",
+     "sig": "def _gap_y(box, y)",
+     "start": 705
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 710,
+     "kind": "function",
+     "name": "_by_height",
+     "qual": "_by_height",
+     "sig": "def _by_height(boxes, y)",
+     "start": 709
+    },
+    {
+     "decorators": [],
+     "doc": "Distance from ``x`` on a row to the nearest of its boxes (``_by_height``: nearest rows first).",
+     "end": 721,
+     "kind": "function",
+     "name": "_dist",
+     "qual": "_dist",
+     "sig": "def _dist(boxes, x)",
+     "start": 713
+    },
+    {
+     "decorators": [],
+     "doc": "``room``: the whole balloon area, kept off the neighbours, for text that does not fit",
+     "end": 730,
+     "kind": "function",
+     "name": "make_room",
+     "qual": "make_room",
+     "sig": "def make_room(regions)",
+     "start": 724
+    },
+    {
+     "decorators": [],
+     "doc": "``auto``: mirror the page when a left-to-right comic is translated into a right-to-left",
+     "end": 742,
+     "kind": "function",
+     "name": "should_mirror",
+     "qual": "should_mirror",
+     "sig": "def should_mirror(mirror, source_language, target_code)",
+     "start": 733
+    },
+    {
+     "decorators": [],
+     "doc": "Layout in output-page coordinates: on a mirrored page it is fitted to the mirrored region.",
+     "end": 760,
+     "kind": "function",
+     "name": "_fit_region",
+     "qual": "_fit_region",
+     "sig": "def _fit_region(stages, region, font, rtl, size, mirror=False)",
+     "start": 745
+    },
+    {
+     "decorators": [],
      "doc": "Lettering that belongs to the artwork rather than to a plain balloon or caption: sound",
-     "end": 686,
+     "end": 767,
      "kind": "function",
      "name": "is_art_text",
      "qual": "is_art_text",
      "sig": "def is_art_text(region)",
-     "start": 682
+     "start": 763
     },
     {
      "decorators": [],
      "doc": "Lettering without a word (\"?!\", \"100\", a script the artist invented) stays as drawn: it is",
-     "end": 695,
+     "end": 776,
      "kind": "function",
      "name": "leave_wordless",
      "qual": "leave_wordless",
      "sig": "def leave_wordless(regions)",
-     "start": 689
+     "start": 770
     },
     {
      "decorators": [],
      "doc": "The region's lettering of ``image`` put back readable on the mirrored page ``base``, where",
-     "end": 714,
+     "end": 795,
      "kind": "function",
      "name": "_paste_unflipped",
      "qual": "_paste_unflipped",
      "sig": "def _paste_unflipped(base, image, region)",
-     "start": 698
+     "start": 779
     },
     {
      "decorators": [],
      "doc": "Translator's footnotes for scene lettering kept in the original: a numbered marker beside",
-     "end": 772,
+     "end": 853,
      "kind": "function",
      "name": "draw_footnotes",
      "qual": "draw_footnotes",
      "sig": "def draw_footnotes(image, notes, pack=None)",
-     "start": 717
+     "start": 798
     },
     {
      "decorators": [],
      "doc": "Output page. Mirrored: the page is flipped, sound effects left in the art are put back",
-     "end": 830,
+     "end": 911,
      "kind": "function",
      "name": "_render",
      "qual": "_render",
      "sig": "def _render(stages, image, regions, mirror, editor=None, pack=None, locate=None, source_language=None)",
-     "start": 775
+     "start": 856
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 835,
+     "end": 916,
      "kind": "function",
      "name": "_failed",
      "qual": "_failed",
      "sig": "def _failed(page, exc)",
-     "start": 833
+     "start": 914
     },
     {
      "decorators": [],
      "doc": "Detection and recognition of one page (always on the original page). The characters it shows",
-     "end": 881,
+     "end": 962,
      "kind": "function",
      "name": "recognise_page",
      "qual": "recognise_page",
      "sig": "def recognise_page(ctx, stages, number, name, image, raw, source_language, target_code, notebook)",
-     "start": 838
+     "start": 919
     },
     {
      "decorators": [],
      "doc": "The page's lines as the next page's translator sees them (after the review).",
-     "end": 887,
+     "end": 968,
      "kind": "function",
      "name": "_dialogue",
      "qual": "_dialogue",
      "sig": "def _dialogue(page)",
-     "start": 884
+     "start": 965
     },
     {
      "decorators": [],
      "doc": "Translation of a recognised page; its summary feeds the next page's translation. Returns",
-     "end": 928,
+     "end": 1009,
      "kind": "function",
      "name": "translate_page",
      "qual": "translate_page",
      "sig": "def translate_page(ctx, stages, page, image, source_language, target_code, notebook, summaries, dialogue=None)",
-     "start": 890
+     "start": 971
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 933,
+     "end": 1014,
      "kind": "function",
      "name": "_base_deps",
      "qual": "_base_deps",
      "sig": "def _base_deps(page, stages, source_language, target_code)",
-     "start": 931
+     "start": 1012
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 940,
+     "end": 1021,
      "kind": "function",
      "name": "_merge",
      "qual": "_merge",
      "sig": "def _merge(notebook, update, page)",
-     "start": 936
+     "start": 1017
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 959,
+     "end": 1040,
      "kind": "function",
      "name": "_translate",
      "qual": "_translate",
      "sig": "def _translate(ctx, image, page, regions, notebook, summaries, source_language, target_code, dialogue, base_deps)",
-     "start": 943
+     "start": 1024
     },
     {
      "decorators": [],
      "doc": "The literary review mechanism over ``group`` (translated pages), unit by unit.",
-     "end": 974,
+     "end": 1055,
      "kind": "function",
      "name": "review_group",
      "qual": "review_group",
      "sig": "def review_group(ctx, stages, group, images, notebook, source_language, target_code)",
-     "start": 962
+     "start": 1043
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 981,
+     "end": 1062,
      "kind": "function",
      "name": "_unit_deps",
      "qual": "_unit_deps",
      "sig": "def _unit_deps(unit, stages, source_language, target_code, stage)",
-     "start": 977
+     "start": 1058
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1025,
+     "end": 1106,
      "kind": "function",
      "name": "_review_unit",
      "qual": "_review_unit",
      "sig": "def _review_unit(ctx, stages, unit, images, notebook, source_language, target_code)",
-     "start": 984
+     "start": 1065
     },
     {
      "decorators": [],
      "doc": "Apply review findings in place, or by one correction call for those whose span is not found;",
-     "end": 1069,
+     "end": 1150,
      "kind": "function",
      "name": "_apply_issues",
      "qual": "_apply_issues",
      "sig": "def _apply_issues(ctx, stages, unit, images, by_label, issues, notebook, source_language, target_code)",
-     "start": 1028
+     "start": 1109
     },
     {
      "decorators": [],
      "doc": "Fresh reading of doubted lettering, then a retranslation of the regions whose reading",
-     "end": 1097,
+     "end": 1178,
      "kind": "function",
      "name": "_reread",
      "qual": "_reread",
      "sig": "def _reread(ctx, stages, unit, images, by_label, rereads, notebook, source_language, target_code)",
-     "start": 1072
+     "start": 1153
     },
     {
      "decorators": [],
      "doc": "Sign locator for the editor's fallback: a journaled vision call returning the lettering's",
-     "end": 1114,
+     "end": 1195,
      "kind": "function",
      "name": "_locator",
      "qual": "_locator",
      "sig": "def _locator(ctx, page)",
-     "start": 1100
+     "start": 1181
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1121,
+     "end": 1202,
      "kind": "function",
      "name": "_quad",
      "qual": "_quad",
      "sig": "def _quad(text)",
-     "start": 1117
+     "start": 1198
     },
     {
      "decorators": [],
      "doc": "A page of panels to be read right to left: at least two panels or any balloon or sound",
-     "end": 1135,
+     "end": 1216,
      "kind": "function",
      "name": "is_comic_page",
      "qual": "is_comic_page",
      "sig": "def is_comic_page(page)",
-     "start": 1128
+     "start": 1209
     },
     {
      "decorators": [],
      "doc": "Typesetting (at most one shorten call) and rendering; returns the output image (the",
-     "end": 1203,
+     "end": 1284,
      "kind": "function",
      "name": "finish_page",
      "qual": "finish_page",
      "sig": "def finish_page(ctx, stages, page, image, source_language, target_code, mirror=False)",
-     "start": 1138
+     "start": 1219
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1215,
+     "end": 1296,
      "kind": "function",
      "name": "_write_cbz",
      "qual": "_write_cbz",
      "sig": "def _write_cbz(path, pages_dir, names, language=None, rtl=False)",
-     "start": 1208
+     "start": 1289
     },
     {
      "decorators": [],
      "doc": "A few pages at a time: a long comic's rendered pages do not fit in memory together.",
-     "end": 1223,
+     "end": 1304,
      "kind": "function",
      "name": "_write_pdf",
      "qual": "_write_pdf",
      "sig": "def _write_pdf(path, pages_dir, names, batch=8)",
-     "start": 1218
+     "start": 1299
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1227,
+     "end": 1308,
      "kind": "function",
      "name": "_cell",
      "qual": "_cell",
      "sig": "def _cell(text, rtl=False)",
-     "start": 1226
+     "start": 1307
     },
     {
      "decorators": [],
      "doc": "Side-by-side review page (relative links, escaped text).",
-     "end": 1273,
+     "end": 1354,
      "kind": "function",
      "name": "render_review",
      "qual": "render_review",
      "sig": "def render_review(comic, names, rtl, html_lang, mock)",
-     "start": 1230
+     "start": 1311
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1282,
+     "end": 1363,
      "kind": "function",
      "name": "_read_notebook",
      "qual": "_read_notebook",
      "sig": "def _read_notebook(path)",
-     "start": 1276
+     "start": 1357
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1286,
+     "end": 1367,
      "kind": "function",
      "name": "_write_json",
      "qual": "_write_json",
      "sig": "def _write_json(path, data)",
-     "start": 1285
+     "start": 1366
     },
     {
      "decorators": [],
      "doc": "A task's budget is fixed by its first call. A higher ``--budget-usd`` on a later run is",
-     "end": 1302,
+     "end": 1383,
      "kind": "function",
      "name": "_settle_budget",
      "qual": "_settle_budget",
      "sig": "def _settle_budget(store, comic_id, budget_usd)",
-     "start": 1291
+     "start": 1372
     },
     {
      "decorators": [],
      "doc": "The task's shared output limit is fixed by its first call too: a rerun with another model",
-     "end": 1312,
+     "end": 1393,
      "kind": "function",
      "name": "_settled_cap",
      "qual": "_settled_cap",
      "sig": "def _settled_cap(store, comic_id, shared_cap)",
-     "start": 1305
+     "start": 1386
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1317,
+     "end": 1398,
      "kind": "function",
      "name": "comic_id_for",
      "qual": "comic_id_for",
      "sig": "def comic_id_for(input_path, source_language, target_code)",
-     "start": 1315
+     "start": 1396
     },
     {
      "decorators": [],
      "doc": "The record of a page an incremental run finished, or None: ``{\"page\", \"notebook\", \"seen\"}``.",
-     "end": 1331,
+     "end": 1412,
      "kind": "function",
      "name": "saved_page",
      "qual": "saved_page",
      "sig": "def saved_page(out, index, image_sha256=None)",
-     "start": 1320
+     "start": 1401
     },
     {
      "decorators": [],
      "doc": "Translate a comic into ``out_dir`` and return the validated comic dict.",
-     "end": 1515,
+     "end": 1596,
      "kind": "function",
      "name": "run_comic",
      "qual": "run_comic",
      "sig": "def run_comic(input_path, out_dir, source_language, target_code, model='mock', model_config=None, budget_usd=1.0, pages=None, notebook_path=None, adapter_factory=None, stages=None, progress=None, sleep=None, mirror='auto', review=True, configuration=None, review_unit='page', recheck=True, edit_art_text=False, edit_budget_usd=1.0, edit_quality='medium', edit_client=None, placement_check=False, incremental=False, stop=None)",
-     "start": 1334
+     "start": 1415
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1522,
+     "end": 1603,
      "kind": "function",
      "name": "_safe_print",
      "qual": "_safe_print",
      "sig": "def _safe_print(text)",
-     "start": 1520
+     "start": 1601
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1538,
+     "end": 1619,
      "kind": "function",
      "name": "summarize",
      "qual": "summarize",
      "sig": "def summarize(comic, out_dir)",
-     "start": 1525
+     "start": 1606
     },
     {
      "decorators": [],
      "doc": "OpenAI client for image edits; the key comes from OPENAI_API_KEY or the saved key store.",
-     "end": 1551,
+     "end": 1632,
      "kind": "function",
      "name": "_openai_image_client",
      "qual": "_openai_image_client",
      "sig": "def _openai_image_client()",
-     "start": 1541
+     "start": 1622
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1561,
+     "end": 1642,
      "kind": "function",
      "name": "_catalogue_selection",
      "qual": "_catalogue_selection",
      "sig": "def _catalogue_selection(spec)",
-     "start": 1554
+     "start": 1635
     },
     {
      "decorators": [],
      "doc": "Model configuration from catalogue specs, built the way the web UI builds it (keys come",
-     "end": 1586,
+     "end": 1667,
      "kind": "function",
      "name": "catalogue_configuration",
      "qual": "catalogue_configuration",
      "sig": "def catalogue_configuration(translator, reviewer=None, recognizer=None)",
-     "start": 1564
+     "start": 1645
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1638,
+     "end": 1719,
      "kind": "function",
      "name": "main",
      "qual": "main",
      "sig": "def main(argv=None)",
-     "start": 1589
+     "start": 1670
     }
    ],
    "syspath": []
@@ -18073,6 +18282,7 @@
      "line": 409,
      "module": "detect",
      "names": [
+      "MAX_DARK",
       "_label",
       "_otsu",
       "_runs"
@@ -18332,7 +18542,7 @@
     {
      "decorators": [],
      "doc": "Erase ALL lettering inside the balloon's free light area, whether or not it was part of",
-     "end": 469,
+     "end": 475,
      "kind": "function",
      "name": "_erase_balloon",
      "qual": "_erase_balloon",
@@ -18342,32 +18552,32 @@
     {
      "decorators": [],
      "doc": "Cut a region's text area (``key``) to pixels free of drawn lines in ``erased`` (the page",
-     "end": 507,
+     "end": 513,
      "kind": "function",
      "name": "trim_to_ink",
      "qual": "trim_to_ink",
      "sig": "def trim_to_ink(region, erased, key='interior', band=None)",
-     "start": 472
+     "start": 478
     },
     {
      "decorators": [],
      "doc": "Erase every balloon's lettering in place (independent of the translation). Lettering",
-     "end": 520,
+     "end": 526,
      "kind": "function",
      "name": "erase_balloons",
      "qual": "erase_balloons",
      "sig": "def erase_balloons(image, regions)",
-     "start": 510
+     "start": 516
     },
     {
      "decorators": [],
      "doc": "Erase the source lettering and draw the translations on a copy of ``image``",
-     "end": 554,
+     "end": 560,
      "kind": "function",
      "name": "render_page",
      "qual": "render_page",
      "sig": "def render_page(image, regions, erase=True) -> Image.Image",
-     "start": 523
+     "start": 529
     }
    ],
    "syspath": []
@@ -48543,6 +48753,7 @@
      "module": "scholarly_translation.comics",
      "names": [
       "detect",
+      "model",
       "pipeline",
       "records",
       "review",
@@ -48551,6 +48762,7 @@
      "status": "internal",
      "targets": [
       "scholarly_translation/comics/detect.py",
+      "scholarly_translation/comics/model.py",
       "scholarly_translation/comics/pipeline.py",
       "scholarly_translation/comics/records.py",
       "scholarly_translation/comics/review.py",
@@ -48621,36 +48833,34 @@
      "start": 19
     },
     {
-     "bases": [
-      "unittest.TestCase"
-     ],
      "decorators": [],
-     "doc": "",
-     "end": 44,
-     "kind": "class",
-     "name": "DetectionTests",
-     "qual": "DetectionTests",
+     "doc": "White page with ``(ellipse box, text position, lines)`` balloons in a comic's capitals.",
+     "end": 34,
+     "kind": "function",
+     "name": "drawn_page",
+     "qual": "drawn_page",
+     "sig": "def drawn_page(*balloons, size=(900, 700))",
      "start": 25
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 34,
-     "kind": "test",
-     "name": "test_a_screentone_page_is_read_in_seconds",
-     "qual": "DetectionTests.test_a_screentone_page_is_read_in_seconds",
-     "sig": "def test_a_screentone_page_is_read_in_seconds(self)",
-     "start": 26
+     "end": 41,
+     "kind": "function",
+     "name": "snapped",
+     "qual": "snapped",
+     "sig": "def snapped(image, box, source, **extra)",
+     "start": 37
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 44,
-     "kind": "test",
-     "name": "test_dots_do_not_hide_the_letters",
-     "qual": "DetectionTests.test_dots_do_not_hide_the_letters",
-     "sig": "def test_dots_do_not_hide_the_letters(self)",
-     "start": 36
+     "end": 45,
+     "kind": "function",
+     "name": "ink",
+     "qual": "ink",
+     "sig": "def ink(image, box)",
+     "start": 44
     },
     {
      "bases": [
@@ -48658,113 +48868,227 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 76,
+     "end": 101,
      "kind": "class",
-     "name": "RegionTests",
-     "qual": "RegionTests",
-     "start": 47
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 54,
-     "kind": "test",
-     "name": "test_a_small_balloon_inside_a_captions_box_keeps_its_words",
-     "qual": "RegionTests.test_a_small_balloon_inside_a_captions_box_keeps_its_words",
-     "sig": "def test_a_small_balloon_inside_a_captions_box_keeps_its_words(self)",
+     "name": "BalloonTests",
+     "qual": "BalloonTests",
      "start": 48
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 62,
+     "end": 54,
+     "kind": "method",
+     "name": "measured",
+     "qual": "BalloonTests.measured",
+     "sig": "def measured(self, image, *regions)",
+     "start": 51
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 63,
      "kind": "test",
-     "name": "test_wordless_lettering_is_neither_translated_nor_reviewed",
-     "qual": "RegionTests.test_wordless_lettering_is_neither_translated_nor_reviewed",
-     "sig": "def test_wordless_lettering_is_neither_translated_nor_reviewed(self)",
+     "name": "test_the_whole_text_of_a_balloon_is_erased_when_the_model_boxed_a_part_of_it",
+     "qual": "BalloonTests.test_the_whole_text_of_a_balloon_is_erased_when_the_model_boxed_a_part_of_it",
+     "sig": "def test_the_whole_text_of_a_balloon_is_erased_when_the_model_boxed_a_part_of_it(self)",
      "start": 56
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 76,
+     "end": 73,
      "kind": "test",
-     "name": "test_small_punctuation_near_the_words_is_erased",
-     "qual": "RegionTests.test_small_punctuation_near_the_words_is_erased",
-     "sig": "def test_small_punctuation_near_the_words_is_erased(self)",
-     "start": 64
-    },
-    {
-     "bases": [
-      "unittest.TestCase"
-     ],
-     "decorators": [],
-     "doc": "",
-     "end": 114,
-     "kind": "class",
-     "name": "RenderTests",
-     "qual": "RenderTests",
-     "start": 79
+     "name": "test_drawn_marks_near_a_text_with_no_closed_balloon_stay",
+     "qual": "BalloonTests.test_drawn_marks_near_a_text_with_no_closed_balloon_stay",
+     "sig": "def test_drawn_marks_near_a_text_with_no_closed_balloon_stay(self)",
+     "start": 65
     },
     {
      "decorators": [],
      "doc": "",
      "end": 85,
-     "kind": "method",
-     "name": "page",
-     "qual": "RenderTests.page",
-     "sig": "def page(self)",
-     "start": 80
+     "kind": "test",
+     "name": "test_one_text_read_over_two_balloons_is_shared_between_them",
+     "qual": "BalloonTests.test_one_text_read_over_two_balloons_is_shared_between_them",
+     "sig": "def test_one_text_read_over_two_balloons_is_shared_between_them(self)",
+     "start": 75
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 89,
-     "kind": "method",
-     "name": "render",
-     "qual": "RenderTests.render",
-     "sig": "def render(self, item, editor=None)",
+     "end": 93,
+     "kind": "test",
+     "name": "test_a_cry_in_a_balloon_of_its_own_is_balloon_text_and_a_sound_on_the_page_is_not",
+     "qual": "BalloonTests.test_a_cry_in_a_balloon_of_its_own_is_balloon_text_and_a_sound_on_the_page_is_not",
+     "sig": "def test_a_cry_in_a_balloon_of_its_own_is_balloon_text_and_a_sound_on_the_page_is_not(self)",
      "start": 87
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 97,
+     "end": 98,
      "kind": "test",
-     "name": "test_a_sound_effect_whose_edit_failed_is_readable",
-     "qual": "RenderTests.test_a_sound_effect_whose_edit_failed_is_readable",
-     "sig": "def test_a_sound_effect_whose_edit_failed_is_readable(self)",
-     "start": 91
+     "name": "test_a_shorter_text_that_only_cuts_a_word_is_refused",
+     "qual": "BalloonTests.test_a_shorter_text_that_only_cuts_a_word_is_refused",
+     "sig": "def test_a_shorter_text_that_only_cuts_a_word_is_refused(self)",
+     "start": 95
     },
     {
      "decorators": [],
      "doc": "",
      "end": 101,
      "kind": "test",
-     "name": "test_lettering_left_as_drawn_is_readable_on_a_mirrored_page",
-     "qual": "RenderTests.test_lettering_left_as_drawn_is_readable_on_a_mirrored_page",
-     "sig": "def test_lettering_left_as_drawn_is_readable_on_a_mirrored_page(self)",
-     "start": 99
+     "name": "test_a_glyph_the_font_lacks_is_written_out",
+     "qual": "BalloonTests.test_a_glyph_the_font_lacks_is_written_out",
+     "sig": "def test_a_glyph_the_font_lacks_is_written_out(self)",
+     "start": 100
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 123,
+     "kind": "class",
+     "name": "DetectionTests",
+     "qual": "DetectionTests",
+     "start": 104
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 107,
+     "end": 113,
+     "kind": "test",
+     "name": "test_a_screentone_page_is_read_in_seconds",
+     "qual": "DetectionTests.test_a_screentone_page_is_read_in_seconds",
+     "sig": "def test_a_screentone_page_is_read_in_seconds(self)",
+     "start": 105
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 123,
+     "kind": "test",
+     "name": "test_dots_do_not_hide_the_letters",
+     "qual": "DetectionTests.test_dots_do_not_hide_the_letters",
+     "sig": "def test_dots_do_not_hide_the_letters(self)",
+     "start": 115
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 155,
+     "kind": "class",
+     "name": "RegionTests",
+     "qual": "RegionTests",
+     "start": 126
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 133,
+     "kind": "test",
+     "name": "test_a_small_balloon_inside_a_captions_box_keeps_its_words",
+     "qual": "RegionTests.test_a_small_balloon_inside_a_captions_box_keeps_its_words",
+     "sig": "def test_a_small_balloon_inside_a_captions_box_keeps_its_words(self)",
+     "start": 127
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 141,
+     "kind": "test",
+     "name": "test_wordless_lettering_is_neither_translated_nor_reviewed",
+     "qual": "RegionTests.test_wordless_lettering_is_neither_translated_nor_reviewed",
+     "sig": "def test_wordless_lettering_is_neither_translated_nor_reviewed(self)",
+     "start": 135
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 155,
+     "kind": "test",
+     "name": "test_small_punctuation_near_the_words_is_erased",
+     "qual": "RegionTests.test_small_punctuation_near_the_words_is_erased",
+     "sig": "def test_small_punctuation_near_the_words_is_erased(self)",
+     "start": 143
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 193,
+     "kind": "class",
+     "name": "RenderTests",
+     "qual": "RenderTests",
+     "start": 158
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 164,
+     "kind": "method",
+     "name": "page",
+     "qual": "RenderTests.page",
+     "sig": "def page(self)",
+     "start": 159
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 168,
+     "kind": "method",
+     "name": "render",
+     "qual": "RenderTests.render",
+     "sig": "def render(self, item, editor=None)",
+     "start": 166
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 176,
+     "kind": "test",
+     "name": "test_a_sound_effect_whose_edit_failed_is_readable",
+     "qual": "RenderTests.test_a_sound_effect_whose_edit_failed_is_readable",
+     "sig": "def test_a_sound_effect_whose_edit_failed_is_readable(self)",
+     "start": 170
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 180,
+     "kind": "test",
+     "name": "test_lettering_left_as_drawn_is_readable_on_a_mirrored_page",
+     "qual": "RenderTests.test_lettering_left_as_drawn_is_readable_on_a_mirrored_page",
+     "sig": "def test_lettering_left_as_drawn_is_readable_on_a_mirrored_page(self)",
+     "start": 178
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 186,
      "kind": "test",
      "name": "test_no_patch_where_it_would_show",
      "qual": "RenderTests.test_no_patch_where_it_would_show",
      "sig": "def test_no_patch_where_it_would_show(self)",
-     "start": 103
+     "start": 182
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 114,
+     "end": 193,
      "kind": "test",
      "name": "test_a_japanese_footnote_gives_the_meaning",
      "qual": "RenderTests.test_a_japanese_footnote_gives_the_meaning",
      "sig": "def test_a_japanese_footnote_gives_the_meaning(self)",
-     "start": 109
+     "start": 188
     },
     {
      "bases": [
@@ -48772,21 +49096,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 135,
+     "end": 214,
      "kind": "class",
      "name": "ShortenTests",
      "qual": "ShortenTests",
-     "start": 117
+     "start": 196
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 135,
+     "end": 214,
      "kind": "test",
      "name": "test_a_rewrite_that_loses_the_line_is_refused",
      "qual": "ShortenTests.test_a_rewrite_that_loses_the_line_is_refused",
      "sig": "def test_a_rewrite_that_loses_the_line_is_refused(self)",
-     "start": 119
+     "start": 198
     },
     {
      "bases": [
@@ -48794,101 +49118,101 @@
      ],
      "decorators": [],
      "doc": "Four pages; a finished page is saved and never made (or paid for) again.",
-     "end": 227,
+     "end": 306,
      "kind": "class",
      "name": "IncrementalTests",
      "qual": "IncrementalTests",
-     "start": 138
+     "start": 217
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 144,
+     "end": 223,
      "kind": "method",
      "name": "setUp",
      "qual": "IncrementalTests.setUp",
      "sig": "def setUp(self)",
-     "start": 141
+     "start": 220
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 149,
+     "end": 228,
      "kind": "method",
      "name": "go",
      "qual": "IncrementalTests.go",
      "sig": "def go(self, model, budget_usd=5.0, **extra)",
-     "start": 146
+     "start": 225
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 166,
+     "end": 245,
      "kind": "test",
      "name": "test_one_failed_page_is_repeated_alone",
      "qual": "IncrementalTests.test_one_failed_page_is_repeated_alone",
      "sig": "def test_one_failed_page_is_repeated_alone(self)",
-     "start": 151
+     "start": 230
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 176,
+     "end": 255,
      "kind": "test",
      "name": "test_pause_and_resume_repeat_no_call",
      "qual": "IncrementalTests.test_pause_and_resume_repeat_no_call",
      "sig": "def test_pause_and_resume_repeat_no_call(self)",
-     "start": 168
+     "start": 247
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 184,
+     "end": 263,
      "kind": "test",
      "name": "test_stop_while_the_next_page_is_read_pays_for_it_once",
      "qual": "IncrementalTests.test_stop_while_the_next_page_is_read_pays_for_it_once",
      "sig": "def test_stop_while_the_next_page_is_read_pays_for_it_once(self)",
-     "start": 178
+     "start": 257
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 201,
+     "end": 280,
      "kind": "test",
      "name": "test_the_next_page_is_read_while_this_one_is_translated",
      "qual": "IncrementalTests.test_the_next_page_is_read_while_this_one_is_translated",
      "sig": "def test_the_next_page_is_read_while_this_one_is_translated(self)",
-     "start": 186
+     "start": 265
     },
     {
      "decorators": [],
      "doc": "A translation that raises while the next page is read must not declare that call lost.",
-     "end": 220,
+     "end": 299,
      "kind": "test",
      "name": "test_a_failure_does_not_drop_the_call_of_the_page_being_read",
      "qual": "IncrementalTests.test_a_failure_does_not_drop_the_call_of_the_page_being_read",
      "sig": "def test_a_failure_does_not_drop_the_call_of_the_page_being_read(self)",
-     "start": 203
+     "start": 282
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 227,
+     "end": 306,
      "kind": "test",
      "name": "test_the_budget_ends_the_run_and_a_higher_one_goes_on",
      "qual": "IncrementalTests.test_the_budget_ends_the_run_and_a_higher_one_goes_on",
      "sig": "def test_the_budget_ends_the_run_and_a_higher_one_goes_on(self)",
-     "start": 222
+     "start": 301
     },
     {
      "decorators": [],
      "doc": "The classes built on ConfiguredTests add tests; those they inherit run in its own module.",
-     "end": 236,
+     "end": 315,
      "kind": "function",
      "name": "load_tests",
      "qual": "load_tests",
      "sig": "def load_tests(loader, tests, pattern)",
-     "start": 230
+     "start": 309
     }
    ],
    "syspath": []
@@ -51046,7 +51370,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 106,
+     "end": 107,
      "kind": "class",
      "name": "GeometryGuardTests",
      "qual": "GeometryGuardTests",
@@ -51055,11 +51379,11 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 106,
+     "end": 107,
      "kind": "test",
-     "name": "test_far_mark_is_not_joined_and_duplicate_box_is_not_typeset",
-     "qual": "GeometryGuardTests.test_far_mark_is_not_joined_and_duplicate_box_is_not_typeset",
-     "sig": "def test_far_mark_is_not_joined_and_duplicate_box_is_not_typeset(self)",
+     "name": "test_far_mark_is_not_joined_and_two_texts_on_one_lettering_are",
+     "qual": "GeometryGuardTests.test_far_mark_is_not_joined_and_two_texts_on_one_lettering_are",
+     "sig": "def test_far_mark_is_not_joined_and_two_texts_on_one_lettering_are(self)",
      "start": 97
     }
    ],
@@ -99671,5 +99995,5 @@
    "invokes": []
   }
  },
- "sources_digest": "c540dbf36d4b08c1e85f4187314c4e90bf9bfdb7bce2469876f01784db080613"
+ "sources_digest": "95289194e6f4a451f63a5cf883a32b8a6d01caf0939bbd913d7e968ffb1d3817"
 }
