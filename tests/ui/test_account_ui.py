@@ -18,7 +18,6 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from scholarly_translation import app_paths
 from scholarly_translation.account.drive_library import (
     DriveNetworkError, DriveQuotaError, RemoteBook, SyncConflict,
 )
@@ -353,14 +352,6 @@ class OutputRootTests(unittest.TestCase):
                 capture_output=True, text=True, encoding="utf-8", env=env, cwd=temp, timeout=120)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(Path(result.stdout.strip()), Path(temp) / "ui")
-
-    def test_artifact_checks_accept_data_root_and_dev_outputs(self):
-        with tempfile.TemporaryDirectory() as temp:
-            with patch.dict(os.environ, {"SCHOLARLY_DATA_ROOT": temp}):
-                self.assertEqual(app_paths.data_root(), Path(temp))
-                self.assertTrue(web_ui._under_outputs((Path(temp) / "ui" / "a.json").resolve()))
-                self.assertTrue(web_ui._under_outputs((ROOT / "outputs" / "ui" / "a.json").resolve()))
-                self.assertFalse(web_ui._under_outputs((Path(temp).parent / "elsewhere.json").resolve()))
 
 
 class StaticAccountUiTests(unittest.TestCase):

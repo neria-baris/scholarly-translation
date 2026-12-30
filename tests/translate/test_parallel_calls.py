@@ -8,7 +8,7 @@ import unittest.mock
 from pathlib import Path
 from types import SimpleNamespace
 
-from scholarly_translation.budget.runtime_controls import ControlStore
+from scholarly_translation.budget.runtime_controls import ControlStore, RuntimeControlsError
 from scholarly_translation.core.work_journal import WorkJournal
 from scholarly_translation.models.adapter import TextGenerationResult
 from scholarly_translation.translate import chapter_pipeline as pipeline
@@ -81,7 +81,7 @@ class ParallelCallTests(unittest.TestCase):
             time.sleep(0.2)                                    # answered after the loss stopped the job
             return self.good(prompt, model)
         with unittest.mock.patch.object(pipeline, 'PARALLEL_CALLS', 3):
-            with self.assertRaises(pipeline.RuntimeControlsError):
+            with self.assertRaises(RuntimeControlsError):
                 self.run_group(['a', 'b', 'c', 'd', 'e'], answer)
         self.assertEqual([a['p'] for a in self.applied], ['a', 'c'])
         self.assertEqual(sorted(self.sent), ['a', 'b', 'c'])   # nothing new after the failure

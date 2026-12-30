@@ -1,5 +1,4 @@
 import json
-import hashlib
 import tempfile
 import threading
 import time
@@ -10,7 +9,6 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from scholarly_translation.ui.gui import STEPS, build_command
 from scholarly_translation.ui import web_ui
 from scholarly_translation.ui.web_ui import make_handler
 
@@ -38,57 +36,10 @@ class BrowserShellTests(unittest.TestCase):
         with urlopen(request, timeout=15) as response:
             return json.load(response)
 
-    def test_mock_demo_runs_through_browser_endpoint(self):
-        with tempfile.TemporaryDirectory() as temp:
-            output = str(Path(temp) / "demo")
-            response = self.post("/run", {"command": "demo", "values": {}, "output": output})
-            self.assertEqual(response["code"], 0)
-            self.assertTrue((Path(output) / "document.json").is_file())
-            self.assertIn("Wrote document", response["stdout"])
-            with patch.object(web_ui.webbrowser, "open") as browser_open:
-                opened = self.post("/open", {"path": str(Path(output) / "document.json")})
-                self.assertTrue(opened["opened"])
-                browser_open.assert_called_once()
-
-    def test_paid_request_needs_explicit_confirmation(self):
+    def test_a_wrong_token_is_refused(self):
         with self.assertRaises(HTTPError) as caught:
-            self.post("/run", {"command": "probe-provider", "values": {"provider": "openai"},
-                               "output": "outputs/ui/test-paid"})
-        self.assertEqual(caught.exception.code, 400)
-
-    def test_token_and_required_fields(self):
-        with self.assertRaises(HTTPError) as caught:
-            self.post("/run", {"command": "demo", "values": {}, "output": "outputs/ui/demo"}, token="bad")
+            self.post("/document-config", {}, token="bad")
         self.assertEqual(caught.exception.code, 403)
-        extract = next(step for step in STEPS if step.command == "extract-pdf")
-        with self.assertRaises(ValueError):
-            build_command(extract, {"language": "en"}, "outputs/ui/extract")
-
-    def test_session_key_is_never_echoed(self):
-        with patch.dict(web_ui.os.environ, {"OPENAI_API_KEY": ""}):
-            result = self.post("/settings", {"api_key": "local-test-secret"})
-            self.assertTrue(result["api_key_available"])
-            self.assertNotIn("local-test-secret", json.dumps(result))
-            self.assertFalse(self.post("/settings", {"api_key": ""})["api_key_available"])
-
-    def test_preview_pairs_only_matching_source_and_draft(self):
-        with tempfile.TemporaryDirectory() as temp, patch.object(web_ui, "ROOT", Path(temp)):
-            folder = Path(temp) / "outputs" / "ui"
-            folder.mkdir(parents=True)
-            source = "A source sentence."
-            structure = {"stage": "structure@1", "document_id": "doc-1", "source_uri": "file:///example.pdf",
-                         "language": "en", "units": [{"unit_id": "unit-1", "text": source}]}
-            draft = {"document_id": "doc-1", "unit_id": "unit-1",
-                     "source_text_hash": hashlib.sha256(source.encode()).hexdigest(),
-                     "draft_text": "משפט מקור", "status": "draft_unapproved"}
-            (folder / "structure.json").write_text(json.dumps(structure), encoding="utf-8")
-            (folder / "draft.json").write_text(json.dumps(draft), encoding="utf-8")
-            paths = {"structure_json": str(folder / "structure.json"), "draft": str(folder / "draft.json")}
-            preview = web_ui.preview_artifacts(paths)
-            self.assertEqual(preview["translation_text"], "משפט מקור")
-            draft["source_text_hash"] = "stale"
-            (folder / "draft.json").write_text(json.dumps(draft), encoding="utf-8")
-            self.assertEqual(web_ui.preview_artifacts(paths)["translation_text"], "")
 
 
 class DocumentFlowHTTPTests(unittest.TestCase):
@@ -187,21 +138,30 @@ class DocumentFlowHTTPTests(unittest.TestCase):
                 server.server_close()
                 thread.join()
         self.assertTrue(config["model_config_available"])
-        self.assertEqual(config["configured_translator_model"], "mock/mock-translation-1")
         # And with no model-config file supplied at all (the default server in setUp), Auto still works.
-        default_config = self.post("/document-config", {})
-        self.assertFalse(default_config["model_config_available"])
-        self.assertIn("auto", default_config["model_choices"])
+        self.assertFalse(self.post("/document-config", {})["model_config_available"])
 
-    def test_advanced_dashboard_unaffected_by_simple_flow_changes(self):
-        config = self.post("/document-config", {})
-        self.assertIn("profiles", config)
-        self.assertFalse(config["model_config_available"])
-        with tempfile.TemporaryDirectory() as temp:
-            output = str(Path(temp) / "demo")
-            response = self.post("/run", {"command": "demo", "values": {}, "output": output})
-            self.assertEqual(response["code"], 0)
-            self.assertTrue((Path(output) / "document.json").is_file())
+    def test_every_answer_with_a_job_carries_what_the_page_shows(self):
+        sample = self.post("/document-sample", {})
+        started = self.post("/document-translate", {"path": sample["path"],
+                            "settings": {"model": "auto", "quality": "fast", "language": "en", "budget_usd": 2}})
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and self.post("/document-job", started)["status"] != "completed":
+            time.sleep(.02)
+        shown = self.post("/document-job", started)
+        edited = self.post("/document-review", {**started, "unit_index": 0, "target_text": "עריכה", "expected_revision": 0})
+        self.assertEqual(set(shown) - set(edited), set())
+        self.assertIn("review_suggestions", edited)
+
+    def test_an_upload_the_disk_refuses_gets_an_answer_and_leaves_nothing(self):
+        request = Request(self.url + "/upload?name=a.pdf", data=b"x" * 200000,
+                          headers={"X-UI-Token": "test-token", "Origin": self.url}, method="POST")
+        with patch.object(Path, "open", side_effect=OSError(28, "No space left")):
+            with self.assertRaises(HTTPError) as caught:
+                urlopen(request, timeout=15)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertIn("error", json.load(caught.exception))
+        self.assertEqual(list((Path(self.temp.name) / "uploads").iterdir()), [])
 
 
 if __name__ == "__main__":

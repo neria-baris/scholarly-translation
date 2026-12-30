@@ -71,7 +71,7 @@ html[lang=en] .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:1
 .options-label{color:var(--green-800);font-weight:700;font-size:13px}
 .settings-fields{border-top-color:var(--border)}
 .field label,.role-block h3,.key-fields label{color:var(--ink-2);font-weight:650}
-.field input,.field select,.field textarea,.role-fields select,.role-fields input,.key-fields input,.decision-option input,#resume-key-fields input,.review-toolbar select{border:1px solid var(--border-2);border-radius:var(--r-sm);background:var(--surface);box-shadow:inset 0 1px 2px #3c28140a;transition:border-color .15s,box-shadow .15s}
+.field input,.field select,.field textarea,.role-fields select,.role-fields input,.key-fields input,.decision-option input,.review-toolbar select{border:1px solid var(--border-2);border-radius:var(--r-sm);background:var(--surface);box-shadow:inset 0 1px 2px #3c28140a;transition:border-color .15s,box-shadow .15s}
 .field input:hover,.field select:hover,.field textarea:hover{border-color:#bfa97f}
 .model-settings{border-top-color:var(--border)}
 .preview-card{background:var(--green-50);border-color:#c9dbc9;border-radius:var(--r)}
@@ -267,7 +267,6 @@ html[dir=rtl] .opt-group-title:before{box-shadow:-7px 0 0 var(--gold),-14px 0 0 
 .lines i{display:block;height:4px;width:var(--w);border-radius:2px;background:#9c8a68}
 .lines.tgt i{background:#3a6b59;justify-self:end}
 .lines.src i:nth-child(4){width:40%;background:#b0532f}
-.folio{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:italic 600 .7rem/1 var(--display);color:#9c8a68}
 .leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-style:preserve-3d;transform-origin:0 50%;transform:translateZ(1px) rotateY(0deg);
   animation:leaf-turn var(--turn) cubic-bezier(.55,.05,.3,1) infinite;animation-delay:var(--delay)}
 .leaf .face{position:absolute;inset:0;padding:18px 20px 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}

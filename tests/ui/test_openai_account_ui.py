@@ -354,7 +354,6 @@ class CredentialAndAdapterTests(ServerCase):
         self.account.signed_in = True
         self.start()
         config = self.post("/document-config")[1]
-        self.assertIs(config["openai_plan_granted"], True)
         self.assertEqual(config["key_providers_available"], {})  # the plan never counts as a key
         models = self.post("/document-models", {"settings": self.SETTINGS})[1]["required_providers"]
         self.assertEqual([(p["key_available"], p["plan_available"]) for p in models], [(False, True)])

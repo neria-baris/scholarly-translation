@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let uploaded=null,currentJob=null,unitIndex=0,busy=false,pollTimer=null,modelConfigAvailable=false;
 let modelCatalog=[],pdfFonts=[],keyProvidersAvailable={},keyProvidersSaved={},keyProvidersExternal={},keyRememberSupported=false;
-let resolvedProviders=[],configuredProviders=[];
+let resolvedProviders=[];
 let roleSelections={translator:null,semantic_reviewer:null,chapter_qa:null};
 let qaTouched=false,chapterQaTouched=false;
 let previewCounter=0,previewTimer=null;
@@ -110,7 +110,6 @@ const SERVER_EN={
 "מודל ה־OCR לשפה {1} אינו מותקן.": "The OCR model for language {1} is not installed.",
 "אין מודל OCR לשפת המקור שנבחרה.": "There is no OCR model for the selected source language.",
 "Tesseract לא נמצא במחשב. התקינו אותו כדי לתרגם ספרים סרוקים.": "Tesseract was not found on this computer. Install it to translate scanned books.",
-"מסמך מקומי": "Local document",
 "לא הוגדר קובץ תצורת מודל בשרת.": "No model configuration file is set on the server.",
 "הגדרות המסמך אינן תקינות.": "The document settings are invalid.",
 "מפתח הספק אינו זמין לעבודה זו; הזינו אותו לפני המשך.": "The provider key is not available for this job; enter it before continuing.",
@@ -253,6 +252,7 @@ const SERVER_EN={
 "קובץ המונחים האישי אינו קריא.": "The personal glossary file cannot be read.",
 "לכל מונח נדרשים מונח מקור ותרגום.": "Every term needs a source term and a translation.",
 "שפת היעד אינה נתמכת.": "The target language is not supported.",
+"לא ניתן לשמור את הקובץ. בדקו שיש מקום פנוי בדיסק ונסו שוב.": "The file could not be saved. Check that the disk has free space and try again.",
 };
 /*I18N-END*/
 function srvText(el,raw){el.dataset.raw=raw==null?'':String(raw);el.textContent=serverText(raw);el.dataset.shown=el.textContent}
@@ -286,9 +286,10 @@ function serverText(s){
   return s;
 }
 function stageLabel(label){return serverText(label)}
+function serverUnreachable(){return Error(t('לא ניתן להתחבר לשרת המקומי. הפעילו אותו שוב.',"Cannot reach the local server. Start it again."))}
 async function request(route,data={},binary=false){
-  const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json','X-UI-Token':token},body:JSON.stringify(data)});
-  if(!response.ok){let result;try{result=await response.json()}catch(_){throw Error(t('לא ניתן להתחבר לשרת המקומי. הפעילו אותו שוב.',"Cannot reach the local server. Start it again."))}
+  const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json','X-UI-Token':token},body:JSON.stringify(data)}).catch(()=>{throw serverUnreachable()});
+  if(!response.ok){let result;try{result=await response.json()}catch(_){throw serverUnreachable()}
     const error=Error(result.error||t('הפעולה לא הושלמה',"The action did not complete"));error.status=response.status;throw error}
   return binary?response.blob():response.json();
 }
@@ -638,7 +639,7 @@ async function runPreview(){
   const id=++previewCounter;
   const chosen=settings();
   if(!validBudget(chosen.budget_usd)){previewState={fingerprint:'',valid:false,withinBudget:false};$('preview-card').hidden=false;
-    previewView=()=>{$('preview-body').textContent=t('יש להגדיר תקציב מרבי למסמך (מספר חיובי) כדי לקבל אומדן.','A maximum budget per document (a positive number) is required to get an estimate.')};previewView();$('translation-options').open=true;$('budget').focus();return}
+    previewView=()=>{$('preview-body').textContent=t('יש להגדיר תקציב מרבי למסמך (מספר חיובי) כדי לקבל אומדן.','A maximum budget per document (a positive number) is required to get an estimate.')};previewView();$('translation-options').open=true;return}
   const fingerprint=previewFingerprint(chosen);
   if(!isServer()&&(!chosen.role_selections||!chosen.role_selections.translator)){$('preview-card').hidden=true;return}
   try{
@@ -757,7 +758,7 @@ async function uploadFile(file){
   if(!file||busy)return;
   if(!/\.(pdf|epub)$/i.test(file.name)||file.size===0||file.size>25*1024*1024){message(t('בחרו קובץ PDF או EPUB עד 25 MB.',"Choose a PDF or EPUB file up to 25 MB."));return}
   setBusy(true);message('');
-  try{const response=await fetch('/upload?name='+encodeURIComponent(file.name),{method:'POST',headers:{'X-UI-Token':token},body:file});
+  try{const response=await fetch('/upload?name='+encodeURIComponent(file.name),{method:'POST',headers:{'X-UI-Token':token},body:file}).catch(()=>{throw serverUnreachable()});
     const result=await response.json();if(!response.ok)throw Error(result.error||t('העלאת הקובץ נכשלה',"File upload failed"));
     setUploaded({name:file.name,size:file.size,path:result.path});
   }catch(error){message(error.message)}finally{setBusy(false)}
@@ -861,9 +862,7 @@ function bookPhaseFor(job){
 function renderBook(inResult=false){
   const host=$(inResult?'result-book-host':'processing-book-host'),book=$('pixel-book');
   if(book.parentElement!==host)host.append(book,$('processing-percentage'));
-  const next=bookPhaseFor(currentJob),previous=book.dataset.phase;
-  if(next==='open'&&previous==='start')book.classList.add('opening');
-  if(next!=='open')book.classList.remove('opening');
+  const next=bookPhaseFor(currentJob);
   book.dataset.phase=next;book.dataset.step=currentJob.status||'';
   const pct=currentJob.status==='completed'?100:Math.min(95,Math.max(0,currentJob.progress?.percentage??
     (currentJob.total_units?Math.round(95*currentJob.completed_units/currentJob.total_units):0)));
@@ -875,13 +874,14 @@ function renderUsage(id){
   const container=$(id),rows=currentJob.budget_status?.provider_usage||[],replays=currentJob.local_replays||0,hits=currentJob.budget_status?.cache_hits||0;
   container.hidden=!rows.length&&!replays&&!hits;
   if(container.hidden){container.innerHTML='';return}
-  const sum=key=>rows.reduce((acc,r)=>acc+(Number(r[key])||0),0);
+  const sum=key=>rows.reduce((acc,r)=>acc+(Number(r[key])||0),0),open=container.querySelector('details')?.open;
   container.innerHTML=(rows.length?t('<table class="usage-table"><thead><tr><th>מודל</th><th>קריאות</th><th>טוקנים בקלט</th><th>טוקנים בפלט</th></tr></thead><tbody>',"<table class=\"usage-table\"><thead><tr><th>Model</th><th>Calls</th><th>Input tokens</th><th>Output tokens</th></tr></thead><tbody>")+
     rows.map(r=>'<tr><td>'+ltr(r.provider+' / '+r.model)+'</td><td>'+ltr(num(r.calls))+'</td><td>'+ltr(num(r.input))+'</td><td>'+ltr(num(r.output))+'</td></tr>').join('')+'</tbody></table>':'')+
     t('<details class="usage-more"><summary>מוני משנה</summary><dl class="stat-grid">',"<details class=\"usage-more\"><summary>Secondary counters</summary><dl class=\"stat-grid\">")+
     statRow(t('קריאת מטמון ספק',"Provider cache reads"),ltr(num(sum('cached'))))+statRow(t('כתיבה למטמון ספק',"Provider cache writes"),ltr(num(sum('cache_write'))))+statRow(t('כתיבה למטמון (שעה)',"Cache writes (hourly)"),ltr(num(sum('cache_write_1h'))))+
     statRow(t('חשיבה (כלולה בפלט)',"Reasoning (included in output)"),ltr(num(sum('reasoning'))))+(sum('unmetered_calls')?statRow(t('קריאות ללא מדידה',"Unmetered calls"),ltr(num(sum('unmetered_calls')))):'')+
     statRow(t('שימוש חוזר מקומי',"Local replays"),ltr(num(replays)))+statRow(t('מטמון תוצאות מקומי',"Local result cache"),ltr(num(hits)))+'</dl></details>';
+  if(open)container.querySelector('details').open=true;
 }
 function renderStats(){
   const job=currentJob,box=$('processing-budget'),p=job.progress,b=job.budget_status,rows=[];
@@ -920,6 +920,7 @@ function renderProcessing(){
   const canPauseResume=currentJob.settings&&currentJob.settings.automation;
   $('pause-button').hidden=!(canPauseResume&&(['translating','reviewing','queued','reading'].includes(currentJob.status)||currentJob.auto_retry_pending));
   $('resume-button').hidden=!(canPauseResume&&!blocker&&['paused','interrupted','failed'].includes(currentJob.status));
+  $('processing-new-document').hidden=!['paused','interrupted','failed'].includes(currentJob.status);
   renderRecheck(canPauseResume);renderCrossReview(canPauseResume);renderSuggestions(canPauseResume);
   $('processing-term-button').hidden=!(canPauseResume&&currentJob.name_table&&['paused','interrupted','failed'].includes(currentJob.status));
   renderResumeKeyFields();
@@ -1039,14 +1040,17 @@ async function resumeJob(){
     currentJob.status='translating';renderProcessing();await poll(result.job_id||currentJob.job_id);
   }catch(error){srvText($('processing-detail'),error.message);renderResumeKeyFields()}
 }
+// An answer that arrives after the page moved on (library, another document) is dropped.
+let pollSerial=0;
+function stopPolling(){clearTimeout(pollTimer);pollSerial++}
 async function poll(jobId){
-  clearTimeout(pollTimer);
-  try{const result=await request('/document-job',{job_id:jobId});if(!$('library-panel').hidden)return;currentJob={...result,settings:result.settings||currentJob?.settings};
+  stopPolling();const serial=pollSerial;
+  try{const result=await request('/document-job',{job_id:jobId});if(serial!==pollSerial)return;currentJob={...result,settings:result.settings||currentJob?.settings};
     if(['queued','reading','translating','reviewing','rebuilding'].includes(result.status)){show('processing-panel');renderProcessing();pollOpenAIDuringJob();pollTimer=setTimeout(()=>poll(jobId),1400)}
     else if(['paused','interrupted','failed'].includes(result.status)&&result.settings?.automation){show('processing-panel');renderProcessing();
       if(result.auto_retry_pending)pollTimer=setTimeout(()=>poll(jobId),3000)}
     else{setBusy(false);show('result-panel');renderResult();window.scrollTo({top:0,behavior:'smooth'})}
-  }catch(error){if(!$('library-panel').hidden)return;if(error.status===400){forget('document-last-job');currentJob=null;setBusy(false);show('start-panel');message(error.message);return}
+  }catch(error){if(serial!==pollSerial)return;if(error.status===400){forget('document-last-job');currentJob=null;setBusy(false);show('start-panel');message(error.message);return}
     $('processing-detail').textContent=serverText(error.message)+t(' ננסה שוב לבדוק את מצב ההרצה.'," We will try checking the job status again.");pollTimer=setTimeout(()=>poll(jobId),5000)}
 }
 function sourceExt(){return (currentJob.source_kind||'pdf').toLowerCase()}
@@ -1325,12 +1329,13 @@ function openLibrary(){
   const current=visiblePanel();
   if(current==='library-panel'){loadLibrary();return}
   if(current==='result-panel'&&!confirmDiscard())return;
-  libraryReturn=current;clearTimeout(pollTimer);
+  libraryReturn=current;stopPolling();
   show('library-panel');window.scrollTo({top:0,behavior:'auto'});$('library-title').focus?.();loadLibrary();
 }
 function closeLibrary(){
   if(libraryReturn==='processing-panel'&&currentJob?.job_id){show('processing-panel');poll(currentJob.job_id);return}
   if(libraryReturn==='result-panel'&&currentJob){show('result-panel');return}
+  if(libraryReturn!=='start-panel')setBusy(false); // its document was deleted in the library
   show('start-panel');
 }
 async function libraryDownload(doc,button,item){
@@ -1353,7 +1358,7 @@ function openLearningWindow(doc,errorNode){
   win.focus?.();
 }
 function libraryOpen(doc){
-  clearTimeout(pollTimer);remember('document-last-job',doc.job_id);
+  remember('document-last-job',doc.job_id);
   currentJob={job_id:doc.job_id,filename:doc.filename,status:'queued',stage_label:'',total_units:0,completed_units:0};
   $('review-panel').hidden=true;setBusy(true);show('processing-panel');renderProcessing();poll(doc.job_id);
 }
@@ -1379,7 +1384,6 @@ async function initialize(){
     keyProvidersSaved=config.key_providers_saved||{};keyProvidersExternal=config.key_providers_external||{};keyRememberSupported=!!config.key_remember_supported;
     {let pref=null;try{pref=localStorage.getItem('remember-keys')}catch(_){}setRememberChecked(pref?pref==='1':Object.keys(keyProvidersSaved).length>0)}
     renderKeyControls();refreshOpenAI();
-    configuredProviders=config.configured_requirements||[];
     if(modelConfigAvailable){const option=document.createElement('option');option.value='server';option.textContent=t('תצורת המודלים שהוגדרה בשרת',"Model configuration set on the server");$('model').append(option)}
     populateFontSelects();initRoleUI();applyDefaultRoles();renderKeyFields();renderConnection();updateSettings();
   }catch(error){message(error.message)}
@@ -1390,7 +1394,8 @@ async function initialize(){
 }
 $('drop-zone').onclick=()=>{if(!busy)$('document-file').click()};
 $('drop-zone').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!busy)$('document-file').click()}};
-$('document-file').onchange=()=>uploadFile($('document-file').files[0]);
+// Cleared at once, so choosing the same file again after a failure is still a change.
+$('document-file').onchange=()=>{const file=$('document-file').files[0];$('document-file').value='';uploadFile(file)};
 for(const kind of ['dragenter','dragover'])$('drop-zone').addEventListener(kind,event=>{event.preventDefault();$('drop-zone').classList.add('dragging')});
 for(const kind of ['dragleave','drop'])$('drop-zone').addEventListener(kind,event=>{event.preventDefault();$('drop-zone').classList.remove('dragging');if(kind==='drop')uploadFile(event.dataTransfer.files[0])});
 $('translation-form').onsubmit=translate;$('connection-button').onclick=showConnection;
@@ -1411,7 +1416,7 @@ $('review-button').onclick=()=>{if($('review-panel').hidden){$('review-panel').h
 $('close-review').onclick=()=>{if(confirmDiscard())$('review-panel').hidden=true};
 $('unit-select').onchange=()=>{if(confirmDiscard()){unitIndex=Number($('unit-select').value);renderReview()}else $('unit-select').value=unitIndex};
 $('save-edit').onclick=()=>saveEdit();
-$('new-document').onclick=()=>{if(!confirmDiscard())return;clearTimeout(pollTimer);forget('document-last-job');currentJob=null;uploaded=null;$('document-file').value='';$('review-panel').hidden=true;show('start-panel');setUploaded(null);setBusy(false);message('');window.scrollTo({top:0,behavior:'smooth'})};
+$('new-document').onclick=$('processing-new-document').onclick=()=>{if(!confirmDiscard())return;stopPolling();forget('document-last-job');currentJob=null;uploaded=null;$('document-file').value='';$('review-panel').hidden=true;show('start-panel');setUploaded(null);setBusy(false);message('');window.scrollTo({top:0,behavior:'smooth'})};
 // ---- Google account + Drive library (hidden entirely when unavailable) ----
 let accountState={available:false,signed_in:false},remoteBooks=null,accountTimer=null,signInWaitUntil=0,lastSyncState='idle';
 function syncErrorText(code){
@@ -1588,8 +1593,8 @@ function applyBase(){
   const arrow=document.querySelector('#translate-button>span[aria-hidden="true"]');if(arrow)arrow.textContent=t('←','→');
   applyStatic();applyAutoDirs();renderConnection();
 }
-function keptKeyInputs(){const kept={};document.querySelectorAll('.key-input,.resume-key-input').forEach(i=>{if(i.value)kept[i.className+':'+i.dataset.provider]=i.value});return kept}
-function restoreKeyInputs(kept){document.querySelectorAll('.key-input,.resume-key-input').forEach(i=>{const v=kept[i.className+':'+i.dataset.provider];if(v)i.value=v})}
+function keptKeyInputs(){const kept={};document.querySelectorAll('.key-input').forEach(i=>{if(i.value)kept[i.className+':'+i.dataset.provider]=i.value});return kept}
+function restoreKeyInputs(kept){document.querySelectorAll('.key-input').forEach(i=>{const v=kept[i.className+':'+i.dataset.provider];if(v)i.value=v})}
 function setLanguage(next){
   if(next===LANG)return;
   LANG=next;remember('ui-language',next);targetWanted=next==='en'?'en':'he';

@@ -19,11 +19,12 @@ def _node(script):
 class AutoRetryPollingTests(unittest.TestCase):
     def poll(self, job):
         script = """
-let pollTimer=null,currentJob=null,shown=null;const timers=[];
+let pollTimer=null,pollSerial=0,currentJob=null,shown=null;const timers=[];
 const elements={},$=id=>elements[id]||(elements[id]={hidden:id==='library-panel'});
 const clearTimeout=()=>{},setTimeout=(fn,ms)=>{timers.push(ms);return 1},window={scrollTo(){}};
 const show=p=>{shown=p},renderProcessing=()=>{},renderResult=()=>{},setBusy=()=>{},pollOpenAIDuringJob=()=>{};
 const request=async()=>(JOB);
+function stopPolling(){pollSerial++}
 async FUNCTION
 poll('j').then(()=>console.log(JSON.stringify({shown,timers:timers.length})));
 """.replace("JOB", json.dumps(job)).replace("FUNCTION", _function(_read("ui.js"), "poll"))
@@ -34,6 +35,42 @@ poll('j').then(()=>console.log(JSON.stringify({shown,timers:timers.length})));
         self.assertEqual(self.poll({**job, "auto_retry_pending": True}), {"shown": "processing-panel", "timers": 1})
         self.assertEqual(self.poll({**job, "status": "failed", "auto_retry_pending": True})["timers"], 1)
         self.assertEqual(self.poll({**job, "auto_retry_pending": False}), {"shown": "processing-panel", "timers": 0})
+
+    def test_an_answer_for_a_document_the_user_left_is_dropped(self):
+        out = _node("""
+let pollTimer=null,pollSerial=0,currentJob='other',shown=null;
+const $=()=>({}),show=p=>{shown=p},setBusy=()=>{},request=async()=>{stopPolling();return {status:'completed'}};
+STOP
+async POLL
+poll('j').then(()=>console.log(JSON.stringify([currentJob,shown])));
+""".replace("STOP", _function(_read("ui.js"), "stopPolling")).replace("POLL", _function(_read("ui.js"), "poll")))
+        self.assertEqual(out, ["other", None])
+
+    def test_a_dead_server_is_named_and_leaving_a_deleted_job_frees_the_form(self):
+        js = _read("ui.js")
+        request = js[js.index("function request("):js.index("function message(")]
+        out = _node("""
+const t=he=>he,token='',calls=[];let currentJob=null,libraryReturn='processing-panel';
+const fetch=async()=>{throw TypeError('Failed to fetch')},show=p=>calls.push(p),setBusy=v=>calls.push(v);
+ERR
+async REQUEST
+CLOSE
+closeLibrary();libraryReturn='start-panel';closeLibrary();
+request('/x').catch(e=>console.log(JSON.stringify([calls,e.message])));
+""".replace("ERR", _function(_read("ui.js"), "serverUnreachable")).replace("REQUEST", request)
+                    .replace("CLOSE", _function(_read("ui.js"), "closeLibrary")))
+        self.assertEqual(out[0], [False, "start-panel", "start-panel"])
+        self.assertIn("לא ניתן להתחבר לשרת המקומי", out[1])
+
+    def test_the_learning_page_keeps_polling_after_one_failed_answer(self):
+        out = _node("""
+let pollTimer=null,pollFailed=false;const timers=[],errors=[];
+const clearTimeout=()=>{},setTimeout=(fn,ms)=>{timers.push(ms);return 1},showError=e=>errors.push(e.message);
+const loadState=async()=>{throw Error('x')};
+async FUNCTION
+pollState().then(()=>console.log(JSON.stringify([timers,errors,pollFailed])));
+""".replace("FUNCTION", _function(_read("learning.js"), "pollState")))
+        self.assertEqual(out, [[5000], ["x"], True])
 
     def test_pause_button_is_offered_while_waiting(self):
         line = next(l for l in _read("ui.js").splitlines() if l.strip().startswith("$('pause-button').hidden="))

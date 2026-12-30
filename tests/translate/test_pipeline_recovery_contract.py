@@ -10,7 +10,7 @@ from unittest.mock import patch
 from reportlab.pdfgen.canvas import Canvas
 
 from scholarly_translation.translate import chapter_pipeline as pipeline
-from scholarly_translation.translate.document_draft import extract_structure
+from scholarly_translation.translate.document_draft import DocumentJobs, extract_structure
 from scholarly_translation.translate.glossary import new_store
 from scholarly_translation.models.adapter import (
     AnthropicTextGenerationAdapter, CacheablePrompt,
@@ -65,6 +65,27 @@ class PipelineRecoveryAcceptanceTests(unittest.TestCase):
             self.calls.append((role, descriptor, prompt))
             return result('{"target":"עברית"}', model)
         return SimpleNamespace(generate=generate)
+
+    def test_resume_after_a_saved_answer_does_not_charge_the_worst_case(self):
+        job_id, jobs = "a" * 32, DocumentJobs(self.folder)
+        folder = jobs.root / job_id
+        folder.mkdir(parents=True)
+        (folder / "job.json").write_text(json.dumps({"job_id": job_id, "status": "failed", "structure": {}, "source_kind": "pdf",
+            "error": None, "settings": {"model": "configured", "automation": True}}), encoding="utf-8")
+        with ControlStore(folder / "controls.sqlite3") as store, WorkJournal(folder / "journal.sqlite3") as journal:
+            with patch.object(store, "settle", side_effect=RuntimeError("simulated crash")):
+                with self.assertRaises(RuntimeError):
+                    self.control(store, journal, self.factory, job_id=job_id)
+            with patch("scholarly_translation.translate.document_draft.threading.Thread"):
+                jobs.resume(job_id)
+            self.assertEqual(store.uncertain_calls(job_id), [])
+            self.control(store, journal, self.factory, job_id=job_id)
+            self.assertLess(store.status(job_id)["list_estimated_spent_usd"], .001)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_one_corrected_unit_may_come_without_the_array(self):
+        answer = '{"unit_id": "u1", "translation": "שלום", "translation_note": null}'
+        self.assertEqual(pipeline.parse_batch_translation_response(answer, ["u1"])["u1"]["translation"], "שלום")
 
     def test_received_raw_survives_accounting_crash_and_settles_original_event_once(self):
         controls, journal_path = self.folder / "controls.sqlite3", self.folder / "journal.sqlite3"

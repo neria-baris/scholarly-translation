@@ -36,6 +36,11 @@ STAGE_EXTRA = {"בדיקה רוחבית של פרקים {1}–{2}"}
 LEGACY = {
     "בניית טבלת השמות של הספר",
     "טבלת השמות לא נבנתה לפני התרגום (תקציב, כשל בקריאה או תשובה לא תקינה); השמות יירשמו פרק אחר פרק.",
+    # Notes stored in documents translated by the removed per-unit path.
+    "תפקיד chapter_qa אינו מוגדר; בדיקת פרקים נדלגה.",
+    "תפקיד semantic_reviewer אינו מוגדר; בדיקת מקטעים נדלגה.",
+    "תקציב המסמך הגיע למגבלה; בדיקות מקטעים נוספות נדלגו.",
+    "תקציב המסמך הגיע למגבלה; בדיקת פרקים נוספת נדלגה.",
 }
 
 
@@ -106,7 +111,7 @@ def source_templates():
     result = {}
     for path in sorted(PKG.rglob('*.py')):
         module = path.relative_to(PKG).as_posix()
-        if module.startswith(('learning/', 'assets/')) or module == 'ui/gui.py' or module in EXCLUDED_MODULES:
+        if module.startswith(('learning/', 'assets/')) or module in EXCLUDED_MODULES:
             continue
         for row in _templates(path):
             he = row['he']

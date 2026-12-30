@@ -1,28 +1,21 @@
-"""Local browser shell over the existing CLI. No runtime service beyond localhost."""
+"""The local browser interface. No runtime service beyond localhost."""
 
 from __future__ import annotations
 
 import dataclasses
-import hashlib
 import html as html_lib
 import json
 import os
 import re
 import secrets
-import subprocess
-import sys
+import shutil
 import threading
 import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlparse
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlparse
 
-from .gui import STEPS, build_command
-from .ui_decisions import (
-    UIDecisionError, glossary_action, glossary_options, source_decisions, source_options,
-)
 from ..models import settings as model_settings
 from ..review import review_salvage
 from ..core import target_languages
@@ -40,11 +33,6 @@ from ..account.drive_library import (
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_ROOT = app_paths.data_root() / "ui"
 PENDING_SIGN_IN_SECONDS = 600
-
-
-def _under_outputs(candidate: Path) -> bool:
-    """True when the path is inside a dev checkout's outputs/ or the data root."""
-    return any(candidate.is_relative_to(base.resolve()) for base in (ROOT / "outputs", app_paths.data_root()))
 
 
 def ui_status() -> dict | None:
@@ -138,102 +126,6 @@ UI_DIR = Path(__file__).resolve().parent
 _PROVIDER_ID_RE = re.compile(r"^[a-z][a-z0-9_-]{0,63}$")
 
 
-def public_steps() -> list[dict]:
-    return [
-        {"command": step.command, "title": step.title, "help": step.help,
-         "result": step.result, "fields": [vars(item) for item in step.fields]}
-        for step in STEPS
-    ]
-
-
-def _read_artifact(path: str, expected: str) -> dict | None:
-    if not path:
-        return None
-    candidate = Path(path).resolve()
-    if not _under_outputs(candidate) or not candidate.is_file():
-        raise ValueError("artifact must be a local output file")
-    if candidate.stat().st_size > 5 * 1024 * 1024:
-        raise ValueError("artifact is too large for preview")
-    with candidate.open(encoding="utf-8") as handle:
-        data = json.load(handle)
-    if not isinstance(data, dict) or (
-        expected == "structure" and data.get("stage") not in ("structure@1", "structure@2")
-    ):
-        raise ValueError("artifact has an unexpected format")
-    return data
-
-
-def _title(uri: str) -> str:
-    try:
-        return Path(unquote(urlparse(uri).path)).name or "מסמך מקומי"
-    except (TypeError, ValueError):
-        return "מסמך מקומי"
-
-
-def preview_artifacts(paths: dict) -> dict:
-    document = _read_artifact(paths.get("document_json", ""), "document")
-    structure = _read_artifact(paths.get("structure_json", ""), "structure")
-    draft = _read_artifact(paths.get("draft", ""), "draft")
-    review = _read_artifact(paths.get("review", ""), "review")
-    if document and structure and document.get("document_id") != structure.get("document_id"):
-        raise ValueError("document and structure refer to different sources")
-    if structure and draft and structure.get("document_id") != draft.get("document_id"):
-        raise ValueError("structure and draft refer to different sources")
-    source = structure or document or draft
-    if not source:
-        return {"loaded": False}
-    units = [unit for unit in (structure or {}).get("units", []) if isinstance(unit, dict)]
-    chosen_id = paths.get("unit_id") or (draft or {}).get("unit_id")
-    unit = next((u for u in units if u.get("unit_id") == chosen_id), None)
-    if unit is None and units:
-        unit = units[0]
-    if unit:
-        source_text = unit.get("text", "")
-    elif document:
-        pages = document.get("pages", [])
-        first = pages[0] if pages else {}
-        source_text = first.get("source_text") or "\n".join(
-            segment.get("text", "") for segment in first.get("segments", []))
-    else:
-        source_text = ""
-    matching_draft = None
-    if unit and draft and draft.get("unit_id") == unit.get("unit_id"):
-        expected = hashlib.sha256(unit.get("text", "").encode("utf-8")).hexdigest()
-        if draft.get("source_text_hash") == expected:
-            matching_draft = draft
-    return {
-        "loaded": True,
-        "title": _title(source.get("source_uri", "")),
-        "language": source.get("language") or source.get("source_language") or "",
-        "document_id": source.get("document_id", ""),
-        "source_text": source_text[:20000],
-        "translation_text": (matching_draft or {}).get("draft_text") or "",
-        "translation_status": (matching_draft or {}).get("status") or "not_started",
-        "review_status": (review or {}).get("status") or "not_started",
-        "source_status": (structure or document or {}).get("status") or
-                         ("resolved" if unit else "needs_human"),
-        "units": [{"unit_id": u.get("unit_id", ""), "page_number": u.get("page_number", "")}
-                  for u in units[:500]],
-        "unit_id": unit.get("unit_id", "") if unit else "",
-        "page_count": len((document or {}).get("pages", [])),
-    }
-
-
-def local_library() -> list[dict]:
-    entries = []
-    for path in (OUTPUT_ROOT).glob("**/document.json"):
-        if len(entries) >= 50:
-            break
-        try:
-            document = _read_artifact(str(path), "document")
-            entries.append({"path": str(path), "title": _title(document.get("source_uri", "")),
-                            "language": document.get("language", ""),
-                            "pages": len(document.get("pages", [])), "modified": path.stat().st_mtime})
-        except (OSError, ValueError, json.JSONDecodeError):
-            continue
-    return sorted(entries, key=lambda item: item["modified"], reverse=True)
-
-
 MAX_LIBRARY_DOCUMENTS = 200
 
 
@@ -325,20 +217,18 @@ def _document_in_progress(document_jobs) -> list[dict]:
 def make_handler(token: str, model_config_path: str | None = None, *, learning_service=None, key_store=None,
                  account_factory=None, drive_factory=None, openai_account_factory=None, plan_state=None):
     from ..translate.document_draft import (
-        DocumentDraftError, DocumentJobs, MAX_FILE_BYTES, MODEL_CHOICES, QUALITY_MODES, render_download, validate_settings,
+        DocumentDraftError, DocumentJobs, MAX_FILE_BYTES, render_download, validate_settings,
     )
     from ..translate import chapter_pipeline
     from ..export.common import list_pdf_fonts
     from ..models.adapter import build_translation_adapter
     from ..models.config import ModelConfiguration
-    from ..translate.translation_profiles import SUPPORTED_PROFILE_IDS
 
     server_model_config = None
     if model_config_path:
         server_model_config = json.loads(Path(model_config_path).read_text(encoding="utf-8"))
         ModelConfiguration.from_dict(server_model_config)  # fail fast on an invalid deployment file
 
-    session_settings = {"api_key": None}
     # Provider API keys for the multi-provider UI flow, keyed by provider_id.
     # Never written to os.environ, project/job files, logs or any HTTP
     # response. Memory-only unless the user ticks "remember": then key_store
@@ -353,7 +243,6 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
             stored = {}
         session_keys.update({pid: key.strip() for pid, key in stored.items()})
         saved_key_ids.update(stored)
-    session_outputs: set[Path] = set()
     settings_lock = threading.Lock()
     user_glossary_path = OUTPUT_ROOT / "user_glossary.json"
     document_jobs = DocumentJobs(OUTPUT_ROOT, user_glossary_path=user_glossary_path)
@@ -525,12 +414,6 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     _required_roles_for(configuration, settings).values() if definition.provider_type != "mock"}.values()]
 
     def _required_roles_for(configuration, settings):
-        # Both the automation chapter pipeline and the legacy per-unit
-        # configured path dispatch real semantic_reviewer/chapter_qa calls
-        # whenever quality != "fast" (document_draft._run_configured_mode
-        # resolves and calls them too, not only chapter_pipeline); gate on
-        # quality the same way in both modes so preflight never under-covers
-        # a required provider credential.
         return chapter_pipeline._resolve_required_roles(configuration, settings["quality"])
 
     def _missing_credential_providers(configuration, settings, keys_snapshot=None):
@@ -610,17 +493,19 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
         except (ValueError, TypeError, KeyError):
             raise DocumentDraftError("הגדרות המודל או המסמך אינן תקינות; בדקו מזהה, מגבלות, תעריפים וכתובת ספק.") from None
 
-    def decision_file(data: dict, key: str) -> tuple[str, dict]:
-        path = data.get(key, "")
-        if not isinstance(path, str) or not path:
-            raise ValueError(f"{key} is required")
-        loaded = _read_artifact(path, "structure" if key == "structure_json" else "glossary")
-        return str(Path(path).resolve()), loaded
-
-    def action_dir(prefix: str) -> Path:
-        path = OUTPUT_ROOT / f"{prefix}-{secrets.token_hex(10)}"
-        path.mkdir(parents=True, exist_ok=False)
-        return path
+    def _job_view(job: dict) -> dict:
+        """The job as the page shows it. Every answer that replaces the page's job goes through here."""
+        job["blocker"] = document_jobs.blocker(job["job_id"], job)
+        job["auto_retry_pending"] = document_jobs.auto_retry_pending(job["job_id"])
+        job["recheck_candidates"] = sum(review_salvage.candidates(job))
+        job["cross_review_available"] = chapter_pipeline.cross_review_available(job)
+        job["review_suggestions"] = sum(chapter_pipeline.review_suggestions(job).values())
+        # The page polls this every 1.4 s: leave out working state it never shows,
+        # and the units while the progress screen is up.
+        unused = ["structure", "chapter_contexts", "qa_notebooks", "document_state"]
+        if job["status"] in ("queued", "reading", "translating", "reviewing", "rebuilding"):
+            unused.append("units")
+        return {key: value for key, value in job.items() if key not in unused}
 
     # ---- Google account + Drive library sync (CLOUD-LIBRARY C3) ----
     # Tokens, the client secret and refresh tokens never leave GoogleAccount:
@@ -973,9 +858,6 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                 # The cat logo (the same icon as the desktop app) for the browser tab.
                 self._reply(200, (UI_DIR.parent / "assets" / "app.ico").read_bytes(), "image/x-icon")
                 return
-            if self.path == "/book-sprite.svg":
-                self._reply(200, (UI_DIR.parent / "assets" / "book-sprite.svg").read_bytes(), "image/svg+xml")
-                return
             if self.path != "/":
                 self._json(404, {"error": "not found"})
                 return
@@ -1029,15 +911,26 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     self._json(400, {"error": "invalid filename"})
                     return
                 destination = OUTPUT_ROOT / "uploads" / secrets.token_hex(10) / name
-                destination.parent.mkdir(parents=True, exist_ok=False)
-                with destination.open("xb") as handle:
-                    remaining = length
-                    while remaining:
-                        chunk = self.rfile.read(min(65536, remaining))
-                        if not chunk:
-                            raise ConnectionError("incomplete upload")
-                        handle.write(chunk)
-                        remaining -= len(chunk)
+                remaining = length
+                try:
+                    destination.parent.mkdir(parents=True, exist_ok=False)
+                    with destination.open("xb") as handle:
+                        while remaining:
+                            chunk = self.rfile.read(min(65536, remaining))
+                            if not chunk:
+                                raise ConnectionError("incomplete upload")
+                            remaining -= len(chunk)
+                            handle.write(chunk)
+                except ConnectionError:
+                    shutil.rmtree(destination.parent, ignore_errors=True)
+                    self.close_connection = True
+                    return
+                except (OSError, ValueError):  # a full disk, a name the disk refuses
+                    shutil.rmtree(destination.parent, ignore_errors=True)
+                    while remaining:  # an unread body would reset the connection before the answer arrives
+                        remaining -= len(self.rfile.read(min(65536, remaining))) or remaining
+                    self._json(400, {"error": "לא ניתן לשמור את הקובץ. בדקו שיש מקום פנוי בדיסק ונסו שוב."})
+                    return
                 self._json(200, {"path": str(destination)})
                 return
             if length > 65536:
@@ -1092,40 +985,21 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                         self._json(400, {"error": "פעולת הלמידה לא הושלמה.", "code": "invalid_learning_request"})
                     return
                 if route.path == "/document-config":
-                    translator_label = None
-                    if server_model_config is not None:
-                        translator = server_model_config.get("models", {}).get("translator", {})
-                        translator_label = f"{translator.get('provider')}/{translator.get('model')}"
                     with settings_lock:
                         available_keys = {pid: True for pid in session_keys}
                         entered_ids = set(session_keys)
                     for pid, env in (("openai", "OPENAI_API_KEY"), ("anthropic", "ANTHROPIC_API_KEY")):
                         if os.environ.get(env):
                             available_keys[pid] = True
-                    configured_requirements = []
-                    if server_model_config:
-                        configuration = ModelConfiguration.from_dict(server_model_config)
-                        configured_requirements = [{"id": pid, "type": definition.provider_type,
-                            "endpoint": definition.base_url, "key_available": bool(_key_snapshot(configuration).get(pid)),
-                            "plan_available": _is_native_openai(definition) and _plan_granted()}
-                            for pid, definition in configuration.providers.items() if definition.provider_type != "mock"]
                     self._json(200, {
-                        "profiles": [{"id": pid} for pid in SUPPORTED_PROFILE_IDS],
-                        "qualities": [{"id": q} for q in sorted(QUALITY_MODES)],
-                        "model_choices": sorted(MODEL_CHOICES),
                         "model_config_available": server_model_config is not None,
-                        "configured_translator_model": translator_label,
-                        "max_file_bytes": MAX_FILE_BYTES,
                         "model_catalog": model_settings.catalogue(),
                         "pdf_fonts": list_pdf_fonts(),
-                        "qa_roles": ["semantic_reviewer", "chapter_qa"],
                         "key_providers_available": available_keys,
                         "key_providers_saved": {pid: True for pid in sorted(saved_key_ids)},
                         # Keys that come from outside the UI (environment / server configuration).
                         "key_providers_external": {pid: True for pid in sorted(available_keys) if pid not in entered_ids},
                         "key_remember_supported": key_store is not None,
-                        "configured_requirements": configured_requirements,
-                        "openai_plan_granted": _plan_granted(),
                     })
                 elif route.path == "/document-translate":
                     source = Path(data.get("path", "")).resolve()
@@ -1161,37 +1035,27 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     self._json(200, {"text": user_glossary.format_text(mine), "count": len(mine)})
                 elif route.path == "/document-job":
                     job = document_jobs.get(data.get("job_id"))
-                    job["blocker"] = document_jobs.blocker(job["job_id"], job)
-                    job["auto_retry_pending"] = document_jobs.auto_retry_pending(job["job_id"])
-                    job["recheck_candidates"] = sum(review_salvage.candidates(job))
-                    job["cross_review_available"] = chapter_pipeline.cross_review_available(job)
-                    job["review_suggestions"] = sum(chapter_pipeline.review_suggestions(job).values())
                     if job.get("status") == "completed":
                         _note_completed([job.get("job_id")])
-                    # The page polls this every 1.4 s: leave out working state it never shows,
-                    # and the units while the progress screen is up.
-                    unused = ["structure", "chapter_contexts", "qa_notebooks", "document_state"]
-                    if job["status"] in ("queued", "reading", "translating", "reviewing", "rebuilding"):
-                        unused.append("units")
-                    self._json(200, {key: value for key, value in job.items() if key not in unused})
+                    self._json(200, _job_view(job))
                 elif route.path == "/document-recheck-reviews":
-                    self._json(200, document_jobs.recheck_saved_reviews(data.get("job_id")))
+                    self._json(200, _job_view(document_jobs.recheck_saved_reviews(data.get("job_id"))))
                 elif route.path == "/document-apply-suggestions":
-                    self._json(200, document_jobs.apply_review_suggestions(data.get("job_id")))
+                    self._json(200, _job_view(document_jobs.apply_review_suggestions(data.get("job_id"))))
                 elif route.path == "/document-term-preview":
                     self._json(200, document_jobs.correct_term(data.get("job_id"), data.get("source"), data.get("target")))
                 elif route.path == "/document-term-correct":
                     if type(data.get("expected_revision")) is not int:
                         raise DocumentDraftError("המסמך השתנה. רעננו את התוצאה לפני שמירה.")
-                    self._json(200, document_jobs.correct_term(data.get("job_id"), data.get("source"), data.get("target"),
-                                                               data["expected_revision"]))
+                    self._json(200, _job_view(document_jobs.correct_term(
+                        data.get("job_id"), data.get("source"), data.get("target"), data["expected_revision"])))
                 elif route.path == "/document-cross-review":
-                    self._json(200, document_jobs.cross_chapter_review(data.get("job_id")))
+                    self._json(200, _job_view(document_jobs.cross_chapter_review(data.get("job_id"))))
                 elif route.path == "/document-decide":
                     value = data.get("value")
                     if value is not None and (type(value) not in (int, float) or isinstance(value, bool)):
                         raise DocumentDraftError("ערך ההחלטה אינו תקין.")
-                    self._json(200, document_jobs.decide(data.get("job_id"), data.get("option"), value))
+                    self._json(200, _job_view(document_jobs.decide(data.get("job_id"), data.get("option"), value)))
                 elif route.path == "/document-delete":
                     if data.get("confirm") is not True:
                         raise DocumentDraftError("המחיקה דורשת אישור.")
@@ -1199,7 +1063,7 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                 elif route.path == "/document-in-progress":
                     self._json(200, {"documents": _document_in_progress(document_jobs)})
                 elif route.path == "/document-pause":
-                    self._json(200, document_jobs.pause(data.get("job_id")))
+                    self._json(200, _job_view(document_jobs.pause(data.get("job_id"))))
                 elif route.path == "/document-resume":
                     job = document_jobs.get(data.get("job_id"))
                     adapter_factory = None
@@ -1300,8 +1164,8 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     _note_completed([d.get("job_id") for d in documents])
                     self._json(200, {"documents": documents})
                 elif route.path == "/document-review":
-                    self._json(200, document_jobs.review(data.get("job_id"), data.get("unit_index"),
-                               data.get("target_text"), data.get("expected_revision")))
+                    self._json(200, _job_view(document_jobs.review(
+                        data.get("job_id"), data.get("unit_index"), data.get("target_text"), data.get("expected_revision"))))
                 elif route.path == "/document-download":
                     job = document_jobs.get(data.get("job_id"))
                     partial = data.get("partial") is True
@@ -1364,113 +1228,9 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     pdf.showPage()
                     pdf.save()
                     self._json(200, {"path": str(destination), "name": destination.name, "size": destination.stat().st_size})
-                elif route.path == "/run":
-                    command = data.get("command")
-                    step = next((s for s in STEPS if s.command == command), None)
-                    if step is None or not isinstance(data.get("values"), dict):
-                        raise ValueError("unknown step")
-                    values = data["values"]
-                    if not isinstance(data.get("output"), str) or any(
-                        not isinstance(value, str) for value in values.values()
-                    ):
-                        raise ValueError("invalid step values")
-                    if values.get("provider") == "openai" and data.get("paid_confirm") is not True:
-                        raise ValueError("paid provider requires confirmation")
-                    argv = build_command(step, values, data.get("output", ""))
-                    environment = os.environ.copy()
-                    with settings_lock:
-                        if session_settings["api_key"]:
-                            environment["OPENAI_API_KEY"] = session_settings["api_key"]
-                    result = subprocess.run(argv, cwd=ROOT, env=environment, capture_output=True,
-                                            text=True, encoding="utf-8", errors="replace", timeout=1800)
-                    if result.returncode == 0 and data.get("output"):
-                        with settings_lock:
-                            session_outputs.add(Path(data["output"]).resolve())
-                    self._json(200, {"code": result.returncode,
-                                     "stdout": result.stdout[-40000:], "stderr": result.stderr[-40000:]})
-                elif route.path == "/settings":
-                    key = data.get("api_key")
-                    if key is not None and (not isinstance(key, str) or len(key) > 4096 or "\n" in key):
-                        raise ValueError("invalid API key")
-                    with settings_lock:
-                        if key is not None:
-                            session_settings["api_key"] = key.strip() or None
-                            if key.strip():
-                                session_keys["openai"] = key.strip()
-                            else:
-                                session_keys.pop("openai", None)
-                        available = bool(session_settings["api_key"] or os.environ.get("OPENAI_API_KEY"))
-                    self._json(200, {"api_key_available": available})
-                elif route.path == "/preview":
-                    self._json(200, preview_artifacts(data))
-                elif route.path == "/library":
-                    self._json(200, {"documents": local_library()})
-                elif route.path == "/source-options":
-                    _, structure = decision_file(data, "structure_json")
-                    self._json(200, source_options(structure))
-                elif route.path == "/source-decide":
-                    structure_path, structure = decision_file(data, "structure_json")
-                    document_path, _ = decision_file(data, "document_json")
-                    decisions = source_decisions(structure, data)
-                    ocr_path = data.get("ocr", "")
-                    if ocr_path:
-                        if not isinstance(ocr_path, str):
-                            raise ValueError("invalid OCR path")
-                        _read_artifact(ocr_path, "ocr")
-                    directory = action_dir("source-choice")
-                    action_path = directory / "decisions.json"
-                    action_path.write_text(json.dumps(decisions, ensure_ascii=False, indent=2), encoding="utf-8")
-                    target = directory / "structure.json"
-                    argv = [sys.executable, "-B", "-m", "scholarly_translation", "structure",
-                            document_path, "--output", str(target), "--decisions", str(action_path),
-                            "--previous", structure_path]
-                    if ocr_path:
-                        argv.extend(["--ocr", ocr_path])
-                    result = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True,
-                                            encoding="utf-8", errors="replace", timeout=1800)
-                    if result.returncode:
-                        raise UIDecisionError((result.stderr or "source resolution failed")[-500:])
-                    self._json(200, {"structure_json": str(target), "decisions_json": str(action_path),
-                                     "stdout": result.stdout[-1000:]})
-                elif route.path == "/glossary-options":
-                    structure_path, structure = decision_file(data, "structure_json")
-                    from ..translate.glossary import new_store
-                    glossary_path = data.get("glossary", "")
-                    glossary = decision_file(data, "glossary")[1] if glossary_path else new_store()
-                    self._json(200, glossary_options(structure, glossary))
-                elif route.path == "/glossary-action":
-                    structure_path, structure = decision_file(data, "structure_json")
-                    from ..translate.glossary import new_store
-                    glossary_path = data.get("glossary", "")
-                    glossary = decision_file(data, "glossary")[1] if glossary_path else new_store()
-                    action = glossary_action(structure, glossary, data)
-                    directory = action_dir("term-action")
-                    action_path = directory / "action.json"
-                    action_path.write_text(json.dumps(action, ensure_ascii=False, indent=2), encoding="utf-8")
-                    glossary_input = glossary_path or str(directory / "new_glossary.json")
-                    argv = [sys.executable, "-B", "-m", "scholarly_translation", "terminology",
-                            structure_path, "--glossary", glossary_input, "--action", str(action_path),
-                            "--output", str(directory)]
-                    result = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True,
-                                            encoding="utf-8", errors="replace", timeout=1800)
-                    if result.returncode:
-                        raise UIDecisionError((result.stderr or "terminology action failed")[-500:])
-                    self._json(200, {"glossary": str(directory / "glossary.json"),
-                                     "action_json": str(action_path), "stdout": result.stdout[-1000:]})
-                elif route.path == "/open":
-                    path = Path(data.get("path", "")).resolve()
-                    with settings_lock:
-                        allowed = _under_outputs(path) or any(
-                            path == directory or path.is_relative_to(directory)
-                            for directory in session_outputs
-                        )
-                    if not path.exists() or not allowed:
-                        raise ValueError("result is unavailable")
-                    webbrowser.open(path.as_uri())
-                    self._json(200, {"opened": True})
                 else:
                     self._json(404, {"error": "not found"})
-            except (ValueError, TypeError, OSError, subprocess.TimeoutExpired) as exc:
+            except (ValueError, TypeError, OSError) as exc:
                 self._json(400, {"error": str(exc)[:300]})
 
     return Handler

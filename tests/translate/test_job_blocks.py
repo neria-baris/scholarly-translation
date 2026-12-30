@@ -57,6 +57,12 @@ class JobBlocksTests(unittest.TestCase):
         with self.assertRaises(Exception):
             self.call(response, **kwargs)
 
+    def test_a_failed_optional_step_is_not_blamed_for_another_stop(self):
+        for stage in ("name-table", "cross-chapter-qa"):
+            self.fail(raw(text="not json"), stage=stage)
+        self.job["error"] = "missing key"
+        self.assertIsNone(job_blocks.diagnose(self.job, self.store, self.journal))
+
     # --- control store user actions -----------------------------------------
 
     def test_user_settle_known_usage_charges_observed_and_resume_clears_stop(self):

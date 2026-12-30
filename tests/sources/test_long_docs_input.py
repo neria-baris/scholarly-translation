@@ -176,12 +176,10 @@ class ChapterGroupTests(unittest.TestCase):
         self.check_partition(structure, groups)
         self.assertEqual([len({u["page_id"] for u in g}) for g in groups], [2, 3])
 
-    def test_deterministic_and_method_delegates(self):
+    def test_deterministic(self):
         structure = structure_for([big("one"), big("two")])
         units = structure["units"]
         self.assertEqual(dd.chapter_groups(structure, units), dd.chapter_groups(structure, units))
-        self.assertEqual(dd.DocumentJobs._chapter_groups(None, structure, units),
-                         dd.chapter_groups(structure, units))
 
     def test_all_tiny_single_group(self):
         structure = structure_for([("a.xhtml", XHTML % "<p>x</p>"), ("b.xhtml", XHTML % "<p>y</p>")])
@@ -221,7 +219,7 @@ class ChapterGroupTests(unittest.TestCase):
         calls = []
         real = context_strategy.find_enclosing_chapter_node
 
-        def fake(struct, unit):
+        def fake(struct, unit, index):
             calls.append(unit["unit_id"])
             return {"node_id": "A" if len(calls) <= 2 else "B"}
         context_strategy.find_enclosing_chapter_node = fake
@@ -262,7 +260,7 @@ class LongBookTests(unittest.TestCase):
 
 class LimitTests(unittest.TestCase):
     def test_constants_and_budget(self):
-        self.assertEqual((dd.MAX_SOURCE_CHARS, dd.MAX_PAGES, dd.MAX_BUDGET_USD), (3_000_000, 2_000, None))
+        self.assertEqual((dd.MAX_SOURCE_CHARS, dd.MAX_PAGES), (3_000_000, 2_000))
         # No code-level ceiling any more (LIT-NOTEBOOK): any positive finite budget is valid.
         self.assertEqual(dd.validate_settings({"budget_usd": 30})["budget_usd"], 30.0)
         self.assertEqual(dd.validate_settings({"budget_usd": 31})["budget_usd"], 31.0)

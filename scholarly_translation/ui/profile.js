@@ -125,7 +125,7 @@ function syncLine(){
   if(sync.state==='running')return t('מסנכרן…','Syncing…');
   if(sync.state==='signed_out')return t('ההתחברות פגה — התחברו שוב','Sign-in expired — sign in again');
   if(sync.state==='error')return t('הסנכרון נכשל. נסו שוב.','Sync failed. Try again.');
-  if(sync.last_sync_at){var d=new Date(sync.last_sync_at);return t('סונכרן לאחרונה: ','Last synced: ')+(isNaN(d)?'':d.toLocaleString(isEn()?'en-GB':'he-IL'))}
+  if(sync.last_sync_at){var d=new Date(sync.last_sync_at*1000);return t('סונכרן לאחרונה: ','Last synced: ')+(isNaN(d)?'':d.toLocaleString(isEn()?'en-GB':'he-IL'))}
   return t('עדיין לא סונכרן','Not synced yet');
 }
 function renderGoogle(){

@@ -307,6 +307,11 @@ class WorkJournal:
         row = self._conn.execute("SELECT paused FROM job_control WHERE job_id=?", (job_id,)).fetchone()
         return bool(row["paused"]) if row else False
 
+    def count(self, job_id, *statuses):
+        """How many of the job's steps are in one of ``statuses`` (without loading their answers)."""
+        return self._conn.execute("SELECT COUNT(*) FROM steps WHERE job_id=? AND status IN (%s)"
+                                  % ",".join("?" * len(statuses)), (job_id, *statuses)).fetchone()[0]
+
     def job_steps(self, job_id):
         return [dict(row) for row in self._conn.execute(
             "SELECT * FROM steps WHERE job_id=? ORDER BY created_at", (job_id,),

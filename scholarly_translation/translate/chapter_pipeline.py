@@ -26,9 +26,9 @@ from ..review.semantic_review import detect_risk_triggers as semantic_risks
 from .glossary import validate_glossary
 from ..core.segmentation import validate_structure
 from ..models.adapter import CacheablePrompt, TextGenerationResult, build_translation_adapter, OpenAIConfigurationError
-from ..models.config import ModelConfiguration, ModelConfigError
+from ..models.config import ModelConfigError
 from .translation import TranslationBudgetError
-from ..budget.runtime_controls import ControlStore, PersistentBudget, RuntimeCache, RuntimeControlsError
+from ..budget.runtime_controls import ControlStore, PersistentBudget, RuntimeCache
 from ..core.source_reading import fingerprint
 from ..budget.token_counting import count_tokens, upper_bound_tokens
 from ..models.catalog import estimate_cost, CATALOG_VERSION
@@ -40,9 +40,7 @@ from ..core import target_languages
 from ..core.target_languages import localize
 
 HEBREW_EXPANSION_HYPOTHESIS = 1.35
-MAX_ATTEMPTS_PER_QA_GROUP = 3
 ENVELOPE_TOKENS = 1024
-_HEBREW_RE = re.compile(r'[֑-׿]')
 _MATH_TOKEN_RE = re.compile(MATH_OPEN + '[^' + MATH_OPEN + MATH_CLOSE + ']*' + MATH_CLOSE)
 _MATERIAL_SEVERITIES = {'CRITICAL', 'MAJOR'}
 # Chapter QA corrects automatically only what a single unit review cannot see
@@ -1038,8 +1036,7 @@ def _run_keeper(job, key, index, records, configuration, profile, store, journal
         except PipelinePaused:
             raise
         except (TranslationBudgetError, ChapterPipelineError):
-            if not last and (store.status(job_id)['stopped'] or any(
-                    step['status'] in ('unknown', 'dispatched') for step in journal.job_steps(job_id))):
+            if not last and (store.status(job_id)['stopped'] or journal.count(job_id, 'unknown', 'dispatched')):
                 raise
             _keeper_note(job, KEEPER_SKIPPED_NOTE % (index + 1))
             report = {'status': 'skipped', 'warnings': ['keeper call skipped']}
@@ -1415,7 +1412,7 @@ def enable_cross_review(job):
     return {'windows': count}
 
 def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_id,
-                 document_state=None, headroom_fraction=None, keeper=False):
+                 document_state=None, keeper=False):
     roles = _resolve_required_roles(configuration, quality)
     if keeper:
         # Book-notebook jobs: the translation context is a rendered string; previews
@@ -1727,7 +1724,7 @@ def units_fit_translator(structure, configuration):
     envelope = _envelope_tokens('u' * 32) + 64 + 1
     return all(estimate_output_token_cap(len(u['text'])) + envelope <= limit for u in structure['units'])
 
-def repartition_qa_groups(unit_records, capabilities, headroom_fraction=None, *, selection=None):
+def repartition_qa_groups(unit_records, capabilities, *, selection=None):
     # Compatibility API uses the actual complete existing QA prompt. Execution
     # additionally checks its stable-prefix transport with the resolved role.
     def render(group):
@@ -1907,6 +1904,8 @@ def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=N
         data, repaired = _json_items(raw_text)
     except (json.JSONDecodeError, TypeError, ValueError):
         raise ChapterPipelineError("translation response was not valid JSON (possibly truncated)") from None
+    if isinstance(data, dict):   # one unit, without the array around it
+        data, repaired = [data], True
     if not isinstance(data, list):
         raise ChapterPipelineError("translation response must be a JSON array")
 
@@ -2026,7 +2025,7 @@ def _parallel(job_id, tasks, store, journal, first_alone=False):
             apply(function(store, journal))
         return
     # A call left in flight by an earlier run still blocks every new one.
-    peers = not any(step['status'] == 'dispatched' for step in journal.job_steps(job_id))
+    peers = not journal.count(job_id, 'dispatched')
     errors, no_room, stop = [], [], threading.Event()
     def run(function):
         if stop.is_set():
@@ -2110,7 +2109,7 @@ def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal,
         if journal.is_paused(job_id):
             raise PipelinePaused('paused before another provider request')
         blocking = ('unknown',) if _HAS_PEERS.get() else ('unknown', 'dispatched')
-        if any(step['status'] in blocking for step in journal.job_steps(job_id)):
+        if journal.count(job_id, *blocking):
             raise ChapterPipelineError('an earlier dispatch has an unknown outcome; new calls refused')
         descriptor = ResolvedCall(role, selection.provider, selection.model, definition,
                                  replace(selection.capabilities, max_output_tokens=cap), cap)
@@ -2259,7 +2258,8 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
     # Source groups, completed units, contexts and journal identities stay intact.
     if quality != 'fast' and any(review_reasoning_headroom(configuration.resolve(role)[0])
                                  for role in ('chapter_qa', 'semantic_reviewer')):
-        if any(p.get('review_cap_version') != REVIEW_CAP_VERSION for p in job['chapter_plans']):
+        if any(p.get('review_cap_version') != REVIEW_CAP_VERSION and not p.get('passthrough_only')
+               for p in job['chapter_plans']):
             job['chapter_plans'] = [plan_chapter(
                 structure, glossary, [u['unit_id'] for u in group], configuration,
                 quality, profile, keeper=notebook_mode) for group in groups]
@@ -2274,7 +2274,6 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
         job['budget_status'] = status
         job['estimated_cost_usd'] = status['list_estimated_spent_usd']
         job['remaining_budget_usd'] = store.remaining_list_usd(job_id)
-        steps = journal.job_steps(job_id)
         done_chapters = sum(bool(value) for value in job['chapter_completion'].values())
         partial = 0
         if current_chapter and not job['chapter_completion'].get(current_chapter['key']):
@@ -2289,7 +2288,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 qa_fraction = min(qa_count/max(len(plan['qa_groups']), 1), 1)
                 partial = translated*.55 + reviews*.2 + qa_fraction*.15
         percent = min(95, int(95*(done_chapters + partial)/len(groups)))
-        job['progress'] = {'completed_steps': sum(s['status'] == 'completed' for s in steps),
+        job['progress'] = {'completed_steps': journal.count(job_id, 'completed'),
                            'total_steps': sum(sum(r['calls'] for r in p['role_usage'].values()) for p in job['chapter_plans']),
                            'phase': job['stage_label'], 'provider_requests': status['attempted_calls'],
                            'local_replays': job.get('local_replays', 0), 'percentage': percent,

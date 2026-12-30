@@ -91,9 +91,9 @@ def diagnose(job, store, journal):
         return None
     steps = journal.job_steps(job_id)
     stuck = [s for s in steps if s["status"] in ("failed", "unknown", "dispatched")]
-    # A failed keeper step never blocks the job (the keeper degrades to "no update").
+    # These steps never block the job when they fail (it goes on without their result).
     blocking = [s for s in stuck if not (s["status"] == "failed" and (
-        s["stage"] == _NOTEBOOK_STAGE
+        s["stage"] in (_NOTEBOOK_STAGE, _NAME_TABLE_STAGE, _CROSS_QA_STAGE)
         or s["stage"] == _VISION_STAGE and job["settings"].get("ocr_review") == "off"))]
     details = {"spent_usd": status["list_estimated_spent_usd"], "budget_usd": status["hard_list_usd"],
                "calls": status["attempted_calls"], "max_calls": status["max_calls"]}

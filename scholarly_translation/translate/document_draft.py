@@ -16,11 +16,8 @@ plug in the matching extractor/exporter).
 Per chapter: translate its units (using profile/style, persistent
 document state, current chapter context and local translation state) ->
 (quality-mode-gated) per-unit semantic review -> chapter-level QA ->
-proposed persistent-state updates -> validated/committed document state
-used by the *next* chapter (Session G: wires Session C's chapter QA into
-Session D's document_state.py). Every live translation/review/QA call
-for a configured (non-Auto) job shares one persistent per-document
-budget and cache (runtime_controls.ControlStore), not just translation.
+book-notebook update used by the *next* chapter. A job with a configured
+model runs through chapter_pipeline.py; Auto/mock mode is a flat loop here.
 """
 from __future__ import annotations
 
@@ -32,6 +29,7 @@ import re
 import secrets
 import shutil
 import threading
+import time
 from dataclasses import replace as _dc_replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,7 +42,6 @@ from ..sources import scanned_ocr
 from ..core import target_languages
 from . import user_glossary
 from . import context_strategy
-from ..core import document_state as document_state_module
 from ..core import document_structure
 from ..sources import epub_extract
 from ..sources import pdf_extract
@@ -56,42 +53,22 @@ from ..core.formal_checks import run_formal_checks
 from ..export.epub import export_epub_from_document_structure as _export_epub
 from ..export.pdf import export_pdf as _export_pdf
 from .glossary import new_store as _new_glossary_store
-from ..models.adapter import OpenAIConfigurationError, TextGenerationResult, build_translation_adapter, OPENAI_MAX_OUTPUT_TOKENS
+from ..models.adapter import OpenAIConfigurationError
 from ..models.config import ModelConfigError, ModelConfiguration
-from ..review.review_qa import (
-    build_chapter_qa_request,
-    build_chapter_qa_request_for_role,
-    build_unit_review_request,
-    build_unit_review_request_for_role,
-    run_chapter_qa,
-    run_unit_review,
-)
-from ..budget.runtime_controls import (
-    ControlStore, PersistentBudget, RuntimeCache, RuntimeControlsError, validate_store_path,
-)
+from ..budget.runtime_controls import ControlStore, RuntimeControlsError, validate_store_path
 from .translation import (
-    TranslationBudget,
     TranslationBudgetError,
     TranslationRequestError,
     build_translation_request,
-    build_translation_request_for_role,
     run_translation,
 )
 from .translation_profiles import SUPPORTED_PROFILE_IDS
-
-# Chapter-level QA prompts legitimately exceed translation.MAX_PROMPT_BYTES
-# (a whole assembled chapter, not one ~2000-char unit); this is a separate,
-# explicit bound for the review/QA control path only -- comfortably above
-# MAX_SOURCE_CHARS (one whole document) at 2 bytes/char for Hebrew, never
-# unbounded.
-REVIEW_MAX_PROMPT_BYTES = 700_000
 
 MAX_FILE_BYTES = 25 * 1024 * 1024
 MAX_SOURCE_CHARS = 3_000_000
 MAX_PAGES = 2_000
 # No code-level budget ceiling (user decision): the user's own per-document limit
 # is the cap. A positive finite budget is mandatory for paid (configured) runs.
-MAX_BUDGET_USD = None
 BUDGET_REQUIRED_MESSAGE = "יש להגדיר תקציב מרבי למסמך (מספר חיובי) לפני תרגום בתשלום."
 MIN_CHAPTER_CHARS = 1500
 _JAPANESE_CHAPTER_RE = re.compile(r"\u7b2c\s*\S+?\s*[\u90e8\u7ae0]")
@@ -107,72 +84,8 @@ _QUALITY_POLICIES = {
     "checked": {"unit_review": "risk_based", "chapter_qa": "on"},
     "thorough": {"unit_review": "all", "chapter_qa": "on"},
 }
-
-# Historical note (Session F / pre-Session-G): EPUB upload used to be
-# refused here because the canonical document_structure schema had no
-# legitimate non-PDF source-evidence origin. The EPUB digital-text schema
-# session added exactly that ("digital-text" origin, epub_extract.py) and
-# Session G reconciled export_epub.py with it (see
-# export_epub.export_epub_from_document_structure); EPUB is fully wired
-# below. Kept only as an exported symbol for tests/imports referencing it.
-EPUB_BLOCKED_MESSAGE = None
-
-
 class DocumentDraftError(ValueError):
     pass
-
-
-def _mock_review_generate(prompt_text: str, model: str) -> TextGenerationResult:
-    """Conspicuous, non-network stand-in generate() for Auto/mock-mode
-    review calls (review_qa.py's own mock/translation adapter is scoped to
-    the translation workflow only, not review/QA)."""
-    return TextGenerationResult(
-        status="mock_placeholder", text="VERDICT: PASS\nISSUES: none",
-        token_usage="not_metered", observed_model=model, duration_seconds=0.0,
-        observed_provider="mock",
-    )
-
-
-def _mock_chapter_qa_generate(prompt_text: str, model: str) -> TextGenerationResult:
-    return TextGenerationResult(
-        status="mock_placeholder",
-        text="VERDICT: PASS\nISSUES: none\nCHAPTER_LEVEL_NOTES: (none)\nSTATE_UPDATES: none",
-        token_usage="not_metered", observed_model=model, duration_seconds=0.0,
-        observed_provider="mock",
-    )
-
-
-def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter):
-    """The smallest adapter between Session C's chapter QA output and
-    Session D's document_state.py (Session G's explicit integration job,
-    per the 2026-10-05 addendum): review_qa.run_chapter_qa's
-    ``proposed_state_updates`` are already category/certainty-validated
-    plain dicts with a source-grounded ``span``; this turns each into a
-    document_state.propose_item() candidate with full source provenance
-    resolved to an exact character span. A span review_qa already checked
-    is a literal substring of ``source_chapter`` is never missing here,
-    but this still never raises on a malformed item -- it is skipped
-    (fail-closed) rather than guessed, since document_state.py must never
-    receive an ungrounded or otherwise invalid candidate."""
-    candidates = []
-    for update in proposed_updates:
-        span = update.get("span") or ""
-        start = source_chapter.find(span) if span else -1
-        if start < 0:
-            continue
-        source = {
-            "chapter_node_id": chapter_node_id, "unit_ids": list(unit_ids),
-            "document_id": document_id, "source_char_start": start, "source_char_end": start + len(span),
-        }
-        try:
-            candidates.append(document_state_module.propose_item(
-                category=update["category"], label=update["label"], value=update["value"],
-                certainty=update["certainty"], source=source,
-                reason=f"chapter_qa:{chapter_node_id}",
-            ))
-        except (document_state_module.DocumentStateError, KeyError):
-            continue
-    return candidates
 
 
 _LANGUAGE_WORD_RE = re.compile(r"\b(?:les|des|une|dans|pour|avec|est|qui)\b")
@@ -251,9 +164,9 @@ def chapter_groups(structure, units):
     boundary and documents shorter than ``MIN_CHAPTER_CHARS`` merge forward
     into the next group (a small final group merges backward). Other
     chapter-less structures (PDF) remain a single run."""
-    keys = []
+    keys, index = [], context_strategy.structure_index(structure)
     for unit in units:
-        node = context_strategy.find_enclosing_chapter_node(structure, unit)
+        node = context_strategy.find_enclosing_chapter_node(structure, unit, index)
         keys.append(_chapter_label(node) if node else None)
     if units and all(key is None for key in keys) and _is_epub_structure(structure):
         return _spine_groups(units)
@@ -402,10 +315,7 @@ def validate_settings(settings):
     budget = settings.get("budget_usd")
     model_choice = settings.get("model", "auto")
     model_config_data = settings.get("model_config")
-    # Opt-in (default False): preserves every existing saved/library job's
-    # behavior exactly (the legacy one-unit-at-a-time path below). A future
-        # UI sets this True for a real translation run; it is the
-    # new planned/batched/journaled chapter_pipeline.py flow.
+    # Always True with a configured model; saved jobs of the removed per-unit path hold False.
     automation = settings.get("automation", False)
     ocr_review = settings.get("ocr_review", "vision")
     if ocr_review not in ("vision", "off"):
@@ -426,7 +336,7 @@ def validate_settings(settings):
     target = settings.get("target_language", target_languages.DEFAULT)
     if target not in target_languages.available():
         raise DocumentDraftError("בחרו שפת יעד נתמכת.")
-    if target != target_languages.DEFAULT and not (model_choice == "configured" and automation):
+    if target != target_languages.DEFAULT and model_choice != "configured":
         raise DocumentDraftError("תרגום לשפת יעד שאינה עברית זמין רק עם מודל מוגדר (API).")
     if language == target:
         raise DocumentDraftError("שפת המקור זהה לשפת היעד.")
@@ -456,7 +366,7 @@ def validate_settings(settings):
     return {
         "profile": profile, "quality": quality, "language": language,
         "budget_usd": float(budget), "model": model_choice, "model_config": model_config_data,
-        "automation": automation,
+        "automation": automation or model_choice == "configured",
         'font_id': font_id, "ocr_review": ocr_review,
         # Hebrew jobs keep their historical settings shape (no key = Hebrew).
         **({"target_language": target} if target != target_languages.DEFAULT else {}),
@@ -477,7 +387,13 @@ def _write_json(path, value):
         handle.write(json.dumps(value, ensure_ascii=False, indent=2))
         handle.flush()
         os.fsync(handle.fileno())
-    os.replace(temp, path)
+    for attempt in range(20):
+        try:
+            return os.replace(temp, path)
+        except PermissionError:   # Windows: another reader (Drive sync, antivirus) holds the file for a moment
+            if attempt == 19:
+                raise
+            time.sleep(.1)
 
 
 def _build_translations_mapping(units):
@@ -600,7 +516,7 @@ class DocumentJobs:
             raise DocumentDraftError("נדרש אישור לשליחת המסמך לספק המודל המוגדר.")
         if settings["model"] == "configured" and self.adapter_factory is None and adapter_factory is None:
             configuration = ModelConfiguration.from_dict(settings["model_config"])
-            roles = chapter_pipeline._resolve_required_roles(configuration, settings["quality"]) if settings["automation"] else {"translator": configuration.resolve("translator")}
+            roles = chapter_pipeline._resolve_required_roles(configuration, settings["quality"])
             try:
                 for _, definition in roles.values():
                     definition.require_credential(os.environ)
@@ -651,93 +567,10 @@ class DocumentJobs:
         candidate = self._folder(job_id) / f"source.{source_kind}"
         return candidate if candidate.is_file() else None
 
-    def _resolve_role(self, configuration, role):
-        """Returns (provider, model, provider_definition, capabilities) for
-        role, or None if that role is simply not configured (graceful
-        skip, never an error for an optional review role)."""
-        try:
-            selection, definition = configuration.resolve(role)
-        except ModelConfigError:
-            return None
-        return selection.provider, selection.model, definition, selection.capabilities
-
     def _translation_adapter(self, request):
         if self.adapter_factory is not None:
             return self.adapter_factory("translator", request)
         return None  # let run_translation build the real adapter from provider_definition
-
-    def _shared_output_cap(self, configuration):
-        """One worst-case output-token bound shared by every role's budget
-        under this document's single ControlStore task (get_or_create_task
-        fixes one output_cap per task_id): the max of every configured
-        role's own capabilities, never a blind single global constant, so
-        a role actually allowed to emit more than OPENAI_MAX_OUTPUT_TOKENS
-        (model_config.py capabilities.max_output_tokens) is never
-        silently undercounted."""
-        caps = [sel.capabilities.max_output_tokens for sel in configuration.models.values()
-                if sel.capabilities and sel.capabilities.max_output_tokens]
-        return max(caps) if caps else OPENAI_MAX_OUTPUT_TOKENS
-
-    def _store_cost(self, store, job_id):
-        status = store.status(job_id)
-        return status["held_usd"] + status["list_estimated_spent_usd"]
-
-    def _resolve_review_controls(self, role, stage, provider, model, provider_definition, capabilities,
-                                  store, output_cap, max_calls, hard_list_usd, job_id):
-        """Build one persistent budget+cache pair for this role, shared by
-        every call made under it, and return a ``make_generate(identity,
-        unit_id)`` factory producing a plain ``generate(prompt_text,
-        model)`` callable -- review_qa.py's own call signature -- that
-        routes every call through them. Review/QA calls previously bypassed
-        the document's budget/cache entirely; this is the fix."""
-        if self.adapter_factory is not None:
-            raw = self.adapter_factory(role, None).generate
-        elif provider_definition is not None:
-            raw = build_translation_adapter(
-                provider, model, provider_definition=provider_definition,
-                max_output_tokens=(capabilities.max_output_tokens if capabilities else None),
-                reasoning=(capabilities.reasoning if capabilities else None),
-            ).generate
-        else:
-            raw = _mock_review_generate if role == "semantic_reviewer" else _mock_chapter_qa_generate
-
-        if store is None:
-            return lambda identity, unit_id: raw
-
-        budget = PersistentBudget(
-            store, job_id, max_calls=max_calls, hard_list_usd=hard_list_usd, stage=stage,
-            provider=provider, model=model, output_cap=output_cap, max_prompt_bytes=REVIEW_MAX_PROMPT_BYTES,
-        )
-        cache = RuntimeCache(store, stage=stage, provider=provider, model=model)
-        provider_type = provider_definition.provider_type if provider_definition else provider
-
-        def make_generate(identity, unit_id):
-            def generate(prompt_text, model_arg):
-                metadata = {"document_id": job_id, "unit_id": unit_id, "provider_type": provider_type}
-                try:
-                    result, _cache_hit, _notices = cache.execute(
-                        identity, prompt_text, model_arg, raw, stage=stage, metadata=metadata, budget=budget,
-                    )
-                except TranslationBudgetError:
-                    # The document's shared budget is exhausted: fail this
-                    # one optional review/QA call cleanly rather than spend
-                    # further or crash the whole (already-translated) job.
-                    return TextGenerationResult(
-                        status="failed", text=None, token_usage="not_metered", observed_model=model_arg,
-                        duration_seconds=0.0, error="document_budget_exhausted", observed_provider=provider_type,
-                    )
-                return result
-            return generate
-        return make_generate
-
-    def _chapter_groups(self, structure, units):
-        """Partition ``units`` (already in document order) into contiguous
-        per-chapter runs using the same enclosing chapter/part node
-        context_strategy.py already resolves -- never a second
-        independent chapter model. Units with no enclosing chapter/part
-        (flat/short documents) form their own run(s), exactly like the
-        historical post-hoc grouping by ``chapter_node_id`` did."""
-        return chapter_groups(structure, units)
 
     def _target_settings(self, job_id):
         try:
@@ -749,21 +582,29 @@ class DocumentJobs:
         with target_languages.use(target_languages.settings_code(job.get("settings"))):
             return self._run_body(job, path)
 
+    def _read_document(self, job, path):
+        job["status"], job["stage_label"] = "reading", "קריאת המסמך"
+        self._persist(job)
+        document = extract_document(path, job["settings"]["language"])
+        _check_source_differs(document, job["settings"])
+        ocr_bundle = self._read_scanned_pages(job, path, document) if document.source_kind == "pdf" else None
+        if job["settings"]["model"] == "configured":
+            structure = _planned_structure(path, job["settings"]["language"],
+                                           ModelConfiguration.from_dict(job["settings"]["model_config"]),
+                                           document=document, ocr_bundle=ocr_bundle)
+        else:
+            structure = structure_from_document(document, ocr_bundle=ocr_bundle)
+        job["structure"] = structure
+
     def _run_body(self, job, path):
+        """A new job from its file, or a resumed one from its saved structure: finished journal steps
+        replay with no provider call and units already recorded are not added again."""
         store = None
+        resumed = job["structure"] is not None
         try:
-            job["status"], job["stage_label"] = "reading", "קריאת המסמך"
-            self._persist(job)
-            document = extract_document(path, job["settings"]["language"])
-            _check_source_differs(document, job["settings"])
-            ocr_bundle = self._read_scanned_pages(job, path, document) if document.source_kind == "pdf" else None
-            if job["settings"]["model"] == "configured" and job["settings"].get("automation"):
-                structure = _planned_structure(path, job["settings"]["language"],
-                                               ModelConfiguration.from_dict(job["settings"]["model_config"]),
-                                               document=document, ocr_bundle=ocr_bundle)
-            else:
-                structure = structure_from_document(document, ocr_bundle=ocr_bundle)
-            job["structure"] = structure
+            if not resumed:
+                self._read_document(job, path)
+            structure = job["structure"]
             page_number_by_id = {r["page_id"]: r["page_number"] for r in structure["readings"]}
             units = sorted(
                 structure["units"],
@@ -776,8 +617,7 @@ class DocumentJobs:
                 ModelConfiguration.from_dict(job["settings"]["model_config"])
                 if job["settings"]["model"] == "configured" else None
             )
-            glossary = _new_glossary_store()
-            policies = _QUALITY_POLICIES[job["settings"]["quality"]]
+            glossary = job.get("glossary") or _new_glossary_store()
 
             job["status"], job["stage_label"] = "translating", "מתרגם"
             self._persist(job)
@@ -786,11 +626,14 @@ class DocumentJobs:
                 self._run_auto_mode(job, structure, glossary, units)
             else:
                 store_path = validate_store_path(self._folder(job["job_id"]) / "controls.sqlite3")
+                if resumed and not store_path.is_file():
+                    raise DocumentDraftError('לא נמצאה בקרת התקציב המקורית; ההמשך נעצר ללא שליחה.')
                 store = ControlStore(store_path, create=True)
-                if job["settings"].get("automation", False):
-                    self._run_automation_chapter_mode(job, structure, glossary, units, configuration, store)
-                else:
-                    self._run_configured_mode(job, structure, glossary, units, policies, configuration, store)
+                # Before planning: a plan over the budget stops there, and the user's decision needs the journal.
+                WorkJournal(self._folder(job["job_id"]) / "journal.sqlite3").close()
+                chapter_pipeline.execute_document_chapters(
+                    job, structure, glossary, units, configuration, store, self._folder(job["job_id"]), self._persist,
+                    self._job_adapter_factories.get(job["job_id"], self.adapter_factory))
 
             job["status"], job["stage_label"] = "rebuilding", "בניית המסמך המתורגם"
             self._persist(job)
@@ -925,186 +768,12 @@ class DocumentJobs:
         if policies["unit_review"] != "off":
             job["status"], job["stage_label"] = "reviewing", "בבדיקה"
             self._persist(job)
-            self._run_unit_reviews(job, None, policies["unit_review"])
+            # The mock's placeholder text is deliberately not Hebrew: there is nothing to review.
+            job["review_notes"].append("מצב Auto/ללא ספק מוגדר: בדיקת מקטעים נדלגה (אין תרגום עברי אמיתי לבדוק).")
         if policies["chapter_qa"] == "on":
             job["status"], job["stage_label"] = "reviewing", "בבדיקת פרקים"
             self._persist(job)
             job["review_notes"].append("מצב Auto/ללא ספק מוגדר: בדיקת פרקים נדלגה (אין תרגום עברי אמיתי לבדוק).")
-
-    def _run_configured_mode(self, job, structure, glossary, units, policies, configuration, store):
-        """The real, controlled path (Session G): translate chapter by
-        chapter so each chapter's QA-proposed persistent-state updates are
-        committed and visible to the *next* chapter's translation (the
-        2026-10-05 addendum's required flow), and route every live
-        translation/review/QA call for this document through one shared
-        ControlStore task -- one persistent budget and cache, not a
-        separate uncontrolled path for review/QA."""
-        job_id = job["job_id"]
-        selection, _translator_definition = configuration.resolve("translator")
-        output_cap = self._shared_output_cap(configuration)
-        max_calls = len(units) * 3 + 10
-        hard_list_usd = job["settings"]["budget_usd"]
-
-        translate_budget = PersistentBudget(
-            store, job_id, max_calls=max_calls, hard_list_usd=hard_list_usd, stage="translate",
-            provider=selection.provider, model=selection.model, output_cap=output_cap,
-        )
-        translate_cache = RuntimeCache(store, stage="translate", provider=selection.provider, model=selection.model)
-
-        document_state = document_state_module.new_document_state(structure["document_id"])
-        job["document_state"] = document_state
-        groups = self._chapter_groups(structure, units)
-
-        chapter_qa_resolved = None
-        if policies["chapter_qa"] == "on":
-            chapter_qa_resolved = self._resolve_role(configuration, "chapter_qa")
-            if chapter_qa_resolved is None:
-                job["review_notes"].append("תפקיד chapter_qa אינו מוגדר; בדיקת פרקים נדלגה.")
-
-        for group_index, group in enumerate(groups, start=1):
-            job["chapter_progress"] = {"current": group_index, "total": len(groups)}
-            self._persist(job)
-            for unit in group:
-                request = build_translation_request_for_role(
-                    structure, glossary, unit["unit_id"], job["settings"]["profile"], configuration,
-                    document_state=document_state,
-                )
-                adapter = self._translation_adapter(request)
-                draft = run_translation(request, adapter=adapter, cache=translate_cache, budget=translate_budget)
-                job["units"].append({
-                    "unit_id": unit["unit_id"], "order": len(job["units"]), "page_id": unit["page_id"],
-                    "chapter_node_id": draft["chapter_node_id"], "source_text": unit["text"],
-                    "target_text": draft["draft_text"] or "", "translation_note": draft["translation_note"],
-                    "status": draft["status"], "findings": draft["findings"],
-                    "document_state_version": draft["document_state_version"],
-                    "approved": False, "human_edited": False, "review": None,
-                })
-                job["completed_units"] = len(job["units"])
-                job["estimated_cost_usd"] = self._store_cost(store, job_id)
-                self._persist(job)
-
-            if policies["chapter_qa"] == "on" and chapter_qa_resolved is not None:
-                job["status"], job["stage_label"] = "reviewing", "בבדיקת פרקים"
-                self._persist(job)
-                chapter_records = job["units"][-len(group):]
-                document_state = self._run_chapter_qa_for_group(
-                    job, configuration, chapter_qa_resolved, chapter_records, document_state,
-                    store, output_cap, max_calls, hard_list_usd,
-                )
-                job["document_state"] = document_state
-                job["estimated_cost_usd"] = self._store_cost(store, job_id)
-                job["status"], job["stage_label"] = "translating", "מתרגם"
-                self._persist(job)
-
-        if policies["unit_review"] != "off":
-            job["status"], job["stage_label"] = "reviewing", "בבדיקה"
-            self._persist(job)
-            self._run_unit_reviews(job, configuration, policies["unit_review"],
-                                    store, output_cap, max_calls, hard_list_usd)
-            job["estimated_cost_usd"] = self._store_cost(store, job_id)
-            self._persist(job)
-
-    def _risk_flags_for(self, unit_record, profile=None):
-        return chapter_pipeline.detect_risk_triggers(unit_record, profile)
-
-    def _run_unit_reviews(self, job, configuration, policy, store=None, output_cap=None,
-                          max_calls=None, hard_list_usd=None):
-        if configuration is None:
-            # Auto/mock mode never produces real Hebrew text (the mock
-            # translation adapter's placeholder is deliberately conspicuous,
-            # non-Hebrew text); review_qa.py rightly refuses to "review" that,
-            # so Auto-mode review is a graceful, documented no-op, not a crash.
-            job["review_notes"].append("מצב Auto/ללא ספק מוגדר: בדיקת מקטעים נדלגה (אין תרגום עברי אמיתי לבדוק).")
-            return
-        resolved = self._resolve_role(configuration, "semantic_reviewer")
-        if resolved is None:
-            job["review_notes"].append("תפקיד semantic_reviewer אינו מוגדר; בדיקת מקטעים נדלגה.")
-            return
-        provider, model, provider_definition, capabilities = resolved
-        make_generate = self._resolve_review_controls(
-            "semantic_reviewer", "unit-review", provider, model, provider_definition, capabilities,
-            store, output_cap, max_calls, hard_list_usd, job["job_id"],
-        )
-        budget_exhausted_noted = False
-        for unit_record in job["units"]:
-            risk_flags = self._risk_flags_for(unit_record, job["settings"].get("profile"))
-            request = build_unit_review_request_for_role(
-                unit_record["source_text"], unit_record["target_text"] or unit_record["source_text"],
-                configuration, policy=policy, risk_flags=risk_flags,
-            )
-            generate = make_generate(("unit-review", unit_record["unit_id"]), unit_record["unit_id"])
-            result = run_unit_review(request, generate=generate)
-            unit_record["review"] = {
-                "status": result["status"], "verdict": result.get("verdict"), "issues": result.get("issues", []),
-            }
-            if not budget_exhausted_noted and (result.get("call") or {}).get("error") == "document_budget_exhausted":
-                job["review_notes"].append("תקציב המסמך הגיע למגבלה; בדיקות מקטעים נוספות נדלגו.")
-                budget_exhausted_noted = True
-            self._persist(job)
-
-    def _run_chapter_qa_for_group(self, job, configuration, resolved, chapter_records, document_state,
-                                   store, output_cap, max_calls, hard_list_usd):
-        """Run chapter-level QA for one already-translated chapter, then
-        (Session G) adapt any ``proposed_state_updates`` it returns into
-        document_state.py candidates, surface contradictions against the
-        existing state rather than silently overwrite them, and commit
-        the rest -- returning the (possibly updated) document_state for
-        the *next* chapter to use. The caller resolves the chapter_qa role
-        (or decides to skip it) once for the whole document, not once per
-        chapter, so a "not configured" note is never duplicated per chapter."""
-        provider, model, provider_definition, capabilities = resolved
-
-        chapter_node_id = chapter_records[0]["chapter_node_id"]
-        unit_ids = [u["unit_id"] for u in chapter_records]
-        source_chapter = "\n\n".join(u["source_text"] for u in chapter_records)
-        hebrew_chapter = "\n\n".join((u["target_text"] or u["source_text"]) for u in chapter_records)
-        request = build_chapter_qa_request_for_role(
-            source_chapter, hebrew_chapter, configuration,
-            profile=job["settings"]["profile"], policy="on",
-        )
-        make_generate = self._resolve_review_controls(
-            "chapter_qa", "chapter-qa", provider, model, provider_definition, capabilities,
-            store, output_cap, max_calls, hard_list_usd, job["job_id"],
-        )
-        identity = ("chapter-qa", chapter_node_id or "flat", len(job["chapter_qa_results"]))
-        generate = make_generate(identity, chapter_node_id or "document")
-        result = run_chapter_qa(request, generate=generate)
-
-        entry = {
-            "unit_ids": unit_ids, "status": result["status"],
-            "verdict": result.get("verdict"), "issues": result.get("issues", []),
-            "chapter_level_notes": result.get("chapter_level_notes"),
-            "state_proposed": 0, "state_committed": 0, "state_conflicts": [],
-        }
-        new_state = document_state
-        if result["status"] == "completed" and chapter_node_id is not None:
-            candidates = _state_candidates_from_chapter_qa(
-                result.get("proposed_state_updates") or [], document_id=document_state["document_id"],
-                chapter_node_id=chapter_node_id, unit_ids=unit_ids, source_chapter=source_chapter,
-            )
-            entry["state_proposed"] = len(candidates)
-            if candidates:
-                conflicts = document_state_module.find_conflicts(new_state, candidates)
-                conflict_keys = {(c["category"], c["label"]) for c in conflicts}
-                entry["state_conflicts"] = conflicts
-                accepted = [c for c in candidates if (c["category"], c["label"]) not in conflict_keys]
-                if accepted:
-                    new_state = document_state_module.commit_update(
-                        new_state, accepted, chapter_node_id=chapter_node_id,
-                        actor="chapter_qa:" + (provider_definition.provider_type if provider_definition else provider),
-                        actor_kind="model", reason="chapter-level QA proposed update",
-                    )
-                    entry["state_committed"] = len(accepted)
-        job["chapter_qa_results"].append(entry)
-        if (result.get("call") or {}).get("error") == "document_budget_exhausted":
-            job["review_notes"].append("תקציב המסמך הגיע למגבלה; בדיקת פרקים נוספת נדלגה.")
-        self._persist(job)
-        return new_state
-
-    def _run_automation_chapter_mode(self, job, structure, glossary, units, configuration, store):
-        chapter_pipeline.execute_document_chapters(job, structure, glossary, units, configuration,
-            store, self._folder(job["job_id"]), self._persist,
-            self._job_adapter_factories.get(job["job_id"], self.adapter_factory))
 
     def blocker(self, job_id, job=None):
         """Why this automation job cannot continue and the user's choices, or None."""
@@ -1282,6 +951,7 @@ class DocumentJobs:
             journal.pause(job_id)
         self._auto_retries.pop(job_id, None)
         with self.lock:
+            job = self.get(job_id)   # again: the worker may have finished meanwhile
             if self.active != job_id and job["status"] in (
                 "queued", "reading", "translating", "reviewing",
             ):
@@ -1296,18 +966,18 @@ class DocumentJobs:
         calls. ``adapter_factory`` may supply fresh memory-only credentials
         for this resume without changing the job's persisted configured
         model selection."""
-        job = self.get(job_id)
-        if job["status"] == "completed":
-            return job
-        if job["settings"]["model"] != "configured" or not job["settings"].get("automation"):
-            raise DocumentDraftError("ניתן להמשיך רק עבודת אוטומציה שהתחילה עם מודל מוגדר.")
-        journal_path = self._folder(job_id) / "journal.sqlite3"
-        # Stopped before its structure existed (e.g. during OCR/vision review): rerun the
-        # reading stage -- cached OCR pages and journaled vision answers are reused, not resent.
-        rerun_reading = job["structure"] is None
-        if not rerun_reading and not journal_path.is_file():
-            raise DocumentDraftError("לא נמצא יומן עבודה להמשך.")
         with self.lock:
+            job = self.get(job_id)
+            if job["status"] == "completed":
+                return job
+            if job["settings"]["model"] != "configured" or not job["settings"].get("automation"):
+                raise DocumentDraftError("ניתן להמשיך רק עבודת אוטומציה שהתחילה עם מודל מוגדר.")
+            journal_path = self._folder(job_id) / "journal.sqlite3"
+            # Stopped before its structure existed (e.g. during OCR/vision review): rerun the
+            # reading stage -- cached OCR pages and journaled vision answers are reused, not resent.
+            rerun_reading = job["structure"] is None
+            if not rerun_reading and not journal_path.is_file():
+                raise DocumentDraftError("לא נמצא יומן עבודה להמשך.")
             if self.active:
                 raise DocumentDraftError("מסמך אחר מתורגם כרגע. המתינו לסיום.")
             if journal_path.is_file():
@@ -1315,84 +985,23 @@ class DocumentJobs:
                     journal.resume(job_id)
             controls = self._folder(job_id) / "controls.sqlite3"
             if controls.is_file():
-                # No worker holds the slot: a call left in flight lost its outcome.
+                # No worker holds the slot: a call left in flight lost its outcome,
+                # unless its answer reached the journal (the run settles that one by its real use).
+                received = []
+                if journal_path.is_file():
+                    with WorkJournal(journal_path, create=False) as journal:
+                        received = [step["event_id"] for step in journal.job_steps(job_id) if step["status"] == "received"]
                 with ControlStore(controls, create=True) as store:
                     if job_blocks.store_has_task(store, job_id):
-                        store.mark_interrupted(job_id)
+                        store.mark_interrupted(job_id, received)
             if adapter_factory is not None:
                 self._job_adapter_factories[job_id] = adapter_factory
             job["status"], job["error"] = "translating", None
             self._persist(job)
             self.active = job_id
         source_path = self.source_path(job_id, job["source_kind"])
-        target = self._run if rerun_reading else self._resume_run
-        threading.Thread(target=target, args=(job, source_path), daemon=True).start()
+        threading.Thread(target=self._run, args=(job, source_path), daemon=True).start()
         return {"job_id": job_id}
-
-    def _resume_run(self, job, source_path):
-        with target_languages.use(target_languages.settings_code(job.get("settings"))):
-            return self._resume_run_body(job, source_path)
-
-    def _resume_run_body(self, job, source_path):
-        """Continue an automation job from its persisted structure/units/
-        document_state, using its already-configured model/budget/quality
-        settings unchanged. Completed journal steps replay with zero
-        provider calls; already-recorded units are never re-appended."""
-        store = None
-        try:
-            structure = job["structure"]
-            page_number_by_id = {r["page_id"]: r["page_number"] for r in structure["readings"]}
-            units = sorted(
-                structure["units"],
-                key=lambda u: (page_number_by_id[u["page_id"]], u["source_char_start"]),
-            )
-            configuration = ModelConfiguration.from_dict(job["settings"]["model_config"])
-            glossary = job.get("glossary") or _new_glossary_store()
-            document_state = job["document_state"] or document_state_module.new_document_state(structure["document_id"])
-            store_path = validate_store_path(self._folder(job["job_id"]) / "controls.sqlite3")
-            if not store_path.is_file():
-                raise DocumentDraftError('לא נמצאה בקרת התקציב המקורית; ההמשך נעצר ללא שליחה.')
-            store = ControlStore(store_path, create=True)
-            job["status"], job["stage_label"] = "translating", "מתרגם"
-            self._persist(job)
-            self._run_automation_chapter_mode(job, structure, glossary, units, configuration, store)
-            if job["status"] == "paused":
-                return
-
-            job["status"], job["stage_label"] = "rebuilding", "בניית המסמך המתורגם"
-            self._persist(job)
-            translations = _build_translations_mapping(job["units"])
-            if job["source_kind"] == "epub":
-                result = _export_epub(source_path, structure, translations)
-            else:
-                result = _export_pdf(structure, translations, title=job["filename"], font_id=job['settings'].get('font_id'))
-            job["export_limitations"] = result.limitations
-            job["export_page_count"] = getattr(result, "page_count", 0)
-            job["status"], job["stage_label"] = "completed", "הושלם"
-        except DocumentDraftError as exc:
-            job["status"], job["error"] = "failed", str(exc)
-        except (TranslationRequestError, TranslationBudgetError) as exc:
-            job["status"], job["error"] = "failed", f"התרגום נעצר: {exc}"
-        except chapter_pipeline.PipelinePaused:
-            job["status"], job["stage_label"] = "paused", "מושהה — התוצאות נשמרו"
-        except chapter_pipeline.ChapterPipelineError as exc:
-            job["status"], job["error"] = "failed", f"התרגום האוטומטי נעצר: {exc}"
-        except OpenAIConfigurationError as exc:
-            job["status"], job["error"] = "failed", f"תצורת הספק שגויה: {exc}"
-        except RuntimeControlsError as exc:
-            job["status"], job["error"] = "failed", f"בקרת התקציב/המטמון נכשלה: {exc}"
-        except Exception:
-            job["status"], job["error"] = "failed", "התרגום לא הושלם. בדקו חיבור, הרשאת המודל ומפתח API. התוצאה החלקית נשמרה."
-        finally:
-            if store is not None:
-                store.close()
-            self._auto_retries[job["job_id"]] = None
-            try:
-                self._persist(job)
-            finally:
-                with self.lock:
-                    self.active = None
-        self._auto_continue(job)
 
     def auto_retry_pending(self, job_id):
         """The stopped job is about to resume by itself (or that is being decided right now)."""

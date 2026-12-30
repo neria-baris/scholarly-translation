@@ -514,7 +514,7 @@ def _issue_unit(issue, records):
 
 def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None):
     from scholarly_translation.translate.document_draft import DocumentJobs
-    groups = DocumentJobs._chapter_groups(None, structure, units)
+    groups = chapter_groups(structure, units)
     job_id, quality, profile = job['job_id'], job['settings']['quality'], job['settings']['profile']
     hard, max_calls = job['settings']['budget_usd'], len(units)*8+16
     shared_cap = max(sel.capabilities.max_output_tokens or 4096 for sel in configuration.models.values())

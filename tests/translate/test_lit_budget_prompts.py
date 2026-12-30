@@ -7,7 +7,7 @@ from pathlib import Path
 from scholarly_translation.review import review_qa
 from scholarly_translation.review import semantic_review
 from scholarly_translation.translate.document_draft import (
-    DocumentDraftError, DocumentJobs, MAX_BUDGET_USD, validate_settings,
+    DocumentDraftError, DocumentJobs, validate_settings,
 )
 from scholarly_translation.models.adapter import TextGenerationResult
 from scholarly_translation.translate.translation_profiles import PROMPT_VERSIONS, style_profile_text
@@ -26,9 +26,6 @@ def _configured(**extra):
 
 
 class MandatoryBudgetTests(unittest.TestCase):
-    def test_no_code_ceiling_constant(self):
-        self.assertIsNone(MAX_BUDGET_USD)
-
     def test_configured_requires_budget(self):
         with self.assertRaises(DocumentDraftError) as ctx:
             validate_settings(_configured())
