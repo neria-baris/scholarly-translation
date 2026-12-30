@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/favicon.ico" type="image/x-icon"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>מנגה וקומיקס</title>
+<link rel="stylesheet" href="/learning.css"><link rel="stylesheet" href="/learning-theme.css"><link rel="stylesheet" href="/cat.css"><link rel="stylesheet" href="/profile.css"><link rel="stylesheet" href="/comics.css">
+</head>
+<body data-route="comics">
+<header class="app-header">
+<a class="brand" href="/" aria-label="חזרה לתרגום מסמכים"><svg class="brand-logo" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M17 13 L18.5 1.5 L27 8 Z" fill="#e3893a" stroke="#2a1a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M19.4 9.6 L20.2 5 L24 8.3 Z" fill="#f2a69d"/><path d="M37 8 L45.5 1.5 L47 13 Z" fill="#e3893a" stroke="#2a1a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M40 8.3 L44 5 L44.6 9.6 Z" fill="#f2a69d"/><ellipse cx="32" cy="18" rx="16" ry="12.5" fill="#e3893a" stroke="#2a1a10" stroke-width="1.6"/><path d="M28 7 v3.5 M32 6.2 v4 M36 7 v3.5" stroke="#b55d1c" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="25.5" cy="17" rx="2.4" ry="3" fill="#2c4a28"/><ellipse cx="38.5" cy="17" rx="2.4" ry="3" fill="#2c4a28"/><circle cx="26.3" cy="15.9" r=".9" fill="#fff"/><circle cx="39.3" cy="15.9" r=".9" fill="#fff"/><path d="M30.2 21.6 h3.6 l-1.8 2 z" fill="#e08178" stroke="#2a1a10" stroke-width=".7" stroke-linejoin="round"/><path d="M4 26 C13 22.5 24 23 32 28 C40 23 51 22.5 60 26 L60 45 C51 41.5 40 42 32 46 C24 42 13 41.5 4 45 Z" fill="#2a5144" stroke="#2a1a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 25.5 C14.5 22.5 24.5 23.2 31.6 27.4 L31.6 43.6 C24.5 39.6 14.5 39.2 6.5 42 Z" fill="#fbf3df"/><path d="M57.5 25.5 C49.5 22.5 39.5 23.2 32.4 27.4 L32.4 43.6 C39.5 39.6 49.5 39.2 57.5 42 Z" fill="#fff8ea"/><path d="M11 29.5 C17 27.5 23 28 28 30.6 M11 33.5 C17 31.5 23 32 28 34.6 M36 30.6 C41 28 47 27.5 53 29.5 M36 34.6 C41 32 47 31.5 53 33.5" fill="none" stroke="#c9b48a" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="22.5" cy="25.3" rx="4.2" ry="2.8" fill="#fbe8c8" stroke="#2a1a10" stroke-width="1.3"/><ellipse cx="41.5" cy="25.3" rx="4.2" ry="2.8" fill="#fbe8c8" stroke="#2a1a10" stroke-width="1.3"/><path d="M32 28 L32 46" stroke="#2a1a10" stroke-width="1.2"/></svg>תרגום מסמכים</a>
+<h1 class="page-title">מנגה וקומיקס</h1>
+<span id="profile-mount" class="profile-mount"></span>
+</header>
+<main class="workspace">
+<p id="comics-error" class="message" role="alert" hidden></p>
+<section class="card" data-perch="upload" aria-labelledby="upload-title">
+<h2 id="upload-title">הוספת מנגה או קומיקס</h2>
+<p class="muted">קובץ CBZ, ZIP או PDF, או תמונה של עמוד אחד, עד 500 MB. שפות המקור: יפנית, אנגלית, צרפתית וספרדית. התרגום הוא לעברית, בתוך הבלונים.</p>
+<input id="comic-file" class="visually-hidden" type="file" accept=".cbz,.zip,.pdf,.png,.jpg,.jpeg,.webp" aria-label="בחירת קובץ מנגה או קומיקס" tabindex="-1">
+<button id="comic-choose" type="button" class="primary-button">בחירת קובץ</button>
+<p id="upload-progress" class="muted" role="status" hidden></p>
+<details class="more"><summary>איך זה עובד?</summary>
+<p class="muted">כל עמוד נקרא, מתורגם ונבדק, והטקסט נכתב מחדש בתוך הבלונים. שמות, מונחים ומהלך הסיפור נזכרים מעמוד לעמוד.</p>
+<p class="muted">מנגה יפנית נשארת בכיוון המקורי. קומיקס שנקרא משמאל לימין הופך לתמונת ראי, כדי שהעמוד ייקרא מימין לשמאל.</p>
+<p class="muted">צלילים וכיתובים שהם חלק מהציור נשארים כמו שצוירו, והתרגום מופיע לידם או בתחתית העמוד.</p>
+<p class="muted">תמונות העמודים נשלחות לספק המודל שבחרתם. הקבצים עצמם נשמרים רק במחשב הזה.</p>
+</details>
+</section>
+<section class="card" data-perch="books" aria-labelledby="comics-title">
+<h2 id="comics-title">הקומיקסים שלי</h2>
+<p id="comics-empty" class="muted" hidden>עדיין לא הוספתם כלום.</p>
+<ul id="comics-list" class="books-list" data-cat-avoid></ul>
+</section>
+<section id="viewer" class="card" aria-labelledby="viewer-title" hidden>
+<div class="reader-toolbar"><h2 id="viewer-title" dir="auto" tabindex="-1"></h2><button id="viewer-close" type="button" class="quiet-button" aria-label="סגירת התצוגה">✕</button></div>
+<nav class="reader-nav" aria-label="מעבר בין עמודים">
+<button id="viewer-prev" type="button" class="secondary-button">→ הקודם</button>
+<label class="page-pick">עמוד <select id="viewer-page"></select></label>
+<button id="viewer-next" type="button" class="secondary-button">הבא ←</button>
+</nav>
+<div class="page-pair" data-cat-avoid>
+<figure><figcaption>תרגום</figcaption><img id="page-translated" alt=""></figure>
+<figure><figcaption>מקור</figcaption><img id="page-original" alt=""></figure>
+</div>
+<details class="more"><summary>הטקסטים בעמוד</summary><ul id="page-texts" class="page-texts"></ul></details>
+</section>
+</main>
+<footer class="app-footer"><span>כל הנתונים נשמרים במחשב שלכם.</span></footer>
+<script>window.UI_CONFIG = __CONFIG__;</script><script src="/cat.js"></script><script src="/profile.js"></script><script src="/comics.js"></script>
+</body></html>

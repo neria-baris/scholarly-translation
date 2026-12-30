@@ -51,6 +51,9 @@ class ReleaseError(Exception):
     pass
 
 
+WHATS_NEW = "scholarly_translation/ui/whats_new.json"
+
+
 def is_runtime_path(path: str) -> bool:
     """The runtime allow-list. Anything else (audit/, docs/, tests/, outputs/,
     .claude/, scripts/, prompts/, root LICENSE files, ...) is never published."""
@@ -231,6 +234,8 @@ def run(args, repo: Path = REPO_ROOT, out=print) -> int:
     if "requirements.txt" not in names:
         raise ReleaseError("requirements.txt is not part of the committed runtime files")
     blobs = {n: read_blob(repo, n) for n in names}
+    if WHATS_NEW in blobs and json.loads(blobs[WHATS_NEW])[0]["version"] != args.version:
+        raise ReleaseError(f"{WHATS_NEW} has no notes for {args.version} at its top (the app's What's new window)")
     templates = template_files(repo, args.dist_repo)
     with_exe = not getattr(args, "no_exe", False)
     notes_he = Path(args.notes_he_file).read_text(encoding="utf-8") if args.notes_he_file else ""

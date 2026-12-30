@@ -131,6 +131,15 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(json.loads(archive.read("release.json")), {"version": "1.2.0"})
         self.assertEqual(names, set(manifest.files) | {"release.json"})
 
+    def test_a_version_without_notes_in_the_whats_new_window_is_refused(self):
+        notes = self.repo / "scholarly_translation" / "ui" / "whats_new.json"
+        notes.write_text('[{"version": "1.1.0", "he": ["x"], "en": ["x"]}]')
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "notes")
+        with self.assertRaises(build_release.ReleaseError):
+            self.run_release()
+        self.assertEqual(self.run_release(version="1.1.0")[0], 0)
+
     def test_dirty_runtime_path_fails(self):
         (self.repo / "scholarly_translation" / "ui" / "web_ui.py").write_text("x = 2\n")
         with self.assertRaises(build_release.ReleaseError):

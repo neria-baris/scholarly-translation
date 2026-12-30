@@ -256,6 +256,15 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                 learning_holder[0] = LearningService(OUTPUT_ROOT.parent / "learning")
             return learning_holder[0]
 
+    comics_holder = []
+
+    def _comics():
+        with learning_lock:
+            if not comics_holder:
+                from ..comics.service import ComicJobs
+                comics_holder.append(ComicJobs(OUTPUT_ROOT.parent / "comics_library"))
+            return comics_holder[0]
+
     # ---- OpenAI account (Sign in with ChatGPT): plan usage first, API key on exhaustion ----
     # The browser only ever sees status booleans, the email, the plan state and times.
     plan_classes = _plan_classes()
@@ -321,20 +330,46 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
         require(_has_credential(configuration.resolve("translator")[1], keys), "missing_api_key")
         return configuration, _adapter_factory_for(configuration, keys)
 
+    def _providers_available(models):
+        """``{provider: whether it can be called now}`` (a key, or the ChatGPT plan)."""
+        available = {}
+        for entry in models:
+            if entry["provider"] not in available:
+                configuration = model_settings.build_configuration({"translator": {
+                    "source": "catalog", "provider": entry["provider"], "model": entry["model"]}})
+                available[entry["provider"]] = _has_credential(
+                    configuration.resolve("translator")[1], _key_snapshot(configuration))
+        return available
+
+    def _comic_action(path, data):
+        from ..comics.service import require
+        service, job_id = _comics(), data.get("id")
+        if path == "/comics/state":
+            from ..learning.controls import learning_model_options
+            models = learning_model_options()
+            return dict(service.state(), models=models, keys_available=_providers_available(models))
+        if path == "/comics/start":
+            configuration = service.configuration(job_id, data.get("model"), data.get("reading"))
+            keys = _key_snapshot(configuration)
+            require(all(_has_credential(configuration.resolve(role)[1], keys) for role in configuration.models),
+                    "missing_api_key")
+            return service.start(job_id, configuration, _adapter_factory_for(configuration, keys),
+                                 source_language=data.get("source_language"), model=data.get("model"),
+                                 reading=data.get("reading"), pages=data.get("pages"), budget_usd=data.get("budget_usd"))
+        if path == "/comics/pause":
+            return service.pause(job_id)
+        if path == "/comics/delete":
+            return service.delete(job_id)
+        if path == "/comics/page":
+            return service.page(job_id, data.get("page"))
+        require(False, "unknown_action")
+
     def _learning_action(path, data):
         from ..learning.contracts import require
         service = _learning()
         if path == "/learning/state":
             from ..learning.controls import learning_model_options
-            summary = service.summary()
-            summary["keys_available"] = {}
-            for entry in learning_model_options():
-                if entry["provider"] not in summary["keys_available"]:
-                    configuration = model_settings.build_configuration({"translator": {
-                        "source": "catalog", "provider": entry["provider"], "model": entry["model"]}})
-                    summary["keys_available"][entry["provider"]] = _has_credential(
-                        configuration.resolve("translator")[1], _key_snapshot(configuration))
-            return summary
+            return dict(service.summary(), keys_available=_providers_available(learning_model_options()))
         if path == "/learning/language":
             return service.select_language(data.get("language"))
         if path == "/learning/import-translation":
@@ -804,7 +839,14 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                 config = json.dumps({"token": token}, ensure_ascii=False)
                 self._reply(200, (UI_DIR / 'learning_help.html').read_text(encoding="utf-8").replace("__CONFIG__", config).encode("utf-8"), 'text/html')
                 return
-            if self.path in ("/learning.js", "/learning.css", "/learning-theme.css"):
+            if self.path == "/whats_new.json":
+                self._reply(200, (UI_DIR / "whats_new.json").read_bytes())
+                return
+            if urlparse(self.path).path == "/comics":
+                config = json.dumps({"token": token}, ensure_ascii=False)
+                self._reply(200, (UI_DIR / "comics.html").read_text(encoding="utf-8").replace("__CONFIG__", config).encode("utf-8"), "text/html")
+                return
+            if self.path in ("/learning.js", "/learning.css", "/learning-theme.css", "/comics.js", "/comics.css"):
                 name = self.path.removeprefix("/")
                 self._reply(200, (UI_DIR / name).read_bytes(), "text/javascript" if name.endswith(".js") else "text/css")
                 return
@@ -867,6 +909,54 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
             html = (UI_DIR / "ui.html").read_text(encoding="utf-8").replace("__CONFIG__", config)
             self._reply(200, html.encode("utf-8"), "text/html")
 
+        def _file(self, path, media_type, name=None) -> None:
+            with path.open("rb") as handle:
+                self.send_response(200)
+                self.send_header("Content-Type", media_type)
+                if name:
+                    self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + quote(name))
+                self.send_header("Content-Length", str(os.fstat(handle.fileno()).st_size))
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.end_headers()
+                shutil.copyfileobj(handle, self.wfile, 1 << 20)
+
+        def _comic_error(self, code) -> None:
+            self._json(400, {"error": "הפעולה לא הושלמה.", "code": code})
+
+        def _comic_upload(self, name, length) -> None:
+            from ..comics.service import ComicServiceError
+            try:
+                self._json(200, _comics().add(name, self.rfile, length))
+            except ConnectionError:
+                self.close_connection = True
+            except ComicServiceError as exc:
+                self._comic_error(exc.code)
+                self.close_connection = True     # part of the body may be unread
+            except OSError:
+                self._comic_error("disk")
+                self.close_connection = True
+
+        def _comic(self, path, data) -> None:
+            from ..comics.service import ComicServiceError
+            try:
+                if path == "/comics/image":
+                    self._file(_comics().image(data.get("id"), data.get("page"), data.get("original") is True), "image/png")
+                elif path == "/comics/download":
+                    target, name, media_type = _comics().download(data.get("id"), data.get("format"))
+                    try:
+                        self._file(target, media_type, name)
+                    finally:
+                        target.unlink(missing_ok=True)
+                else:
+                    self._json(200, _comic_action(path, data))
+            except ComicServiceError as exc:
+                self._comic_error(exc.code)
+            except ConnectionError:              # the window was closed during a download
+                self.close_connection = True
+            except OSError:
+                self._comic_error("disk")
+
         def do_POST(self) -> None:
             origin = self.headers.get("Origin")
             expected = f"http://127.0.0.1:{self.server.server_port}"
@@ -886,10 +976,13 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                 length = int(self.headers.get("Content-Length", "-1"))
             except ValueError:
                 length = -1
+            route = urlparse(self.path)
+            if route.path == "/comics/upload":
+                self._comic_upload(parse_qs(route.query).get("name", [""])[0], length)
+                return
             if length < 0 or length > MAX_UPLOAD:
                 self._json(413, {"error": "invalid or oversized request"})
                 return
-            route = urlparse(self.path)
             if route.path == "/learning/upload-epub":
                 from ..learning.contracts import LearningError
                 if length > MAX_FILE_BYTES:
@@ -962,6 +1055,9 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     else:
                         set_auto_update(enabled)
                         self._json(200, {"ok": True, "auto_update": enabled})
+                    return
+                if route.path.startswith("/comics/"):
+                    self._comic(route.path, data)
                     return
                 if route.path.startswith("/learning/"):
                     from ..learning.contracts import LearningError

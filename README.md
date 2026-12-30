@@ -101,6 +101,17 @@ Stage/chapter progress and observed estimated spend, held funds, remaining budge
 local reuse and provider cache tokens are separate. Software acceptance does not
 establish scholarly quality; the representative human pilot remains pending.
 
+### Manga and comics
+
+`/comics` (the "מנגה וקומיקס" button) translates a CBZ/ZIP/PDF or an image, up to 500 MB, from Japanese,
+English, French or Spanish into Hebrew inside the balloons: page range, model, who reads the page (the chosen
+model or Sol), a hard budget, pause and resume, side-by-side view, PDF/CBZ download. Every finished page is
+saved and never paid for again. Files are kept in `comics_library/` in the application's data folder. Image
+edits of sound effects stay a command-line option (`python -m scholarly_translation.comics.pipeline`).
+
+`scholarly_translation/ui/whats_new.json` holds the notes of the "What's new" line and window; the release
+script refuses a version that is not its first entry.
+
 ## Run tests
 
 ```

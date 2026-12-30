@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -65,6 +66,9 @@ MOCK_CONFIG = {"schema_version": 1, "providers": {"mock": {"type": "mock"}},
                                                   "max_output_tokens": DEFAULT_OUTPUT_TOKENS}}
                           for role in ("translator", "semantic_reviewer", "chapter_qa")}}
 _FATAL = (OpenAIConfigurationError, ModelConfigError)
+
+
+_PDFIUM = threading.Lock()        # the PDF library serves one thread at a time
 
 
 class ComicPipelineError(Exception):
@@ -169,16 +173,24 @@ def open_input(path, stack):
                 for i in members]
     if suffix == ".pdf":
         import pypdfium2
-        document = stack.enter_context(contextlib.closing(pypdfium2.PdfDocument(str(path))))
+        with _PDFIUM:
+            document = pypdfium2.PdfDocument(str(path))
+            count = len(document)
+
+        def close():
+            with _PDFIUM:
+                document.close()
+        stack.callback(close)
 
         def render(index):
-            page = document[index]
-            try:
-                image = page.render(scale=PDF_RENDER_SCALE).to_pil().convert("RGB")
-            finally:
-                page.close()
+            with _PDFIUM:
+                page = document[index]
+                try:
+                    image = page.render(scale=PDF_RENDER_SCALE).to_pil().convert("RGB")
+                finally:
+                    page.close()
             return image, _png_bytes(image)
-        return [("%s-p%03d" % (path.stem, i + 1), (lambda i=i: render(i))) for i in range(len(document))]
+        return [("%s-p%03d" % (path.stem, i + 1), (lambda i=i: render(i))) for i in range(count)]
     raise ComicPipelineError("unsupported input (use an image, a folder, .cbz/.zip or .pdf)")
 
 

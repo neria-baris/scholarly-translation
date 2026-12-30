@@ -340,3 +340,12 @@ html[dir=rtl] .opt-group-title:before{box-shadow:-7px 0 0 var(--gold),-14px 0 0 
 @media(max-width:650px){.pixel-book.bindery{height:250px}.bd-stage{transform:scale(.78);transform-origin:50% 100%}.bd-window{width:62px;height:72px;inset-inline-end:16px}.bd-window:before{left:29px}.bd-window:after{top:36px}.bd-props .bd-glass,.bd-props .bd-stamper,.bd-props .bd-ink,.bd-props .bd-quill{display:none}.bd-props{width:40px;right:8px}.bd-perch{display:none}}
 .result-notice{background:var(--warn-100);border-color:#efd6a0;color:#5c4210}
 .result-book-host .bd-stage{transform:scale(.84);transform-origin:50% 100%}
+/* What's new: one quiet line under the headline, and its window. */
+.whats-new-line{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:12px;padding:7px 14px;border:1px solid var(--border-2);border-radius:999px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:13px;text-align:start;cursor:pointer}
+.whats-new-line[hidden]{display:none}
+.whats-new-line:hover{border-color:var(--green-600);background:var(--green-50)}
+#whats-new-version{font-weight:650;color:var(--green-800);white-space:nowrap}
+.whats-new-line.unread::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--clay)}
+#whats-new-dialog{width:min(620px,calc(100% - 32px));max-height:min(80vh,720px);overflow:auto}
+.whats-new-list h3{margin:18px 0 6px;font-family:var(--display);font-size:18px;color:var(--green-900)}
+.whats-new-list ul{margin:0;padding-inline-start:20px;font-size:14px;line-height:1.7}.whats-new-list li{margin-bottom:6px}

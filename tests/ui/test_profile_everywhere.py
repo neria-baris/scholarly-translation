@@ -14,7 +14,7 @@ from scholarly_translation.ui.web_ui import make_handler
 ROOT = Path(__file__).resolve().parents[2]
 UI_DIR = ROOT / "scholarly_translation" / "ui"
 TOKEN = "profile-token-UNIQUE-42"
-PAGES = ("/", "/learning", "/help", "/learning/help", "/keys-guide")
+PAGES = ("/", "/learning", "/help", "/learning/help", "/keys-guide", "/comics")
 HELP_PAGES = ("/help", "/learning/help", "/keys-guide")
 
 

@@ -1,5 +1,6 @@
 """UI-LIBRARY-REDESIGN: theme layer, bundled typeface, logo and the library cat (contract
 audit/contracts/ui_library_redesign.md). Static text checks plus a live route check."""
+import json
 import re
 import threading
 import unittest
@@ -36,7 +37,7 @@ class RedesignStaticTests(unittest.TestCase):
         self.assertIn('data-i18n="brand"', header)  # the brand name keeps its translation
         # Every page shows the cat logo (the desktop app's icon) in the browser tab. The old inline
         # SVG icon had raw '#' colours, which a data URL reads as a fragment, so it never rendered.
-        for page in ("ui.html", "learning.html", "help.html", "keys_guide.html", "learning_help.html"):
+        for page in ("ui.html", "learning.html", "help.html", "keys_guide.html", "learning_help.html", "comics.html"):
             self.assertEqual(re.findall(r'<link rel="icon"[^>]*>', _read(page)),
                              ['<link rel="icon" href="/favicon.ico" type="image/x-icon">'], page)
 
@@ -132,6 +133,19 @@ class ResultFixTests(unittest.TestCase):
         js = _read("ui.js")
         self.assertNotIn("returnt(", js)
         self.assertIn("if(currentJob.settings.model==='auto')return t('תצוגת ניסיון',\"Trial preview\");", js)
+
+
+class WhatsNewTests(unittest.TestCase):
+    def test_every_version_has_the_same_notes_in_both_languages(self):
+        entries = json.loads(_read("whats_new.json"))
+        self.assertGreater(len(entries), 1)
+        for entry in entries:
+            self.assertRegex(entry["version"], r"^\d+\.\d+\.\d+$")
+            self.assertEqual(len(entry["he"]), len(entry["en"]))
+            for he, en in zip(entry["he"], entry["en"]):
+                self.assertIn(":", he[:60] if entry is entries[0] else he + ":")   # the line shows the words before it
+                self.assertNotRegex(en, "[\u0590-\u05ff]")
+        self.assertIn('id="whats-new-button"', _read("ui.html"))
 
 
 class LearningWindowTests(unittest.TestCase):
