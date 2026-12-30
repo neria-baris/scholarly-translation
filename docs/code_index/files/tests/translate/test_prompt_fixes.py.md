@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_prompt_fixes.py](../../../../../tests/translate/test_prompt_fixes.py)
 - Kind: python
-- Lines: 127
+- Lines: 119
 
 ## Module docstring
 
@@ -59,18 +59,17 @@
 - **class `TranslationPrefixTests(unittest.TestCase)`** [L17-32]
 - **test `TranslationPrefixTests.test_guidelines_are_not_labelled_as_data`** [L18-24]: `def test_guidelines_are_not_labelled_as_data(self)`
 - **test `TranslationPrefixTests.test_correction_prompt_keeps_everything_outside_the_issues`** [L26-32]: `def test_correction_prompt_keeps_everything_outside_the_issues(self)`
-- **class `ReviewPromptTests(unittest.TestCase)`** [L35-92]
-- **test `ReviewPromptTests.test_dash_rule_narrowed_everywhere`** [L36-42]: `def test_dash_rule_narrowed_everywhere(self)`
-- **test `ReviewPromptTests.test_verdict_rule_matches_parser`** [L44-54]: `def test_verdict_rule_matches_parser(self)`
-- **test `ReviewPromptTests.test_chapter_qa_maps_every_check_to_an_allowed_category`** [L56-62]: `def test_chapter_qa_maps_every_check_to_an_allowed_category(self)`
-- **test `ReviewPromptTests.test_unit_review_checks_departures_not_inconsistency`** [L64-67]: `def test_unit_review_checks_departures_not_inconsistency(self)`
-- **test `ReviewPromptTests.test_candidate_comparison_has_no_unfilled_placeholder`** [L69-74]: `def test_candidate_comparison_has_no_unfilled_placeholder(self)`
-- **test `ReviewPromptTests.test_notebook_mode_replaces_the_persistent_state_task`** [L76-85]: `def test_notebook_mode_replaces_the_persistent_state_task(self)`
-- **test `ReviewPromptTests.test_ground_span_accepts_json_escaped_copy`** [L87-92]: `def test_ground_span_accepts_json_escaped_copy(self)`
-- **class `NotebookAndNamesPromptTests(unittest.TestCase)`** [L95-106]
-- **test `NotebookAndNamesPromptTests.test_keeper_gives_chapter_number_and_language`** [L96-99]: `def test_keeper_gives_chapter_number_and_language(self)`
-- **test `NotebookAndNamesPromptTests.test_voice_step_states_output_shape`** [L101-106]: `def test_voice_step_states_output_shape(self)`
-- **class `LearningPromptTests(unittest.TestCase)`** [L109-123]
-- **test `LearningPromptTests.test_each_version_sends_one_output_schema`** [L110-117]: `def test_each_version_sends_one_output_schema(self)`
-- **test `LearningPromptTests.test_open_vocabulary_allows_the_dictionary_field`** [L119-123]: `def test_open_vocabulary_allows_the_dictionary_field(self)`
+- **class `ReviewPromptTests(unittest.TestCase)`** [L35-84]
+- **test `ReviewPromptTests.test_dash_rule_narrowed_everywhere`** [L36-41]: `def test_dash_rule_narrowed_everywhere(self)`
+- **test `ReviewPromptTests.test_verdict_rule_matches_parser`** [L43-53]: `def test_verdict_rule_matches_parser(self)`
+- **test `ReviewPromptTests.test_chapter_qa_maps_every_check_to_an_allowed_category`** [L55-61]: `def test_chapter_qa_maps_every_check_to_an_allowed_category(self)`
+- **test `ReviewPromptTests.test_unit_review_checks_departures_not_inconsistency`** [L63-66]: `def test_unit_review_checks_departures_not_inconsistency(self)`
+- **test `ReviewPromptTests.test_notebook_mode_replaces_the_persistent_state_task`** [L68-77]: `def test_notebook_mode_replaces_the_persistent_state_task(self)`
+- **test `ReviewPromptTests.test_ground_span_accepts_json_escaped_copy`** [L79-84]: `def test_ground_span_accepts_json_escaped_copy(self)`
+- **class `NotebookAndNamesPromptTests(unittest.TestCase)`** [L87-98]
+- **test `NotebookAndNamesPromptTests.test_keeper_gives_chapter_number_and_language`** [L88-91]: `def test_keeper_gives_chapter_number_and_language(self)`
+- **test `NotebookAndNamesPromptTests.test_voice_step_states_output_shape`** [L93-98]: `def test_voice_step_states_output_shape(self)`
+- **class `LearningPromptTests(unittest.TestCase)`** [L101-115]
+- **test `LearningPromptTests.test_each_version_sends_one_output_schema`** [L102-109]: `def test_each_version_sends_one_output_schema(self)`
+- **test `LearningPromptTests.test_open_vocabulary_allows_the_dictionary_field`** [L111-115]: `def test_open_vocabulary_allows_the_dictionary_field(self)`
 

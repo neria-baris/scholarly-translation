@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_user_terms.py](../../../../../tests/translate/test_user_terms.py)
 - Kind: python
-- Lines: 172
+- Lines: 187
 
 ## Module docstring
 
@@ -25,11 +25,11 @@
 
 ### Standard library
 
-- `http` (lines 123)
+- `http` (lines 138)
 - `json` (lines 3)
 - `pathlib` (lines 7)
 - `tempfile` (lines 4)
-- `threading` (lines 124)
+- `threading` (lines 139)
 - `time` (lines 5)
 - `unittest` (lines 6, 8)
 - `urllib` (lines 9, 10)
@@ -60,24 +60,26 @@
 
 ## Classes and functions
 
-- **class `UserGlossaryTests(unittest.TestCase)`** [L22-56]
+- **class `UserGlossaryTests(unittest.TestCase)`** [L22-63]
 - **test `UserGlossaryTests.test_text_form_round_trip`** [L23-27]: `def test_text_form_round_trip(self)`
-- **test `UserGlossaryTests.test_invalid_lines_name_their_line`** [L29-35]: `def test_invalid_lines_name_their_line(self)`
-- **test `UserGlossaryTests.test_later_duplicate_wins_and_targets_stay_apart`** [L37-40]: `def test_later_duplicate_wins_and_targets_stay_apart(self)`
-- **test `UserGlossaryTests.test_save_and_load`** [L42-51]: `def test_save_and_load(self)`
-- **test `UserGlossaryTests.test_applicable_matches_cjk_substrings_and_latin_words`** [L53-56]: `def test_applicable_matches_cjk_substrings_and_latin_words(self)`
-- **class `NotebookTests(unittest.TestCase)`** [L59-84]
-- **method `NotebookTests._notebook`** [L60-65]: `def _notebook(self)`
-- **test `NotebookTests.test_user_term_is_binding_human_and_shadows_the_model_choice`** [L67-76]: `def test_user_term_is_binding_human_and_shadows_the_model_choice(self)`
-- **test `NotebookTests.test_keeper_cannot_change_a_user_term`** [L78-84]: `def test_keeper_cannot_change_a_user_term(self)`
-- **class `PipelineTests(unittest.TestCase)`** [L87-118]
-- **method `PipelineTests._job`** [L88-89]: `def _job(self, terms)`
-- **test `PipelineTests.test_seed_enters_notebook_and_name_table_first`** [L91-103]: `def test_seed_enters_notebook_and_name_table_first(self)`
-- **test `PipelineTests.test_no_terms_changes_nothing`** [L105-109]: `def test_no_terms_changes_nothing(self)`
-- **test `PipelineTests.test_term_missing_finding_for_a_user_term`** [L111-118]: `def test_term_missing_finding_for_a_user_term(self)`
-- **class `GlossaryHTTPTests(unittest.TestCase)`** [L121-168]
-- **method `GlossaryHTTPTests.setUp`** [L122-131]: `def setUp(self)`
-- **method `GlossaryHTTPTests.tearDown`** [L133-138]: `def tearDown(self)`
-- **method `GlossaryHTTPTests.post`** [L140-144]: `def post(self, route, payload)`
-- **test `GlossaryHTTPTests.test_save_load_and_job_snapshot`** [L146-168]: `def test_save_load_and_job_snapshot(self)`
+- **test `UserGlossaryTests.test_a_term_may_hold_the_dividing_signs`** [L29-33]: `def test_a_term_may_hold_the_dividing_signs(self)`
+- **test `UserGlossaryTests.test_invalid_lines_name_their_line`** [L35-41]: `def test_invalid_lines_name_their_line(self)`
+- **test `UserGlossaryTests.test_later_duplicate_wins_and_targets_stay_apart`** [L43-46]: `def test_later_duplicate_wins_and_targets_stay_apart(self)`
+- **test `UserGlossaryTests.test_save_and_load`** [L48-57]: `def test_save_and_load(self)`
+- **test `UserGlossaryTests.test_applicable_matches_cjk_substrings_and_latin_words`** [L59-63]: `def test_applicable_matches_cjk_substrings_and_latin_words(self)`
+- **class `NotebookTests(unittest.TestCase)`** [L66-99]
+- **method `NotebookTests._notebook`** [L67-72]: `def _notebook(self)`
+- **test `NotebookTests.test_user_term_is_binding_human_and_shadows_the_model_choice`** [L74-83]: `def test_user_term_is_binding_human_and_shadows_the_model_choice(self)`
+- **test `NotebookTests.test_terms_that_differ_by_case_are_both_kept`** [L85-91]: `def test_terms_that_differ_by_case_are_both_kept(self)`
+- **test `NotebookTests.test_keeper_cannot_change_a_user_term`** [L93-99]: `def test_keeper_cannot_change_a_user_term(self)`
+- **class `PipelineTests(unittest.TestCase)`** [L102-133]
+- **method `PipelineTests._job`** [L103-104]: `def _job(self, terms)`
+- **test `PipelineTests.test_seed_enters_notebook_and_name_table_first`** [L106-118]: `def test_seed_enters_notebook_and_name_table_first(self)`
+- **test `PipelineTests.test_no_terms_changes_nothing`** [L120-124]: `def test_no_terms_changes_nothing(self)`
+- **test `PipelineTests.test_term_missing_finding_for_a_user_term`** [L126-133]: `def test_term_missing_finding_for_a_user_term(self)`
+- **class `GlossaryHTTPTests(unittest.TestCase)`** [L136-183]
+- **method `GlossaryHTTPTests.setUp`** [L137-146]: `def setUp(self)`
+- **method `GlossaryHTTPTests.tearDown`** [L148-153]: `def tearDown(self)`
+- **method `GlossaryHTTPTests.post`** [L155-159]: `def post(self, route, payload)`
+- **test `GlossaryHTTPTests.test_save_load_and_job_snapshot`** [L161-183]: `def test_save_load_and_job_snapshot(self)`
 

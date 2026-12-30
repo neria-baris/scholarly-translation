@@ -42,7 +42,7 @@
 
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 37, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 65, import)
-- [scholarly_translation/translate/translation.py](translation.py.md) (line 37, import)
+- [scholarly_translation/translate/translation.py](translation.py.md) (line 36, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 19, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 18, import)
 - [tests/translate/test_lit_budget_prompts.py](../../tests/translate/test_lit_budget_prompts.py.md) (line 13, import)

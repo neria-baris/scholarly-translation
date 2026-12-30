@@ -52,7 +52,7 @@
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 14, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 9, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 13, import)
-- [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 21, import)
+- [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 23, import)
 - [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 20, import)
 - [tests/sources/test_ocr.py](../../tests/sources/test_ocr.py.md) (line 15, import)
 - [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 7, import)

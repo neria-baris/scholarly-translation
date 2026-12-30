@@ -73,7 +73,7 @@
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 12, import)
 - [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 15, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 14, import)
-- [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 22, import)
+- [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 24, import)
 - [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 22, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 21, import)
 - [tests/translate/test_context_strategy.py](../../tests/translate/test_context_strategy.py.md) (line 22, import)

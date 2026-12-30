@@ -54,7 +54,6 @@
 - [scholarly_translation/sources/epub_extract.py](../sources/epub_extract.py.md) (line 31, import)
 - [scholarly_translation/sources/pdf_extract.py](../sources/pdf_extract.py.md) (line 18, import)
 - [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 13, import)
-- [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 36, import)
 - [scholarly_translation/translate/translation_memory.py](../translate/translation_memory.py.md) (line 13, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 35, import)
 - [tests/core/test_data_spine.py](../../tests/core/test_data_spine.py.md) (line 12, import)

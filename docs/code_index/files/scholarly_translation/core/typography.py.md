@@ -42,7 +42,7 @@
 
 ## Imported by
 
-- [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 15, import)
+- [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 14, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 18, import)
 - [tests/core/test_typography.py](../../tests/core/test_typography.py.md) (line 4, import)
 

@@ -44,7 +44,7 @@
 
 ## Imported by
 
-- [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 37, import)
+- [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 34, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 16, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 20, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 8, import)
