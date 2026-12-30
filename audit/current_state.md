@@ -1,7 +1,7 @@
 # Current state - QUEUE and REFUSED-KEY done, not yet released (Claude Code conductor, 2026-12-30)
 Contract audit/contracts/queue_and_refused_key.md. Documents and comics started while another one runs wait in line; several files can be chosen together. A refused key or an empty account stops the job at once.
 The approved paid try (Torrezno pages 3,37-40, Luna, ceiling 0.50 USD) did not translate anything: OpenAI refuses the saved key (401). Its folder is outputs/comics/trial-window (ignored by Git).
-Review levels: `thorough` is practically `checked` (0.1%-0.4% of the words differ in treatment); nothing changed, the user decides.
+Review levels: `thorough` is practically `checked` (at most 0.4% of a book's words are treated differently); nothing changed, the user decides.
 Uncommitted: only the untracked comic PDF (do not commit).
 User decisions: a working OpenAI key; whether to merge `thorough` into `checked`; release 1.0.3; 23 old upload folders.
 Next action: when the user has saved a working key, run the same five pages through the window, compare them with the source, then ask about 1.0.3.

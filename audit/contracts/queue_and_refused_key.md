@@ -18,7 +18,9 @@ times, with waits, holding the worst-case price of each attempt.
   Comics: each file is started from its own form.
 
 ## Review levels: measured on eight saved translations (no new calls)
-- `thorough` differs from `checked` only in units of up to three words: 0.1%-0.4% of the words of a book.
-- `checked` against `fast`: 25%-92% of the units were corrected; 2.2-6.2 times the price.
+- `thorough` differs from `checked` only in units of up to three words: at most 0.4% of the words
+  of a book; 2%-6% in two short Japanese articles.
+- `checked` against `fast`: 31%-92% of the reviewed units were corrected, 2.7-6.6 edits per 1000 words in books
+  (part of them only add a name's other half); 2.2-6.2 times the price.
 - The profiles (scholarly, literary) differ only in the style text of the prompt; no pair of runs exists to measure them.
 No level was changed.
