@@ -32,6 +32,8 @@ from ..translate import chapter_pipeline
 from . import model as comic_model
 from . import review as comic_review
 from . import edit as comic_edit
+from ..app_paths import atomic_write_text
+from ..budget.reasoning_budget import review_reasoning_headroom
 from ..core import target_languages
 from . import records
 from ..translate.job_blocks import AUTO_ACCEPT_BELOW_USD, AUTO_ACCEPT_MAX_STREAK, AUTO_RETRY_DELAYS
@@ -263,19 +265,14 @@ class _Context:
                  review_unit="page", recheck=True):
         self.job_id, self.configuration, self.store, self.journal = job_id, configuration, store, journal
         self.budget_usd, self.adapter_factory, self.sleep = budget_usd, adapter_factory, sleep
-        selection, _ = configuration.resolve(ROLE)
-        self.selection = selection
-        self.model_cap = selection.capabilities.max_output_tokens or DEFAULT_OUTPUT_TOKENS
         self.shared_cap = max(s.capabilities.max_output_tokens or 4096 for s in configuration.models.values())
         self.stopped = None
-        self.replays = 0
         self.review = review
         self.review_unit, self.recheck = review_unit, recheck
         self.editor = None
         self.placement_check = False
         # reading the page (recognition, re-reading, sign location, placement) may use its own model
         self.recognizer_role = RECOGNIZER_ROLE if RECOGNIZER_ROLE in configuration.models else ROLE
-        self.fallbacks = []
         comic_review.parse_scope(review_unit)
         self.review_role = REVIEW_ROLE if REVIEW_ROLE in configuration.models else ROLE
 
@@ -302,19 +299,70 @@ class _Context:
         except RuntimeControlsError:
             return False
 
+    def recover_lost(self):
+        """A run that was killed, or an adapter that raised, leaves a call without an outcome, which
+        blocks every later call. Under the same rule as ``release_stop`` its worst-case charge stays
+        on the account and the step counts as failed, so the next attempt may be sent. False when
+        there is no such call or it may have cost AUTO_ACCEPT_BELOW_USD or more."""
+        lost = [s for s in self.journal.job_steps(self.job_id) if s["status"] in ("unknown", "dispatched")]
+        events = {s["event_id"] for s in lost} - {None}
+        for event in events:
+            with contextlib.suppress(RuntimeControlsError):      # already recorded as uncertain
+                self.store.settle(event, token_usage={}, estimate="not_metered", outcome="interrupted")
+        if not lost or sum(c["held_usd"] for c in self.store.uncertain_calls(self.job_id)
+                           if c["event_id"] in events) >= AUTO_ACCEPT_BELOW_USD:
+            return False
+        for step in lost:
+            self.journal.mark_failed(step["identity"], "the outcome of this call was lost; its cost hold is kept")
+        return True
+
+    def _steps(self, stage, cap, role):
+        """``(row, dependencies)`` of the journaled steps of one stage, output limit and model."""
+        model = self.configuration.resolve(role)[0].model
+        return [(s, json.loads(s["dependencies_json"])["inputs"]) for s in self.journal.job_steps(self.job_id)
+                if s["stage"] == stage and s["call_output_cap"] == cap and s["model"] == model]
+
+    def _larger_cap(self, prompt, role, cap, wanted):
+        """``cap`` raised towards ``wanted`` within the model's and the task's limits, when the
+        request still fits the model's context."""
+        selection, _ = self.configuration.resolve(role)
+        raised = min(wanted, selection.capabilities.max_output_tokens or DEFAULT_OUTPUT_TOKENS, self.shared_cap)
+        return raised if raised > cap and chapter_pipeline._fits(prompt, selection, raised) else cap
+
+    def _first_cap(self, stage, prompt, dependencies, wanted_cap, role):
+        """The first attempt's output limit, with room for the model's reasoning (it counts as output)."""
+        selection, _ = self.configuration.resolve(role)
+        cap = max(256, min(wanted_cap, selection.capabilities.max_output_tokens or DEFAULT_OUTPUT_TOKENS,
+                           self.shared_cap))
+        try:
+            headroom = review_reasoning_headroom(selection)
+        except ValueError:
+            headroom = 0
+        # An answer paid for without the added room (an earlier version) is replayed, not bought again.
+        if not headroom or any(row["status"] in ("received", "validated", "completed")
+                               and {k: v for k, v in inputs.items() if k != "attempt"} == dependencies
+                               for row, inputs in self._steps(stage, cap, role)):
+            return cap
+        return self._larger_cap(prompt, role, cap, cap + headroom)
+
+    def _was_truncated(self, stage, cap, role, deps):
+        rows = [row for row, inputs in self._steps(stage, cap, role) if inputs == deps and row["raw_json"]]
+        return bool(rows) and json.loads(rows[-1]["raw_json"])["status"] == "failed_truncated"
+
     def call(self, stage, prompt, validator, dependencies, wanted_cap, role=ROLE):
         """One controlled call with the automatic retry rule: a failed, truncated or invalid answer
         is resent (a new attempt number gives a new identity) while this failure row has cost less
-        than AUTO_ACCEPT_BELOW_USD and is shorter than AUTO_ACCEPT_MAX_STREAK; otherwise it raises."""
-        cap = max(256, min(wanted_cap, self.model_cap, self.shared_cap))
+        than AUTO_ACCEPT_BELOW_USD and is shorter than AUTO_ACCEPT_MAX_STREAK; otherwise it raises.
+        A cut-off answer is resent with twice the room."""
+        dependencies = json.loads(json.dumps(dependencies))      # as the journal returns them
+        cap = self._first_cap(stage, prompt, dependencies, wanted_cap, role)
         base, failures, attempt, skipped = self.spent(), 0, 0, 0
         while True:
             deps = dict(dependencies, attempt=attempt) if attempt else dict(dependencies)
             try:
-                parsed, replay = chapter_pipeline._controlled(
+                parsed, _ = chapter_pipeline._controlled(
                     self.job_id, role, stage, prompt, self.configuration, cap, self.store, self.journal,
                     self.budget_usd, MAX_CALLS, self.shared_cap, validator, deps, self.adapter_factory)
-                self.replays += int(replay)
                 return parsed
             except chapter_pipeline.PipelinePaused:
                 raise
@@ -326,15 +374,22 @@ class _Context:
                 if failures > AUTO_ACCEPT_MAX_STREAK or not self.release_stop(base):
                     self.stopped = str(exc)
                     raise
-            except (chapter_pipeline.ChapterPipelineError, comic_model.ComicModelError) as exc:
+            except (chapter_pipeline.ChapterPipelineError, comic_model.ComicModelError, RuntimeControlsError) as exc:
                 message = str(exc)
+                truncated = self._was_truncated(stage, cap, role, deps)
                 if message.startswith("previous call failed"):
                     attempt += 1      # an earlier attempt of this row (a rerun): go on to the next one
+                    if truncated:
+                        cap = self._larger_cap(prompt, role, cap, cap * 2)
                     skipped += 1
                     if skipped > 10 * AUTO_ACCEPT_MAX_STREAK:
                         raise
                     continue
                 if "unknown" in message and "refused" in message:
+                    if not self.recover_lost():
+                        raise
+                    continue
+                if isinstance(exc, RuntimeControlsError) and not self.recover_lost():
                     raise
                 failures += 1
                 if (failures > AUTO_ACCEPT_MAX_STREAK or not self.release_stop(base)
@@ -345,12 +400,14 @@ class _Context:
                     # the separate recognition model keeps failing at the provider: read the rest of
                     # the run with the translator's model instead of waiting on it
                     self.recognizer_role = role = ROLE
-                    self.fallbacks.append(stage)
+                    cap = self._first_cap(stage, prompt, dependencies, wanted_cap, role)
                     attempt += 1
                     continue
                 delay = 0 if invalid else AUTO_RETRY_DELAYS[min(failures, len(AUTO_RETRY_DELAYS)) - 1]
                 if delay:
                     self.sleep(delay)
+                if truncated:
+                    cap = self._larger_cap(prompt, role, cap, cap * 2)
                 attempt += 1
 
 
@@ -390,7 +447,8 @@ def check_placement(ctx, stages, page, image, base_deps):
             region["warnings"].append("placement_snap_failed")
             continue
         region.update({key: candidate.get(key) for key in ("bbox", "interior", "background", "plain_background",
-                                                            "line_height", "confidence", "balloon")})
+                                                            "line_height", "confidence", "balloon", "words")})
+        region["source_box"] = pixels
         region["warnings"].append("placement_fixed")
 
 
@@ -529,20 +587,6 @@ def _dist(boxes, x, y):
     return best if best is not None else float("inf")
 
 
-def _contains(outer, inner):
-    return outer[0] <= inner[0] and outer[1] <= inner[1] and outer[2] >= inner[2] and outer[3] >= inner[3]
-
-
-def _area_boxes(region):
-    """Boxes a region occupies: its lettering box and each row of its text area."""
-    boxes = [region["bbox"]]
-    interior = region.get("interior")
-    if interior:
-        step = interior["step"]
-        boxes += [[a, y, b, y + step] for y, a, b in interior["rows"]]
-    return boxes
-
-
 def make_room(regions):
     """``room``: the whole balloon area, kept off the neighbours, for text that does not fit
     the lettering shape."""
@@ -643,40 +687,6 @@ def draw_footnotes(image, notes, pack=None):
         draw.text((x, y), visual, font=font, fill=(20, 20, 20))
         y += line_h
     return image
-
-
-def stages_font(pack):
-    from . import typeset
-    return typeset.font_for(pack.code if pack else "he")
-
-
-KEEP_FLAT_DEGREES = 6.0   # kept lettering slanted less than this is restored by pasting the original
-
-
-def keep_original(base, image, region, mirror, editor=None, source_language=None, locate=None):
-    """Lettering the translator chose to keep (a name, a word readable as it stands) stays in
-    the original. On a mirrored page it must read the right way: flat lettering is restored by
-    pasting the unmirrored original at its mirrored place (free); slanted lettering, whose
-    perspective would turn the wrong way, is re-lettered with the same original text by the
-    image model when one is available. Returns the method."""
-    region["edited"] = True
-    if not mirror:
-        return "kept"
-    width, height = image.size
-    angle = abs(comic_edit.lettering_geometry(image, region)["angle"])
-    if angle > KEEP_FLAT_DEGREES and editor is not None:
-        target = records.mirror_region(region, width)
-        try:
-            editor.edit(base, dict(target, kind="sign"), region["source_text"],
-                        comic_model.LANGUAGE_NAMES.get(source_language, "the original language"), False,
-                        (lambda img, reg, src=region["source_text"]: locate(img, reg, src)) if locate else None)
-            return "kept-relettered"
-        except comic_edit.SignEditError as exc:
-            region["warnings"].append("keep_edit_failed: %s" % exc)
-    x0, y0, x1, y1 = region["bbox"]
-    box = (max(0, x0 - 3), max(0, y0 - 3), min(width, x1 + 3), min(height, y1 + 3))
-    base.paste(image.crop(box), (width - box[2], box[1]))
-    return "kept"
 
 
 def _render(stages, image, regions, mirror, editor=None, pack=None, locate=None, source_language=None):
@@ -863,7 +873,6 @@ def _unit_deps(unit, stages, source_language, target_code, stage):
 def _review_unit(ctx, stages, unit, images, notebook, source_language, target_code):
     by_label = {comic_review.label(r): (page, r) for page, regions in unit for r in regions}
     labels = list(by_label)
-    kinds = {name: r["kind"] for name, (_, r) in by_label.items()}
     issues = ctx.call(
         REVIEW_STAGE, comic_review.critic_prompt(unit, images, notebook, source_language, target_code),
         lambda result: comic_review.parse_critique(result.text, labels),
@@ -871,17 +880,46 @@ def _review_unit(ctx, stages, unit, images, notebook, source_language, target_co
         _cap(6144, len(labels), 300), role=ctx.review_role)
     for page, _ in unit:
         page["reviewed"] = page.get("reviewed", 0) + sum(1 for i in issues if by_label[i["id"]][0] is page)
-    rereads, pending, changed = {}, {}, set()
+    rereads, changed = {}, set()
     for issue in issues:
         page, region = by_label[issue["id"]]
         record = region["translation"].setdefault("review", {"issues": [], "applied": [], "notes": []})
         record["issues"].append(issue)
         if issue["category"] == comic_review.SOURCE_READING:
             rereads.setdefault(issue["id"], issue)
+
+    def apply(findings):
+        changed.update(_apply_issues(ctx, stages, unit, images, by_label, findings, notebook, source_language,
+                                     target_code))
+    apply([i for i in issues if i["id"] not in rereads])
+    if rereads:
+        reread = _reread(ctx, stages, unit, images, by_label, rereads, notebook, source_language, target_code)
+        changed.update(rereads)
+        # Findings beside a doubt about the source stand when the reading was confirmed; a new
+        # reading was translated afresh, so there they are only recorded.
+        others = [i for i in issues if i["id"] in rereads and i["category"] != comic_review.SOURCE_READING]
+        for issue in others:
+            if issue["id"] in reread:
+                by_label[issue["id"]][1]["translation"]["review"]["notes"].append(issue)
+        apply([i for i in others if i["id"] not in reread])
+    if changed and ctx.recheck:
+        focus = sorted(changed)
+        notes = ctx.call(
+            REVIEW_STAGE,
+            comic_review.critic_prompt(unit, images, notebook, source_language, target_code, focus=set(focus)),
+            lambda result: comic_review.parse_critique(result.text, focus),
+            dict(_unit_deps(unit, stages, source_language, target_code, comic_review.CRITIC_VERSION),
+                 recheck=focus), _cap(4096, len(focus), 300), role=ctx.review_role)
+        for issue in notes:   # each finding is sent once: recheck findings are recorded, not applied
+            by_label[issue["id"]][1]["translation"]["review"].setdefault("recheck", []).append(issue)
+
+
+def _apply_issues(ctx, stages, unit, images, by_label, issues, notebook, source_language, target_code):
+    """Apply review findings in place, or by one correction call for those whose span is not found;
+    a mere suggestion is noted. Returns the labels of the changed regions."""
+    pending, changed = {}, set()
     for issue in issues:
         name = issue["id"]
-        if issue["category"] == comic_review.SOURCE_READING or name in rereads:
-            continue
         region = by_label[name][1]
         translation, record = region["translation"], region["translation"]["review"]
         if not comic_review.applies(issue):
@@ -901,6 +939,7 @@ def _review_unit(ctx, stages, unit, images, notebook, source_language, target_co
         record["applied"].append(dict(issue, method="span"))
         changed.add(name)
     if pending:
+        kinds = {name: r["kind"] for name, (_, r) in by_label.items()}
         sources = {name: by_label[name][1]["source_text"] for name in pending}
         fixed = ctx.call(
             CORRECTION_STAGE,
@@ -916,24 +955,12 @@ def _review_unit(ctx, stages, unit, images, notebook, source_language, target_co
             translation["text"] = text
             record["applied"].extend(dict(issue, method="correction") for issue in pending[name])
             changed.add(name)
-    if rereads:
-        _reread(ctx, stages, unit, images, by_label, rereads, notebook, source_language, target_code)
-        changed.update(rereads)
-    if changed and ctx.recheck:
-        focus = sorted(changed)
-        notes = ctx.call(
-            REVIEW_STAGE,
-            comic_review.critic_prompt(unit, images, notebook, source_language, target_code, focus=set(focus)),
-            lambda result: comic_review.parse_critique(result.text, focus),
-            dict(_unit_deps(unit, stages, source_language, target_code, comic_review.CRITIC_VERSION),
-                 recheck=focus), _cap(4096, len(focus), 300), role=ctx.review_role)
-        for issue in notes:   # each finding is sent once: recheck findings are recorded, not applied
-            by_label[issue["id"]][1]["translation"]["review"].setdefault("recheck", []).append(issue)
+    return changed
 
 
 def _reread(ctx, stages, unit, images, by_label, rereads, notebook, source_language, target_code):
     """Fresh reading of doubted lettering, then a retranslation of the regions whose reading
-    changed (recorded on the region; the earlier transcription is kept)."""
+    changed (recorded on the region; the earlier transcription is kept). Returns their labels."""
     names = sorted(rereads)
     items = [by_label[name] for name in names]
     readings = ctx.call(
@@ -956,6 +983,7 @@ def _reread(ctx, stages, unit, images, by_label, rereads, notebook, source_langu
             record.setdefault("previous", region["translation"]["text"])
             region["translation"]["text"] = item["text"]
             record["applied"].append(dict(rereads[comic_review.label(region)], method="reread"))
+    return {comic_review.label(region) for _, regions in by_page.values() for region in regions}
 
 
 def _locator(ctx, page):
@@ -1057,16 +1085,6 @@ def finish_page(ctx, stages, page, image, source_language, target_code, mirror=F
         return image
 
 
-def process_page(ctx, stages, number, name, image, raw, comic, source_language, target_code, notebook, summaries,
-                 mirror=False, dialogue=None):
-    """One page end to end (prepare, review as a one-page unit, finish); returns ``(page, image)``."""
-    page = prepare_page(ctx, stages, number, name, image, raw, source_language, target_code, notebook, summaries,
-                        dialogue)
-    if ctx.review and page["status"] == "translated":
-        review_group(ctx, stages, [page], {page["index"]: image}, notebook, source_language, target_code)
-    return page, finish_page(ctx, stages, page, image, source_language, target_code, mirror)
-
-
 # ---------------------------------------------------------------- outputs
 
 def _write_cbz(path, pages_dir, names, language=None, rtl=False):
@@ -1079,9 +1097,12 @@ def _write_cbz(path, pages_dir, names, language=None, rtl=False):
                              % html.escape(language or ""))
 
 
-def _write_pdf(path, images):
-    first, rest = images[0], images[1:]
-    first.save(path, "PDF", save_all=True, append_images=rest, resolution=150.0)
+def _write_pdf(path, pages_dir, names, batch=8):
+    """A few pages at a time: a long comic's rendered pages do not fit in memory together."""
+    for start in range(0, len(names), batch):
+        with contextlib.ExitStack() as stack:
+            first, *rest = [stack.enter_context(Image.open(pages_dir / n)) for n in names[start:start + batch]]
+            first.save(path, "PDF", save_all=True, append_images=rest, append=start > 0, resolution=150.0)
 
 
 def _cell(text, rtl=False):
@@ -1144,7 +1165,7 @@ def _read_notebook(path):
 
 
 def _write_json(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    atomic_write_text(path, json.dumps(data, ensure_ascii=False, indent=1))
 
 
 # ---------------------------------------------------------------- run
@@ -1161,6 +1182,16 @@ def _settle_budget(store, comic_id, budget_usd):
         store.user_raise_limits(comic_id, hard_list_usd=budget_usd)
         return budget_usd
     return stored
+
+
+def _settled_cap(store, comic_id, shared_cap):
+    """The task's shared output limit is fixed by its first call too: a rerun with another model
+    keeps the stored one and its calls stay within it.
+    shortcut: after a mock run the limit is the mock's 16384; a longer answer needs a new folder."""
+    try:
+        return store._task(comic_id)["output_cap"]
+    except RuntimeControlsError:
+        return shared_cap                      # no call yet
 
 
 def run_comic(input_path, out_dir, source_language, target_code, model="mock", model_config=None, budget_usd=1.0,
@@ -1199,7 +1230,7 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
     comic_id = "comic-" + hashlib.sha256(
         ("%s|%s|%s" % (Path(input_path).name, source_language, target_code)).encode("utf-8")).hexdigest()[:12]
     comic = records.new_comic(comic_id, source_language, target_code)
-    names, images = [], []
+    names = []
     store = ControlStore(validate_store_path(out / ".state" / "controls.sqlite3"), create=True)
     try:
         with contextlib.ExitStack() as stack, WorkJournal(out / ".state" / "journal.sqlite3", create=True) as journal:
@@ -1212,6 +1243,7 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
             budget_usd = _settle_budget(store, comic_id, budget_usd)
             ctx = _Context(comic_id, configuration, store, journal, budget_usd, adapter_factory, sleep, review,
                            review_unit, recheck)
+            ctx.shared_cap = _settled_cap(store, comic_id, ctx.shared_cap)
             ctx.placement_check = placement_check
             if edit_art_text:
                 ctx.editor = comic_edit.SignEditor(out / ".state", edit_client or _openai_image_client(),
@@ -1229,7 +1261,7 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
                     file_name = "%03d.png" % page["index"]
                     image.save(out / "originals" / file_name)
                     rendered.save(out / "pages" / file_name)
-                    results.append((page, file_name, rendered))
+                    results.append((page, file_name))
                     if progress:
                         progress(len(results), len(todo), page["page_id"])
                 group.clear()
@@ -1242,7 +1274,7 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
                     page = records.new_page(number, name, b"unreadable", 1, 1)
                     page["status"] = "failed"
                     page["warnings"].append("error: %s" % exc)
-                    results.append((page, None, None))
+                    results.append((page, None))
                     continue
                 page = prepare_page(ctx, stages, number, name, image, raw, source_language, target_code, notebook,
                                     summaries, dialogue)
@@ -1250,23 +1282,22 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
                 if len(group) >= group_size:
                     flush()
             flush()
-            for page, file_name, rendered in results:
+            for page, file_name in results:
                 comic["pages"].append(page)
                 names.append(file_name)
-                images.append(rendered)
             comic["notebook"] = notebook
             records.validate_comic(comic)
     finally:
         store.close()
-    good = [(n, i) for n, i in zip(names, images) if n]
+    good = [n for n in names if n]
     if good:
-        _write_cbz(out / "comic.cbz", out / "pages", [n for n, _ in good], target_code, pack.rtl)
-        _write_pdf(out / "comic.pdf", [i for _, i in good])
+        _write_cbz(out / "comic.cbz", out / "pages", good, target_code, pack.rtl)
+        _write_pdf(out / "comic.pdf", out / "pages", good)
     _write_json(out / "comic.json", comic)
     reviewed = [p for p, n in zip(comic["pages"], names) if n]
     review_comic = dict(comic, pages=reviewed)
     (out / "review.html").write_text(
-        render_review(review_comic, [n for n in names if n], pack.rtl, pack.html_lang, model == "mock"),
+        render_review(review_comic, good, pack.rtl, pack.html_lang, model == "mock"),
         encoding="utf-8")
     if notebook_path:
         _write_json(Path(notebook_path), notebook)

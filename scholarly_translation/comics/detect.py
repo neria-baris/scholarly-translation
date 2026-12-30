@@ -297,16 +297,6 @@ class _Analysis:
                 points += [(x0, y), (x1, y)]
         return self._median_colour(points)
 
-    def flat(self, box):
-        """True when the pixels of ``box`` look like a flat fill (almost no horizontal edges)."""
-        crop = self.gray.crop(tuple(box))
-        if crop.width < 2:
-            return False
-        edges = ImageChops.difference(crop.crop((1, 0, crop.width, crop.height)),
-                                      crop.crop((0, 0, crop.width - 1, crop.height)))
-        histogram = edges.histogram()
-        return sum(histogram[25:]) / max(1, sum(histogram)) < 0.03
-
 
 def _candidate(an, glyphs, interior, background, confidence):
     return {"bbox": an.orig_box(_union(glyphs)), "interior": interior, "background": background,

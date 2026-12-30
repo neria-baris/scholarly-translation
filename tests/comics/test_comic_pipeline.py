@@ -3,6 +3,7 @@ resume without resend, overflow shortening, failure isolation and automatic retr
 Offline: detection/typesetting are stubs, models are fake adapters."""
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import re
@@ -11,8 +12,9 @@ import unittest
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw
 from reportlab.pdfgen import canvas
 
 from scholarly_translation.comics import pipeline as cp
@@ -236,6 +238,17 @@ class MockEndToEndTests(TempCase):
                          (200, 255, 200))
         self.assertEqual(comic["pages"][0]["versions"]["detect"], "stub-detect@1")
 
+    def test_long_comic_pdf_holds_every_page(self):
+        import pypdfium2
+        names = []
+        for i in range(9):                                  # more than one batch
+            names.append("%d.png" % i)
+            Image.new("RGB", (150 + i, 300), (i * 20, 0, 0)).save(self.root / names[-1])
+        cp._write_pdf(self.root / "all.pdf", self.root, names)
+        with pypdfium2.PdfDocument(str(self.root / "all.pdf")) as document:
+            widths = [round(document[i].get_size()[0] * 150 / 72) for i in range(len(document))]
+        self.assertEqual(widths, list(range(150, 159)))
+
     def test_pages_subset_keeps_numbering(self):
         src = self.write_pages(self.root / "in", ["1.png", "2.png", "3.png"])
         comic = cp.run_comic(src, self.root / "out", "en", "he", pages="2-3", stages=stub_stages())
@@ -254,7 +267,6 @@ class MockEndToEndTests(TempCase):
 
     def test_cli_runs_and_prints_ascii(self):
         import contextlib
-        from unittest import mock
         src = self.write_pages(self.root / "in", ["1.png"])
         buffer = io.StringIO()
         with mock.patch.object(cp, "default_stages", lambda: stub_stages()), contextlib.redirect_stdout(buffer):
@@ -280,6 +292,15 @@ class ConfiguredTests(TempCase):
         return cp.run_comic(self.src, self.root / out, "en", "he", model="configured", model_config=self.config,
                             budget_usd=5.0, stages=stages or stub_stages(), adapter_factory=lambda r, d: model,
                             sleep=lambda s: None, **dict({"review": False}, **extra))
+
+    def status(self):
+        from scholarly_translation.budget.runtime_controls import ControlStore
+        job_id = "comic-" + hashlib.sha256(b"in|en|he").hexdigest()[:12]
+        store = ControlStore(self.root / "out" / ".state" / "controls.sqlite3", create=False)
+        try:
+            return store.status(job_id)
+        finally:
+            store.close()
 
     @staticmethod
     def issue(label, category="over_literal", severity="MINOR", span="", fix="תיקון", source_span="x"):
@@ -406,6 +427,111 @@ class ConfiguredTests(TempCase):
         self.assertEqual(model.calls, ["recognition", "recognition", "translation", "review"])   # review on by default
         self.assertEqual(slept, [cp.AUTO_RETRY_DELAYS[0]])
 
+    def test_killed_run_resumes_and_keeps_the_lost_call_on_the_account(self):
+        class Killed(FakeConfigured):
+            def generate(self, prompt, model):
+                if len(self.calls) == 2:
+                    raise KeyboardInterrupt
+                return super().generate(prompt, model)
+        with self.assertRaises(KeyboardInterrupt):
+            self.run_comic(Killed())
+        held = self.status()["held_usd"]
+        self.assertGreater(held, 0)
+        model = FakeConfigured()
+        comic = self.run_comic(model)
+        self.assertEqual([p["status"] for p in comic["pages"]], ["rendered", "rendered"])
+        self.assertEqual(model.calls, ["recognition", "translation"])       # page 1 is replayed
+        self.assertGreaterEqual(self.status()["list_estimated_spent_usd"], held)
+
+    def test_lost_call_that_may_have_cost_a_dollar_waits_for_a_person(self):
+        class Killed(FakeConfigured):
+            def generate(self, prompt, model):
+                raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.run_comic(Killed())
+        model = FakeConfigured()
+        with mock.patch.object(cp, "AUTO_ACCEPT_BELOW_USD", self.status()["held_usd"]):
+            comic = self.run_comic(model)
+        self.assertEqual([p["status"] for p in comic["pages"]], ["failed", "failed"])
+        self.assertEqual(model.calls, [])
+
+    def test_unexpected_adapter_error_is_one_failed_attempt(self):
+        class Broken(FakeConfigured):
+            broken = False
+
+            def generate(self, prompt, model):
+                if len(self.calls) == 2 and not self.broken:
+                    self.broken = True
+                    raise RuntimeError("socket")
+                return super().generate(prompt, model)
+        model = Broken()
+        comic = self.run_comic(model)
+        self.assertEqual([p["status"] for p in comic["pages"]], ["rendered", "rendered"])
+        self.assertEqual(model.calls, ["recognition", "translation"] * 2)
+
+    def test_cut_off_answer_is_resent_with_twice_the_room(self):
+        caps, cut = [], [2]
+
+        class Cut(FakeConfigured):
+            def generate(self, prompt, model):
+                if cut[0]:
+                    cut[0] -= 1
+                    self.calls.append("cut")
+                    return TextGenerationResult("failed_truncated", '{"regions": [', {"input": 100, "output": 9000},
+                                                model, 0.0, observed_provider="fake")
+                return super().generate(prompt, model)
+        model = Cut()
+        run = lambda: cp.run_comic(self.src, self.root / "out", "en", "he", model="configured",
+                                   model_config=self.config, budget_usd=5.0, stages=stub_stages(), review=False,
+                                   sleep=lambda s: None, pages="1",
+                                   adapter_factory=lambda r, d: (caps.append(d.max_output_tokens), model)[1])
+        self.assertEqual(run()["pages"][0]["status"], "rendered")
+        self.assertEqual(caps[:3], [8992, 16384, 16384])         # doubled, within the model's own limit
+        self.assertEqual(model.calls, ["cut", "cut", "recognition", "translation"])
+        self.assertEqual(run()["pages"][0]["status"], "rendered")
+        self.assertEqual(len(model.calls), 4)                    # a rerun walks the same attempts
+
+    def reasoning_context(self, journal):
+        selection = SimpleNamespace(model="gpt-6-luna", capabilities=SimpleNamespace(
+            max_output_tokens=128000, usable_context_tokens=1000000, reasoning="medium"))
+        configuration = SimpleNamespace(resolve=lambda role: (selection, None), models={"translator": selection})
+        return cp._Context("job", configuration, None, journal, 1.0, None, None)
+
+    def test_reasoning_gets_its_own_room_unless_the_answer_is_already_paid_for(self):
+        rows = []
+        ctx = self.reasoning_context(SimpleNamespace(job_steps=lambda job: rows))
+        self.assertEqual(ctx._first_cap("s", "p", {"page": 1}, 8000, "translator"), 8000 + 16384)
+        rows.append({"stage": "s", "call_output_cap": 8000, "model": "gpt-6-luna", "status": "completed",
+                     "dependencies_json": json.dumps({"inputs": {"page": 1, "attempt": 2}})})
+        self.assertEqual(ctx._first_cap("s", "p", {"page": 1}, 8000, "translator"), 8000)
+        self.assertEqual(ctx._first_cap("s", "p", {"page": 2}, 8000, "translator"), 8000 + 16384)
+
+    def test_rerun_with_a_model_of_another_output_limit(self):
+        self.run_comic(FakeConfigured())
+        config = json.loads(json.dumps(CONFIG))
+        for entry in config["models"].values():
+            entry["model"], entry["capabilities"]["max_output_tokens"] = "fake-vision-2", 32000
+        self.config.write_text(json.dumps(config), encoding="utf-8")
+        model = FakeConfigured()
+        comic = self.run_comic(model)
+        self.assertEqual([p["status"] for p in comic["pages"]], ["rendered", "rendered"])
+        self.assertEqual(model.calls, ["recognition", "translation"] * 2)
+
+    def test_findings_beside_a_source_doubt_are_kept(self):
+        def findings(prompt):
+            return [self.issue("P1.1", category="source_reading", source_span="source", fix=""),
+                    self.issue("P1.1", category="mistranslation", severity="CRITICAL", span="תרגום-דמה",
+                               fix="נוסח טוב")]
+        model = FakeConfigured(review=findings, reading="[source 1]")          # the reading is confirmed
+        translation = self.run_comic(model, pages="1", review=True)["pages"][0]["regions"][0]["translation"]
+        self.assertEqual(translation["text"], "[נוסח טוב 1]")
+        self.assertEqual(translation["review"]["applied"][0]["severity"], "CRITICAL")
+        model = FakeConfigured(review=findings, reading="Something else")
+        translation = self.run_comic(model, out="new", pages="1", review=True)["pages"][0]["regions"][0]["translation"]
+        self.assertEqual([i["severity"] for i in translation["review"]["notes"]], ["CRITICAL"])
+        self.assertNotIn("נוסח טוב", translation["text"])                       # retranslated from the new reading
+        self.assertIn("note mistranslation/CRITICAL", (self.root / "new" / "review.html").read_text(encoding="utf-8"))
+
     def test_budget_exhaustion_stops_the_remaining_pages(self):
         model = FakeConfigured()
         comic = cp.run_comic(self.src, self.root / "out", "en", "he", model="configured", model_config=self.config,
@@ -503,6 +629,20 @@ class RecognizerAndPlacementTests(unittest.TestCase):
                 cm.parse_placement(bad, [1, 2])
 
 
+    def test_moved_region_takes_its_new_words(self):
+        old = {"bbox": [10, 10, 60, 30], "words": [[10, 10, 60, 30]], "source_box": [10, 10, 60, 30], "order": 1,
+               "source_text": "HI", "warnings": []}
+        page = {"regions": [old], "warnings": []}
+        moved = dict(stub_stages().snap_region(None, [100, 100, 150, 120]), words=[[100, 100, 150, 120]])
+        ctx = SimpleNamespace(recognizer_role="r", call=lambda *a, **k: {1: [500, 500, 750, 600]})
+        with mock.patch.object(cp.comic_model, "placement_prompt", lambda *a: "p"):
+            cp.check_placement(ctx, SimpleNamespace(snap_region=lambda image, box: moved), page,
+                               Image.new("RGB", (200, 200)), {})
+        self.assertEqual(old["words"], [[100, 100, 150, 120]])
+        self.assertEqual(old["source_box"], [100, 100, 150, 120])
+        self.assertEqual(old["warnings"], ["placement_fixed"])
+
+
 class RecognizerFallbackTests(unittest.TestCase):
     def test_failing_recognizer_falls_back_to_the_translator(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -556,31 +696,6 @@ class KeepOriginalTests(unittest.TestCase):
         return {"region_id": "p001-r01", "kind": "sign", "bbox": bbox, "source_text": "BAR", "warnings": [],
                 "translation": {"text": "בר", "status": "ok", "note": "", "keep_original": True},
                 "layout": {"style": "box", "lines": [], "overflow": False, "box": bbox, "font_size": 12}}
-
-    def test_flat_kept_lettering_is_pasted_unmirrored(self):
-        image = Image.new("RGB", (100, 50), "white")
-        draw = ImageDraw.Draw(image)
-        draw.rectangle([10, 10, 14, 19], fill=(0, 0, 0))            # left part of the lettering
-        base = ImageOps.mirror(image)
-        region = self.region([10, 10, 30, 20])
-        self.assertEqual(cp.keep_original(base, image, region, True), "kept")
-        self.assertEqual(base.getpixel((71, 15)), (0, 0, 0))          # unflipped: left part stays left
-        self.assertTrue(region["edited"])
-
-    def test_slanted_kept_lettering_goes_to_the_image_model(self):
-        image = Image.new("RGB", (300, 200), "white")
-        draw = ImageDraw.Draw(image)
-        for i in range(6):
-            draw.rectangle([105 + i * 18, 128 - i * 5, 115 + i * 18, 138 - i * 5], fill=(0, 0, 0))
-        calls = []
-
-        class Editor:
-            def edit(self, base, region, text, language, rtl, locate=None):
-                calls.append((text, language, rtl))
-                return "redraw"
-        method = cp.keep_original(ImageOps.mirror(image), image, self.region([100, 95, 220, 145]), True, Editor(), "es")
-        self.assertEqual(method, "kept-relettered")
-        self.assertEqual(calls, [("BAR", "Spanish", False)])
 
 
 class ComicPageTests(unittest.TestCase):
