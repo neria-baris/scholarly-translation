@@ -6046,9 +6046,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 142,
-   "purpose": "Current state - REVIEW-FIXES-3 done, release 1.0.2 published (Claude Code conductor, 2026-12-30)",
-   "sha256": "8895cef1bfb26f88bfe13f6d1b323bbcdb546a81cd8a57239a37e7af179c9e53"
+   "lines": 154,
+   "purpose": "Current state - OVERLAP-1 and CLI-CHAIN-REMOVED done, not yet released (Claude Code conductor, 2026-12-30)",
+   "sha256": "a535cb7e6adce04598bdb777459db7ca5838581ffe794c991118f18f719ed5e8"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6070,9 +6070,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 739,
+   "lines": 742,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "3d31f270de7fb83dc25fe772fbdcdf1cf9a43c5a779a87af24f148e8a0612b72"
+   "sha256": "060fd67a3a4445aeedc35bfd6c803e59a4563be5c753bf262c8de05a3564124e"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6112,9 +6112,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1329,
+   "lines": 1332,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "a2e782a91f87cca9eee10b77b5bf090315da143915a521caed2303ff8966e78e"
+   "sha256": "cd70eee13cadf4dca71d8a3854c033a654e298464d89e773515e8cc7adad0b2a"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -7776,13 +7776,13 @@
    "kind": "html",
    "lines": 179,
    "purpose": "",
-   "sha256": "1a77d6393ce5897623594c3f25652c48ba03a973df887d599b5d897b3c568117"
+   "sha256": "8f53491e296d5a8d3e0f70db32897b2947f31add1f1d10bbe9552f672406305a"
   },
   "scholarly_translation/ui/ui.js": {
    "kind": "js",
    "lines": 1649,
    "purpose": "",
-   "sha256": "3abf05b9bb06c39eeb4bf3c19294eef19eedbf60fce10a4f569a95298e355ff1"
+   "sha256": "d3f0de326ca91ddbabbc3b682b2f1dc1aee40b599276cd2edc76c4986c3b89a7"
   },
   "scholarly_translation/ui/web_ui.py": {
    "kind": "python",
@@ -97599,5 +97599,5 @@
    "invokes": []
   }
  },
- "sources_digest": "a1340a8d4f37ed819aafc606340a0270a8e331d246ccae3d90f1a7a81eeee4bd"
+ "sources_digest": "b2bca4630b6449b491038eba0647920ecf407bfd13d6b4be7ffa5923e5d557d3"
 }
