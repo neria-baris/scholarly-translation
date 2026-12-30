@@ -1339,3 +1339,6 @@ Contract audit/contracts/queue_and_refused_key.md. Conductor: Claude Code. The u
 
 ## 2026-12-30T22:44:57Z | COMICS-SCREEN live trial
 User approved the retry with the key in OPENAI_API_KEY (ceiling 0.50 USD). Torrezno pages 3,37-40, gpt-6-luna, own reading, through the real comics routes with no saved-key store: 5 of 5 pages done in about 2.5 minutes, 0.0283 USD at list prices (the job shows 0.0734 because 0.0451 stays held for the four calls refused earlier).
+
+## 2026-12-30T23:14:00Z | COMICS-BALLOONS
+Second paid run of Torrezno pages 3,37-40 with Luna, own reading, environment key: 5/5 pages in about 2.5 minutes, 0.0249 USD, no failed call. Offline: the saved answers of the first run and the forty saved pages measured by the old and the new code. Whole suite at 61a7ee0: ten parts, 1887 tests, all OK, 1 skipped.

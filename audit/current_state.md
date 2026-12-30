@@ -1,3 +1,12 @@
+# Current state - COMICS-BALLOONS done, the five pages translated again and better, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/comics_screen.md, section COMICS-BALLOONS. The texts are measured from the drawn balloons (detect.Balloons), not from the model's boxes alone.
+Second paid run of Torrezno pages 3,37-40 (Luna, 0.0249 USD, about two and a half minutes). Source, first result and new result side by side: outputs/comics/trial-window/compare-2 (ignored by Git).
+Left: a few letters (page 37 "iE", 38 "ES", 39 between two balloons, 40 "?", 3 ends of three credit lines); misreadings by Luna (page 39: "iconoclastas" read as "nobunaguistas", one sentence turned round). Real Japanese pages not tried. A longer reading by Sol was not tried.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3; whether to try the reading by Sol on the same pages; replace or forget the refused key saved in the app; whether to merge `thorough` into `checked`; 23 old upload folders.
+Next action: ask the user about 1.0.3; on a yes, publish by the recipe used for 1.0.2 (run_history).
+
+---
 # Current state - live trial of the comics window done; defects found, nothing changed (Claude Code conductor, 2026-12-31)
 The key in the OPENAI_API_KEY environment variable works; the key saved in the app is refused (401), and the app prefers the saved one. Torrezno pages 3,37-40 were translated with Luna for 0.0283 USD. Side-by-side pages: outputs/comics/trial-window/compare (ignored by Git).
 Defects, by weight: source letters left inside balloons; text lost when one balloon is read as two or two as one; missing glyphs; some misread words; speakers carried over from the previous scene. Details: audit/gate_history.md, "COMICS-SCREEN live trial".

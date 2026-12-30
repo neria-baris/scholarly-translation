@@ -749,3 +749,6 @@ Tests: refused key (401, 403, insufficient_quota) in tests/translate/test_reject
 
 ## 2026-12-30T22:44:57Z | COMICS-SCREEN live trial | software acceptance PASS
 Compared by eye with the source. Dialogue is readable and in the right order. Defects: source letters left in about ten balloons (the erased area is only part of the balloon); page 39: two balloons read as one, so one is empty; page 37: one balloon read as two, the second translation was skipped (overlapping_region) and the first cut to a fragment by comic-shorten; missing glyphs for the copyright sign and a kanji; ACERTIJOS misread as ACIERTOS; the speaker of the previous scene carried over to pages 39-40. No code changed. Japanese not tested.
+
+## 2026-12-30T23:14:00Z | COMICS-BALLOONS | software acceptance PASS
+Compared by eye with the source and the first result. Fixed: source letters in about ten balloons, the empty balloon of page 39, the cut and the missing text of page 37, the copyright sign, cries captioned outside their balloon. The new tests fail on the old code. Left: single letters on pages 37, 38, 39 and 40, the ends of three credit lines on page 3; misreadings by Luna on page 39. On the forty saved pages: a few pen strokes beside a balloon lost on pages 11 and 39. The square beside a kanji on page 37 was fixed after the run and is checked by a test only. Japanese not tested.
