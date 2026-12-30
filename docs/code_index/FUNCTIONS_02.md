@@ -2,6 +2,9 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_network_failure_is_reported_not_raised` | test | `UpdateDisabledTests.test_network_failure_is_reported_not_raised` | [tests/update/test_updater.py:197](../../tests/update/test_updater.py#L197) |  |
+| `test_never_falls_back_to_source_text` | test | `ChapterPipelineTests.test_never_falls_back_to_source_text` | [tests/translate/test_chapter_pipeline.py:207](../../tests/translate/test_chapter_pipeline.py#L207) |  |
+| `test_never_stores_api_key` | test | `LearningJsTests.test_never_stores_api_key` | [tests/learning/test_learning_ui.py:54](../../tests/learning/test_learning_ui.py#L54) |  |
 | `test_new_book_uses_completed_words_while_older_book_keeps_its_baseline` | test | `ParallelLearningTests.test_new_book_uses_completed_words_while_older_book_keeps_its_baseline` | [tests/learning/test_learning_parallel.py:142](../../tests/learning/test_learning_parallel.py#L142) |  |
 | `test_new_book_with_prior_vocabulary_can_skip_prefix` | test | `FrontmatterTests.test_new_book_with_prior_vocabulary_can_skip_prefix` | [tests/learning/test_learning_frontmatter.py:118](../../tests/learning/test_learning_frontmatter.py#L118) |  |
 | `test_new_density_and_combined_quotas_trim_edits` | test | `OpenVocabularyTests.test_new_density_and_combined_quotas_trim_edits` | [tests/learning/test_learning_open_vocabulary.py:70](../../tests/learning/test_learning_open_vocabulary.py#L70) |  |
@@ -163,7 +166,7 @@
 | `test_partial_and_corrupt_prepared_data_cannot_export` | test | `LearningExportServiceTests.test_partial_and_corrupt_prepared_data_cannot_export` | [tests/learning/test_learning_export_service.py:59](../../tests/learning/test_learning_export_service.py#L59) |  |
 | `test_partial_bad_ops_skipped` | test | `BookNotebookTests.test_partial_bad_ops_skipped` | [tests/translate/test_book_notebook.py:104](../../tests/translate/test_book_notebook.py#L104) |  |
 | `test_partial_pair_failure_is_explicit_and_retry_repairs_it` | test | `PersonalArchiveTests.test_partial_pair_failure_is_explicit_and_retry_repairs_it` | [tests/learning/test_learning_archive.py:179](../../tests/learning/test_learning_archive.py#L179) |  |
-| `test_partial_pause_context_change_and_archive_failure_keep_reading_available` | test | `LearningControlRecoveryTests.test_partial_pause_context_change_and_archive_failure_keep_reading_available` | [tests/learning/test_learning_controls.py:64](../../tests/learning/test_learning_controls.py#L64) |  |
+| `test_partial_pause_context_change_and_archive_failure_keep_reading_available` | test | `LearningControlRecoveryTests.test_partial_pause_context_change_and_archive_failure_keep_reading_available` | [tests/learning/test_learning_controls.py:72](../../tests/learning/test_learning_controls.py#L72) |  |
 | `test_partly_reviewed_unit_does_not_count_as_approved` | test | `BuildReportTests.test_partly_reviewed_unit_does_not_count_as_approved` | [tests/review/test_evaluation.py:228](../../tests/review/test_evaluation.py#L228) |  |
 | `test_pass_and_revise` | test | `CritiqueTests.test_pass_and_revise` | [tests/comics/test_comic_review.py:36](../../tests/comics/test_comic_review.py#L36) |  |
 | `test_pass_none` | test | `ParseTests.test_pass_none` | [tests/review/test_cross_chapter_qa.py:66](../../tests/review/test_cross_chapter_qa.py#L66) |  |
@@ -692,7 +695,7 @@
 | `test_truncated_notebook_offers_cap_story_and_skip_then_raise_reruns_keeper` | test | `JobBlocksTests.test_truncated_notebook_offers_cap_story_and_skip_then_raise_reruns_keeper` | [tests/translate/test_job_blocks.py:105](../../tests/translate/test_job_blocks.py#L105) |  |
 | `test_truncated_notebook_still_asks_the_user` | test | `JobBlocksTests.test_truncated_notebook_still_asks_the_user` | [tests/translate/test_job_blocks.py:275](../../tests/translate/test_job_blocks.py#L275) |  |
 | `test_truncated_response_never_marked_completed` | test | `AnthropicUsageNormalizationTests.test_truncated_response_never_marked_completed` | [tests/ui/test_automation_1.py:158](../../tests/ui/test_automation_1.py#L158) |  |
-| `test_truncated_response_preserved_and_explicit_retry_keeps_held_cost` | test | `LearningControlRecoveryTests.test_truncated_response_preserved_and_explicit_retry_keeps_held_cost` | [tests/learning/test_learning_controls.py:38](../../tests/learning/test_learning_controls.py#L38) |  |
+| `test_truncated_response_preserved_and_explicit_retry_keeps_held_cost` | test | `LearningControlRecoveryTests.test_truncated_response_preserved_and_explicit_retry_keeps_held_cost` | [tests/learning/test_learning_controls.py:46](../../tests/learning/test_learning_controls.py#L46) |  |
 | `test_two_indented_lines_without_space_stay_paragraph_text` | test | `IndentedQuotationTests.test_two_indented_lines_without_space_stay_paragraph_text` | [tests/core/test_indented_quotes.py:49](../../tests/core/test_indented_quotes.py#L49) |  |
 | `test_two_independently_opened_stores_share_cap` | test | `ControlStoreBasicsTests.test_two_independently_opened_stores_share_cap` | [tests/budget/test_runtime_controls.py:176](../../tests/budget/test_runtime_controls.py#L176) |  |
 | `test_two_line_quotation_set_off_by_space` | test | `IndentedQuotationTests.test_two_line_quotation_set_off_by_space` | [tests/core/test_indented_quotes.py:42](../../tests/core/test_indented_quotes.py#L42) |  |
@@ -750,7 +753,7 @@
 | `test_unknown_outcome_at_or_above_one_dollar_asks_the_user` | test | `JobBlocksTests.test_unknown_outcome_at_or_above_one_dollar_asks_the_user` | [tests/translate/test_job_blocks.py:248](../../tests/translate/test_job_blocks.py#L248) |  |
 | `test_unknown_outcome_below_one_dollar_is_accepted_automatically` | test | `JobBlocksTests.test_unknown_outcome_below_one_dollar_is_accepted_automatically` | [tests/translate/test_job_blocks.py:237](../../tests/translate/test_job_blocks.py#L237) |  |
 | `test_unknown_outcome_blocks_further_transitions` | test | `WorkJournalTests.test_unknown_outcome_blocks_further_transitions` | [tests/core/test_work_journal.py:75](../../tests/core/test_work_journal.py#L75) |  |
-| `test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call` | test | `LearningControlRecoveryTests.test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call` | [tests/learning/test_learning_controls.py:116](../../tests/learning/test_learning_controls.py#L116) |  |
+| `test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call` | test | `LearningControlRecoveryTests.test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call` | [tests/learning/test_learning_controls.py:124](../../tests/learning/test_learning_controls.py#L124) |  |
 | `test_unknown_outcome_retry_after_worst_case_acceptance` | test | `JobBlocksTests.test_unknown_outcome_retry_after_worst_case_acceptance` | [tests/translate/test_job_blocks.py:229](../../tests/translate/test_job_blocks.py#L229) |  |
 | `test_unknown_outcome_row_has_a_count_backstop` | test | `JobBlocksTests.test_unknown_outcome_row_has_a_count_backstop` | [tests/translate/test_job_blocks.py:300](../../tests/translate/test_job_blocks.py#L300) |  |
 | `test_unknown_pack_and_token_fail_loudly` | test | `PackTests.test_unknown_pack_and_token_fail_loudly` | [tests/core/test_target_languages.py:80](../../tests/core/test_target_languages.py#L80) |  |

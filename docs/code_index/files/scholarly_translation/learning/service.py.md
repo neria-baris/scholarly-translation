@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/learning/service.py](../../../../../scholarly_translation/learning/service.py)
 - Kind: python
-- Lines: 941
+- Lines: 947
 
 ## Module docstring
 
@@ -28,21 +28,21 @@
 - `from ..models.settings import build_configuration` -> [scholarly_translation/models/settings.py](../models/settings.py.md) (line 94, via relative) (inside a function)
 - `from .assets import retain_epub` -> [scholarly_translation/learning/assets.py](assets.py.md) (line 145, via relative) (inside a function)
 - `from ..budget.runtime_controls import ControlStore, RuntimeControlsError` -> [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 392, via relative) (inside a function)
-- `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 460, via relative) (inside a function)
-- `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 503, via relative) (inside a function)
-- `from ..translate.chapter_pipeline import _controlled` -> [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 533, via relative) (inside a function)
-- `from ..budget.runtime_controls import ControlStore` -> [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 534, via relative) (inside a function)
-- `from ..core.work_journal import WorkJournal` -> [scholarly_translation/core/work_journal.py](../core/work_journal.py.md) (line 535, via relative) (inside a function)
-- `from .frontmatter import passthrough` -> [scholarly_translation/learning/frontmatter.py](frontmatter.py.md) (line 568, via relative) (inside a function)
-- `from ..models.adapter import PRICING_VERSION` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 625, via relative) (inside a function)
-- `from ..models.adapter import OpenAIConfigurationError` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 700, via relative) (inside a function)
-- `from ..translate.job_blocks import AUTO_ACCEPT_BELOW_USD, AUTO_ACCEPT_MAX_STREAK, AUTO_RETRY_DELAYS` -> [scholarly_translation/translate/job_blocks.py](../translate/job_blocks.py.md) (line 744, via relative) (inside a function)
-- `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 754, via relative) (inside a function)
-- `from ..translate.chapter_pipeline import _controlled` -> [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 788, via relative) (inside a function)
-- `from ..models.adapter import PRICING_VERSION` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 789, via relative) (inside a function)
-- `from .export import export_learning_book` -> [scholarly_translation/learning/export.py](export.py.md) (line 898, via relative) (inside a function)
-- `from .assets import load_epub` -> [scholarly_translation/learning/assets.py](assets.py.md) (line 916, via relative) (inside a function)
-- `from .epub_preserve import build_preserved_epub` -> [scholarly_translation/learning/epub_preserve.py](epub_preserve.py.md) (line 921, via relative) (inside a function)
+- `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 466, via relative) (inside a function)
+- `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 509, via relative) (inside a function)
+- `from ..translate.chapter_pipeline import _controlled` -> [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 539, via relative) (inside a function)
+- `from ..budget.runtime_controls import ControlStore` -> [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 540, via relative) (inside a function)
+- `from ..core.work_journal import WorkJournal` -> [scholarly_translation/core/work_journal.py](../core/work_journal.py.md) (line 541, via relative) (inside a function)
+- `from .frontmatter import passthrough` -> [scholarly_translation/learning/frontmatter.py](frontmatter.py.md) (line 574, via relative) (inside a function)
+- `from ..models.adapter import PRICING_VERSION` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 631, via relative) (inside a function)
+- `from ..models.adapter import OpenAIConfigurationError` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 706, via relative) (inside a function)
+- `from ..translate.job_blocks import AUTO_ACCEPT_BELOW_USD, AUTO_ACCEPT_MAX_STREAK, AUTO_RETRY_DELAYS` -> [scholarly_translation/translate/job_blocks.py](../translate/job_blocks.py.md) (line 750, via relative) (inside a function)
+- `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 760, via relative) (inside a function)
+- `from ..translate.chapter_pipeline import _controlled` -> [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 794, via relative) (inside a function)
+- `from ..models.adapter import PRICING_VERSION` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 795, via relative) (inside a function)
+- `from .export import export_learning_book` -> [scholarly_translation/learning/export.py](export.py.md) (line 904, via relative) (inside a function)
+- `from .assets import load_epub` -> [scholarly_translation/learning/assets.py](assets.py.md) (line 922, via relative) (inside a function)
+- `from .epub_preserve import build_preserved_epub` -> [scholarly_translation/learning/epub_preserve.py](epub_preserve.py.md) (line 927, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -100,7 +100,7 @@
 
 ## Classes and functions
 
-- **class `LearningService`** [L39-941]
+- **class `LearningService`** [L39-947]
 - **method `LearningService._dense_output_cap`** [L41-47]: `def _dense_output_cap(plan, configuration)` decorators: @staticmethod
 - **method `LearningService._with_reasoning`** [L50-61]: `def _with_reasoning(tokens, configuration)` decorators: @staticmethod - Add the selected reasoning level's headroom (reasoning tokens count
 - **method `LearningService._shared_cap`** [L63-68]: `def _shared_cap(self, job, configuration)`
@@ -127,23 +127,24 @@
 - **method `LearningService._upgrade_inactive_learner`** [L376-389]: `def _upgrade_inactive_learner(self, learner, catalog)`
 - **method `LearningService._ledger_statuses`** [L391-406]: `def _ledger_statuses(self, sid)`
 - **method `LearningService._usage`** [L408-417]: `def _usage(self, sid)`
-- **method `LearningService.set_effort`** [L419-430]: `def set_effort(self, level_id)`
-- **method `LearningService.start`** [L432-456]: `def start(self, book_id, budget_usd, configuration, adapter_factory, *, background=True, context_chars=None, output_tokens=None, skip_initial_chapters=0)`
-- **method `LearningService.resume`** [L458-499]: `def resume(self, session_id, adapter_factory, *, background=True, budget_usd=None, context_chars=None, output_tokens=None, retry=False, _automatic=False)`
-- **method `LearningService.job_configuration`** [L501-507]: `def job_configuration(self, session_id)` - The model configuration a saved preparation was started with.
-- **method `LearningService.pause`** [L509-521]: `def pause(self, session_id)`
-- **method `LearningService.abandon`** [L523-530]: `def abandon(self, session_id)`
-- **method `LearningService._run`** [L532-709]: `def _run(self, sid, configuration, adapter_factory)`
-- **method `LearningService._schedule`** [L712-715]: `def _schedule(delay, function, args)` decorators: @staticmethod
-- **method `LearningService._spent`** [L717-722]: `def _spent(self, sid)` - Charges so far, uncertain holds included (worst case).
-- **method `LearningService._new_words_used`** [L725-730]: `def _new_words_used(job)` decorators: @staticmethod - New foreign words spent so far in this book: persisted per job; for older
-- **method `LearningService._accepted`** [L732-736]: `def _accepted(self, sid)` - A validated answer ends any failure row; later waste counts from here.
-- **method `LearningService._plan_auto_retry`** [L738-764]: `def _plan_auto_retry(self, sid)` - User rule (shared with translation, job_blocks): a failed, truncated,
-- **method `LearningService._auto_resume`** [L766-784]: `def _auto_resume(self, sid, token, adapter_factory)` - Resend unless the user acted meanwhile (resumed, paused or abandoned).
-- **method `LearningService._prepare_lessons`** [L786-844]: `def _prepare_lessons(self, sid, configuration, adapter_factory, controls, journal, prior)` - One grammar-lesson call per chapter after all chunks; False when paused.
-- **method `LearningService._finish_status`** [L846-851]: `def _finish_status(self, sid, status)`
-- **method `LearningService.reader`** [L853-884]: `def reader(self, session_id, chapter_index=0, *, gloss_on_click=False)`
-- **method `LearningService.cursor`** [L886-894]: `def cursor(self, session_id, chapter_index)`
-- **method `LearningService.export_book`** [L896-932]: `def export_book(self, session_id, *, format='epub', include_meanings=True, preserve_layout=True)` - Download the complete frozen learning edition without reading/progress effects.
-- **method `LearningService.complete`** [L934-941]: `def complete(self, session_id, expected_prepared_hash, completion_id)`
+- **method `LearningService._page_language`** [L419-423]: `def _page_language(self, shown)` - The selected language; refuses a page that still shows another one (it was changed in another window).
+- **method `LearningService.set_effort`** [L425-436]: `def set_effort(self, level_id, language=None)`
+- **method `LearningService.start`** [L438-462]: `def start(self, book_id, budget_usd, configuration, adapter_factory, *, background=True, context_chars=None, output_tokens=None, skip_initial_chapters=0, language=None)`
+- **method `LearningService.resume`** [L464-505]: `def resume(self, session_id, adapter_factory, *, background=True, budget_usd=None, context_chars=None, output_tokens=None, retry=False, _automatic=False)`
+- **method `LearningService.job_configuration`** [L507-513]: `def job_configuration(self, session_id)` - The model configuration a saved preparation was started with.
+- **method `LearningService.pause`** [L515-527]: `def pause(self, session_id)`
+- **method `LearningService.abandon`** [L529-536]: `def abandon(self, session_id)`
+- **method `LearningService._run`** [L538-715]: `def _run(self, sid, configuration, adapter_factory)`
+- **method `LearningService._schedule`** [L718-721]: `def _schedule(delay, function, args)` decorators: @staticmethod
+- **method `LearningService._spent`** [L723-728]: `def _spent(self, sid)` - Charges so far, uncertain holds included (worst case).
+- **method `LearningService._new_words_used`** [L731-736]: `def _new_words_used(job)` decorators: @staticmethod - New foreign words spent so far in this book: persisted per job; for older
+- **method `LearningService._accepted`** [L738-742]: `def _accepted(self, sid)` - A validated answer ends any failure row; later waste counts from here.
+- **method `LearningService._plan_auto_retry`** [L744-770]: `def _plan_auto_retry(self, sid)` - User rule (shared with translation, job_blocks): a failed, truncated,
+- **method `LearningService._auto_resume`** [L772-790]: `def _auto_resume(self, sid, token, adapter_factory)` - Resend unless the user acted meanwhile (resumed, paused or abandoned).
+- **method `LearningService._prepare_lessons`** [L792-850]: `def _prepare_lessons(self, sid, configuration, adapter_factory, controls, journal, prior)` - One grammar-lesson call per chapter after all chunks; False when paused.
+- **method `LearningService._finish_status`** [L852-857]: `def _finish_status(self, sid, status)`
+- **method `LearningService.reader`** [L859-890]: `def reader(self, session_id, chapter_index=0, *, gloss_on_click=False)`
+- **method `LearningService.cursor`** [L892-900]: `def cursor(self, session_id, chapter_index)`
+- **method `LearningService.export_book`** [L902-938]: `def export_book(self, session_id, *, format='epub', include_meanings=True, preserve_layout=True)` - Download the complete frozen learning edition without reading/progress effects.
+- **method `LearningService.complete`** [L940-947]: `def complete(self, session_id, expected_prepared_hash, completion_id)`
 

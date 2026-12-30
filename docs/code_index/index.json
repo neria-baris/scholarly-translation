@@ -6,7 +6,7 @@
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 565,
-  "functions and methods (incl. tests)": 4205,
+  "functions and methods (incl. tests)": 4207,
   "import cycles (strongly connected components)": 4,
   "import statements, external": 144,
   "import statements, internal ambiguous": 40,
@@ -1167,13 +1167,13 @@
    "scholarly_translation/learning/service.py",
    "scholarly_translation/budget/runtime_controls.py",
    "import",
-   534
+   540
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/core/work_journal.py",
    "import",
-   535
+   541
   ],
   [
    "scholarly_translation/learning/service.py",
@@ -1191,7 +1191,7 @@
    "scholarly_translation/learning/service.py",
    "scholarly_translation/learning/assets.py",
    "import",
-   916
+   922
   ],
   [
    "scholarly_translation/learning/service.py",
@@ -1221,19 +1221,19 @@
    "scholarly_translation/learning/service.py",
    "scholarly_translation/learning/epub_preserve.py",
    "import",
-   921
+   927
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/learning/export.py",
    "import",
-   898
+   904
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/learning/frontmatter.py",
    "import",
-   568
+   574
   ],
   [
    "scholarly_translation/learning/service.py",
@@ -1281,37 +1281,37 @@
    "scholarly_translation/learning/service.py",
    "scholarly_translation/models/adapter.py",
    "import",
-   625
+   631
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/models/adapter.py",
    "import",
-   700
+   706
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/models/adapter.py",
    "import",
-   789
+   795
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/models/config.py",
    "import",
-   460
+   466
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/models/config.py",
    "import",
-   503
+   509
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/models/config.py",
    "import",
-   754
+   760
   ],
   [
    "scholarly_translation/learning/service.py",
@@ -1323,19 +1323,19 @@
    "scholarly_translation/learning/service.py",
    "scholarly_translation/translate/chapter_pipeline.py",
    "import",
-   533
+   539
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/translate/chapter_pipeline.py",
    "import",
-   788
+   794
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/translate/job_blocks.py",
    "import",
-   744
+   750
   ],
   [
    "scholarly_translation/learning/state.py",
@@ -2325,7 +2325,7 @@
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/learning/catalog.py",
    "import",
-   798
+   799
   ],
   [
    "scholarly_translation/ui/web_ui.py",
@@ -2343,13 +2343,13 @@
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/learning/contracts.py",
    "import",
-   892
+   893
   ],
   [
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/learning/contracts.py",
    "import",
-   965
+   966
   ],
   [
    "scholarly_translation/ui/web_ui.py",
@@ -2373,7 +2373,7 @@
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/learning/importer.py",
    "import",
-   903
+   904
   ],
   [
    "scholarly_translation/ui/web_ui.py",
@@ -2391,13 +2391,13 @@
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/models/catalog.py",
    "import",
-   831
+   832
   ],
   [
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/models/catalog.py",
    "import",
-   1141
+   1142
   ],
   [
    "scholarly_translation/ui/web_ui.py",
@@ -2415,7 +2415,7 @@
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/models/key_store.py",
    "import",
-   1264
+   1265
   ],
   [
    "scholarly_translation/ui/web_ui.py",
@@ -2439,7 +2439,7 @@
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/translate/book_notebook.py",
    "import",
-   1208
+   1209
   ],
   [
    "scholarly_translation/ui/web_ui.py",
@@ -2457,7 +2457,7 @@
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/translate/name_table.py",
    "import",
-   1209
+   1210
   ],
   [
    "scholarly_translation/ui/web_ui.py",
@@ -2481,7 +2481,7 @@
    "scholarly_translation/ui/web_ui.py",
    "scholarly_translation/update/updater.py",
    "import",
-   1275
+   1276
   ],
   [
    "scholarly_translation/update/updater.py",
@@ -7864,9 +7864,9 @@
   },
   "scholarly_translation/learning/service.py": {
    "kind": "python",
-   "lines": 941,
+   "lines": 947,
    "purpose": "Isolated learning orchestration; the translation worker is never invoked.",
-   "sha256": "14eb5b6cbd2851874ef20a28be56d39b07d6fdcd975d6c713885da660e98f0ef"
+   "sha256": "2221588da368c3b6a2f5eb88f7b3eedb7e4a7b1ba4bf8028820283b208088a1f"
   },
   "scholarly_translation/learning/state.py": {
    "kind": "python",
@@ -8284,9 +8284,9 @@
   },
   "scholarly_translation/ui/learning.js": {
    "kind": "js",
-   "lines": 793,
+   "lines": 794,
    "purpose": "",
-   "sha256": "4935798dbb06b1c596b7e12b8dbaa467cf73a98c82fcef70de67f5463dd59375"
+   "sha256": "2c34ee3737ae8c35a3c6f3bdfa5fa9dda35b359ee704abeb78467838d5d5d09c"
   },
   "scholarly_translation/ui/learning_help.html": {
    "kind": "html",
@@ -8344,9 +8344,9 @@
   },
   "scholarly_translation/ui/web_ui.py": {
    "kind": "python",
-   "lines": 1291,
+   "lines": 1292,
    "purpose": "The local browser interface. No runtime service beyond localhost.",
-   "sha256": "8aba3e3ab2ee202ec99cf3726c2bc51333d5c1f04c328bc56feb70e3e8396533"
+   "sha256": "cd83f8748afb98d212d5bc1554a0e6ac125caedec81577623f6d03d9d04440a1"
   },
   "scholarly_translation/update/__init__.py": {
    "kind": "python",
@@ -8746,9 +8746,9 @@
   },
   "tests/learning/test_learning_controls.py": {
    "kind": "python",
-   "lines": 146,
+   "lines": 154,
    "purpose": "Explicit budget/context/output changes preserve data and previous accounting.",
-   "sha256": "0749fbbd630effbe702745cbea800ba41b1f2b68823399cb9f9cd3d8556d91ec"
+   "sha256": "71b3fe4467ef436989c0f62229a2623d7b193cdc481d9a9a1e71a6e213df56c2"
   },
   "tests/learning/test_learning_cumulative.py": {
    "kind": "python",
@@ -27956,7 +27956,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 460,
+     "line": 466,
      "module": "models.config",
      "names": [
       "ModelConfiguration"
@@ -27973,7 +27973,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 503,
+     "line": 509,
      "module": "models.config",
      "names": [
       "ModelConfiguration"
@@ -27990,7 +27990,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 533,
+     "line": 539,
      "module": "translate.chapter_pipeline",
      "names": [
       "_controlled"
@@ -28007,7 +28007,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 534,
+     "line": 540,
      "module": "budget.runtime_controls",
      "names": [
       "ControlStore"
@@ -28024,7 +28024,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 535,
+     "line": 541,
      "module": "core.work_journal",
      "names": [
       "WorkJournal"
@@ -28041,7 +28041,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 568,
+     "line": 574,
      "module": "frontmatter",
      "names": [
       "passthrough"
@@ -28058,7 +28058,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 625,
+     "line": 631,
      "module": "models.adapter",
      "names": [
       "PRICING_VERSION"
@@ -28075,7 +28075,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 700,
+     "line": 706,
      "module": "models.adapter",
      "names": [
       "OpenAIConfigurationError"
@@ -28092,7 +28092,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 744,
+     "line": 750,
      "module": "translate.job_blocks",
      "names": [
       "AUTO_ACCEPT_BELOW_USD",
@@ -28111,7 +28111,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 754,
+     "line": 760,
      "module": "models.config",
      "names": [
       "ModelConfiguration"
@@ -28128,7 +28128,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 788,
+     "line": 794,
      "module": "translate.chapter_pipeline",
      "names": [
       "_controlled"
@@ -28145,7 +28145,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 789,
+     "line": 795,
      "module": "models.adapter",
      "names": [
       "PRICING_VERSION"
@@ -28162,7 +28162,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 898,
+     "line": 904,
      "module": "export",
      "names": [
       "export_learning_book"
@@ -28179,7 +28179,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 916,
+     "line": 922,
      "module": "assets",
      "names": [
       "load_epub"
@@ -28196,7 +28196,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 921,
+     "line": 927,
      "module": "epub_preserve",
      "names": [
       "build_preserved_epub"
@@ -28213,7 +28213,7 @@
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 941,
+     "end": 947,
      "kind": "class",
      "name": "LearningService",
      "qual": "LearningService",
@@ -28491,197 +28491,207 @@
     },
     {
      "decorators": [],
-     "doc": "",
-     "end": 430,
+     "doc": "The selected language; refuses a page that still shows another one (it was changed in another window).",
+     "end": 423,
      "kind": "method",
-     "name": "set_effort",
-     "qual": "LearningService.set_effort",
-     "sig": "def set_effort(self, level_id)",
+     "name": "_page_language",
+     "qual": "LearningService._page_language",
+     "sig": "def _page_language(self, shown)",
      "start": 419
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 456,
+     "end": 436,
      "kind": "method",
-     "name": "start",
-     "qual": "LearningService.start",
-     "sig": "def start(self, book_id, budget_usd, configuration, adapter_factory, *, background=True, context_chars=None, output_tokens=None, skip_initial_chapters=0)",
-     "start": 432
+     "name": "set_effort",
+     "qual": "LearningService.set_effort",
+     "sig": "def set_effort(self, level_id, language=None)",
+     "start": 425
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 499,
+     "end": 462,
+     "kind": "method",
+     "name": "start",
+     "qual": "LearningService.start",
+     "sig": "def start(self, book_id, budget_usd, configuration, adapter_factory, *, background=True, context_chars=None, output_tokens=None, skip_initial_chapters=0, language=None)",
+     "start": 438
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 505,
      "kind": "method",
      "name": "resume",
      "qual": "LearningService.resume",
      "sig": "def resume(self, session_id, adapter_factory, *, background=True, budget_usd=None, context_chars=None, output_tokens=None, retry=False, _automatic=False)",
-     "start": 458
+     "start": 464
     },
     {
      "decorators": [],
      "doc": "The model configuration a saved preparation was started with.",
-     "end": 507,
+     "end": 513,
      "kind": "method",
      "name": "job_configuration",
      "qual": "LearningService.job_configuration",
      "sig": "def job_configuration(self, session_id)",
-     "start": 501
+     "start": 507
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 521,
+     "end": 527,
      "kind": "method",
      "name": "pause",
      "qual": "LearningService.pause",
      "sig": "def pause(self, session_id)",
-     "start": 509
+     "start": 515
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 530,
+     "end": 536,
      "kind": "method",
      "name": "abandon",
      "qual": "LearningService.abandon",
      "sig": "def abandon(self, session_id)",
-     "start": 523
+     "start": 529
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 709,
+     "end": 715,
      "kind": "method",
      "name": "_run",
      "qual": "LearningService._run",
      "sig": "def _run(self, sid, configuration, adapter_factory)",
-     "start": 532
+     "start": 538
     },
     {
      "decorators": [
       "staticmethod"
      ],
      "doc": "",
-     "end": 715,
+     "end": 721,
      "kind": "method",
      "name": "_schedule",
      "qual": "LearningService._schedule",
      "sig": "def _schedule(delay, function, args)",
-     "start": 712
+     "start": 718
     },
     {
      "decorators": [],
      "doc": "Charges so far, uncertain holds included (worst case).",
-     "end": 722,
+     "end": 728,
      "kind": "method",
      "name": "_spent",
      "qual": "LearningService._spent",
      "sig": "def _spent(self, sid)",
-     "start": 717
+     "start": 723
     },
     {
      "decorators": [
       "staticmethod"
      ],
      "doc": "New foreign words spent so far in this book: persisted per job; for older",
-     "end": 730,
+     "end": 736,
      "kind": "method",
      "name": "_new_words_used",
      "qual": "LearningService._new_words_used",
      "sig": "def _new_words_used(job)",
-     "start": 725
+     "start": 731
     },
     {
      "decorators": [],
      "doc": "A validated answer ends any failure row; later waste counts from here.",
-     "end": 736,
+     "end": 742,
      "kind": "method",
      "name": "_accepted",
      "qual": "LearningService._accepted",
      "sig": "def _accepted(self, sid)",
-     "start": 732
-    },
-    {
-     "decorators": [],
-     "doc": "User rule (shared with translation, job_blocks): a failed, truncated,",
-     "end": 764,
-     "kind": "method",
-     "name": "_plan_auto_retry",
-     "qual": "LearningService._plan_auto_retry",
-     "sig": "def _plan_auto_retry(self, sid)",
      "start": 738
     },
     {
      "decorators": [],
+     "doc": "User rule (shared with translation, job_blocks): a failed, truncated,",
+     "end": 770,
+     "kind": "method",
+     "name": "_plan_auto_retry",
+     "qual": "LearningService._plan_auto_retry",
+     "sig": "def _plan_auto_retry(self, sid)",
+     "start": 744
+    },
+    {
+     "decorators": [],
      "doc": "Resend unless the user acted meanwhile (resumed, paused or abandoned).",
-     "end": 784,
+     "end": 790,
      "kind": "method",
      "name": "_auto_resume",
      "qual": "LearningService._auto_resume",
      "sig": "def _auto_resume(self, sid, token, adapter_factory)",
-     "start": 766
+     "start": 772
     },
     {
      "decorators": [],
      "doc": "One grammar-lesson call per chapter after all chunks; False when paused.",
-     "end": 844,
+     "end": 850,
      "kind": "method",
      "name": "_prepare_lessons",
      "qual": "LearningService._prepare_lessons",
      "sig": "def _prepare_lessons(self, sid, configuration, adapter_factory, controls, journal, prior)",
-     "start": 786
+     "start": 792
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 851,
+     "end": 857,
      "kind": "method",
      "name": "_finish_status",
      "qual": "LearningService._finish_status",
      "sig": "def _finish_status(self, sid, status)",
-     "start": 846
+     "start": 852
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 884,
+     "end": 890,
      "kind": "method",
      "name": "reader",
      "qual": "LearningService.reader",
      "sig": "def reader(self, session_id, chapter_index=0, *, gloss_on_click=False)",
-     "start": 853
+     "start": 859
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 894,
+     "end": 900,
      "kind": "method",
      "name": "cursor",
      "qual": "LearningService.cursor",
      "sig": "def cursor(self, session_id, chapter_index)",
-     "start": 886
+     "start": 892
     },
     {
      "decorators": [],
      "doc": "Download the complete frozen learning edition without reading/progress effects.",
-     "end": 932,
+     "end": 938,
      "kind": "method",
      "name": "export_book",
      "qual": "LearningService.export_book",
      "sig": "def export_book(self, session_id, *, format='epub', include_meanings=True, preserve_layout=True)",
-     "start": 896
+     "start": 902
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 941,
+     "end": 947,
      "kind": "method",
      "name": "complete",
      "qual": "LearningService.complete",
      "sig": "def complete(self, session_id, expected_prepared_hash, completion_id)",
-     "start": 934
+     "start": 940
     }
    ],
    "syspath": []
@@ -42915,7 +42925,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 798,
+     "line": 799,
      "module": "scholarly_translation.learning.catalog",
      "names": [
       "WORDLIST_DIR"
@@ -42932,7 +42942,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 831,
+     "line": 832,
      "module": "models.catalog",
      "names": [
       "CATALOG_VERSION"
@@ -42949,7 +42959,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 892,
+     "line": 893,
      "module": "learning.contracts",
      "names": [
       "LearningError"
@@ -42966,7 +42976,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 903,
+     "line": 904,
      "module": "learning.importer",
      "names": [
       "title_from_filename"
@@ -42983,7 +42993,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 965,
+     "line": 966,
      "module": "learning.contracts",
      "names": [
       "LearningError"
@@ -43000,7 +43010,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 1141,
+     "line": 1142,
      "module": "models.catalog",
      "names": [
       "CATALOG_VERSION"
@@ -43017,7 +43027,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 1208,
+     "line": 1209,
      "module": "translate.book_notebook",
      "names": [
       "render_markdown"
@@ -43034,7 +43044,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 1209,
+     "line": 1210,
      "module": "translate.name_table",
      "names": [
       "render_markdown"
@@ -43051,7 +43061,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 1222,
+     "line": 1223,
      "module": "reportlab.pdfgen",
      "names": [
       "canvas"
@@ -43066,7 +43076,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 1264,
+     "line": 1265,
      "module": "models.key_store",
      "names": [
       "default_key_store"
@@ -43083,7 +43093,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 1275,
+     "line": 1276,
      "module": "update",
      "names": [
       "updater"
@@ -43199,7 +43209,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 1236,
+     "end": 1237,
      "kind": "function",
      "name": "make_handler",
      "qual": "make_handler",
@@ -43209,22 +43219,22 @@
     {
      "decorators": [],
      "doc": "The address the live server recorded, if it is a local UI address.",
-     "end": 1245,
+     "end": 1246,
      "kind": "function",
      "name": "running_instance_url",
      "qual": "running_instance_url",
      "sig": "def running_instance_url(folder: Path) -> str | None",
-     "start": 1239
+     "start": 1240
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1287,
+     "end": 1288,
      "kind": "function",
      "name": "main",
      "qual": "main",
      "sig": "def main() -> int",
-     "start": 1248
+     "start": 1249
     }
    ],
    "syspath": []
@@ -62010,7 +62020,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 142,
+     "end": 150,
      "kind": "class",
      "name": "LearningControlRecoveryTests",
      "qual": "LearningControlRecoveryTests",
@@ -62029,62 +62039,72 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 36,
+     "end": 31,
      "kind": "test",
-     "name": "test_budget_increase_over_100_resumes_without_erasing_previous_accounting",
-     "qual": "LearningControlRecoveryTests.test_budget_increase_over_100_resumes_without_erasing_previous_accounting",
-     "sig": "def test_budget_increase_over_100_resumes_without_erasing_previous_accounting(self)",
+     "name": "test_a_page_that_shows_another_language_is_refused",
+     "qual": "LearningControlRecoveryTests.test_a_page_that_shows_another_language_is_refused",
+     "sig": "def test_a_page_that_shows_another_language_is_refused(self)",
      "start": 25
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 62,
+     "end": 44,
+     "kind": "test",
+     "name": "test_budget_increase_over_100_resumes_without_erasing_previous_accounting",
+     "qual": "LearningControlRecoveryTests.test_budget_increase_over_100_resumes_without_erasing_previous_accounting",
+     "sig": "def test_budget_increase_over_100_resumes_without_erasing_previous_accounting(self)",
+     "start": 33
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 70,
      "kind": "test",
      "name": "test_truncated_response_preserved_and_explicit_retry_keeps_held_cost",
      "qual": "LearningControlRecoveryTests.test_truncated_response_preserved_and_explicit_retry_keeps_held_cost",
      "sig": "def test_truncated_response_preserved_and_explicit_retry_keeps_held_cost(self)",
-     "start": 38
+     "start": 46
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 89,
+     "end": 97,
      "kind": "test",
      "name": "test_partial_pause_context_change_and_archive_failure_keep_reading_available",
      "qual": "LearningControlRecoveryTests.test_partial_pause_context_change_and_archive_failure_keep_reading_available",
      "sig": "def test_partial_pause_context_change_and_archive_failure_keep_reading_available(self)",
-     "start": 64
+     "start": 72
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 101,
+     "end": 109,
      "kind": "test",
      "name": "test_model_output_capacity_is_reported_without_trimming_source",
      "qual": "LearningControlRecoveryTests.test_model_output_capacity_is_reported_without_trimming_source",
      "sig": "def test_model_output_capacity_is_reported_without_trimming_source(self)",
-     "start": 91
+     "start": 99
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 114,
+     "end": 122,
      "kind": "test",
      "name": "test_damaged_accounting_is_visible_and_never_dropped_on_retry",
      "qual": "LearningControlRecoveryTests.test_damaged_accounting_is_visible_and_never_dropped_on_retry",
      "sig": "def test_damaged_accounting_is_visible_and_never_dropped_on_retry(self)",
-     "start": 103
+     "start": 111
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 142,
+     "end": 150,
      "kind": "test",
      "name": "test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call",
      "qual": "LearningControlRecoveryTests.test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call",
      "sig": "def test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call(self)",
-     "start": 116
+     "start": 124
     }
    ],
    "syspath": []
@@ -103060,5 +103080,5 @@
    "invokes": []
   }
  },
- "sources_digest": "5d34c624755d940b6e19ec2cf21e9292d2c9aa044c4952b5a4f1d4d17b97573a"
+ "sources_digest": "f826498ef88720c19ea40b555efc687d39767bc88b7992021aafc5797e753d21"
 }

@@ -48,7 +48,7 @@
 - [scholarly_translation/learning/epub_preserve.py](epub_preserve.py.md) (line 25, import)
 - [scholarly_translation/learning/service.py](service.py.md) (line 20, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 343, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 903, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 904, import)
 - [tests/learning/test_learning_epub_preserve.py](../../tests/learning/test_learning_epub_preserve.py.md) (line 15, import)
 - [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 99, import)
 - [tests/learning/test_learning_import.py](../../tests/learning/test_learning_import.py.md) (line 13, import)

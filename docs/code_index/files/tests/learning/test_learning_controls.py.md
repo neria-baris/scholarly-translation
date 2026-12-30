@@ -2,7 +2,7 @@
 
 - Source: [tests/learning/test_learning_controls.py](../../../../../tests/learning/test_learning_controls.py)
 - Kind: python
-- Lines: 146
+- Lines: 154
 
 ## Module docstring
 
@@ -55,12 +55,13 @@
 
 ## Classes and functions
 
-- **class `LearningControlRecoveryTests(unittest.TestCase)`** [L16-142]
+- **class `LearningControlRecoveryTests(unittest.TestCase)`** [L16-150]
 - **method `LearningControlRecoveryTests.setUp`** [L17-23]: `def setUp(self)`
-- **test `LearningControlRecoveryTests.test_budget_increase_over_100_resumes_without_erasing_previous_accounting`** [L25-36]: `def test_budget_increase_over_100_resumes_without_erasing_previous_accounting(self)`
-- **test `LearningControlRecoveryTests.test_truncated_response_preserved_and_explicit_retry_keeps_held_cost`** [L38-62]: `def test_truncated_response_preserved_and_explicit_retry_keeps_held_cost(self)`
-- **test `LearningControlRecoveryTests.test_partial_pause_context_change_and_archive_failure_keep_reading_available`** [L64-89]: `def test_partial_pause_context_change_and_archive_failure_keep_reading_available(self)`
-- **test `LearningControlRecoveryTests.test_model_output_capacity_is_reported_without_trimming_source`** [L91-101]: `def test_model_output_capacity_is_reported_without_trimming_source(self)`
-- **test `LearningControlRecoveryTests.test_damaged_accounting_is_visible_and_never_dropped_on_retry`** [L103-114]: `def test_damaged_accounting_is_visible_and_never_dropped_on_retry(self)`
-- **test `LearningControlRecoveryTests.test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call`** [L116-142]: `def test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call(self)`
+- **test `LearningControlRecoveryTests.test_a_page_that_shows_another_language_is_refused`** [L25-31]: `def test_a_page_that_shows_another_language_is_refused(self)`
+- **test `LearningControlRecoveryTests.test_budget_increase_over_100_resumes_without_erasing_previous_accounting`** [L33-44]: `def test_budget_increase_over_100_resumes_without_erasing_previous_accounting(self)`
+- **test `LearningControlRecoveryTests.test_truncated_response_preserved_and_explicit_retry_keeps_held_cost`** [L46-70]: `def test_truncated_response_preserved_and_explicit_retry_keeps_held_cost(self)`
+- **test `LearningControlRecoveryTests.test_partial_pause_context_change_and_archive_failure_keep_reading_available`** [L72-97]: `def test_partial_pause_context_change_and_archive_failure_keep_reading_available(self)`
+- **test `LearningControlRecoveryTests.test_model_output_capacity_is_reported_without_trimming_source`** [L99-109]: `def test_model_output_capacity_is_reported_without_trimming_source(self)`
+- **test `LearningControlRecoveryTests.test_damaged_accounting_is_visible_and_never_dropped_on_retry`** [L111-122]: `def test_damaged_accounting_is_visible_and_never_dropped_on_retry(self)`
+- **test `LearningControlRecoveryTests.test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call`** [L124-150]: `def test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call(self)`
 
