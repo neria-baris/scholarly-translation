@@ -1203,7 +1203,7 @@
    "scholarly_translation/learning/service.py",
    "scholarly_translation/learning/assets.py",
    "import",
-   922
+   924
   ],
   [
    "scholarly_translation/learning/service.py",
@@ -1233,13 +1233,13 @@
    "scholarly_translation/learning/service.py",
    "scholarly_translation/learning/epub_preserve.py",
    "import",
-   927
+   929
   ],
   [
    "scholarly_translation/learning/service.py",
    "scholarly_translation/learning/export.py",
    "import",
-   904
+   906
   ],
   [
    "scholarly_translation/learning/service.py",
@@ -6660,7 +6660,7 @@
    "kind": "markdown",
    "lines": 142,
    "purpose": "Current state - REVIEW-FIXES-3 done, release 1.0.2 published (Claude Code conductor, 2026-12-30)",
-   "sha256": "23d6b9139e1d05918c30ee3505b26e6efd9891b0c1ed24a0967192babc7e5f45"
+   "sha256": "8895cef1bfb26f88bfe13f6d1b323bbcdb546a81cd8a57239a37e7af179c9e53"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6682,9 +6682,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 736,
+   "lines": 739,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "5f1841e7e3a8a372908d1192b0d794c22a8b81846033632843170109756acff9"
+   "sha256": "3d31f270de7fb83dc25fe772fbdcdf1cf9a43c5a779a87af24f148e8a0612b72"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6724,9 +6724,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1326,
+   "lines": 1329,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "2ddcb85403191762c7fd07df2ce5efd53f24ed0e6a500f954c349a34bebb3438"
+   "sha256": "a2e782a91f87cca9eee10b77b5bf090315da143915a521caed2303ff8966e78e"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -7966,9 +7966,9 @@
   },
   "scholarly_translation/learning/service.py": {
    "kind": "python",
-   "lines": 947,
+   "lines": 949,
    "purpose": "Isolated learning orchestration; the translation worker is never invoked.",
-   "sha256": "2221588da368c3b6a2f5eb88f7b3eedb7e4a7b1ba4bf8028820283b208088a1f"
+   "sha256": "5174eff26ac2355e4edee1198bf57baff0385ae625c152d09bb6629ee6dc73ea"
   },
   "scholarly_translation/learning/state.py": {
    "kind": "python",
@@ -8842,9 +8842,9 @@
   },
   "tests/learning/test_learning_controls.py": {
    "kind": "python",
-   "lines": 154,
+   "lines": 159,
    "purpose": "Explicit budget/context/output changes preserve data and previous accounting.",
-   "sha256": "71b3fe4467ef436989c0f62229a2623d7b193cdc481d9a9a1e71a6e213df56c2"
+   "sha256": "8dc1d16ef084336e3957db42fcfbd4d7bdac945f8ed5e1fd28109fbb8027afa7"
   },
   "tests/learning/test_learning_cumulative.py": {
    "kind": "python",
@@ -28237,7 +28237,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 904,
+     "line": 906,
      "module": "export",
      "names": [
       "export_learning_book"
@@ -28254,7 +28254,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 922,
+     "line": 924,
      "module": "assets",
      "names": [
       "load_epub"
@@ -28271,7 +28271,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 927,
+     "line": 929,
      "module": "epub_preserve",
      "names": [
       "build_preserved_epub"
@@ -28288,7 +28288,7 @@
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 947,
+     "end": 949,
      "kind": "class",
      "name": "LearningService",
      "qual": "LearningService",
@@ -28741,7 +28741,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 900,
+     "end": 902,
      "kind": "method",
      "name": "cursor",
      "qual": "LearningService.cursor",
@@ -28751,22 +28751,22 @@
     {
      "decorators": [],
      "doc": "Download the complete frozen learning edition without reading/progress effects.",
-     "end": 938,
+     "end": 940,
      "kind": "method",
      "name": "export_book",
      "qual": "LearningService.export_book",
      "sig": "def export_book(self, session_id, *, format='epub', include_meanings=True, preserve_layout=True)",
-     "start": 902
+     "start": 904
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 947,
+     "end": 949,
      "kind": "method",
      "name": "complete",
      "qual": "LearningService.complete",
      "sig": "def complete(self, session_id, expected_prepared_hash, completion_id)",
-     "start": 940
+     "start": 942
     }
    ],
    "syspath": []
@@ -62599,7 +62599,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 150,
+     "end": 155,
      "kind": "class",
      "name": "LearningControlRecoveryTests",
      "qual": "LearningControlRecoveryTests",
@@ -62648,7 +62648,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 97,
+     "end": 102,
      "kind": "test",
      "name": "test_partial_pause_context_change_and_archive_failure_keep_reading_available",
      "qual": "LearningControlRecoveryTests.test_partial_pause_context_change_and_archive_failure_keep_reading_available",
@@ -62658,32 +62658,32 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 109,
+     "end": 114,
      "kind": "test",
      "name": "test_model_output_capacity_is_reported_without_trimming_source",
      "qual": "LearningControlRecoveryTests.test_model_output_capacity_is_reported_without_trimming_source",
      "sig": "def test_model_output_capacity_is_reported_without_trimming_source(self)",
-     "start": 99
+     "start": 104
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 122,
+     "end": 127,
      "kind": "test",
      "name": "test_damaged_accounting_is_visible_and_never_dropped_on_retry",
      "qual": "LearningControlRecoveryTests.test_damaged_accounting_is_visible_and_never_dropped_on_retry",
      "sig": "def test_damaged_accounting_is_visible_and_never_dropped_on_retry(self)",
-     "start": 111
+     "start": 116
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 150,
+     "end": 155,
      "kind": "test",
      "name": "test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call",
      "qual": "LearningControlRecoveryTests.test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call",
      "sig": "def test_unknown_outcome_requires_a_fresh_choice_for_each_lost_call(self)",
-     "start": 124
+     "start": 129
     }
    ],
    "syspath": []
@@ -104658,5 +104658,5 @@
    "invokes": []
   }
  },
- "sources_digest": "3955534e16dfb7bcf811d13dde7e10e52344e45288a1224cb185459cd590b4d7"
+ "sources_digest": "ebdd5ad81178d8307253a8e6f39b47dc22e7b7589d7f0fb5a1110a41c44acd68"
 }

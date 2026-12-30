@@ -38,9 +38,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 736 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 739 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1326 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1329 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -599,7 +599,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [lesson.py](files/scholarly_translation/learning/lesson.py.md) | python | 207 lines | Per-chapter grammar lesson: one Luna call after a chapter's chunks are accepted. |
 | [planner.py](files/scholarly_translation/learning/planner.py.md) | python | 185 lines | Pure, deterministic chunk planning for language learning (LEARN builder A). |
 | [render.py](files/scholarly_translation/learning/render.py.md) | python | 70 lines | LEARN builder C: safe RTL HTML rendering for a prepared reading chunk. |
-| [service.py](files/scholarly_translation/learning/service.py.md) | python | 947 lines | Isolated learning orchestration; the translation worker is never invoked. |
+| [service.py](files/scholarly_translation/learning/service.py.md) | python | 949 lines | Isolated learning orchestration; the translation worker is never invoked. |
 | [state.py](files/scholarly_translation/learning/state.py.md) | python | 106 lines | Pure learner-state transition for the single "קראתי" completion event. |
 | [store.py](files/scholarly_translation/learning/store.py.md) | python | 366 lines | Small local filesystem store for language learning state (LEARN builder A). |
 | [vocabulary.py](files/scholarly_translation/learning/vocabulary.py.md) | python | 97 lines | Bounded model proposals and persistent definitions; no model or file I/O. |
@@ -882,7 +882,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [test_learning_assets.py](files/tests/learning/test_learning_assets.py.md) | python | 91 lines | Retained archives are immutable, hash-pinned and never silently discarded. |
 | [test_learning_catalog_v2.py](files/tests/learning/test_learning_catalog_v2.py.md) | python | 56 lines | Frequency coverage, compatibility and honest eligibility of the teaching catalog. |
 | [test_learning_contracts.py](files/tests/learning/test_learning_contracts.py.md) | python | 46 lines |  |
-| [test_learning_controls.py](files/tests/learning/test_learning_controls.py.md) | python | 154 lines | Explicit budget/context/output changes preserve data and previous accounting. |
+| [test_learning_controls.py](files/tests/learning/test_learning_controls.py.md) | python | 159 lines | Explicit budget/context/output changes preserve data and previous accounting. |
 | [test_learning_cumulative.py](files/tests/learning/test_learning_cumulative.py.md) | python | 195 lines | Cumulative learning invariants, exercised offline with accepted edit fixtures. |
 | [test_learning_dictionary.py](files/tests/learning/test_learning_dictionary.py.md) | python | 175 lines |  |
 | [test_learning_epub_preserve.py](files/tests/learning/test_learning_epub_preserve.py.md) | python | 335 lines | Asset/DOM fidelity and exact span checks for retained EPUB learning export. |

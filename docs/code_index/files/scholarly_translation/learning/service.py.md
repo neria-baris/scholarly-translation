@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/learning/service.py](../../../../../scholarly_translation/learning/service.py)
 - Kind: python
-- Lines: 947
+- Lines: 949
 
 ## Module docstring
 
@@ -40,9 +40,9 @@
 - `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 760, via relative) (inside a function)
 - `from ..translate.chapter_pipeline import _controlled` -> [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 794, via relative) (inside a function)
 - `from ..models.adapter import PRICING_VERSION` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 795, via relative) (inside a function)
-- `from .export import export_learning_book` -> [scholarly_translation/learning/export.py](export.py.md) (line 904, via relative) (inside a function)
-- `from .assets import load_epub` -> [scholarly_translation/learning/assets.py](assets.py.md) (line 922, via relative) (inside a function)
-- `from .epub_preserve import build_preserved_epub` -> [scholarly_translation/learning/epub_preserve.py](epub_preserve.py.md) (line 927, via relative) (inside a function)
+- `from .export import export_learning_book` -> [scholarly_translation/learning/export.py](export.py.md) (line 906, via relative) (inside a function)
+- `from .assets import load_epub` -> [scholarly_translation/learning/assets.py](assets.py.md) (line 924, via relative) (inside a function)
+- `from .epub_preserve import build_preserved_epub` -> [scholarly_translation/learning/epub_preserve.py](epub_preserve.py.md) (line 929, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -100,7 +100,7 @@
 
 ## Classes and functions
 
-- **class `LearningService`** [L39-947]
+- **class `LearningService`** [L39-949]
 - **method `LearningService._dense_output_cap`** [L41-47]: `def _dense_output_cap(plan, configuration)` decorators: @staticmethod
 - **method `LearningService._with_reasoning`** [L50-61]: `def _with_reasoning(tokens, configuration)` decorators: @staticmethod - Add the selected reasoning level's headroom (reasoning tokens count
 - **method `LearningService._shared_cap`** [L63-68]: `def _shared_cap(self, job, configuration)`
@@ -144,7 +144,7 @@
 - **method `LearningService._prepare_lessons`** [L792-850]: `def _prepare_lessons(self, sid, configuration, adapter_factory, controls, journal, prior)` - One grammar-lesson call per chapter after all chunks; False when paused.
 - **method `LearningService._finish_status`** [L852-857]: `def _finish_status(self, sid, status)`
 - **method `LearningService.reader`** [L859-890]: `def reader(self, session_id, chapter_index=0, *, gloss_on_click=False)`
-- **method `LearningService.cursor`** [L892-900]: `def cursor(self, session_id, chapter_index)`
-- **method `LearningService.export_book`** [L902-938]: `def export_book(self, session_id, *, format='epub', include_meanings=True, preserve_layout=True)` - Download the complete frozen learning edition without reading/progress effects.
-- **method `LearningService.complete`** [L940-947]: `def complete(self, session_id, expected_prepared_hash, completion_id)`
+- **method `LearningService.cursor`** [L892-902]: `def cursor(self, session_id, chapter_index)`
+- **method `LearningService.export_book`** [L904-940]: `def export_book(self, session_id, *, format='epub', include_meanings=True, preserve_layout=True)` - Download the complete frozen learning edition without reading/progress effects.
+- **method `LearningService.complete`** [L942-949]: `def complete(self, session_id, expected_prepared_hash, completion_id)`
 

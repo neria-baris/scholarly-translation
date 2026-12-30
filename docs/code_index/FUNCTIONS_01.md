@@ -1288,7 +1288,7 @@
 | `commit_update` | function | `commit_update` | [scholarly_translation/core/document_state.py:175](../../scholarly_translation/core/document_state.py#L175) | Append accepted candidate items as one new persistent-state revision. |
 | `CommitUpdateTests` | class | `CommitUpdateTests` | [tests/core/test_document_state.py:96](../../tests/core/test_document_state.py#L96) |  |
 | `compare_versions` | function | `compare_versions` | [scholarly_translation/update/manifest.py:67](../../scholarly_translation/update/manifest.py#L67) |  |
-| `complete` | method | `LearningService.complete` | [scholarly_translation/learning/service.py:940](../../scholarly_translation/learning/service.py#L940) |  |
+| `complete` | method | `LearningService.complete` | [scholarly_translation/learning/service.py:942](../../scholarly_translation/learning/service.py#L942) |  |
 | `complete` | method | `ParallelLearningTests.complete` | [tests/learning/test_learning_parallel.py:46](../../tests/learning/test_learning_parallel.py#L46) |  |
 | `complete_book` | method | `LearningStore.complete_book` | [scholarly_translation/learning/store.py:329](../../scholarly_translation/learning/store.py#L329) |  |
 | `complete_sign_in` | method | `FakeAccount.complete_sign_in` | [tests/ui/test_account_ui.py:56](../../tests/ui/test_account_ui.py#L56) |  |
@@ -1479,7 +1479,7 @@
 | `ExpandedCatalogTests` | class | `ExpandedCatalogTests` | [tests/learning/test_learning_catalog_v2.py:14](../../tests/learning/test_learning_catalog_v2.py#L14) |  |
 | `export` | method | `LayoutTests.export` | [tests/export/test_pdf_typography.py:84](../../tests/export/test_pdf_typography.py#L84) |  |
 | `export_bilingual_html` | function | `export_bilingual_html` | [scholarly_translation/review/human_review.py:441](../../scholarly_translation/review/human_review.py#L441) | Escaped bilingual HTML for a *currently valid* approved human-review record only. |
-| `export_book` | method | `LearningService.export_book` | [scholarly_translation/learning/service.py:902](../../scholarly_translation/learning/service.py#L902) | Download the complete frozen learning edition without reading/progress effects. |
+| `export_book` | method | `LearningService.export_book` | [scholarly_translation/learning/service.py:904](../../scholarly_translation/learning/service.py#L904) | Download the complete frozen learning edition without reading/progress effects. |
 | `export_epub` | function | `export_epub` | [scholarly_translation/export/epub.py:252](../../scholarly_translation/export/epub.py#L252) | Rebuild the EPUB at ``path_or_bytes`` with translated Hebrew text |
 | `export_epub_from_document_structure` | function | `export_epub_from_document_structure` | [scholarly_translation/export/epub.py:384](../../scholarly_translation/export/epub.py#L384) | Export a translated EPUB from the *canonical* schema-2 |
 | `export_html` | function | `export_html` | [scholarly_translation/export/html.py:99](../../scholarly_translation/export/html.py#L99) | Render a self-contained HTML page (direction and language of the active target-language |
@@ -3077,7 +3077,7 @@
 | `test_custom_endpoint_is_never_covered_by_the_plan` | test | `CredentialAndAdapterTests.test_custom_endpoint_is_never_covered_by_the_plan` | [tests/ui/test_openai_account_ui.py:361](../../tests/ui/test_openai_account_ui.py#L361) |  |
 | `test_custom_pricing_overrides_catalog` | test | `ModelCatalogTests.test_custom_pricing_overrides_catalog` | [tests/ui/test_automation_1.py:82](../../tests/ui/test_automation_1.py#L82) |  |
 | `test_cut_off_answer_is_resent_with_twice_the_room` | test | `ConfiguredTests.test_cut_off_answer_is_resent_with_twice_the_room` | [tests/comics/test_comic_pipeline.py:472](../../tests/comics/test_comic_pipeline.py#L472) |  |
-| `test_damaged_accounting_is_visible_and_never_dropped_on_retry` | test | `LearningControlRecoveryTests.test_damaged_accounting_is_visible_and_never_dropped_on_retry` | [tests/learning/test_learning_controls.py:111](../../tests/learning/test_learning_controls.py#L111) |  |
+| `test_damaged_accounting_is_visible_and_never_dropped_on_retry` | test | `LearningControlRecoveryTests.test_damaged_accounting_is_visible_and_never_dropped_on_retry` | [tests/learning/test_learning_controls.py:116](../../tests/learning/test_learning_controls.py#L116) |  |
 | `test_damaged_epub_rejected` | test | `ImportHebrewEpubTests.test_damaged_epub_rejected` | [tests/learning/test_learning_import.py:92](../../tests/learning/test_learning_import.py#L92) |  |
 | `test_dash_rule_narrowed_everywhere` | test | `ReviewPromptTests.test_dash_rule_narrowed_everywhere` | [tests/translate/test_prompt_fixes.py:36](../../tests/translate/test_prompt_fixes.py#L36) |  |
 | `test_david_license_distinction_is_recorded_only_for_david` | test | `PdfFontSelectionTests.test_david_license_distinction_is_recorded_only_for_david` | [tests/export/test_pdf_font_selection.py:93](../../tests/export/test_pdf_font_selection.py#L93) |  |

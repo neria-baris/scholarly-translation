@@ -46,7 +46,7 @@
 ## Imported by
 
 - [scholarly_translation/learning/service.py](service.py.md) (line 145, import)
-- [scholarly_translation/learning/service.py](service.py.md) (line 922, import)
+- [scholarly_translation/learning/service.py](service.py.md) (line 924, import)
 - [tests/learning/test_learning_assets.py](../../tests/learning/test_learning_assets.py.md) (line 7, import)
 - [tests/learning/test_learning_export_service.py](../../tests/learning/test_learning_export_service.py.md) (line 101, import)
 

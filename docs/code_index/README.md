@@ -13,7 +13,7 @@ python X:/shared-tools/code-index/python/build_code_index.py --check  # exit 1 i
 
 Input: `git ls-files` minus the excluded prefixes and minus `docs/code_index/` itself. No code is imported or executed (Python is parsed with `ast`). Output is sorted, has no timestamps, uses `/` separators, LF newlines and UTF-8.
 
-Sources digest: `3955534e16dfb7bcf811d13dde7e10e52344e45288a1224cb185459cd590b4d7`
+Sources digest: `ebdd5ad81178d8307253a8e6f39b47dc22e7b7589d7f0fb5a1110a41c44acd68`
 
 ## Layout
 
