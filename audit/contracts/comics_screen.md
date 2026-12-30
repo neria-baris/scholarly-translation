@@ -30,7 +30,7 @@ model's box only says which area a text belongs to.
 | One text read over two balloons: one stayed empty | cut at the sentence end nearest to the letters' share; not when one balloon already holds enough letters for all of it; no sentence end there: `two_balloons` warning |
 | One balloon read as two texts: the second was not drawn | the texts are joined (`joined_region`) |
 | A cry in a balloon of its own was captioned outside it | it is balloon text |
-| Empty squares for the copyright sign and for a quoted kanji | written "(C)"; no footnote that only repeats the original |
+| Empty squares for the copyright sign and for a quoted kanji | written "(C)"; no footnote that only repeats the original; a kanji given back untranslated stays as drawn |
 | A "shortened" text that only cut a word | refused |
 
 Open: art strokes that touch a balloon's broken outline can lose a few pixels. Real Japanese pages have

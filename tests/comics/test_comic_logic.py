@@ -97,6 +97,14 @@ class BalloonTests(unittest.TestCase):
         with self.assertRaisesRegex(model.ComicModelError, "middle of a word"):
             model.parse_shorten(answer, ["a"], "he", {"a": "טמגוצ'י! בורחים"})
 
+    def test_a_kanji_given_back_untranslated_stays_as_drawn(self):
+        image = drawn_page(((100, 60, 520, 340), (190, 120), ["PODEMOS LANZAR"]))
+        kanji = snapped(image, [185, 118, 420, 150], "\u79be")
+        kanji["translation"]["text"] = "\u79be"
+        page = {"index": 1, "status": "translated", "regions": [kanji], "warnings": [], "image_sha256": "x"}
+        out = cp.finish_page(None, self.STAGES, page, image, "es", "he")
+        self.assertEqual(out.tobytes(), image.tobytes())
+
     def test_a_glyph_the_font_lacks_is_written_out(self):
         self.assertIn("(C)", ts._visual("© 2001", False))
 

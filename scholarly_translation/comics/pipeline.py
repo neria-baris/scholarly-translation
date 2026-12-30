@@ -1229,6 +1229,10 @@ def finish_page(ctx, stages, page, image, source_language, target_code, mirror=F
     pack = target_languages.load(target_code)
     font = stages.font_for(target_code)
     base_deps = _base_deps(page, stages, source_language, target_code)
+    for region in page["regions"]:             # kana or kanji given back untranslated: the font has no such glyph
+        text = region["translation"]["text"]
+        if text == region["source_text"] and any(ord(ch) >= 0x2E80 for ch in text):
+            region["as_drawn"] = region["skip_layout"] = True
     try:
         kinds = {r["region_id"]: r["kind"] for r in page["regions"]}
         sources = {r["region_id"]: r["source_text"] for r in page["regions"]}
