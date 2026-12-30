@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 565 tracked files; 255 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 566 tracked files; 256 code files (linked to their pages).
 
 ## (repo root)
 
@@ -16,10 +16,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 | `README.md` | markdown | 763 lines | Scholarly translation |
 | `Run Scholarly Translation.vbs` | vbs | 23 lines |  |
 | `config.example.json` | json | 5 lines |  |
-| [install.ps1](files/install.ps1.md) | powershell | 481 lines |  |
+| [install.ps1](files/install.ps1.md) | powershell | 491 lines |  |
 | `model_config.example.json` | json | 31 lines |  |
 | `requirements.txt` | text | 7 lines |  |
-| [run-ui.ps1](files/run-ui.ps1.md) | powershell | 179 lines |  |
+| [run-ui.ps1](files/run-ui.ps1.md) | powershell | 200 lines |  |
 
 ## .githooks/
 
@@ -218,7 +218,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/__init__.py.md) | python | 1 lines | Gate 1 offline skeleton: synthetic document persistence and inspection. |
 | [__main__.py](files/scholarly_translation/__main__.py.md) | python | 1350 lines | Offline CLI: demo persists a synthetic document, inspect prints it back. |
-| [app_paths.py](files/scholarly_translation/app_paths.py.md) | python | 214 lines | Where the app and the user's data live (development checkout vs. installed). |
+| [app_paths.py](files/scholarly_translation/app_paths.py.md) | python | 221 lines | Where the app and the user's data live (development checkout vs. installed). |
 
 ## scholarly_translation/account/
 
@@ -226,8 +226,8 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/account/__init__.py.md) | python | 1 lines | Account support: Google sign-in for the local app (no hosted backend). |
 | [drive_library.py](files/scholarly_translation/account/drive_library.py.md) | python | 477 lines | Drive library sync (CLOUD-LIBRARY C2): keeps completed translation jobs in |
-| [google_auth.py](files/scholarly_translation/account/google_auth.py.md) | python | 328 lines | Google installed-app OAuth 2.0 (loopback redirect, S256 PKCE), stdlib only. |
-| [openai_auth.py](files/scholarly_translation/account/openai_auth.py.md) | python | 421 lines | Sign in with ChatGPT (OpenAI public client, loopback redirect, S256 PKCE), stdlib only. |
+| [google_auth.py](files/scholarly_translation/account/google_auth.py.md) | python | 330 lines | Google installed-app OAuth 2.0 (loopback redirect, S256 PKCE), stdlib only. |
+| [openai_auth.py](files/scholarly_translation/account/openai_auth.py.md) | python | 440 lines | Sign in with ChatGPT (OpenAI public client, loopback redirect, S256 PKCE), stdlib only. |
 
 ## scholarly_translation/assets/
 
@@ -527,8 +527,8 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/budget/__init__.py.md) | python | 0 lines |  |
 | [reasoning_budget.py](files/scholarly_translation/budget/reasoning_budget.py.md) | python | 41 lines | Local review output planning: answer allowance plus reasoning headroom. |
-| [runtime_controls.py](files/scholarly_translation/budget/runtime_controls.py.md) | python | 790 lines | Persistent local call reservations, verified raw-result cache and usage events. |
-| [token_counting.py](files/scholarly_translation/budget/token_counting.py.md) | python | 183 lines | Deterministic local token counting with explicitly labelled uncertainty. |
+| [runtime_controls.py](files/scholarly_translation/budget/runtime_controls.py.md) | python | 768 lines | Persistent local call reservations, verified raw-result cache and usage events. |
+| [token_counting.py](files/scholarly_translation/budget/token_counting.py.md) | python | 188 lines | Deterministic local token counting with explicitly labelled uncertainty. |
 | [usage.py](files/scholarly_translation/budget/usage.py.md) | python | 59 lines | Append-only usage event logging. |
 
 ## scholarly_translation/comics/
@@ -640,13 +640,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/models/__init__.py.md) | python | 0 lines |  |
-| [adapter.py](files/scholarly_translation/models/adapter.py.md) | python | 995 lines | Gate 6: bounded provider-independent diagnostic request/result boundary. |
-| [catalog.py](files/scholarly_translation/models/catalog.py.md) | python | 223 lines | Secret-free model catalogue: dated list pricing and context/output limits. |
+| [adapter.py](files/scholarly_translation/models/adapter.py.md) | python | 990 lines | Gate 6: bounded provider-independent diagnostic request/result boundary. |
+| [catalog.py](files/scholarly_translation/models/catalog.py.md) | python | 217 lines | Secret-free model catalogue: dated list pricing and context/output limits. |
 | [chatgpt_plan.py](files/scholarly_translation/models/chatgpt_plan.py.md) | python | 350 lines | Plan-first text generation through "Sign in with ChatGPT" plan usage. |
-| [config.py](files/scholarly_translation/models/config.py.md) | python | 242 lines | Versioned, secret-free provider/model configuration. |
+| [config.py](files/scholarly_translation/models/config.py.md) | python | 244 lines | Versioned, secret-free provider/model configuration. |
 | [key_store.py](files/scholarly_translation/models/key_store.py.md) | python | 116 lines | Opt-in persistent storage for provider API keys. |
 | [provider.py](files/scholarly_translation/models/provider.py.md) | python | 101 lines | Translation provider configuration and swappable adapter interface. |
-| [settings.py](files/scholarly_translation/models/settings.py.md) | python | 210 lines | UI-facing model/QA settings: catalogue listing and a config-from-selections |
+| [settings.py](files/scholarly_translation/models/settings.py.md) | python | 204 lines | UI-facing model/QA settings: catalogue listing and a config-from-selections |
 | [timing.py](files/scholarly_translation/models/timing.py.md) | python | 41 lines | Wall-time planning estimate for provider calls: a hypothesis, not a provider promise. |
 
 ## scholarly_translation/review/
@@ -740,8 +740,8 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/update/__init__.py.md) | python | 1 lines | Signed delta self-update (contract C6). |
-| [manifest.py](files/scholarly_translation/update/manifest.py.md) | python | 228 lines | Release manifest: schema, Ed25519 signature check, path/URL/version rules. |
-| [updater.py](files/scholarly_translation/update/updater.py.md) | python | 473 lines | Background update check, staging, switch and rollback. |
+| [manifest.py](files/scholarly_translation/update/manifest.py.md) | python | 227 lines | Release manifest: schema, Ed25519 signature check, path/URL/version rules. |
+| [updater.py](files/scholarly_translation/update/updater.py.md) | python | 511 lines | Background update check, staging, switch and rollback. |
 
 ## scripts/
 
@@ -819,9 +819,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/tests/account/__init__.py.md) | python | 0 lines |  |
-| [test_drive_library.py](files/tests/account/test_drive_library.py.md) | python | 358 lines | Offline tests for the Drive library sync (in-memory fake Drive, no network). |
+| [test_drive_library.py](files/tests/account/test_drive_library.py.md) | python | 373 lines | Offline tests for the Drive library sync (in-memory fake Drive, no network). |
 | [test_google_auth.py](files/tests/account/test_google_auth.py.md) | python | 275 lines | Offline tests for Google sign-in (injected transport, store and clock). |
-| [test_openai_auth.py](files/tests/account/test_openai_auth.py.md) | python | 444 lines |  |
+| [test_openai_auth.py](files/tests/account/test_openai_auth.py.md) | python | 482 lines |  |
 
 ## tests/budget/
 
@@ -829,7 +829,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 |---|---|---|---|
 | [__init__.py](files/tests/budget/__init__.py.md) | python | 0 lines |  |
 | [test_reasoning_caps.py](files/tests/budget/test_reasoning_caps.py.md) | python | 164 lines | Offline regression for review reasoning starving the visible answer. |
-| [test_runtime_controls.py](files/tests/budget/test_runtime_controls.py.md) | python | 779 lines |  |
+| [test_runtime_controls.py](files/tests/budget/test_runtime_controls.py.md) | python | 818 lines |  |
 
 ## tests/comics/
 
@@ -910,10 +910,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/tests/models/__init__.py.md) | python | 0 lines |  |
-| [test_chatgpt_plan.py](files/tests/models/test_chatgpt_plan.py.md) | python | 450 lines |  |
+| [test_chatgpt_plan.py](files/tests/models/test_chatgpt_plan.py.md) | python | 451 lines |  |
 | [test_key_store.py](files/tests/models/test_key_store.py.md) | python | 185 lines | Opt-in persistent API keys ("remember on this computer"). |
 | [test_model_adapter.py](files/tests/models/test_model_adapter.py.md) | python | 274 lines |  |
-| [test_model_config.py](files/tests/models/test_model_config.py.md) | python | 287 lines |  |
+| [test_model_config.py](files/tests/models/test_model_config.py.md) | python | 291 lines |  |
 | [test_reasoning_choice.py](files/tests/models/test_reasoning_choice.py.md) | python | 132 lines | REASONING-CHOICE: a per-role reasoning effort chosen in the UI reaches the |
 | [test_timing.py](files/tests/models/test_timing.py.md) | python | 69 lines | Time estimate beside the cost estimate: pure planning, no provider calls. |
 
@@ -1013,8 +1013,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 565 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/tests/update/__init__.py.md) | python | 61 lines | Offline helpers for the C6 update tests (no network, no real keys). |
-| [test_app_paths.py](files/tests/update/test_app_paths.py.md) | python | 103 lines |  |
-| [test_launcher_scripts.py](files/tests/update/test_launcher_scripts.py.md) | python | 105 lines | Static checks of the C6 steps in run-ui.ps1 / install.ps1 / Install.bat. |
+| [test_app_paths.py](files/tests/update/test_app_paths.py.md) | python | 158 lines |  |
+| [test_launcher_run.py](files/tests/update/test_launcher_run.py.md) | python | 138 lines | Runs the real run-ui.ps1 on a throwaway install root with a stand-in app and pip (no network). |
+| [test_launcher_scripts.py](files/tests/update/test_launcher_scripts.py.md) | python | 111 lines | Static checks of the C6 steps in run-ui.ps1 / install.ps1 / Install.bat. |
 | [test_manifest.py](files/tests/update/test_manifest.py.md) | python | 104 lines |  |
-| [test_release_scripts.py](files/tests/update/test_release_scripts.py.md) | python | 308 lines |  |
-| [test_updater.py](files/tests/update/test_updater.py.md) | python | 319 lines |  |
+| [test_release_scripts.py](files/tests/update/test_release_scripts.py.md) | python | 310 lines |  |
+| [test_updater.py](files/tests/update/test_updater.py.md) | python | 367 lines |  |

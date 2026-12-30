@@ -2,7 +2,7 @@
 
 - Source: [tests/models/test_chatgpt_plan.py](../../../../../tests/models/test_chatgpt_plan.py)
 - Kind: python
-- Lines: 450
+- Lines: 451
 
 ## Module docstring
 
@@ -22,9 +22,9 @@
 
 ### Standard library
 
-- `sys` (lines 266)
+- `sys` (lines 267)
 - `types` (lines 2)
-- `unittest` (lines 1, 267)
+- `unittest` (lines 1, 268)
 
 ### Unresolved internal-looking imports
 
@@ -67,7 +67,7 @@
 - **method `FakeAccount.access_token`** [L81-86]: `def access_token(self)`
 - **method `FakeAccount.invalidate_access_token`** [L88-89]: `def invalidate_access_token(self)`
 - **function `make`** [L92-101]: `def make(script, account=None, **kw)`
-- **class `PlanAdapterTests(unittest.TestCase)`** [L104-281]
+- **class `PlanAdapterTests(unittest.TestCase)`** [L104-282]
 - **test `PlanAdapterTests.test_success_sets_observed_provider_and_payload`** [L105-120]: `def test_success_sets_observed_provider_and_payload(self)`
 - **test `PlanAdapterTests.test_cacheable_prompt_sent_as_plain_text`** [L122-127]: `def test_cacheable_prompt_sent_as_plain_text(self)`
 - **test `PlanAdapterTests.test_image_prompt_sent_as_input_image`** [L129-135]: `def test_image_prompt_sent_as_input_image(self)`
@@ -82,29 +82,29 @@
 - **test `PlanAdapterTests.test_401_invalidates_refreshes_and_retries_once`** [L225-231]: `def test_401_invalidates_refreshes_and_retries_once(self)`
 - **test `PlanAdapterTests.test_second_401_is_temporary_unavailable`** [L233-238]: `def test_second_401_is_temporary_unavailable(self)`
 - **test `PlanAdapterTests.test_invalid_user_code_triggers_refresh`** [L240-244]: `def test_invalid_user_code_triggers_refresh(self)`
-- **test `PlanAdapterTests.test_signed_out_and_refresh_failure`** [L246-257]: `def test_signed_out_and_refresh_failure(self)`
-- **test `PlanAdapterTests.test_error_messages_are_hebrew_and_token_free`** [L259-263]: `def test_error_messages_are_hebrew_and_token_free(self)`
-- **test `PlanAdapterTests.test_default_client_built_lazily_with_sdk_settings`** [L265-281]: `def test_default_client_built_lazily_with_sdk_settings(self)`
-- **class `FakeClock`** [L284-289]
-- **method `FakeClock.__init__`** [L285-286]: `def __init__(self)`
-- **method `FakeClock.__call__`** [L288-289]: `def __call__(self)`
-- **class `StubAdapter(TextGenerationAdapter)`** [L292-304]
-- **method `StubAdapter.__init__`** [L293-296]: `def __init__(self, outcomes, provider='openai')`
-- **method `StubAdapter.generate`** [L298-304]: `def generate(self, prompt_text, model)`
-- **class `PlanFirstTests(unittest.TestCase)`** [L307-446]
-- **method `PlanFirstTests.setUp`** [L308-310]: `def setUp(self)`
-- **method `PlanFirstTests.build`** [L312-315]: `def build(self, plan_outcomes, key_outcomes=(), fallback=True, auto=True)`
-- **test `PlanFirstTests.test_ready_uses_plan`** [L317-323]: `def test_ready_uses_plan(self)`
-- **test `PlanFirstTests.test_exhausted_falls_back_counts_pauses_and_retries`** [L325-346]: `def test_exhausted_falls_back_counts_pauses_and_retries(self)`
-- **test `PlanFirstTests.test_retry_that_is_still_exhausted_pauses_again`** [L348-356]: `def test_retry_that_is_still_exhausted_pauses_again(self)`
-- **test `PlanFirstTests.test_auto_fallback_off_raises`** [L358-370]: `def test_auto_fallback_off_raises(self)`
-- **test `PlanFirstTests.test_no_fallback_adapter_raises`** [L372-375]: `def test_no_fallback_adapter_raises(self)`
-- **test `PlanFirstTests.test_callable_auto_fallback_setting_is_read_each_call`** [L377-386]: `def test_callable_auto_fallback_setting_is_read_each_call(self)`
-- **test `PlanFirstTests.test_unsupported_falls_back_for_that_call_only`** [L388-393]: `def test_unsupported_falls_back_for_that_call_only(self)`
-- **test `PlanFirstTests.test_unavailable_and_signed_out_fall_back_without_pausing`** [L395-401]: `def test_unavailable_and_signed_out_fall_back_without_pausing(self)`
-- **test `PlanFirstTests.test_not_eligible_pauses_until_reset`** [L403-413]: `def test_not_eligible_pauses_until_reset(self)`
-- **test `PlanFirstTests.test_not_eligible_without_fallback_raises_not_eligible`** [L415-421]: `def test_not_eligible_without_fallback_raises_not_eligible(self)`
-- **test `PlanFirstTests.test_failed_plan_result_is_returned_unchanged_and_state_kept`** [L423-432]: `def test_failed_plan_result_is_returned_unchanged_and_state_kept(self)`
-- **test `PlanFirstTests.test_fallback_result_returned_unchanged`** [L434-438]: `def test_fallback_result_returned_unchanged(self)`
-- **test `PlanFirstTests.test_plan_state_reset_clears_pause_but_not_counter`** [L440-446]: `def test_plan_state_reset_clears_pause_but_not_counter(self)`
+- **test `PlanAdapterTests.test_signed_out_and_refresh_failure`** [L246-258]: `def test_signed_out_and_refresh_failure(self)`
+- **test `PlanAdapterTests.test_error_messages_are_hebrew_and_token_free`** [L260-264]: `def test_error_messages_are_hebrew_and_token_free(self)`
+- **test `PlanAdapterTests.test_default_client_built_lazily_with_sdk_settings`** [L266-282]: `def test_default_client_built_lazily_with_sdk_settings(self)`
+- **class `FakeClock`** [L285-290]
+- **method `FakeClock.__init__`** [L286-287]: `def __init__(self)`
+- **method `FakeClock.__call__`** [L289-290]: `def __call__(self)`
+- **class `StubAdapter(TextGenerationAdapter)`** [L293-305]
+- **method `StubAdapter.__init__`** [L294-297]: `def __init__(self, outcomes, provider='openai')`
+- **method `StubAdapter.generate`** [L299-305]: `def generate(self, prompt_text, model)`
+- **class `PlanFirstTests(unittest.TestCase)`** [L308-447]
+- **method `PlanFirstTests.setUp`** [L309-311]: `def setUp(self)`
+- **method `PlanFirstTests.build`** [L313-316]: `def build(self, plan_outcomes, key_outcomes=(), fallback=True, auto=True)`
+- **test `PlanFirstTests.test_ready_uses_plan`** [L318-324]: `def test_ready_uses_plan(self)`
+- **test `PlanFirstTests.test_exhausted_falls_back_counts_pauses_and_retries`** [L326-347]: `def test_exhausted_falls_back_counts_pauses_and_retries(self)`
+- **test `PlanFirstTests.test_retry_that_is_still_exhausted_pauses_again`** [L349-357]: `def test_retry_that_is_still_exhausted_pauses_again(self)`
+- **test `PlanFirstTests.test_auto_fallback_off_raises`** [L359-371]: `def test_auto_fallback_off_raises(self)`
+- **test `PlanFirstTests.test_no_fallback_adapter_raises`** [L373-376]: `def test_no_fallback_adapter_raises(self)`
+- **test `PlanFirstTests.test_callable_auto_fallback_setting_is_read_each_call`** [L378-387]: `def test_callable_auto_fallback_setting_is_read_each_call(self)`
+- **test `PlanFirstTests.test_unsupported_falls_back_for_that_call_only`** [L389-394]: `def test_unsupported_falls_back_for_that_call_only(self)`
+- **test `PlanFirstTests.test_unavailable_and_signed_out_fall_back_without_pausing`** [L396-402]: `def test_unavailable_and_signed_out_fall_back_without_pausing(self)`
+- **test `PlanFirstTests.test_not_eligible_pauses_until_reset`** [L404-414]: `def test_not_eligible_pauses_until_reset(self)`
+- **test `PlanFirstTests.test_not_eligible_without_fallback_raises_not_eligible`** [L416-422]: `def test_not_eligible_without_fallback_raises_not_eligible(self)`
+- **test `PlanFirstTests.test_failed_plan_result_is_returned_unchanged_and_state_kept`** [L424-433]: `def test_failed_plan_result_is_returned_unchanged_and_state_kept(self)`
+- **test `PlanFirstTests.test_fallback_result_returned_unchanged`** [L435-439]: `def test_fallback_result_returned_unchanged(self)`
+- **test `PlanFirstTests.test_plan_state_reset_clears_pause_but_not_counter`** [L441-447]: `def test_plan_state_reset_clears_pause_but_not_counter(self)`
 

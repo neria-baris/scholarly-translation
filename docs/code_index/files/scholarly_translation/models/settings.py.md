@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/models/settings.py](../../../../../scholarly_translation/models/settings.py)
 - Kind: python
-- Lines: 210
+- Lines: 204
 
 ## Module docstring
 
@@ -75,8 +75,8 @@
 - **class `ModelSettingsError(ValueError)`** [L35-36] - Malformed UI model/QA selection; messages never contain credential values.
 - **function `catalogue`** [L39-56]: `def catalogue() -> list[dict]` - Dated, secret-free real-translator-model catalogue for the UI select,
 - **function `_finite_nonneg`** [L59-60]: `def _finite_nonneg(value)`
-- **function `_validate_other`** [L63-116]: `def _validate_other(data: dict) -> dict`
-- **function `_reject_credential_fields`** [L122-127]: `def _reject_credential_fields(data: dict) -> None`
-- **function `_resolve_role_selection`** [L130-177]: `def _resolve_role_selection(selection)`
-- **function `build_configuration`** [L180-210]: `def build_configuration(role_selections) -> ModelConfiguration` - Build a full :class:`ModelConfiguration` from simple per-role UI
+- **function `_validate_other`** [L63-115]: `def _validate_other(data: dict) -> dict`
+- **function `_reject_credential_fields`** [L121-126]: `def _reject_credential_fields(data: dict) -> None`
+- **function `_resolve_role_selection`** [L129-176]: `def _resolve_role_selection(selection)`
+- **function `build_configuration`** [L179-204]: `def build_configuration(role_selections) -> ModelConfiguration` - Build a full :class:`ModelConfiguration` from simple per-role UI
 

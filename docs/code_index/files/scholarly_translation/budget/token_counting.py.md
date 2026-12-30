@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/budget/token_counting.py](../../../../../scholarly_translation/budget/token_counting.py)
 - Kind: python
-- Lines: 183
+- Lines: 188
 
 ## Module docstring
 
@@ -16,8 +16,8 @@
 
 ### External (third-party)
 
-- `tiktoken` (lines 60, 116)
-- `tiktoken_ext` (lines 61)
+- `tiktoken` (lines 64, 120)
+- `tiktoken_ext` (lines 65)
 
 ### Standard library
 
@@ -48,7 +48,7 @@
 
 ## Imported by
 
-- [scholarly_translation/budget/runtime_controls.py](runtime_controls.py.md) (line 602, import)
+- [scholarly_translation/budget/runtime_controls.py](runtime_controls.py.md) (line 598, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 185, import)
 - [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 542, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 33, import)
@@ -56,6 +56,7 @@
 - [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 444, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 21, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 17, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 284, import)
 - [tests/translate/test_book_notebook.py](../../tests/translate/test_book_notebook.py.md) (line 253, import)
 - [tests/translate/test_context_strategy.py](../../tests/translate/test_context_strategy.py.md) (line 187, import)
 - [tests/translate/test_long_docs_planner.py](../../tests/translate/test_long_docs_planner.py.md) (line 22, import)
@@ -65,6 +66,7 @@
 
 ## Top-level constants
 
+- `_BYTES_PER_TOKEN`
 - `_DEFAULT_MARGIN`
 - `_ENCODING_CACHE`
 - `_FALLBACK_ENCODING`
@@ -73,13 +75,13 @@
 
 ## Classes and functions
 
-- **class `TokenCountingError(ValueError)`** [L38-39] - Invalid input to the counter; never includes the text itself.
-- **function `byte_upper_bound`** [L42-49]: `def byte_upper_bound(text, margin=_DEFAULT_MARGIN)` - Deterministic, dependency-free upper bound on ``text``'s token count.
-- **function `_load_encoding`** [L52-80]: `def _load_encoding(name)`
-- **function `_encoding_arguments`** [L83-88]: `def _encoding_arguments(name)`
-- **function `_read_local_bpe`** [L91-109]: `def _read_local_bpe(url, expected_hash=None)`
-- **function `_load_encoding_for_model`** [L112-123]: `def _load_encoding_for_model(model)`
-- **function `count_tokens`** [L126-160]: `def count_tokens(text, model=None)` - Count ``text``'s tokens for ``model``, or a deterministic estimate.
-- **function `upper_bound_tokens`** [L163-172]: `def upper_bound_tokens(text, model=None)` - ``count_tokens(text, model)["upper_bound"]`` without the fallback-encoding
-- **function `fits_within`** [L175-183]: `def fits_within(text, limit_tokens, model=None)` - ``True`` iff ``text``'s conservative ``upper_bound`` fits ``limit_tokens``.
+- **class `TokenCountingError(ValueError)`** [L42-43] - Invalid input to the counter; never includes the text itself.
+- **function `byte_upper_bound`** [L46-53]: `def byte_upper_bound(text, margin=_DEFAULT_MARGIN)` - Deterministic, dependency-free upper bound on ``text``'s token count.
+- **function `_load_encoding`** [L56-84]: `def _load_encoding(name)`
+- **function `_encoding_arguments`** [L87-92]: `def _encoding_arguments(name)`
+- **function `_read_local_bpe`** [L95-113]: `def _read_local_bpe(url, expected_hash=None)`
+- **function `_load_encoding_for_model`** [L116-127]: `def _load_encoding_for_model(model)`
+- **function `count_tokens`** [L130-165]: `def count_tokens(text, model=None)` - Count ``text``'s tokens for ``model``, or a deterministic estimate.
+- **function `upper_bound_tokens`** [L168-177]: `def upper_bound_tokens(text, model=None)` - ``count_tokens(text, model)["upper_bound"]`` without the fallback-encoding
+- **function `fits_within`** [L180-188]: `def fits_within(text, limit_tokens, model=None)` - ``True`` iff ``text``'s conservative ``upper_bound`` fits ``limit_tokens``.
 

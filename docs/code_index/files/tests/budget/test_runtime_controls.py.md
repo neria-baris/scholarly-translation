@@ -2,7 +2,7 @@
 
 - Source: [tests/budget/test_runtime_controls.py](../../../../../tests/budget/test_runtime_controls.py)
 - Kind: python
-- Lines: 779
+- Lines: 818
 
 ## Module docstring
 
@@ -20,23 +20,26 @@
 - `from scholarly_translation.core.source_reading import build_readings` -> [scholarly_translation/core/source_reading.py](../../scholarly_translation/core/source_reading.py.md) (line 34, via unique basename)
 - `from scholarly_translation.core.store import deterministic_id` -> [scholarly_translation/core/store.py](../../scholarly_translation/core/store.py.md) (line 35, via unique basename)
 - `from scholarly_translation.translate.translation import TranslationBudgetError, build_translation_request, run_translation` -> [scholarly_translation/translate/translation.py](../../scholarly_translation/translate/translation.py.md) (line 36, via unique basename)
-- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 353, via unique basename) (inside a function)
-- `from scholarly_translation.review.human_review import resolve_review_unit` -> [scholarly_translation/review/human_review.py](../../scholarly_translation/review/human_review.py.md) (line 354, via unique basename) (inside a function)
-- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 371, via unique basename) (inside a function)
-- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 392, via unique basename) (inside a function)
-- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 411, via unique basename) (inside a function)
-- `from scholarly_translation.models.adapter import MockTextGenerationAdapter` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 416, via unique basename) (inside a function)
-- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 445, via unique basename) (inside a function)
-- `from scholarly_translation.models.chatgpt_plan import PLAN_PROVIDER_ID` -> [scholarly_translation/models/chatgpt_plan.py](../../scholarly_translation/models/chatgpt_plan.py.md) (line 471, via unique basename) (inside a function)
-- `from scholarly_translation.models.chatgpt_plan import PLAN_PROVIDER_ID` -> [scholarly_translation/models/chatgpt_plan.py](../../scholarly_translation/models/chatgpt_plan.py.md) (line 491, via unique basename) (inside a function)
-- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 492, via unique basename) (inside a function)
-- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 526, via unique basename) (inside a function)
-- `from scholarly_translation.translate.translation import run_translation` -> [scholarly_translation/translate/translation.py](../../scholarly_translation/translate/translation.py.md) (line 527, via unique basename) (inside a function)
-- `from scholarly_translation.review.semantic_review import FakeSemanticCritic` -> [scholarly_translation/review/semantic_review.py](../../scholarly_translation/review/semantic_review.py.md) (line 546, via unique basename) (inside a function)
-- `from scholarly_translation.models.adapter import OpenAIConfigurationError` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 675, via unique basename) (inside a function)
-- `from scholarly_translation.__main__ import _open_runtime_controls` -> [scholarly_translation/__main__.py](../../scholarly_translation/__main__.py.md) (line 730, via unique basename) (inside a function)
-- `from scholarly_translation.__main__ import _open_runtime_controls` -> [scholarly_translation/__main__.py](../../scholarly_translation/__main__.py.md) (line 747, via unique basename) (inside a function)
-- `from scholarly_translation.__main__ import main` -> [scholarly_translation/__main__.py](../../scholarly_translation/__main__.py.md) (line 755, via unique basename) (inside a function)
+- `from scholarly_translation.budget import token_counting` -> [scholarly_translation/budget/token_counting.py](../../scholarly_translation/budget/token_counting.py.md) (line 284, via unique basename) (inside a function)
+- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 359, via unique basename) (inside a function)
+- `from scholarly_translation.review.human_review import resolve_review_unit` -> [scholarly_translation/review/human_review.py](../../scholarly_translation/review/human_review.py.md) (line 360, via unique basename) (inside a function)
+- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 377, via unique basename) (inside a function)
+- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 398, via unique basename) (inside a function)
+- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 417, via unique basename) (inside a function)
+- `from scholarly_translation.models.adapter import MockTextGenerationAdapter` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 422, via unique basename) (inside a function)
+- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 451, via unique basename) (inside a function)
+- `from scholarly_translation.models.chatgpt_plan import PLAN_PROVIDER_ID` -> [scholarly_translation/models/chatgpt_plan.py](../../scholarly_translation/models/chatgpt_plan.py.md) (line 477, via unique basename) (inside a function)
+- `from scholarly_translation.models.chatgpt_plan import PLAN_PROVIDER_ID` -> [scholarly_translation/models/chatgpt_plan.py](../../scholarly_translation/models/chatgpt_plan.py.md) (line 497, via unique basename) (inside a function)
+- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 498, via unique basename) (inside a function)
+- `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 532, via unique basename) (inside a function)
+- `from scholarly_translation.translate.translation import run_translation` -> [scholarly_translation/translate/translation.py](../../scholarly_translation/translate/translation.py.md) (line 533, via unique basename) (inside a function)
+- `from scholarly_translation.review.semantic_review import FakeSemanticCritic` -> [scholarly_translation/review/semantic_review.py](../../scholarly_translation/review/semantic_review.py.md) (line 552, via unique basename) (inside a function)
+- `from scholarly_translation.models.adapter import OpenAIConfigurationError` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 681, via unique basename) (inside a function)
+- `from scholarly_translation.models.adapter import OpenAIConfigurationError, OpenAITextGenerationAdapter` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 694, via unique basename) (inside a function)
+- `from scholarly_translation.models.chatgpt_plan import PLAN_PROVIDER_ID` -> [scholarly_translation/models/chatgpt_plan.py](../../scholarly_translation/models/chatgpt_plan.py.md) (line 706, via unique basename) (inside a function)
+- `from scholarly_translation.__main__ import _open_runtime_controls` -> [scholarly_translation/__main__.py](../../scholarly_translation/__main__.py.md) (line 769, via unique basename) (inside a function)
+- `from scholarly_translation.__main__ import _open_runtime_controls` -> [scholarly_translation/__main__.py](../../scholarly_translation/__main__.py.md) (line 786, via unique basename) (inside a function)
+- `from scholarly_translation.__main__ import main` -> [scholarly_translation/__main__.py](../../scholarly_translation/__main__.py.md) (line 794, via unique basename) (inside a function)
 
 ### External (third-party)
 
@@ -102,65 +105,69 @@
 - **test `ControlStoreBasicsTests.test_unknown_schema_version_fails_closed`** [L211-220]: `def test_unknown_schema_version_fails_closed(self)`
 - **test `ControlStoreBasicsTests.test_malformed_database_file_fails_closed`** [L222-225]: `def test_malformed_database_file_fails_closed(self)`
 - **test `ControlStoreBasicsTests.test_unknown_task_id_in_status_rejected`** [L227-231]: `def test_unknown_task_id_in_status_rejected(self)`
-- **class `CacheTests(unittest.TestCase)`** [L234-287]
+- **class `CacheTests(unittest.TestCase)`** [L234-279]
 - **method `CacheTests.setUp`** [L235-238]: `def setUp(self)`
 - **method `CacheTests.tearDown`** [L240-242]: `def tearDown(self)`
-- **test `CacheTests.test_cache_roundtrip_only_stores_raw_result`** [L244-256]: `def test_cache_roundtrip_only_stores_raw_result(self)`
-- **test `CacheTests.test_cache_rejects_non_completed_status`** [L258-261]: `def test_cache_rejects_non_completed_status(self)`
-- **test `CacheTests.test_cache_miss_returns_none`** [L263-264]: `def test_cache_miss_returns_none(self)`
-- **test `CacheTests.test_tampered_cache_entry_fails_closed`** [L266-275]: `def test_tampered_cache_entry_fails_closed(self)`
-- **test `CacheTests.test_runtime_cache_wraps_control_store`** [L277-287]: `def test_runtime_cache_wraps_control_store(self)`
-- **class `ValidateStorePathTests(unittest.TestCase)`** [L290-306]
-- **test `ValidateStorePathTests.test_rejects_path_inside_source_tree`** [L291-294]: `def test_rejects_path_inside_source_tree(self)`
-- **test `ValidateStorePathTests.test_rejects_alias_of_protected_input`** [L296-301]: `def test_rejects_alias_of_protected_input(self)`
-- **test `ValidateStorePathTests.test_accepts_safe_separate_path`** [L303-306]: `def test_accepts_safe_separate_path(self)`
-- **function `make_usage`** [L309-314]: `def make_usage(input_tokens=10, output_tokens=5)`
-- **class `FakeResponses`** [L317-322]
-- **method `FakeResponses.__init__`** [L318-319]: `def __init__(self, response)`
-- **method `FakeResponses.create`** [L321-322]: `def create(self, **kwargs)`
-- **class `FakeClient`** [L325-327]
-- **method `FakeClient.__init__`** [L326-327]: `def __init__(self, response)`
-- **class `CountingAdapter`** [L330-339] - Wraps a real adapter and counts dispatches, to prove a cache hit skips the call.
-- **method `CountingAdapter.__init__`** [L333-335]: `def __init__(self, inner)`
-- **method `CountingAdapter.generate`** [L337-339]: `def generate(self, prompt_text, model)`
-- **class `TranslationIntegrationTests(unittest.TestCase)`** [L342-429]
-- **method `TranslationIntegrationTests.setUp`** [L343-347]: `def setUp(self)`
-- **method `TranslationIntegrationTests.tearDown`** [L349-350]: `def tearDown(self)`
-- **test `TranslationIntegrationTests.test_controlled_cached_hebrew_draft_remains_reviewable_and_unapproved`** [L352-368]: `def test_controlled_cached_hebrew_draft_remains_reviewable_and_unapproved(self)`
-- **test `TranslationIntegrationTests.test_persistent_budget_settles_and_updates_status`** [L370-389]: `def test_persistent_budget_settles_and_updates_status(self)`
-- **test `TranslationIntegrationTests.test_persistent_budget_call_limit_raises_translation_budget_error`** [L391-408]: `def test_persistent_budget_call_limit_raises_translation_budget_error(self)`
-- **test `TranslationIntegrationTests.test_cache_hit_skips_second_adapter_dispatch`** [L410-429]: `def test_cache_hit_skips_second_adapter_dispatch(self)`
-- **class `PlanSettleTests(unittest.TestCase)`** [L432-509] - A call served by the ChatGPT plan settles at 0.0 as "chatgpt_plan" and stays cacheable.
-- **method `PlanSettleTests.setUp`** [L435-439]: `def setUp(self)`
-- **method `PlanSettleTests.tearDown`** [L441-442]: `def tearDown(self)`
-- **method `PlanSettleTests._run`** [L444-457]: `def _run(self, observed_provider, counting)`
-- **method `PlanSettleTests._adapter`** [L459-468]: `def _adapter(self, observed_provider)`
-- **test `PlanSettleTests.test_plan_result_settles_free_and_is_cacheable`** [L470-480]: `def test_plan_result_settles_free_and_is_cacheable(self)`
-- **test `PlanSettleTests.test_normal_result_still_priced`** [L482-488]: `def test_normal_result_still_priced(self)`
-- **test `PlanSettleTests.test_unmetered_plan_result_is_not_cached_but_not_an_error`** [L490-509]: `def test_unmetered_plan_result_is_not_cached_but_not_an_error(self)`
-- **class `SemanticReviewIntegrationTests(unittest.TestCase)`** [L512-558]
-- **method `SemanticReviewIntegrationTests.setUp`** [L513-520]: `def setUp(self)`
-- **method `SemanticReviewIntegrationTests.tearDown`** [L522-523]: `def tearDown(self)`
-- **method `SemanticReviewIntegrationTests._draft`** [L525-537]: `def _draft(self)`
-- **test `SemanticReviewIntegrationTests.test_critic_cache_hit_skips_second_dispatch`** [L539-558]: `def test_critic_cache_hit_skips_second_dispatch(self)`
-- **class `DurableBoundaryRegressionTests(unittest.TestCase)`** [L561-775]
-- **method `DurableBoundaryRegressionTests.setUp`** [L562-566]: `def setUp(self)`
-- **method `DurableBoundaryRegressionTests._controls`** [L568-571]: `def _controls(self, store, provider='mock', max_calls=3)`
-- **method `DurableBoundaryRegressionTests._execute`** [L573-576]: `def _execute(self, cache, budget, call=None, identity='identity-1', prompt='PRIVATE_PROMPT_SENTINEL', stage='translate', model='gpt-6-luna')`
-- **test `DurableBoundaryRegressionTests.test_cache_hit_has_zero_current_usage_and_linked_append_only_event`** [L578-599]: `def test_cache_hit_has_zero_current_usage_and_linked_append_only_event(self)`
-- **test `DurableBoundaryRegressionTests.test_namespaced_compatible_model_settles_and_replays_without_dispatch`** [L601-614]: `def test_namespaced_compatible_model_settles_and_replays_without_dispatch(self)`
-- **test `DurableBoundaryRegressionTests.test_identity_prompt_stage_and_model_changes_each_dispatch`** [L616-622]: `def test_identity_prompt_stage_and_model_changes_each_dispatch(self)`
-- **test `DurableBoundaryRegressionTests.test_inflight_duplicate_from_independent_store_never_dispatches`** [L624-634]: `def test_inflight_duplicate_from_independent_store_never_dispatches(self)`
-- **test `DurableBoundaryRegressionTests.test_concurrent_independent_reservations_have_one_winner`** [L636-648]: `def test_concurrent_independent_reservations_have_one_winner(self)`
-- **test `DurableBoundaryRegressionTests.test_unknown_live_usage_retains_hold_and_freezes_without_cache`** [L650-659]: `def test_unknown_live_usage_retains_hold_and_freezes_without_cache(self)`
-- **test `DurableBoundaryRegressionTests.test_transport_exception_is_sanitized_and_hold_survives_reopen`** [L661-672]: `def test_transport_exception_is_sanitized_and_hold_survives_reopen(self)`
-- **test `DurableBoundaryRegressionTests.test_local_configuration_failure_releases_without_freezing`** [L674-685]: `def test_local_configuration_failure_releases_without_freezing(self)`
-- **test `DurableBoundaryRegressionTests.test_malformed_adapter_result_is_sanitized_and_frozen`** [L687-693]: `def test_malformed_adapter_result_is_sanitized_and_frozen(self)`
-- **test `DurableBoundaryRegressionTests.test_reservation_overage_below_task_cap_still_freezes`** [L695-702]: `def test_reservation_overage_below_task_cap_still_freezes(self)`
-- **test `DurableBoundaryRegressionTests.test_counter_reset_cannot_silently_restore_budget`** [L704-715]: `def test_counter_reset_cannot_silently_restore_budget(self)`
-- **test `DurableBoundaryRegressionTests.test_cache_model_and_original_event_tampering_fail_closed`** [L717-727]: `def test_cache_model_and_original_event_tampering_fail_closed(self)`
-- **test `DurableBoundaryRegressionTests.test_cli_omitted_path_opens_durable_default_and_shared_document_task`** [L729-744]: `def test_cli_omitted_path_opens_durable_default_and_shared_document_task(self)`
-- **test `DurableBoundaryRegressionTests.test_invalid_cli_policy_does_not_create_store`** [L746-752]: `def test_invalid_cli_policy_does_not_create_store(self)`
-- **test `DurableBoundaryRegressionTests.test_public_status_is_read_only_and_missing_store_not_created`** [L754-764]: `def test_public_status_is_read_only_and_missing_store_not_created(self)`
-- **test `DurableBoundaryRegressionTests.test_protected_evidence_sidecar_hardlink_rejected`** [L766-775]: `def test_protected_evidence_sidecar_hardlink_rejected(self)`
+- **method `CacheTests.write_cache`** [L244-246]: `def write_cache(self, key, **entry)`
+- **test `CacheTests.test_cache_roundtrip_only_stores_raw_result`** [L248-260]: `def test_cache_roundtrip_only_stores_raw_result(self)`
+- **test `CacheTests.test_cache_rejects_non_completed_status`** [L262-265]: `def test_cache_rejects_non_completed_status(self)`
+- **test `CacheTests.test_cache_miss_returns_none`** [L267-268]: `def test_cache_miss_returns_none(self)`
+- **test `CacheTests.test_tampered_cache_entry_fails_closed`** [L270-279]: `def test_tampered_cache_entry_fails_closed(self)`
+- **class `TokenCountFallbackTests(unittest.TestCase)`** [L282-293]
+- **test `TokenCountFallbackTests.test_expected_count_without_tokenizer_data_is_realistic_and_the_bound_is_unchanged`** [L283-293]: `def test_expected_count_without_tokenizer_data_is_realistic_and_the_bound_is_unchanged(self)`
+- **class `ValidateStorePathTests(unittest.TestCase)`** [L296-312]
+- **test `ValidateStorePathTests.test_rejects_path_inside_source_tree`** [L297-300]: `def test_rejects_path_inside_source_tree(self)`
+- **test `ValidateStorePathTests.test_rejects_alias_of_protected_input`** [L302-307]: `def test_rejects_alias_of_protected_input(self)`
+- **test `ValidateStorePathTests.test_accepts_safe_separate_path`** [L309-312]: `def test_accepts_safe_separate_path(self)`
+- **function `make_usage`** [L315-320]: `def make_usage(input_tokens=10, output_tokens=5)`
+- **class `FakeResponses`** [L323-328]
+- **method `FakeResponses.__init__`** [L324-325]: `def __init__(self, response)`
+- **method `FakeResponses.create`** [L327-328]: `def create(self, **kwargs)`
+- **class `FakeClient`** [L331-333]
+- **method `FakeClient.__init__`** [L332-333]: `def __init__(self, response)`
+- **class `CountingAdapter`** [L336-345] - Wraps a real adapter and counts dispatches, to prove a cache hit skips the call.
+- **method `CountingAdapter.__init__`** [L339-341]: `def __init__(self, inner)`
+- **method `CountingAdapter.generate`** [L343-345]: `def generate(self, prompt_text, model)`
+- **class `TranslationIntegrationTests(unittest.TestCase)`** [L348-435]
+- **method `TranslationIntegrationTests.setUp`** [L349-353]: `def setUp(self)`
+- **method `TranslationIntegrationTests.tearDown`** [L355-356]: `def tearDown(self)`
+- **test `TranslationIntegrationTests.test_controlled_cached_hebrew_draft_remains_reviewable_and_unapproved`** [L358-374]: `def test_controlled_cached_hebrew_draft_remains_reviewable_and_unapproved(self)`
+- **test `TranslationIntegrationTests.test_persistent_budget_settles_and_updates_status`** [L376-395]: `def test_persistent_budget_settles_and_updates_status(self)`
+- **test `TranslationIntegrationTests.test_persistent_budget_call_limit_raises_translation_budget_error`** [L397-414]: `def test_persistent_budget_call_limit_raises_translation_budget_error(self)`
+- **test `TranslationIntegrationTests.test_cache_hit_skips_second_adapter_dispatch`** [L416-435]: `def test_cache_hit_skips_second_adapter_dispatch(self)`
+- **class `PlanSettleTests(unittest.TestCase)`** [L438-515] - A call served by the ChatGPT plan settles at 0.0 as "chatgpt_plan" and stays cacheable.
+- **method `PlanSettleTests.setUp`** [L441-445]: `def setUp(self)`
+- **method `PlanSettleTests.tearDown`** [L447-448]: `def tearDown(self)`
+- **method `PlanSettleTests._run`** [L450-463]: `def _run(self, observed_provider, counting)`
+- **method `PlanSettleTests._adapter`** [L465-474]: `def _adapter(self, observed_provider)`
+- **test `PlanSettleTests.test_plan_result_settles_free_and_is_cacheable`** [L476-486]: `def test_plan_result_settles_free_and_is_cacheable(self)`
+- **test `PlanSettleTests.test_normal_result_still_priced`** [L488-494]: `def test_normal_result_still_priced(self)`
+- **test `PlanSettleTests.test_unmetered_plan_result_is_not_cached_but_not_an_error`** [L496-515]: `def test_unmetered_plan_result_is_not_cached_but_not_an_error(self)`
+- **class `SemanticReviewIntegrationTests(unittest.TestCase)`** [L518-564]
+- **method `SemanticReviewIntegrationTests.setUp`** [L519-526]: `def setUp(self)`
+- **method `SemanticReviewIntegrationTests.tearDown`** [L528-529]: `def tearDown(self)`
+- **method `SemanticReviewIntegrationTests._draft`** [L531-543]: `def _draft(self)`
+- **test `SemanticReviewIntegrationTests.test_critic_cache_hit_skips_second_dispatch`** [L545-564]: `def test_critic_cache_hit_skips_second_dispatch(self)`
+- **class `DurableBoundaryRegressionTests(unittest.TestCase)`** [L567-814]
+- **method `DurableBoundaryRegressionTests.setUp`** [L568-572]: `def setUp(self)`
+- **method `DurableBoundaryRegressionTests._controls`** [L574-577]: `def _controls(self, store, provider='mock', max_calls=3)`
+- **method `DurableBoundaryRegressionTests._execute`** [L579-582]: `def _execute(self, cache, budget, call=None, identity='identity-1', prompt='PRIVATE_PROMPT_SENTINEL', stage='translate', model='gpt-6-luna')`
+- **test `DurableBoundaryRegressionTests.test_cache_hit_has_zero_current_usage_and_linked_append_only_event`** [L584-605]: `def test_cache_hit_has_zero_current_usage_and_linked_append_only_event(self)`
+- **test `DurableBoundaryRegressionTests.test_namespaced_compatible_model_settles_and_replays_without_dispatch`** [L607-620]: `def test_namespaced_compatible_model_settles_and_replays_without_dispatch(self)`
+- **test `DurableBoundaryRegressionTests.test_identity_prompt_stage_and_model_changes_each_dispatch`** [L622-628]: `def test_identity_prompt_stage_and_model_changes_each_dispatch(self)`
+- **test `DurableBoundaryRegressionTests.test_inflight_duplicate_from_independent_store_never_dispatches`** [L630-640]: `def test_inflight_duplicate_from_independent_store_never_dispatches(self)`
+- **test `DurableBoundaryRegressionTests.test_concurrent_independent_reservations_have_one_winner`** [L642-654]: `def test_concurrent_independent_reservations_have_one_winner(self)`
+- **test `DurableBoundaryRegressionTests.test_unknown_live_usage_retains_hold_and_freezes_without_cache`** [L656-665]: `def test_unknown_live_usage_retains_hold_and_freezes_without_cache(self)`
+- **test `DurableBoundaryRegressionTests.test_transport_exception_is_sanitized_and_hold_survives_reopen`** [L667-678]: `def test_transport_exception_is_sanitized_and_hold_survives_reopen(self)`
+- **test `DurableBoundaryRegressionTests.test_local_configuration_failure_releases_without_freezing`** [L680-691]: `def test_local_configuration_failure_releases_without_freezing(self)`
+- **test `DurableBoundaryRegressionTests.test_unsupported_reasoning_setting_releases_without_freezing`** [L693-703]: `def test_unsupported_reasoning_setting_releases_without_freezing(self)`
+- **test `DurableBoundaryRegressionTests.test_plan_served_call_recovered_after_a_crash_is_free`** [L705-724]: `def test_plan_served_call_recovered_after_a_crash_is_free(self)`
+- **test `DurableBoundaryRegressionTests.test_malformed_adapter_result_is_sanitized_and_frozen`** [L726-732]: `def test_malformed_adapter_result_is_sanitized_and_frozen(self)`
+- **test `DurableBoundaryRegressionTests.test_reservation_overage_below_task_cap_still_freezes`** [L734-741]: `def test_reservation_overage_below_task_cap_still_freezes(self)`
+- **test `DurableBoundaryRegressionTests.test_counter_reset_cannot_silently_restore_budget`** [L743-754]: `def test_counter_reset_cannot_silently_restore_budget(self)`
+- **test `DurableBoundaryRegressionTests.test_cache_model_and_original_event_tampering_fail_closed`** [L756-766]: `def test_cache_model_and_original_event_tampering_fail_closed(self)`
+- **test `DurableBoundaryRegressionTests.test_cli_omitted_path_opens_durable_default_and_shared_document_task`** [L768-783]: `def test_cli_omitted_path_opens_durable_default_and_shared_document_task(self)`
+- **test `DurableBoundaryRegressionTests.test_invalid_cli_policy_does_not_create_store`** [L785-791]: `def test_invalid_cli_policy_does_not_create_store(self)`
+- **test `DurableBoundaryRegressionTests.test_public_status_is_read_only_and_missing_store_not_created`** [L793-803]: `def test_public_status_is_read_only_and_missing_store_not_created(self)`
+- **test `DurableBoundaryRegressionTests.test_protected_evidence_sidecar_hardlink_rejected`** [L805-814]: `def test_protected_evidence_sidecar_hardlink_rejected(self)`
 

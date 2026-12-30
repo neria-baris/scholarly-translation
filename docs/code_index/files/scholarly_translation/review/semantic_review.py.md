@@ -54,7 +54,7 @@
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 25, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 11, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 30, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 546, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 552, import)
 - [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 23, import)
 - [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 23, import)
 - [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 181, import)

@@ -2,7 +2,7 @@
 
 - Source: [tests/update/test_launcher_scripts.py](../../../../../tests/update/test_launcher_scripts.py)
 - Kind: python
-- Lines: 105
+- Lines: 111
 
 ## Module docstring
 
@@ -51,7 +51,7 @@
 ## Classes and functions
 
 - **function `read`** [L12-13]: `def read(name)`
-- **class `RunUiUpdateTests(unittest.TestCase)`** [L16-66]
+- **class `RunUiUpdateTests(unittest.TestCase)`** [L16-68]
 - **method `RunUiUpdateTests.setUp`** [L17-18]: `def setUp(self)`
 - **test `RunUiUpdateTests.test_installed_mode_needs_marker_and_current_pointer`** [L20-23]: `def test_installed_mode_needs_marker_and_current_pointer(self)`
 - **test `RunUiUpdateTests.test_dev_checkout_launch_unchanged`** [L25-27]: `def test_dev_checkout_launch_unchanged(self)`
@@ -60,14 +60,15 @@
 - **test `RunUiUpdateTests.test_rollback_runs_previous_versions_code`** [L47-52]: `def test_rollback_runs_previous_versions_code(self)`
 - **test `RunUiUpdateTests.test_cli_module_exists_and_is_named`** [L54-56]: `def test_cli_module_exists_and_is_named(self)`
 - **test `RunUiUpdateTests.test_cryptography_in_verify_list_and_requirements`** [L58-60]: `def test_cryptography_in_verify_list_and_requirements(self)`
-- **test `RunUiUpdateTests.test_pip_only_into_project_environment`** [L62-63]: `def test_pip_only_into_project_environment(self)`
-- **test `RunUiUpdateTests.test_ascii`** [L65-66]: `def test_ascii(self)`
-- **class `InstallUpdateTests(unittest.TestCase)`** [L69-101]
-- **method `InstallUpdateTests.setUp`** [L70-71]: `def setUp(self)`
-- **test `InstallUpdateTests.test_zip_layout_steps`** [L73-78]: `def test_zip_layout_steps(self)`
-- **test `InstallUpdateTests.test_current_pointer_written_last_and_atomically`** [L80-84]: `def test_current_pointer_written_last_and_atomically(self)`
-- **test `InstallUpdateTests.test_dev_checkout_path_preserved`** [L86-89]: `def test_dev_checkout_path_preserved(self)`
-- **test `InstallUpdateTests.test_version_validated`** [L91-92]: `def test_version_validated(self)`
-- **test `InstallUpdateTests.test_cryptography_verified`** [L94-95]: `def test_cryptography_verified(self)`
-- **test `InstallUpdateTests.test_install_bat_mentions_zip`** [L97-101]: `def test_install_bat_mentions_zip(self)`
+- **test `RunUiUpdateTests.test_pip_only_into_project_environment`** [L62-65]: `def test_pip_only_into_project_environment(self)`
+- **test `RunUiUpdateTests.test_ascii`** [L67-68]: `def test_ascii(self)`
+- **class `InstallUpdateTests(unittest.TestCase)`** [L71-107]
+- **method `InstallUpdateTests.setUp`** [L72-73]: `def setUp(self)`
+- **test `InstallUpdateTests.test_zip_layout_steps`** [L75-80]: `def test_zip_layout_steps(self)`
+- **test `InstallUpdateTests.test_current_pointer_written_last_and_atomically`** [L82-86]: `def test_current_pointer_written_last_and_atomically(self)`
+- **test `InstallUpdateTests.test_dev_checkout_path_preserved`** [L88-91]: `def test_dev_checkout_path_preserved(self)`
+- **test `InstallUpdateTests.test_setup_from_inside_an_installed_copy_is_refused_before_anything_is_done`** [L93-95]: `def test_setup_from_inside_an_installed_copy_is_refused_before_anything_is_done(self)`
+- **test `InstallUpdateTests.test_version_validated`** [L97-98]: `def test_version_validated(self)`
+- **test `InstallUpdateTests.test_cryptography_verified`** [L100-101]: `def test_cryptography_verified(self)`
+- **test `InstallUpdateTests.test_install_bat_mentions_zip`** [L103-107]: `def test_install_bat_mentions_zip(self)`
 

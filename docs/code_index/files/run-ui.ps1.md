@@ -2,15 +2,16 @@
 
 - Source: [run-ui.ps1](../../../run-ui.ps1)
 - Kind: powershell
-- Lines: 179
+- Lines: 200
 - Purpose: (none)
 
 ## Functions
 
-- `Get-InstalledVersion` (line 14)
-- `Invoke-UpdateCli` (line 51)
-- `Apply-StagedUpdate` (line 75)
-- `Start-App` (line 113)
+- `Get-InstalledVersion` (line 17)
+- `Invoke-UpdateCli` (line 54)
+- `Install-Requirements` (line 76)
+- `Apply-StagedUpdate` (line 94)
+- `Start-App` (line 119)
 
 ## Invoked repo scripts
 
@@ -18,5 +19,5 @@
 
 ## Invoked by
 
-- [install.ps1](install.ps1.md) (line 360, invoke)
 - [install.ps1](install.ps1.md) (line 364, invoke)
+- [install.ps1](install.ps1.md) (line 368, invoke)

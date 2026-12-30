@@ -58,10 +58,9 @@
 ## Imported by
 
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 626, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 601, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 632, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 639, import)
-- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 689, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 597, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 623, import)
+- [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 662, import)
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 43, import)
 - [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 31, import)
 - [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 35, import)
@@ -69,7 +68,7 @@
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 59, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 17, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 36, import)
-- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 527, import)
+- [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 533, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 22, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 356, import)
 - [tests/models/test_model_config.py](../../tests/models/test_model_config.py.md) (line 31, import)

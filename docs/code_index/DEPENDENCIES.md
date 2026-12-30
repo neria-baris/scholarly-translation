@@ -8,8 +8,8 @@ Edge counts are file-to-file edges between different subpackages.
 
 | Package | Depends on (edge count) | Used by (edge count) | Edges inside |
 |---|---|---|---|
-| (root) | budget (2), core (4), models (3), review (3), sources (2), translate (3) | account (1), comics (1), ui (1), update (1) | 0 |
-| account | (root) (1), models (1) | models (1), ui (3) | 1 |
+| (root) | budget (2), core (4), models (3), review (3), sources (2), translate (3) | account (3), comics (1), ui (1), update (1) | 0 |
+| account | (root) (3), models (1) | models (1), ui (3) | 1 |
 | assets | - | - | 0 |
 | budget | core (1), models (4), translate (1) | (root) (2), comics (2), learning (2), review (2), translate (9) | 1 |
 | comics | (root) (1), budget (2), core (5), export (3), models (7), translate (3) | - | 11 |
@@ -49,17 +49,17 @@ Edge counts are file-to-file edges between different subpackages.
 - -> none
 - <- none
 ### `scholarly_translation/account/drive_library.py`
-- -> scholarly_translation/account/google_auth.py
-- <- scholarly_translation/ui/web_ui.py, tests/account/test_drive_library.py, tests/ui/test_account_ui.py
+- -> scholarly_translation/account/google_auth.py, scholarly_translation/app_paths.py
+- <- scholarly_translation/ui/web_ui.py, tests/account/test_drive_library.py, tests/ui/test_account_ui.py, tests/update/test_app_paths.py
 ### `scholarly_translation/account/google_auth.py`
-- -> scholarly_translation/models/key_store.py
-- <- scholarly_translation/account/drive_library.py, scholarly_translation/ui/web_ui.py, tests/account/test_drive_library.py, tests/account/test_google_auth.py, tests/ui/test_account_ui.py
+- -> scholarly_translation/app_paths.py, scholarly_translation/models/key_store.py
+- <- scholarly_translation/account/drive_library.py, scholarly_translation/ui/web_ui.py, tests/account/test_drive_library.py, tests/account/test_google_auth.py, tests/ui/test_account_ui.py, tests/update/test_app_paths.py
 ### `scholarly_translation/account/openai_auth.py`
 - -> scholarly_translation/app_paths.py
-- <- scholarly_translation/models/chatgpt_plan.py, scholarly_translation/ui/web_ui.py, tests/account/test_openai_auth.py, tests/models/test_chatgpt_plan.py
+- <- scholarly_translation/models/chatgpt_plan.py, scholarly_translation/ui/web_ui.py, tests/account/test_openai_auth.py, tests/models/test_chatgpt_plan.py, tests/update/test_app_paths.py
 ### `scholarly_translation/app_paths.py`
 - -> none
-- <- scholarly_translation/account/openai_auth.py, scholarly_translation/comics/pipeline.py, scholarly_translation/ui/web_ui.py, scholarly_translation/update/updater.py, tests/ui/test_single_instance.py, tests/ui/test_update_ui.py, tests/update/test_app_paths.py, tests/update/test_launcher_scripts.py, tests/update/test_updater.py
+- <- scholarly_translation/account/drive_library.py, scholarly_translation/account/google_auth.py, scholarly_translation/account/openai_auth.py, scholarly_translation/comics/pipeline.py, scholarly_translation/ui/web_ui.py, scholarly_translation/update/updater.py, tests/ui/test_single_instance.py, tests/ui/test_update_ui.py, tests/update/test_app_paths.py, tests/update/test_launcher_scripts.py, tests/update/test_updater.py
 ### `scholarly_translation/assets/fonts/build_fonts.py`
 - -> none
 - <- none
@@ -74,7 +74,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- scholarly_translation/__main__.py, scholarly_translation/comics/pipeline.py, scholarly_translation/learning/service.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/job_blocks.py, tests/_chapter_pipeline_reference.py, tests/budget/test_reasoning_caps.py, tests/budget/test_runtime_controls.py, tests/comics/test_comic_pipeline.py, tests/core/test_target_languages.py, tests/models/test_model_config.py, tests/review/test_review_salvage.py, tests/review/test_review_suggestions.py, tests/translate/test_job_blocks.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_long_docs_integration.py, tests/translate/test_names_crossqa_integration.py, tests/translate/test_parallel_calls.py, tests/translate/test_pipeline_recovery_contract.py, tests/ui/test_automation_1.py, tests/ui/test_automation_1_contract.py, tests/ui/test_job_blocks_http.py
 ### `scholarly_translation/budget/token_counting.py`
 - -> none
-- <- scholarly_translation/budget/runtime_controls.py, scholarly_translation/review/review_qa.py, scholarly_translation/translate/book_notebook.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/name_table.py, scholarly_translation/translate/translation.py, tests/_chapter_pipeline_reference.py, tests/translate/test_book_notebook.py, tests/translate/test_context_strategy.py, tests/translate/test_long_docs_planner.py, tests/translate/test_planner_fillers.py, tests/ui/test_automation_1.py, tests/ui/test_automation_1_contract.py
+- <- scholarly_translation/budget/runtime_controls.py, scholarly_translation/review/review_qa.py, scholarly_translation/translate/book_notebook.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/name_table.py, scholarly_translation/translate/translation.py, tests/_chapter_pipeline_reference.py, tests/budget/test_runtime_controls.py, tests/translate/test_book_notebook.py, tests/translate/test_context_strategy.py, tests/translate/test_long_docs_planner.py, tests/translate/test_planner_fillers.py, tests/ui/test_automation_1.py, tests/ui/test_automation_1_contract.py
 ### `scholarly_translation/budget/usage.py`
 - -> none
 - <- scholarly_translation/__main__.py
@@ -332,10 +332,10 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `scholarly_translation/update/manifest.py`
 - -> none
-- <- scholarly_translation/update/updater.py, scripts/release/build_release.py, tests/update/__init__.py, tests/update/test_manifest.py, tests/update/test_release_scripts.py, tests/update/test_updater.py
+- <- scholarly_translation/update/updater.py, scripts/release/build_release.py, tests/update/__init__.py, tests/update/test_launcher_run.py, tests/update/test_manifest.py, tests/update/test_release_scripts.py, tests/update/test_updater.py
 ### `scholarly_translation/update/updater.py`
 - -> scholarly_translation/app_paths.py, scholarly_translation/update/manifest.py
-- <- scholarly_translation/ui/web_ui.py, tests/ui/test_update_ui.py, tests/update/__init__.py, tests/update/test_updater.py
+- <- scholarly_translation/ui/web_ui.py, tests/ui/test_update_ui.py, tests/update/__init__.py, tests/update/test_app_paths.py, tests/update/test_updater.py
 ### `scripts/design/serve_ui_sandbox.py`
 - -> scholarly_translation/ui/web_ui.py
 - <- none
@@ -382,7 +382,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> scholarly_translation/budget/reasoning_budget.py, scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/work_journal.py, scholarly_translation/models/adapter.py, scholarly_translation/models/settings.py, scholarly_translation/review/cross_chapter_qa.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/translation.py
 - <- none
 ### `tests/budget/test_runtime_controls.py`
-- -> scholarly_translation/__main__.py, scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/records.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py, scholarly_translation/models/adapter.py, scholarly_translation/models/chatgpt_plan.py, scholarly_translation/review/human_review.py, scholarly_translation/review/semantic_review.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/translation.py
+- -> scholarly_translation/__main__.py, scholarly_translation/budget/runtime_controls.py, scholarly_translation/budget/token_counting.py, scholarly_translation/core/records.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py, scholarly_translation/models/adapter.py, scholarly_translation/models/chatgpt_plan.py, scholarly_translation/review/human_review.py, scholarly_translation/review/semantic_review.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/translation.py
 - <- none
 ### `tests/comic_fixtures.py`
 - -> none
@@ -778,7 +778,10 @@ Edge counts are file-to-file edges between different subpackages.
 - -> scholarly_translation/update/manifest.py, scholarly_translation/update/updater.py
 - <- none
 ### `tests/update/test_app_paths.py`
-- -> scholarly_translation/app_paths.py
+- -> scholarly_translation/account/drive_library.py, scholarly_translation/account/google_auth.py, scholarly_translation/account/openai_auth.py, scholarly_translation/app_paths.py, scholarly_translation/update/updater.py
+- <- none
+### `tests/update/test_launcher_run.py`
+- -> scholarly_translation/update/manifest.py
 - <- none
 ### `tests/update/test_launcher_scripts.py`
 - -> scholarly_translation/app_paths.py
@@ -830,10 +833,12 @@ scripts/design/serve_ui_sandbox.py
     scholarly_translation/ui/web_ui.py
         scholarly_translation/account/drive_library.py
             scholarly_translation/account/google_auth.py
+                scholarly_translation/app_paths.py
                 scholarly_translation/models/key_store.py
+            scholarly_translation/app_paths.py (see above)
         scholarly_translation/account/google_auth.py (see above)
         scholarly_translation/account/openai_auth.py
-            scholarly_translation/app_paths.py
+            scholarly_translation/app_paths.py (see above)
         scholarly_translation/app_paths.py (see above)
         scholarly_translation/core/target_languages.py
         scholarly_translation/export/common.py
@@ -1313,13 +1318,15 @@ tests/account/__init__.py
 tests/account/test_drive_library.py
     scholarly_translation/account/drive_library.py
         scholarly_translation/account/google_auth.py
+            scholarly_translation/app_paths.py
             scholarly_translation/models/key_store.py
+        scholarly_translation/app_paths.py (see above)
     scholarly_translation/account/google_auth.py (see above)
 tests/account/test_google_auth.py
     scholarly_translation/account/google_auth.py (see above)
 tests/account/test_openai_auth.py
     scholarly_translation/account/openai_auth.py
-        scholarly_translation/app_paths.py
+        scholarly_translation/app_paths.py (see above)
 ```
 
 ### tests/budget
@@ -1537,6 +1544,7 @@ tests/budget/test_runtime_controls.py
             scholarly_translation/core/store.py (see above)
             scholarly_translation/translate/glossary.py (see above)
     scholarly_translation/budget/runtime_controls.py (see above)
+    scholarly_translation/budget/token_counting.py (see above)
     scholarly_translation/core/records.py (see above)
     scholarly_translation/core/segmentation.py (see above)
     scholarly_translation/core/source_reading.py (see above)
@@ -2238,7 +2246,9 @@ tests/export/test_library_html.py
     scholarly_translation/ui/web_ui.py
         scholarly_translation/account/drive_library.py
             scholarly_translation/account/google_auth.py
+                scholarly_translation/app_paths.py (see above)
                 scholarly_translation/models/key_store.py
+            scholarly_translation/app_paths.py (see above)
         scholarly_translation/account/google_auth.py (see above)
         scholarly_translation/account/openai_auth.py (see above)
         scholarly_translation/app_paths.py (see above)
@@ -2652,7 +2662,9 @@ tests/learning/test_learning_http.py
     scholarly_translation/ui/web_ui.py
         scholarly_translation/account/drive_library.py
             scholarly_translation/account/google_auth.py
+                scholarly_translation/app_paths.py (see above)
                 scholarly_translation/models/key_store.py
+            scholarly_translation/app_paths.py (see above)
         scholarly_translation/account/google_auth.py (see above)
         scholarly_translation/account/openai_auth.py (see above)
         scholarly_translation/app_paths.py (see above)
@@ -2751,7 +2763,9 @@ tests/models/test_key_store.py
     scholarly_translation/ui/web_ui.py
         scholarly_translation/account/drive_library.py
             scholarly_translation/account/google_auth.py
+                scholarly_translation/app_paths.py (see above)
                 scholarly_translation/models/key_store.py (see above)
+            scholarly_translation/app_paths.py (see above)
         scholarly_translation/account/google_auth.py (see above)
         scholarly_translation/account/openai_auth.py (see above)
         scholarly_translation/app_paths.py (see above)
@@ -3798,7 +3812,9 @@ tests/translate/test_lit_notebook_integration.py
     scholarly_translation/ui/web_ui.py
         scholarly_translation/account/drive_library.py
             scholarly_translation/account/google_auth.py
+                scholarly_translation/app_paths.py (see above)
                 scholarly_translation/models/key_store.py
+            scholarly_translation/app_paths.py (see above)
         scholarly_translation/account/google_auth.py (see above)
         scholarly_translation/account/openai_auth.py (see above)
         scholarly_translation/app_paths.py (see above)
@@ -4037,13 +4053,15 @@ tests/ui/test_account_sync.py
 tests/ui/test_account_ui.py
     scholarly_translation/account/drive_library.py
         scholarly_translation/account/google_auth.py
+            scholarly_translation/app_paths.py
             scholarly_translation/models/key_store.py
+        scholarly_translation/app_paths.py (see above)
     scholarly_translation/account/google_auth.py (see above)
     scholarly_translation/ui/web_ui.py
         scholarly_translation/account/drive_library.py (see above)
         scholarly_translation/account/google_auth.py (see above)
         scholarly_translation/account/openai_auth.py
-            scholarly_translation/app_paths.py
+            scholarly_translation/app_paths.py (see above)
         scholarly_translation/app_paths.py (see above)
         scholarly_translation/core/target_languages.py
         scholarly_translation/export/common.py
@@ -4372,7 +4390,18 @@ tests/update/__init__.py
         scholarly_translation/app_paths.py
         scholarly_translation/update/manifest.py (see above)
 tests/update/test_app_paths.py
+    scholarly_translation/account/drive_library.py
+        scholarly_translation/account/google_auth.py
+            scholarly_translation/app_paths.py (see above)
+            scholarly_translation/models/key_store.py
+        scholarly_translation/app_paths.py (see above)
+    scholarly_translation/account/google_auth.py (see above)
+    scholarly_translation/account/openai_auth.py
+        scholarly_translation/app_paths.py (see above)
     scholarly_translation/app_paths.py (see above)
+    scholarly_translation/update/updater.py (see above)
+tests/update/test_launcher_run.py
+    scholarly_translation/update/manifest.py (see above)
 tests/update/test_launcher_scripts.py
     scholarly_translation/app_paths.py (see above)
 tests/update/test_manifest.py

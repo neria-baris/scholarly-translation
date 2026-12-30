@@ -2,7 +2,7 @@
 
 - Source: [tests/account/test_drive_library.py](../../../../../tests/account/test_drive_library.py)
 - Kind: python
-- Lines: 358
+- Lines: 373
 
 ## Module docstring
 
@@ -25,7 +25,7 @@
 - `json` (lines 2)
 - `pathlib` (lines 7)
 - `re` (lines 3)
-- `shutil` (lines 238, 266)
+- `shutil` (lines 253, 281)
 - `tempfile` (lines 4)
 - `unittest` (lines 5)
 - `urllib` (lines 6)
@@ -72,7 +72,7 @@
 - **method `FakeDrive.download`** [L104-111]: `def download(self, url, token, dest)`
 - **function `make_job`** [L114-126]: `def make_job(root: Path, job_id, filename='book.pdf', extra=None, status='completed')`
 - **function `snapshot`** [L129-130]: `def snapshot(folder: Path)`
-- **class `DriveLibraryTests(unittest.TestCase)`** [L133-354]
+- **class `DriveLibraryTests(unittest.TestCase)`** [L133-369]
 - **method `DriveLibraryTests.setUp`** [L134-142]: `def setUp(self)`
 - **method `DriveLibraryTests.access_token`** [L144-146]: `def access_token(self)`
 - **method `DriveLibraryTests.lib`** [L148-149]: `def lib(self)`
@@ -84,17 +84,18 @@
 - **test `DriveLibraryTests.test_folder_rediscovered_by_app_properties`** [L198-207]: `def test_folder_rediscovered_by_app_properties(self)`
 - **test `DriveLibraryTests.test_incomplete_jobs_not_uploaded`** [L209-212]: `def test_incomplete_jobs_not_uploaded(self)`
 - **test `DriveLibraryTests.test_list_remote`** [L214-222]: `def test_list_remote(self)`
-- **test `DriveLibraryTests.test_list_remote_falls_back_to_job_json`** [L224-232]: `def test_list_remote_falls_back_to_job_json(self)`
-- **test `DriveLibraryTests.test_restore_into_empty_root`** [L234-244]: `def test_restore_into_empty_root(self)`
-- **test `DriveLibraryTests.test_restore_conflict_leaves_local_untouched`** [L246-252]: `def test_restore_conflict_leaves_local_untouched(self)`
-- **test `DriveLibraryTests.test_unsafe_job_id_rejected`** [L254-258]: `def test_unsafe_job_id_rejected(self)`
-- **test `DriveLibraryTests.test_restore_integrity_failure_cleans_up`** [L260-271]: `def test_restore_integrity_failure_cleans_up(self)`
-- **test `DriveLibraryTests.test_401_then_success_after_refresh`** [L273-279]: `def test_401_then_success_after_refresh(self)`
-- **test `DriveLibraryTests.test_401_invalidates_cached_token_before_retry`** [L281-289]: `def test_401_invalidates_cached_token_before_retry(self)`
-- **test `DriveLibraryTests.test_401_twice_raises_signed_out`** [L291-300]: `def test_401_twice_raises_signed_out(self)`
-- **test `DriveLibraryTests.test_403_quota`** [L302-310]: `def test_403_quota(self)`
-- **test `DriveLibraryTests.test_network_error_leaves_local_untouched`** [L312-321]: `def test_network_error_leaves_local_untouched(self)`
-- **test `DriveLibraryTests.test_one_failed_job_does_not_stop_others`** [L323-336]: `def test_one_failed_job_does_not_stop_others(self)`
-- **test `DriveLibraryTests.test_server_error_is_network_error`** [L338-341]: `def test_server_error_is_network_error(self)`
-- **test `DriveLibraryTests.test_token_never_in_messages`** [L343-354]: `def test_token_never_in_messages(self)`
+- **test `DriveLibraryTests.test_partly_uploaded_book_is_not_offered_as_complete`** [L224-237]: `def test_partly_uploaded_book_is_not_offered_as_complete(self)`
+- **test `DriveLibraryTests.test_list_remote_falls_back_to_job_json`** [L239-247]: `def test_list_remote_falls_back_to_job_json(self)`
+- **test `DriveLibraryTests.test_restore_into_empty_root`** [L249-259]: `def test_restore_into_empty_root(self)`
+- **test `DriveLibraryTests.test_restore_conflict_leaves_local_untouched`** [L261-267]: `def test_restore_conflict_leaves_local_untouched(self)`
+- **test `DriveLibraryTests.test_unsafe_job_id_rejected`** [L269-273]: `def test_unsafe_job_id_rejected(self)`
+- **test `DriveLibraryTests.test_restore_integrity_failure_cleans_up`** [L275-286]: `def test_restore_integrity_failure_cleans_up(self)`
+- **test `DriveLibraryTests.test_401_then_success_after_refresh`** [L288-294]: `def test_401_then_success_after_refresh(self)`
+- **test `DriveLibraryTests.test_401_invalidates_cached_token_before_retry`** [L296-304]: `def test_401_invalidates_cached_token_before_retry(self)`
+- **test `DriveLibraryTests.test_401_twice_raises_signed_out`** [L306-315]: `def test_401_twice_raises_signed_out(self)`
+- **test `DriveLibraryTests.test_403_quota`** [L317-325]: `def test_403_quota(self)`
+- **test `DriveLibraryTests.test_network_error_leaves_local_untouched`** [L327-336]: `def test_network_error_leaves_local_untouched(self)`
+- **test `DriveLibraryTests.test_one_failed_job_does_not_stop_others`** [L338-351]: `def test_one_failed_job_does_not_stop_others(self)`
+- **test `DriveLibraryTests.test_server_error_is_network_error`** [L353-356]: `def test_server_error_is_network_error(self)`
+- **test `DriveLibraryTests.test_token_never_in_messages`** [L358-369]: `def test_token_never_in_messages(self)`
 

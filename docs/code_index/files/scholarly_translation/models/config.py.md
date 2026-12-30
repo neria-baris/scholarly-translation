@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/models/config.py](../../../../../scholarly_translation/models/config.py)
 - Kind: python
-- Lines: 242
+- Lines: 244
 
 ## Module docstring
 
@@ -99,16 +99,16 @@
 - **class `ModelCapabilities`** [L55-112] decorators: @dataclass(frozen=True)
 - **method `ModelCapabilities.from_dict`** [L73-100]: `def from_dict(data)` decorators: @staticmethod
 - **method `ModelCapabilities.to_dict`** [L102-112]: `def to_dict(self)`
-- **class `ProviderDefinition`** [L116-168] decorators: @dataclass(frozen=True)
-- **method `ProviderDefinition.from_dict`** [L123-149]: `def from_dict(provider_id, data)` decorators: @staticmethod
-- **method `ProviderDefinition.require_credential`** [L151-160]: `def require_credential(self, environ=None)`
-- **method `ProviderDefinition.to_dict`** [L162-168]: `def to_dict(self)`
-- **class `ModelSelection`** [L172-194] decorators: @dataclass(frozen=True)
-- **method `ModelSelection.from_dict`** [L179-190]: `def from_dict(role, data)` decorators: @staticmethod
-- **method `ModelSelection.to_dict`** [L192-194]: `def to_dict(self)`
-- **class `ModelConfiguration`** [L198-233] decorators: @dataclass(frozen=True)
-- **method `ModelConfiguration.from_dict`** [L204-220]: `def from_dict(data)` decorators: @staticmethod
-- **method `ModelConfiguration.resolve`** [L222-228]: `def resolve(self, role)`
-- **method `ModelConfiguration.to_dict`** [L230-233]: `def to_dict(self)`
-- **function `load_model_configuration`** [L236-242]: `def load_model_configuration(path)`
+- **class `ProviderDefinition`** [L116-170] decorators: @dataclass(frozen=True)
+- **method `ProviderDefinition.from_dict`** [L123-151]: `def from_dict(provider_id, data)` decorators: @staticmethod
+- **method `ProviderDefinition.require_credential`** [L153-162]: `def require_credential(self, environ=None)`
+- **method `ProviderDefinition.to_dict`** [L164-170]: `def to_dict(self)`
+- **class `ModelSelection`** [L174-196] decorators: @dataclass(frozen=True)
+- **method `ModelSelection.from_dict`** [L181-192]: `def from_dict(role, data)` decorators: @staticmethod
+- **method `ModelSelection.to_dict`** [L194-196]: `def to_dict(self)`
+- **class `ModelConfiguration`** [L200-235] decorators: @dataclass(frozen=True)
+- **method `ModelConfiguration.from_dict`** [L206-222]: `def from_dict(data)` decorators: @staticmethod
+- **method `ModelConfiguration.resolve`** [L224-230]: `def resolve(self, role)`
+- **method `ModelConfiguration.to_dict`** [L232-235]: `def to_dict(self)`
+- **function `load_model_configuration`** [L238-244]: `def load_model_configuration(path)`
 

@@ -98,9 +98,9 @@
 
 ## Imported by
 
-- [tests/budget/test_runtime_controls.py](../tests/budget/test_runtime_controls.py.md) (line 730, import)
-- [tests/budget/test_runtime_controls.py](../tests/budget/test_runtime_controls.py.md) (line 747, import)
-- [tests/budget/test_runtime_controls.py](../tests/budget/test_runtime_controls.py.md) (line 755, import)
+- [tests/budget/test_runtime_controls.py](../tests/budget/test_runtime_controls.py.md) (line 769, import)
+- [tests/budget/test_runtime_controls.py](../tests/budget/test_runtime_controls.py.md) (line 786, import)
+- [tests/budget/test_runtime_controls.py](../tests/budget/test_runtime_controls.py.md) (line 794, import)
 - [tests/core/test_data_spine.py](../tests/core/test_data_spine.py.md) (line 10, import)
 - [tests/core/test_skeleton.py](../tests/core/test_skeleton.py.md) (line 12, import)
 - [tests/core/test_structure.py](../tests/core/test_structure.py.md) (line 12, import)
