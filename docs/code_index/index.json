@@ -5992,9 +5992,9 @@
   },
   "audit/contracts/queue_and_refused_key.md": {
    "kind": "markdown",
-   "lines": 24,
+   "lines": 26,
    "purpose": "QUEUE and REFUSED-KEY (2026-12-30)",
-   "sha256": "82eb5f8971528331b12ea5768a25f33b0bcd45cfd5db5307a0ea5b7cf89a2a6c"
+   "sha256": "86770e15f5ad30591ffbc89416819749b716fd1c27eaf4f8135c54ce294666df"
   },
   "audit/contracts/reasoning_caps.md": {
    "kind": "markdown",
@@ -6174,7 +6174,7 @@
    "kind": "markdown",
    "lines": 174,
    "purpose": "Current state - QUEUE and REFUSED-KEY done, not yet released (Claude Code conductor, 2026-12-30)",
-   "sha256": "ed7adb10a051861204f0dd5008e28ae91881e4ede50dbebb6a439b8f4932c7c8"
+   "sha256": "e8c57904e5cc457028e32e96ba7f64f4a14d5856e2f84f56dee08d174eb5dabd"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -99671,5 +99671,5 @@
    "invokes": []
   }
  },
- "sources_digest": "40841028ce8d149ff32580696741c7fedea60559c7d93d555af165752b7ed889"
+ "sources_digest": "21e4fd03426731d818404e850f473965391829ce0f4bc612607b8ac3494367c1"
 }

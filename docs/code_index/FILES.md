@@ -109,7 +109,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | `profile_everywhere.md` | markdown | 57 lines | PROFILE-EVERYWHERE: a drawn profile picture and a sign-in window on every screen |
 | `prompt_fixes.md` | markdown | 43 lines | PROMPT-FIXES — contradictions and gaps in the runtime prompts |
 | `provider_model_selection.md` | markdown | 93 lines | Provider and model selection contract |
-| `queue_and_refused_key.md` | markdown | 24 lines | QUEUE and REFUSED-KEY (2026-12-30) |
+| `queue_and_refused_key.md` | markdown | 26 lines | QUEUE and REFUSED-KEY (2026-12-30) |
 | `reasoning_caps.md` | markdown | 19 lines | REASONING-CAPS — user-directed fix, 2026-10-07 |
 | `reasoning_choice.md` | markdown | 46 lines | REASONING-CHOICE — per-role reasoning effort selectable in the UI |
 | `remember_keys.md` | markdown | 35 lines | REMEMBER-KEYS — opt-in local persistence of API keys, header key indicator |
