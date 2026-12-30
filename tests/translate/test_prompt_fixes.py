@@ -34,8 +34,7 @@ class TranslationPrefixTests(unittest.TestCase):
 
 class ReviewPromptTests(unittest.TestCase):
     def test_dash_rule_narrowed_everywhere(self):
-        for name in ("04_independent_semantic_review.md", "05_candidate_comparison.md",
-                     "06_chapter_level_qa.md", "10_cross_chapter_qa.md"):
+        for name in ("04_independent_semantic_review.md", "06_chapter_level_qa.md", "10_cross_chapter_qa.md"):
             text = (PROMPTS / name).read_text(encoding="utf-8")
             with self.subTest(prompt=name):
                 self.assertNotIn("(—, –, -)", text)
@@ -65,13 +64,6 @@ class ReviewPromptTests(unittest.TestCase):
         text = (PROMPTS / "04_independent_semantic_review.md").read_text(encoding="utf-8")
         self.assertNotIn("terminology inconsistency", text)
         self.assertIn("departures from GLOSSARY_AND_APPROVED_DECISIONS, NAMES or BOOK_NOTEBOOK", text)
-
-    def test_candidate_comparison_has_no_unfilled_placeholder(self):
-        text = review_qa._render(review_qa.CANDIDATE_COMPARISON_PROMPT_ID, {
-            "source_context": "(none)", "source_text": SOURCE, "glossary_and_decisions": "(none)",
-            "candidates": "A: x"})
-        self.assertNotIn("{{", text)
-        self.assertIn("<one supplied candidate id, or NO_CLEAR_WINNER>", text)
 
     def test_notebook_mode_replaces_the_persistent_state_task(self):
         request = review_qa.build_chapter_qa_request(SOURCE, HEBREW, policy="on", book_notebook="BOOK_NOTEBOOK: x")

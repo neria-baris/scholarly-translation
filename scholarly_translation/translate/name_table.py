@@ -10,6 +10,7 @@ add-only and renders a table excerpt. It never checks a translation.
 from __future__ import annotations
 
 import copy
+import functools
 import re
 import unicodedata
 from pathlib import Path
@@ -23,10 +24,11 @@ KINDS = ("character", "person", "place", "organization", "title", "work", "term"
 GENDERS = ("female", "male", "plural", "none", "unknown")
 ORIGINS = ("prepass", "keeper", "human")
 MAX_ENTRIES = 1000
-MAX_SOURCE = 80
-MAX_ALIAS = 80
+MAX_SOURCE = 300      # full titles of cited works: a cut form would be binding
+MAX_ALIAS = 300
 MAX_ALIASES = 12
-MAX_HEBREW = 80
+MAX_HEBREW = 300
+MAX_CANDIDATE = 80      # a longer run of capitalized words is a heading, not a name
 MAX_NOTE = 300
 MAX_WARNINGS = 200
 MAX_WARNING_LEN = 300
@@ -38,10 +40,9 @@ CASED_LANGUAGES = frozenset(
     "en fr de es it pt nl ca ro sv da no nb nn fi pl cs sk sl hr hu tr id ms vi la et lv lt af sq is".split())
 
 _PROMPT_PATH = Path(__file__).resolve().parents[1] / "runtime_prompts" / "09_name_table.md"
-_HEBREW_RE = re.compile("[א-ת]")
 _CJK = "぀-ヿ㐀-䶿一-鿿가-힯豈-﫿ｦ-ﾟ"
 _CJK_RE = re.compile("[" + _CJK + "]")
-_SPACED_WORD = "[^\\W" + _CJK + "]"   # a word character of a script written with spaces
+_SPACED_WORD_RE = re.compile("[^\\W" + _CJK + "]")   # a word character of a script written with spaces
 _NIQQUD_RE = re.compile("[֑-ׇֽֿׁׂׅׄ]")
 _WORD_RE = re.compile(r"(?<!\w)[^\W\d_](?:\w|['’\-](?=\w))*")
 _OPENERS = "\"'“„‘‚«‹([{¿¡—"
@@ -133,44 +134,40 @@ def _is_sentence_initial(text, start):
     return i == 0 or text[i - 1] in ".!?…" or "\n" in text[i:start]
 
 
-def name_candidates(texts, language, limit=400, min_count=2, snippet_chars=160):
-    """Capitalized words/sequences for the name-table prompt; ``[]`` for uncased languages."""
+def name_candidates(texts, language, limit=400, min_count=2, snippet_chars=0):
+    """Capitalized words/sequences for the name-table prompt; ``[]`` for uncased languages.
+    ``snippet_chars`` is ignored; chapter_pipeline still passes it."""
     lang = re.split(r"[-_]", str(language or "").strip().lower())[0]
     if lang not in CASED_LANGUAGES:
         return []
     if isinstance(texts, str):
         texts = [texts]
-    found = {}    # key -> [name, count, (text_idx, pos), snippet]
+    found = {}    # key -> [name, count, (text_idx, pos)]
     words = {}    # word -> [count, noninitial_count]
     lower_words = set()
 
-    def bump(name, key, ti, text, start, end):
-        rec = found.get(key)
-        if rec is None:
-            half = max(snippet_chars - (end - start), 0) // 2
-            snip = _clip(text[max(0, start - half):end + half], snippet_chars)
-            found[key] = rec = [name, 0, (ti, start), snip]
-        rec[1] += 1
+    def bump(name, key, ti, start):
+        found.setdefault(key, [name, 0, (ti, start)])[1] += 1
 
     texts = [_nfc(t) for t in texts if isinstance(t, str)]
     for text in texts:
         lower_words.update(m.group(0) for m in _WORD_RE.finditer(text) if m.group(0)[0].islower())
     for ti, text in enumerate(texts):
-        run = []  # consecutive capitalized words: (word, start, end, initial)
+        run = []  # consecutive capitalized words: (word, start, initial)
 
         def flush():
-            for w, s, e, init in run:
-                bump(w, ("w", w), ti, text, s, e)
+            for w, s, init in run:
+                bump(w, ("w", w), ti, s)
                 rec = words.setdefault(w, [0, 0])
                 rec[0] += 1
                 rec[1] += 0 if init else 1
             seq = list(run)
             # A sentence-initial ordinary word ("Then Kaul Shae") is not part of the name.
-            if len(seq) > 1 and seq[0][3] and seq[0][0].lower() in lower_words:
+            if len(seq) > 1 and seq[0][2] and seq[0][0].lower() in lower_words:
                 seq = seq[1:]
             if len(seq) > 1:
-                name = " ".join(w for w, _, _, _ in seq)
-                bump(name, ("s", name), ti, text, seq[0][1], seq[-1][2])
+                name = " ".join(w for w, _, _ in seq)
+                bump(name, ("s", name), ti, seq[0][1])
             run.clear()
 
         prev_end = 0
@@ -179,18 +176,18 @@ def name_candidates(texts, language, limit=400, min_count=2, snippet_chars=160):
             if w[0].isupper():
                 if run and re.fullmatch(r"[ \t]+", text[prev_end:m.start()]) is None:
                     flush()
-                run.append((w, m.start(), m.end(), _is_sentence_initial(text, m.start())))
+                run.append((w, m.start(), _is_sentence_initial(text, m.start())))
                 prev_end = m.end()
             else:
                 flush()
         flush()
     out = []
-    for key, (name, count, pos, snip) in found.items():
+    for key, (name, count, pos) in found.items():
         if count < min_count:
             continue
         if key[0] == "w" and words[name][1] == 0 and name.lower() in lower_words:
             continue
-        out.append((-count, pos, {"name": name, "count": count, "snippet": snip}))
+        out.append((-count, pos, {"name": name, "count": count}))
     out.sort(key=lambda t: (t[0], t[1]))
     return [o[2] for o in out[:max(int(limit), 0)]]
 
@@ -265,7 +262,7 @@ def build_source_pass_prompt(chapters, names_text, candidates, profile_id, sourc
     for c in candidates or []:
         if not isinstance(c, dict):
             continue
-        name = _clip(c.get("name"), MAX_SOURCE)
+        name = _clip(c.get("name"), MAX_CANDIDATE)
         if name:
             lines.append(f"- {name} ({int(c.get('count') or 0)})")
     values = {
@@ -445,14 +442,27 @@ def _default_count(text):
     return token_counting.count_tokens(text)["upper_bound"]
 
 
-def _occurs(form, text):
-    """``form`` in ``text`` as a whole word. CJK text has no spaces (ゲーデルの, 形式主義を), so a
-    CJK form is found as a substring and a CJK neighbour is never part of the word."""
-    if form not in text:
-        return False            # most names of a book are absent from one unit; a pattern per name is slow
+@functools.lru_cache(maxsize=8)     # one text is searched for hundreds of forms
+def _search_text(text, ignore_case):
+    text = _nfc(text)
+    return text.casefold() if ignore_case else text
+
+
+def _occurs(form, text, ignore_case=False):
+    """``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no
+    spaces (ゲーデルの, 形式主義を), so a CJK form is found as a substring and a CJK neighbour is
+    never part of the word."""
+    text = _search_text(text, ignore_case)
+    form = _nfc(form).casefold() if ignore_case else _nfc(form)
+    start = text.find(form)
     if _CJK_RE.search(form):
-        return True
-    return re.search("(?<!" + _SPACED_WORD + ")" + re.escape(form) + "(?!" + _SPACED_WORD + ")", text) is not None
+        return start >= 0
+    while start >= 0:
+        end = start + len(form)
+        if not _SPACED_WORD_RE.match(text[max(start - 1, 0):start]) and not _SPACED_WORD_RE.match(text[end:end + 1]):
+            return True
+        start = text.find(form, start + 1)
+    return False
 
 
 def _line(e, hebrew):

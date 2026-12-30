@@ -147,6 +147,30 @@ class BookNotebookTests(unittest.TestCase):
         self.assertEqual((rep["updated"], rep["added"]), (1, 0))  # re-adding reactivates
         self.assertEqual(nb["entries"][0]["status"], "active")
 
+    def test_the_old_title_of_a_retitled_entry_names_a_new_one(self):
+        nb, _ = bn.apply_keeper_response(self.nb, resp([add("The Captain", note="Ahab himself")]), 0)
+        retitle = {"op": "update", "entry_id": nb["entries"][0]["entry_id"], "title": "Ahab"}
+        other = add("The Captain", note="another man", match_terms=["captain"])
+        together, _ = bn.apply_keeper_response(nb, resp([retitle, other]), 1)
+        nb, _ = bn.apply_keeper_response(nb, resp([retitle]), 1)
+        apart, _ = bn.apply_keeper_response(nb, resp([other]), 2)
+        for book in (together, apart):
+            bn.validate_notebook(book)
+            self.assertEqual([(e["title"], e["note"]) for e in book["entries"]],
+                             [("Ahab", "Ahab himself"), ("The Captain", "another man")])
+
+    def test_a_long_summary_leaves_room_for_the_story(self):
+        nb, _ = bn.apply_keeper_response(self.nb, resp(summary="s" * 5000, story="t" * 24000), 0)
+        text = bn.render_for_chapter(nb, "x", 6000, len)
+        story, summary = text.split("STORY_SO_FAR:\n")[1].split("PREVIOUS_CHAPTER_SUMMARY:\n")
+        self.assertGreater(len(story), 1000)
+        self.assertGreater(len(summary), 1000)
+        self.assertLessEqual(len(text), 6000)
+
+    def test_match_terms_in_decomposed_text(self):
+        nb, _ = bn.apply_keeper_response(self.nb, resp([add("Logician", match_terms=["G\u00f6del"])]), 0)
+        self.assertIn("Logician", bn.render_entries_for_text(nb, "Then Go\u0308del spoke.", 3000, len))
+
     def test_pinned_and_human_protected(self):
         nb, _ = bn.apply_keeper_response(self.nb, resp([add("Pin"), add("Hum")]), 0)
         nb["entries"][0]["pinned"] = True

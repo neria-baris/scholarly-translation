@@ -1,4 +1,4 @@
-"""Session C: optional semantic review, candidate comparison and chapter QA.
+"""Session C: optional semantic review and chapter QA.
 
 A lightweight, provider-neutral review/evaluation layer over already
 selected source/context and already produced Hebrew. This module does not
@@ -7,14 +7,11 @@ provider adapters, runtime budget/cache controls or persistent schemas; it
 takes explicit plain-data requests (never instructions) and returns
 schema-versioned, unapproved plain-data records.
 
-Three independent jobs, each faithfully rendering one versioned runtime
+Two independent jobs, each faithfully rendering one versioned runtime
 prompt asset under ``runtime_prompts/``:
 
 - unit review (``04_independent_semantic_review.md``): PASS or REVISE with
   grounded, severity-classified issues;
-- candidate comparison (``05_candidate_comparison.md``): material
-  differences, per-candidate assessments and a best-supported candidate or
-  NO_CLEAR_WINNER over 2-3 anonymous candidates;
 - chapter-level QA (``06_chapter_level_qa.md``): cross-unit boundary,
   consistency, continuity and Hebrew-quality issues with local corrections,
   never a wholesale retranslation.
@@ -42,27 +39,16 @@ from ..core.target_languages import localize
 
 SCHEMA_VERSION = 1
 STAGE_UNIT_REVIEW = "unit-review@1"
-STAGE_CANDIDATE_COMPARISON = "candidate-comparison@1"
 STAGE_CHAPTER_QA = "chapter-qa@1"
 
 _PROMPT_DIR = Path(__file__).resolve().parents[1] / "runtime_prompts"
 UNIT_REVIEW_PROMPT_ID = "independent-semantic-review@1"
-CANDIDATE_COMPARISON_PROMPT_ID = "candidate-comparison@1"
 CHAPTER_QA_PROMPT_ID = "chapter-level-qa@1"
 _PROMPT_FILENAMES = {
     UNIT_REVIEW_PROMPT_ID: "04_independent_semantic_review.md",
-    CANDIDATE_COMPARISON_PROMPT_ID: "05_candidate_comparison.md",
     CHAPTER_QA_PROMPT_ID: "06_chapter_level_qa.md",
 }
 _OUTPUT_CONTRACTS = {
-    CANDIDATE_COMPARISON_PROMPT_ID: """
-
-STRUCTURED_OUTPUT_CONTRACT:
-In MATERIAL_DIFFERENCES, write `none` or one difference per line as
-`- [stylistic_only|genuine_interpretive_difference|likely_translation_error] description`.
-In CANDIDATE_ASSESSMENTS, write each supplied candidate id exactly once as
-`candidate id: assessment`. Use no candidate ids other than those supplied.
-""",
     CHAPTER_QA_PROMPT_ID: """
 
 STRUCTURED_OUTPUT_CONTRACT:
@@ -94,17 +80,11 @@ CHAPTER_ISSUE_CATEGORIES = {"completeness", "consistency", "continuity", "hebrew
 # this too, as defense in depth); chapter QA may only ever propose "likely"
 # or "unresolved" persistent-state candidates.
 STATE_UPDATE_CERTAINTIES = {"likely", "unresolved"}
-DIFFERENCE_CLASSIFICATIONS = {
-    "stylistic_only", "genuine_interpretive_difference", "likely_translation_error",
-}
 RISK_FLAG_KEYS = {"translation_notes", "extraction_or_ocr_risk", "formal_check_failure"}
 VERDICTS = {"PASS", "REVISE"}
 
-_HEBREW_RE = re.compile(r"[֑-׿]")
-
-
 class ReviewQARequestError(ValueError):
-    """Invalid review/comparison/QA request. Never includes source or translation text."""
+    """Invalid review/QA request. Never includes source or translation text."""
 
 
 def _require(condition, message):
@@ -327,19 +307,44 @@ def _json_unescaped(text):
     return text.replace('\\"', '"').replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\")
 
 
+_ELLIPSIS_RE = re.compile(r"\.{3}|…")
+MAX_LEFT_OUT = 300      # characters an ellipsis in a cited span may stand for
+
+
+def _loose_find(span, text):
+    """The part of ``text`` that ``span`` cites with other line breaks or letter case, or with
+    an ellipsis for words it leaves out."""
+    parts = [part.split() for part in _ELLIPSIS_RE.split(span) if part.strip()]
+    # One word on a side of an ellipsis would match almost anywhere.
+    if not parts or (len(parts) > 1 and min(map(len, parts)) < 2):
+        return None
+    pattern = (r"[\s\S]{0,%d}?" % MAX_LEFT_OUT).join(r"\s+".join(map(re.escape, part)) for part in parts)
+    match = re.search(pattern, text, re.IGNORECASE)
+    return match and match.group(0)
+
+
 def ground_span(span, *texts):
     """The span as it literally occurs in one of ``texts``: exact first, else after
-    removing matching quote/backtick wrappers and a final period (repeatedly). Models
-    often quote the span they cite; the stored span is always a real substring.
-    A span copied with JSON escapes (the source is shown as JSON lines) is also
-    tried decoded. Returns None when the span is not grounded."""
+    removing matching quote/backtick wrappers and a final period (repeatedly), else as
+    ``_loose_find`` finds it. Models often quote the span they cite; the stored span is
+    always a real substring. A span copied with JSON escapes (the source is shown as JSON
+    lines) is also tried decoded. Returns None when the span is not grounded."""
     raw = (span or "").strip()
+    candidates = []
     for candidate in dict.fromkeys((raw, _json_unescaped(raw))):
         while candidate:
-            if any(candidate in text for text in texts):
-                return candidate
+            candidates.append(candidate)
             candidate = _unwrap_once(candidate)
-    return None
+    for candidate in candidates:
+        if any(candidate in text for text in texts):
+            return candidate
+    return next(filter(None, (_loose_find(c, text) for c in candidates for text in texts)), None)
+
+
+def _changes_nothing(correction, span, cited):
+    """The correction repeats the span, as it stands in the text or as the model cited it."""
+    correction = _unwrap(correction).split()
+    return correction in (span.split(), cited.split())
 
 
 _ISSUE_START_RE = re.compile(r"^[ \t]*\d+\.\s*\**(?:Severity|Category)\b", re.MULTILINE)
@@ -387,7 +392,8 @@ def _parse_unit_review_response(raw_text, request: UnitReviewRequest):
             problem = match.group("problem").strip()
             correction = match.group("correction").strip()
             if (stray or severity not in SEVERITIES or source_span is None or translation_span is None
-                    or not problem or not correction or _unwrap(correction) == translation_span):
+                    or not problem or not correction
+                    or _changes_nothing(correction, translation_span, match.group("translation_span"))):
                 dropped += 1
                 continue
             issues.append({
@@ -472,208 +478,6 @@ def run_unit_review(request: UnitReviewRequest, generate=None) -> dict:
         verdict=parsed["verdict"], issues=parsed["issues"], call=call,
         dropped_issues=parsed["dropped_issues"],
     )
-
-
-# --- Candidate comparison (05_candidate_comparison.md) ----------------------
-
-
-@dataclass(frozen=True)
-class CandidateComparisonRequest:
-    source_text: str
-    source_context: tuple
-    glossary_decisions: tuple
-    candidates: tuple  # tuple of (candidate_id, text) pairs, order preserved
-    provider: str
-    model: str
-    provider_definition: ProviderDefinition | None = None
-    capabilities: ModelCapabilities | None = None
-
-
-def build_candidate_comparison_request(
-    source_text, candidates, source_context=(), glossary_decisions=(),
-    provider="mock", model="mock-review-1", provider_definition=None, capabilities=None,
-) -> CandidateComparisonRequest:
-    _require_nonempty_str(source_text, "source_text must be a nonempty string")
-    _require(isinstance(candidates, dict), "candidates must be an object of id -> Hebrew text")
-    _require(2 <= len(candidates) <= 3, "candidate comparison requires exactly 2 or 3 candidates")
-    for candidate_id, candidate_text in candidates.items():
-        _require_nonempty_str(candidate_id, "candidate id must be a nonempty string")
-        _require(
-            re.fullmatch(r"[A-Za-z0-9_.-]+", candidate_id) is not None,
-            "candidate id must use only ASCII letters, digits, dot, underscore or hyphen",
-        )
-        _require_hebrew(candidate_text, "candidate text must be a nonempty Hebrew string")
-    _require_string_sequence(source_context, "source_context must contain only nonempty strings")
-    _require_string_sequence(glossary_decisions, "glossary_decisions must contain only nonempty strings")
-    _require_nonempty_str(provider, "provider must be a nonempty string")
-    _require_nonempty_str(model, "model must be a nonempty string")
-    _require(provider_definition is None or (
-        isinstance(provider_definition, ProviderDefinition)
-        and provider_definition.provider_id == provider
-    ), "provider definition does not match selected provider")
-    _require(capabilities is None or isinstance(capabilities, ModelCapabilities),
-             "invalid model capability metadata")
-
-    return CandidateComparisonRequest(
-        source_text=source_text, source_context=tuple(source_context),
-        glossary_decisions=tuple(glossary_decisions), candidates=tuple(candidates.items()),
-        provider=provider, model=model, provider_definition=provider_definition,
-        capabilities=capabilities,
-    )
-
-
-def build_candidate_comparison_request_for_role(
-    source_text, candidates, configuration: ModelConfiguration,
-    source_context=(), glossary_decisions=(),
-) -> CandidateComparisonRequest:
-    _require(isinstance(configuration, ModelConfiguration),
-             "configuration must be a validated ModelConfiguration")
-    selection, definition = configuration.resolve("candidate_evaluator")
-    return build_candidate_comparison_request(
-        source_text, candidates, source_context, glossary_decisions,
-        selection.provider, selection.model, definition, selection.capabilities,
-    )
-
-
-def _candidates_text(candidates) -> str:
-    return "\n".join(f"[{candidate_id}]\n{text}" for candidate_id, text in candidates)
-
-
-_DIFFERENCE_LINE_RE = re.compile(r"-\s*\[(?P<tag>[^\]]+)\]\s*(?P<description>.+)")
-_ASSESSMENT_LINE_RE = re.compile(r"(?P<id>[^:\n]+):\s*(?P<assessment>.+)")
-
-
-def _parse_section(raw_text, header, next_headers):
-    pattern = re.escape(header) + r"\s*\n(.*?)(?=" + "|".join(re.escape(h) for h in next_headers) + r"|\Z)"
-    match = re.search(pattern, raw_text, re.DOTALL)
-    if match is None:
-        return None
-    return match.group(1).strip()
-
-
-def _parse_candidate_comparison_response(raw_text, request: CandidateComparisonRequest):
-    if not isinstance(raw_text, str) or not raw_text.strip():
-        return None, "model response was empty"
-    headers = [
-        "MATERIAL_DIFFERENCES:", "CANDIDATE_ASSESSMENTS:", "BEST_SUPPORTED_TRANSLATION:",
-        "REASON:", "UNCERTAINTIES:",
-    ]
-    sections = {}
-    for i, header in enumerate(headers):
-        block = _parse_section(raw_text, header, headers[i + 1:])
-        if block is None:
-            return None, f"model response is missing the {header} section"
-        sections[header] = block
-
-    known_ids = {candidate_id for candidate_id, _ in request.candidates}
-
-    differences_block = sections["MATERIAL_DIFFERENCES:"]
-    differences = []
-    if differences_block.lower() != "none":
-        for line in differences_block.splitlines():
-            line = line.strip()
-            if not line:
-                continue
-            match = _DIFFERENCE_LINE_RE.fullmatch(line)
-            if match is None:
-                return None, "a material difference line is malformed"
-            tag = match.group("tag").strip()
-            if tag not in DIFFERENCE_CLASSIFICATIONS:
-                return None, "a material difference classification is not allowlisted"
-            description = match.group("description").strip()
-            if not description:
-                return None, "a material difference description is missing"
-            differences.append({"classification": tag, "description": description})
-
-    assessments_block = sections["CANDIDATE_ASSESSMENTS:"]
-    assessments = {}
-    for line in assessments_block.splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        match = _ASSESSMENT_LINE_RE.fullmatch(line)
-        if match is None:
-            return None, "a candidate assessment line is malformed"
-        candidate_id = match.group("id").strip()
-        if candidate_id not in known_ids:
-            return None, "a candidate assessment refers to an unknown candidate id"
-        if candidate_id in assessments:
-            return None, "a candidate assessment is duplicated"
-        assessment = match.group("assessment").strip()
-        if not assessment:
-            return None, "a candidate assessment is empty"
-        assessments[candidate_id] = assessment
-    if set(assessments) != known_ids:
-        return None, "candidate assessments must cover every known candidate exactly once"
-
-    best = sections["BEST_SUPPORTED_TRANSLATION:"].strip()
-    if best != "NO_CLEAR_WINNER" and best not in known_ids:
-        return None, "best supported translation is not a known candidate id or NO_CLEAR_WINNER"
-
-    reason = sections["REASON:"].strip()
-    if not reason:
-        return None, "reason is missing"
-    uncertainties = sections["UNCERTAINTIES:"].strip()
-
-    return {
-        "material_differences": differences, "candidate_assessments": assessments,
-        "best_supported_translation": best, "reason": reason, "uncertainties": uncertainties,
-    }, None
-
-
-def run_candidate_comparison(request: CandidateComparisonRequest, generate=None) -> dict:
-    """Run the candidate-comparison workflow. Returns an unapproved schema-1 `candidate-comparison@1` dict."""
-    _require(
-        isinstance(request, CandidateComparisonRequest),
-        "run_candidate_comparison requires a resolved CandidateComparisonRequest",
-    )
-    request = build_candidate_comparison_request(
-        request.source_text, dict(request.candidates), request.source_context,
-        request.glossary_decisions, request.provider, request.model,
-        request.provider_definition, request.capabilities,
-    )
-    base = _base_record(
-        STAGE_CANDIDATE_COMPARISON, CANDIDATE_COMPARISON_PROMPT_ID, request.provider, request.model, policy=None,
-        provider_definition=request.provider_definition, capabilities=request.capabilities,
-    )
-    base.pop("policy")
-    base["candidate_ids"] = [candidate_id for candidate_id, _ in request.candidates]
-    base["input_hash"] = fingerprint({
-        "source_text": request.source_text,
-        "source_context": request.source_context,
-        "glossary_decisions": request.glossary_decisions,
-        "candidates": request.candidates,
-    })
-
-    if generate is None and request.provider_definition is not None:
-        generate = build_translation_adapter(
-            request.provider, request.model, provider_definition=request.provider_definition,
-            max_output_tokens=(request.capabilities.max_output_tokens if request.capabilities else None),
-            reasoning=(request.capabilities.reasoning if request.capabilities else None),
-        ).generate
-    _require(callable(generate), "a generate callable is required")
-
-    prompt_text = _render(CANDIDATE_COMPARISON_PROMPT_ID, {
-        "source_context": _context_text(request.source_context),
-        "source_text": request.source_text,
-        "glossary_and_decisions": _glossary_text(request.glossary_decisions),
-        "candidates": _candidates_text(request.candidates),
-    })
-    _check_review_prompt(prompt_text, request)
-    try:
-        result = generate(prompt_text, request.model)
-    except Exception:
-        return dict(base, status="failed", call=None, result=None, error="adapter call failed")
-    if not isinstance(result, TextGenerationResult):
-        return dict(base, status="failed", call=None, result=None, error="adapter returned an invalid result")
-    call = _call_record(result, prompt_text, request)
-    if result.status not in ("completed", "mock_placeholder"):
-        return dict(base, status="failed", call=call, result=None)
-
-    parsed, parse_error = _parse_candidate_comparison_response(result.text, request)
-    if parse_error is not None:
-        return dict(base, status="needs_human", call=call, result=None, error=parse_error)
-    return dict(base, status="completed", call=call, result=parsed)
 
 
 # --- Chapter-level QA (06_chapter_level_qa.md) ------------------------------
@@ -805,7 +609,7 @@ def _parse_chapter_qa_response(raw_text, request: ChapterQARequest):
             span = ground_span(match.group("span"), request.source_chapter, request.hebrew_chapter)
             correction = match.group("correction").strip()
             if (stray or category not in CHAPTER_ISSUE_CATEGORIES or severity not in SEVERITIES
-                    or span is None or not correction or _unwrap(correction) == span):
+                    or span is None or not correction or _changes_nothing(correction, span, match.group("span"))):
                 dropped += 1
                 continue
             issues.append({

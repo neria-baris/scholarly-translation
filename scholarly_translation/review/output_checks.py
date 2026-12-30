@@ -10,10 +10,9 @@ finding: a review trigger and a visible note. ``added_dash`` is a note only
 from __future__ import annotations
 
 import re
-import unicodedata
 
 from ..core import target_languages, typography
-from ..translate.name_table import _occurs as _name_occurs
+from ..translate.name_table import _nfc, _occurs, plain_form
 
 MIN_RATIO_CHARS = 80          # shorter units vary too much for a length ratio
 RATIO_LOW, RATIO_HIGH = 0.4, 2.5   # x the pack's expected ratio
@@ -23,10 +22,9 @@ COPY_CJK_CHARS = 12
 NAME_KINDS = {"character", "person", "place", "organization"}
 NOTE_ONLY_TYPES = {"added_dash"}
 
-_SENTENCE_END_RE = re.compile(r"[.!?׃。！？]+(?=[\"'”’)\]]*(?:\s|$))")
+_SENTENCE_END_RE = re.compile(r"[。！？]+|[.!?׃]+(?=[\"'”’)\]]*(?:\s|$))")
 _CJK_RE = re.compile(r"[぀-ヿ㐀-䶿一-鿿ｦ-ﾟ]")
 _WORD_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
-_NIQQUD_RE = re.compile("[֑-ׇ]")
 _DASHES = "—–"
 _MATH_RE = re.compile("⟦[^⟦⟧]*⟧")
 
@@ -37,8 +35,9 @@ def _finding(kind, token=None, start=None, end=None, evidence=None):
 
 
 def _plain(text):
-    text = unicodedata.normalize("NFC", _NIQQUD_RE.sub("", unicodedata.normalize("NFD", text or "")))
-    return re.sub("(?<=[א-ת])['’]", "׳", text)      # one spelling of a geresh
+    """One spelling: no niqqud, one geresh, one gershayim, and a space for a hyphen or maqaf."""
+    text = re.sub("(?<=[א-ת])['’]", "׳", _nfc(plain_form(text)))
+    return re.sub(r"[\s\-‐‑־]+", " ", re.sub("(?<=[א-ת])[\"“”]", "״", text))
 
 
 def _sentences(text):
@@ -64,18 +63,17 @@ def _sentence_count(source, target):
 
 
 def _copied_run(source, target):
-    clean_source, clean_target = _MATH_RE.sub(" ", source), _MATH_RE.sub(" ", target)
-    if _CJK_RE.search(clean_source):
-        size = COPY_CJK_CHARS
-        src = [(m.group(0), m.start()) for m in _CJK_RE.finditer(clean_source)]
-        tgt = "".join(_CJK_RE.findall(clean_target))
-        grams = {tgt[i:i + size] for i in range(len(tgt) - size + 1)}
-        for i in range(len(src) - size + 1):
-            window = "".join(ch for ch, _ in src[i:i + size])
-            if window in grams:
-                start = src[i][1]
-                return [_finding("copied_source_run", window, start, src[i + size - 1][1] + 1)]
-        return []
+    # Blanks of the same length: the reported positions are those of ``source``.
+    clean_source, clean_target = (_MATH_RE.sub(lambda m: " " * len(m.group(0)), t) for t in (source, target))
+    size = COPY_CJK_CHARS
+    src = [(m.group(0), m.start()) for m in _CJK_RE.finditer(clean_source)]
+    tgt = "".join(_CJK_RE.findall(clean_target))
+    grams = {tgt[i:i + size] for i in range(len(tgt) - size + 1)}
+    for i in range(len(src) - size + 1):
+        window = "".join(ch for ch, _ in src[i:i + size])
+        if window in grams:
+            start = src[i][1]
+            return [_finding("copied_source_run", window, start, src[i + size - 1][1] + 1)]
     size = COPY_WORDS
     src = [(m.group(0).casefold(), m.start(), m.end()) for m in _WORD_RE.finditer(clean_source)]
     tgt = [w.casefold() for w in _WORD_RE.findall(clean_target)]
@@ -108,9 +106,18 @@ def _contains(target, form, pack):
         if pack.hebrew_prefixes:
             if variant in plain_target:
                 return True
+            # The article merges into a prefix: המרתף, במרתף.
+            if variant.startswith("ה") and re.search(
+                    "(?<![א-ת])" + "[ושמכ]{0,3}[בכל]" + re.escape(variant[1:]), plain_target):
+                return True
         elif re.search(r"(?<!\w)" + re.escape(variant), plain_target, re.IGNORECASE):
             return True
     return False
+
+
+def _place(form, source):
+    match = re.search(re.escape(form), source) or re.search(re.escape(form), source, re.IGNORECASE)
+    return match.span() if match else (None, None)      # written with other accent characters
 
 
 def _names(source, target, entries, pack):
@@ -119,33 +126,30 @@ def _names(source, target, entries, pack):
         if entry.get("kind") not in NAME_KINDS or not entry.get("hebrew"):
             continue
         name = entry.get("source") or ""
-        if name and _name_occurs(name, source) and not _contains(target, entry["hebrew"], pack):
-            start = source.find(name)
-            findings.append(_finding("name_form_missing", name, start, start + len(name), _plain(entry["hebrew"])))
+        if name and _occurs(name, source) and not _contains(target, entry["hebrew"], pack):
+            findings.append(_finding("name_form_missing", name, *_place(name, source), _nfc(plain_form(entry["hebrew"]))))
     return findings
-
-
-_JOINERS_RE = re.compile(r"[\s\-‐‑־]")
 
 
 def _contains_term(target, form, pack):
     """A term rendering appears in ``target``; for a prefixed script (Hebrew) hyphen, maqaf and
     space are equivalent (a compound written with any of them is the same term)."""
-    if not pack.hebrew_prefixes:
-        return _contains(target, form, pack)
-    squashed = _JOINERS_RE.sub("", _plain(target))
-    return any(_JOINERS_RE.sub("", variant) in squashed for variant in _target_forms(form, pack))
+    if _contains(target, form, pack):
+        return True
+    squashed = _plain(target).replace(" ", "")
+    return pack.hebrew_prefixes and any(variant.replace(" ", "") in squashed for variant in _target_forms(form, pack))
 
 
 def _terms(source, target, terms, pack):
     findings = []
-    for term in terms or ():
-        src, tgt = term.get("source_term"), term.get("target_term")
-        if not src or not tgt:
-            continue
-        start = source.find(src)
-        if start >= 0 and not _contains_term(target, tgt, pack):
-            findings.append(_finding("term_missing", src, start, start + len(src), tgt))
+    terms = [t for t in terms or () if t.get("source_term") and t.get("target_term")]
+    folded = [t["source_term"].casefold() for t in terms]
+    for term in terms:
+        src, tgt = term["source_term"], term["target_term"]
+        # Case tells two terms apart only when both are listed ("Will", "will").
+        if (_occurs(src, source, ignore_case=folded.count(src.casefold()) == 1)
+                and not _contains_term(target, tgt, pack)):
+            findings.append(_finding("term_missing", src, *_place(src, source), tgt))
     return findings
 
 
