@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 566 tracked files; 257 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 568 tracked files; 258 code files (linked to their pages).
 
 ## (repo root)
 
@@ -103,6 +103,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | `long_documents_chapters.md` | markdown | 47 lines | LONG-DOCS — real chapters, size safety and planner scale |
 | `names_cross_qa.md` | markdown | 197 lines | NAMES-CROSSQA — name table, cross-chapter QA, notebook keeper fixes |
 | `openai_account_sign_in.md` | markdown | 173 lines | OPENAI-ACCOUNT: Sign in with ChatGPT, plan usage first, API key on exhaustion |
+| `overlapping_chapters.md` | markdown | 12 lines | OVERLAP-1: several chapters in work together, the user's choice (conductor, 2026-12-30) |
 | `parallel_calls.md` | markdown | 10 lines | SPEED-1: a chapter's independent calls run together (conductor, 2026-12-30) |
 | `pdf_typography.md` | markdown | 20 lines | PDF-TYPOGRAPHY contract |
 | `profile_everywhere.md` | markdown | 57 lines | PROFILE-EVERYWHERE: a drawn profile picture and a sign-in window on every screen |
@@ -647,7 +648,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [key_store.py](files/scholarly_translation/models/key_store.py.md) | python | 116 lines | Opt-in persistent storage for provider API keys. |
 | [provider.py](files/scholarly_translation/models/provider.py.md) | python | 101 lines | Translation provider configuration and swappable adapter interface. |
 | [settings.py](files/scholarly_translation/models/settings.py.md) | python | 204 lines | UI-facing model/QA settings: catalogue listing and a config-from-selections |
-| [timing.py](files/scholarly_translation/models/timing.py.md) | python | 41 lines | Wall-time planning estimate for provider calls: a hypothesis, not a provider promise. |
+| [timing.py](files/scholarly_translation/models/timing.py.md) | python | 45 lines | Wall-time planning estimate for provider calls: a hypothesis, not a provider promise. |
 
 ## scholarly_translation/review/
 
@@ -697,13 +698,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 717 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2564 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2714 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 299 lines | Session D: semantic-unit, chapter-aware translation context selection. |
-| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1183 lines | Automated whole-document drafts, driven by the canonical translation |
+| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1192 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 300 lines | Versioned scholarly terminology glossary. |
 | [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 334 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
-| [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 526 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
-| [term_correction.py](files/scholarly_translation/translate/term_correction.py.md) | python | 218 lines | Correct one name or term inside a book that is being, or was, translated (TRANSLATION-LOGIC D). |
+| [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 569 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
+| [term_correction.py](files/scholarly_translation/translate/term_correction.py.md) | python | 219 lines | Correct one name or term inside a book that is being, or was, translated (TRANSLATION-LOGIC D). |
 | [translation.py](files/scholarly_translation/translate/translation.py.md) | python | 715 lines | Gate 7: smallest source-bound scholarly translation job. |
 | [translation_memory.py](files/scholarly_translation/translate/translation_memory.py.md) | python | 163 lines | Exact source-bound, human-approved translation memory. |
 | [translation_profiles.py](files/scholarly_translation/translate/translation_profiles.py.md) | python | 215 lines | Gate 12: versioned scholarly/literary translation profile prompts. |
@@ -717,7 +718,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | `bindery.js` | js | 35 lines |  |
 | `cat.css` | css | 152 lines |  |
 | `cat.js` | js | 933 lines |  |
-| `help.html` | html | 332 lines |  |
+| `help.html` | html | 334 lines |  |
 | `keys_guide.html` | html | 118 lines |  |
 | `learning-theme.css` | css | 51 lines |  |
 | `learning.css` | css | 136 lines |  |
@@ -728,11 +729,11 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | `profile.js` | js | 232 lines |  |
 | `segments.js` | js | 63 lines |  |
 | `shelf.js` | js | 167 lines |  |
-| `ui-theme.css` | css | 333 lines |  |
+| `ui-theme.css` | css | 342 lines |  |
 | `ui.css` | css | 65 lines |  |
-| `ui.html` | html | 178 lines |  |
-| `ui.js` | js | 1645 lines |  |
-| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1292 lines | The local browser interface. No runtime service beyond localhost. |
+| `ui.html` | html | 179 lines |  |
+| `ui.js` | js | 1649 lines |  |
+| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1293 lines | The local browser interface. No runtime service beyond localhost. |
 
 ## scholarly_translation/update/
 
@@ -967,6 +968,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 410 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
 | [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 386 lines |  |
 | [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 471 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
+| [test_overlapping_chapters.py](files/tests/translate/test_overlapping_chapters.py.md) | python | 220 lines | OVERLAP-1: several chapters in work together (offline, fake adapter). |
 | [test_parallel_calls.py](files/tests/translate/test_parallel_calls.py.md) | python | 126 lines | SPEED-1: calls that do not depend on each other run together (offline, fake adapter). |
 | [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 442 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |

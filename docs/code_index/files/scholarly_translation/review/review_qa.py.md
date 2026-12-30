@@ -53,7 +53,7 @@
 
 - [scholarly_translation/review/cross_chapter_qa.py](cross_chapter_qa.py.md) (line 11, import)
 - [scholarly_translation/review/review_salvage.py](review_salvage.py.md) (line 15, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 17, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 19, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 9, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 16, import)
 - [tests/models/test_model_config.py](../../tests/models/test_model_config.py.md) (line 17, import)

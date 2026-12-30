@@ -48,7 +48,7 @@
 
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 44, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 541, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 38, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 40, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 49, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 20, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 18, import)
@@ -60,6 +60,7 @@
 - [tests/translate/test_job_blocks.py](../../tests/translate/test_job_blocks.py.md) (line 15, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 25, import)
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 18, import)
+- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 12, import)
 - [tests/translate/test_parallel_calls.py](../../tests/translate/test_parallel_calls.py.md) (line 12, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 23, import)
 - [tests/ui/test_job_blocks_http.py](../../tests/ui/test_job_blocks_http.py.md) (line 13, import)

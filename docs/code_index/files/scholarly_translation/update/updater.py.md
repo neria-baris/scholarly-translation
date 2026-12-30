@@ -56,7 +56,7 @@
 
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 41, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 48, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1276, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1277, import)
 - [tests/ui/test_update_ui.py](../../tests/ui/test_update_ui.py.md) (line 98, import)
 - [tests/update/__init__.py](../../tests/update/__init__.py.md) (line 11, import)
 - [tests/update/test_app_paths.py](../../tests/update/test_app_paths.py.md) (line 30, import)

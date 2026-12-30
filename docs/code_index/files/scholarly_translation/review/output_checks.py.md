@@ -42,7 +42,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 23, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 25, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 15, import)
 - [tests/review/test_output_checks.py](../../tests/review/test_output_checks.py.md) (line 5, import)
 

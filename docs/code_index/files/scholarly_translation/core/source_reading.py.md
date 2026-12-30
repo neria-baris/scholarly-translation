@@ -71,7 +71,7 @@
 - [scholarly_translation/review/review_salvage.py](../review/review_salvage.py.md) (line 18, import)
 - [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 34, import)
 - [scholarly_translation/sources/scanned_ocr.py](../sources/scanned_ocr.py.md) (line 28, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 32, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 34, import)
 - [scholarly_translation/translate/context_strategy.py](../translate/context_strategy.py.md) (line 26, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 50, import)
 - [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 12, import)

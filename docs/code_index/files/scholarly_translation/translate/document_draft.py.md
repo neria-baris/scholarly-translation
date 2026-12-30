@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/document_draft.py](../../../../../scholarly_translation/translate/document_draft.py)
 - Kind: python
-- Lines: 1183
+- Lines: 1192
 
 ## Module docstring
 
@@ -33,15 +33,16 @@
 - `from ..export.epub import export_epub_from_document_structure` -> [scholarly_translation/export/epub.py](../export/epub.py.md) (line 53, via relative)
 - `from ..export.pdf import export_pdf` -> [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 54, via relative)
 - `from .glossary import new_store` -> [scholarly_translation/translate/glossary.py](glossary.py.md) (line 55, via relative)
-- `from ..models.adapter import OpenAIConfigurationError` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 56, via relative)
-- `from ..models.config import ModelConfigError, ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 57, via relative)
-- `from ..budget.runtime_controls import ControlStore, RuntimeControlsError, validate_store_path` -> [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 58, via relative)
-- `from .translation import TranslationBudgetError, TranslationRequestError, build_translation_request, run_translation` -> [scholarly_translation/translate/translation.py](translation.py.md) (line 59, via relative)
-- `from .translation_profiles import SUPPORTED_PROFILE_IDS` -> [scholarly_translation/translate/translation_profiles.py](translation_profiles.py.md) (line 65, via relative)
-- `from ..export.common import list_pdf_fonts` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 325, via relative) (inside a function)
-- `from ..export.html import export_html` -> [scholarly_translation/export/html.py](../export/html.py.md) (line 447, via relative) (inside a function)
-- `from ..models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1123, via relative) (inside a function)
-- `from ..models.timing import planned_seconds` -> [scholarly_translation/models/timing.py](../models/timing.py.md) (line 1124, via relative) (inside a function)
+- `from ..models import timing` -> [scholarly_translation/models/timing.py](../models/timing.py.md) (line 56, via relative)
+- `from ..models.adapter import OpenAIConfigurationError` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 57, via relative)
+- `from ..models.config import ModelConfigError, ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 58, via relative)
+- `from ..budget.runtime_controls import ControlStore, RuntimeControlsError, validate_store_path` -> [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 59, via relative)
+- `from .translation import TranslationBudgetError, TranslationRequestError, build_translation_request, run_translation` -> [scholarly_translation/translate/translation.py](translation.py.md) (line 60, via relative)
+- `from .translation_profiles import SUPPORTED_PROFILE_IDS` -> [scholarly_translation/translate/translation_profiles.py](translation_profiles.py.md) (line 66, via relative)
+- `from ..export.common import list_pdf_fonts` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 326, via relative) (inside a function)
+- `from ..export.html import export_html` -> [scholarly_translation/export/html.py](../export/html.py.md) (line 452, via relative) (inside a function)
+- `from ..models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1132, via relative) (inside a function)
+- `from ..models.timing import planned_seconds` -> [scholarly_translation/models/timing.py](../models/timing.py.md) (line 1133, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -82,7 +83,7 @@
 ## Imported by
 
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 17, import)
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2227, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2339, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 219, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 516, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 13, import)
@@ -103,6 +104,7 @@
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 18, import)
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 13, import)
 - [tests/translate/test_names_crossqa_integration.py](../../tests/translate/test_names_crossqa_integration.py.md) (line 13, import)
+- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 16, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 13, import)
 - [tests/ui/test_automation_1_contract.py](../../tests/ui/test_automation_1_contract.py.md) (line 16, import)
 - [tests/ui/test_automation_2_contract.py](../../tests/ui/test_automation_2_contract.py.md) (line 8, import)
@@ -126,60 +128,60 @@
 
 ## Classes and functions
 
-- **class `DocumentDraftError(ValueError)`** [L87-88]
-- **function `_detect_language`** [L95-103]: `def _detect_language(document) -> str`
-- **function `_auto_accept_decisions`** [L106-137]: `def _auto_accept_decisions(document, unit_policy=None, ocr_bundle=None)` - Resolve each page's sole usable (digital) candidate automatically.
-- **function `source_kind_for`** [L140-146]: `def source_kind_for(path)`
-- **function `chapter_groups`** [L158-181]: `def chapter_groups(structure, units)` - Pure partition of ``units`` (document order) into contiguous groups.
-- **function `_chapter_label`** [L184-193]: `def _chapter_label(node)` - What names a chapter: its number when it has one, so a running header ("Chapter 1 The War",
-- **function `_join_bare_headings`** [L196-210]: `def _join_bare_headings(structure, groups)` - A group without any text of its own (a contents line, a part title) joins the next group.
-- **function `_is_epub_structure`** [L213-219]: `def _is_epub_structure(structure)`
-- **function `_spine_groups`** [L222-240]: `def _spine_groups(units)`
-- **function `_planned_structure`** [L243-252]: `def _planned_structure(path, language, configuration, document=None, ocr_bundle=None)` - Structure for a planned run: default units unless an actual unit is too
-- **function `extract_document`** [L255-283]: `def extract_document(path, language='auto')` - Validated schema-3 extraction with the source language resolved (no OCR yet).
-- **function `structure_from_document`** [L286-297]: `def structure_from_document(document, unit_policy=None, ocr_bundle=None)` - Canonical structure from an extracted document (and its OCR bundle, if any).
-- **function `extract_structure`** [L300-308]: `def extract_structure(path, language='auto', unit_policy=None, ocr_bundle=None)` - Extract a PDF or EPUB into the canonical schema-2 document_structure,
-- **function `validate_settings`** [L311-373]: `def validate_settings(settings)`
-- **function `_check_source_differs`** [L376-379]: `def _check_source_differs(document, settings)` - A detected source language equal to the target language cannot be translated.
-- **function `_write_json`** [L382-396]: `def _write_json(path, value)`
-- **function `_build_translations_mapping`** [L399-403]: `def _build_translations_mapping(units)`
-- **function `_partial_translations_mapping`** [L406-411]: `def _partial_translations_mapping(job)` - Translated units plus every not-yet-translated unit in its source text.
-- **function `render_download`** [L414-417]: `def render_download(job, kind, source_path=None, font_id=None, partial=False)` - Rebuild the translated document in the job's target language (see ``_render_download``).
-- **function `_render_download`** [L420-466]: `def _render_download(job, kind, source_path=None, font_id=None, partial=False)` - Rebuild the translated document from the job's current (possibly
-- **class `DocumentJobs`** [L469-1183] - One active document worker; durable local results, no background retries.
-- **method `DocumentJobs.__init__`** [L472-480]: `def __init__(self, root, adapter_factory=None, user_glossary_path=None)`
-- **method `DocumentJobs._folder`** [L482-485]: `def _folder(self, job_id)`
-- **method `DocumentJobs.get`** [L487-507]: `def get(self, job_id)`
-- **method `DocumentJobs._persist`** [L509-511]: `def _persist(self, job)`
-- **method `DocumentJobs.start`** [L513-561]: `def start(self, path, settings, paid_confirm=False, adapter_factory=None)`
-- **method `DocumentJobs.source_path`** [L563-568]: `def source_path(self, job_id, source_kind)` - The persisted original upload for a completed EPUB job's export,
-- **method `DocumentJobs._translation_adapter`** [L570-573]: `def _translation_adapter(self, request)`
-- **method `DocumentJobs._target_settings`** [L575-579]: `def _target_settings(self, job_id)`
-- **method `DocumentJobs._run`** [L581-583]: `def _run(self, job, path)`
-- **method `DocumentJobs._read_document`** [L585-597]: `def _read_document(self, job, path)`
-- **method `DocumentJobs._run_body`** [L599-672]: `def _run_body(self, job, path)` - A new job from its file, or a resumed one from its saved structure: finished journal steps
-- **method `DocumentJobs._read_scanned_pages`** [L674-712]: `def _read_scanned_pages(self, job, path, document)` - OCR stage for scanned PDF pages (None when every page has digital text):
-- **method `DocumentJobs._vision_review`** [L714-742]: `def _vision_review(self, job, bundle, document, progress)`
-- **method `DocumentJobs._run_auto_mode`** [L744-776]: `def _run_auto_mode(self, job, structure, glossary, units)` - Auto/mock mode: no configured provider, so no real cost and no
-- **method `DocumentJobs.blocker`** [L778-789]: `def blocker(self, job_id, job=None)` - Why this automation job cannot continue and the user's choices, or None.
-- **method `DocumentJobs.decide`** [L791-812]: `def decide(self, job_id, option_id, value=None)` - Apply the user's explicit choice for the current block. Sends nothing;
-- **method `DocumentJobs.recheck_saved_reviews`** [L814-818]: `def recheck_saved_reviews(self, job_id)` - Re-read saved review/QA answers with the current parser (no provider call)
-- **method `DocumentJobs._recheck_saved_reviews`** [L820-837]: `def _recheck_saved_reviews(self, job_id)`
-- **method `DocumentJobs.cross_chapter_review`** [L839-863]: `def cross_chapter_review(self, job_id)` - Prepare a cross-chapter review (name table + windows of chapters) for an existing
-- **method `DocumentJobs.apply_review_suggestions`** [L865-884]: `def apply_review_suggestions(self, job_id)` - Reopen the finished chapters whose review suggestions were never applied. Sends
-- **method `DocumentJobs.correct_term`** [L886-915]: `def correct_term(self, job_id, source, target, expected_revision=None)` - Correct one name or term inside this book. Without ``expected_revision`` only shows what
-- **method `DocumentJobs.delete`** [L917-931]: `def delete(self, job_id)` - Permanently remove a saved job folder (source copy, translation, journal,
-- **method `DocumentJobs._delete_uploaded_copies`** [L933-938]: `def _delete_uploaded_copies(self, folder)` - The browser's upload of the same file is a second copy of the source.
-- **method `DocumentJobs.pause`** [L940-960]: `def pause(self, job_id)` - Request a safe pause of a running automation job: the in-flight
-- **method `DocumentJobs.resume`** [L962-1004]: `def resume(self, job_id, path=None, adapter_factory=None)` - Resume a paused (or interrupted) automation job from its saved
-- **method `DocumentJobs.auto_retry_pending`** [L1006-1008]: `def auto_retry_pending(self, job_id)` - The stopped job is about to resume by itself (or that is being decided right now).
-- **method `DocumentJobs._auto_continue`** [L1010-1015]: `def _auto_continue(self, job)`
-- **method `DocumentJobs._schedule_auto_retry`** [L1017-1051]: `def _schedule_auto_retry(self, job)` - Apply the user's standing rule (job_blocks.auto_decision) to a job that
-- **method `DocumentJobs._auto_resume`** [L1053-1068]: `def _auto_resume(self, job_id, token)` - Resume after the automatic wait, unless the user acted meanwhile (resumed,
-- **method `DocumentJobs.preview`** [L1070-1076]: `def preview(self, path, settings)` - Thin cost/plan preview for a prospective automation run: no job
-- **method `DocumentJobs._preview`** [L1078-1117]: `def _preview(self, path, settings)`
-- **method `DocumentJobs._scanned_preview`** [L1119-1151]: `def _scanned_preview(self, document, settings, configuration)` - Preview for a PDF with scanned pages: the text does not exist before OCR,
-- **method `DocumentJobs.review`** [L1153-1155]: `def review(self, job_id, unit_index, target_text, expected_revision)`
-- **method `DocumentJobs._review_locked`** [L1157-1159]: `def _review_locked(self, job_id, unit_index, target_text, expected_revision)`
-- **method `DocumentJobs._review_locked_body`** [L1161-1183]: `def _review_locked_body(self, job_id, unit_index, target_text, expected_revision)`
+- **class `DocumentDraftError(ValueError)`** [L88-89]
+- **function `_detect_language`** [L96-104]: `def _detect_language(document) -> str`
+- **function `_auto_accept_decisions`** [L107-138]: `def _auto_accept_decisions(document, unit_policy=None, ocr_bundle=None)` - Resolve each page's sole usable (digital) candidate automatically.
+- **function `source_kind_for`** [L141-147]: `def source_kind_for(path)`
+- **function `chapter_groups`** [L159-182]: `def chapter_groups(structure, units)` - Pure partition of ``units`` (document order) into contiguous groups.
+- **function `_chapter_label`** [L185-194]: `def _chapter_label(node)` - What names a chapter: its number when it has one, so a running header ("Chapter 1 The War",
+- **function `_join_bare_headings`** [L197-211]: `def _join_bare_headings(structure, groups)` - A group without any text of its own (a contents line, a part title) joins the next group.
+- **function `_is_epub_structure`** [L214-220]: `def _is_epub_structure(structure)`
+- **function `_spine_groups`** [L223-241]: `def _spine_groups(units)`
+- **function `_planned_structure`** [L244-253]: `def _planned_structure(path, language, configuration, document=None, ocr_bundle=None)` - Structure for a planned run: default units unless an actual unit is too
+- **function `extract_document`** [L256-284]: `def extract_document(path, language='auto')` - Validated schema-3 extraction with the source language resolved (no OCR yet).
+- **function `structure_from_document`** [L287-298]: `def structure_from_document(document, unit_policy=None, ocr_bundle=None)` - Canonical structure from an extracted document (and its OCR bundle, if any).
+- **function `extract_structure`** [L301-309]: `def extract_structure(path, language='auto', unit_policy=None, ocr_bundle=None)` - Extract a PDF or EPUB into the canonical schema-2 document_structure,
+- **function `validate_settings`** [L312-378]: `def validate_settings(settings)`
+- **function `_check_source_differs`** [L381-384]: `def _check_source_differs(document, settings)` - A detected source language equal to the target language cannot be translated.
+- **function `_write_json`** [L387-401]: `def _write_json(path, value)`
+- **function `_build_translations_mapping`** [L404-408]: `def _build_translations_mapping(units)`
+- **function `_partial_translations_mapping`** [L411-416]: `def _partial_translations_mapping(job)` - Translated units plus every not-yet-translated unit in its source text.
+- **function `render_download`** [L419-422]: `def render_download(job, kind, source_path=None, font_id=None, partial=False)` - Rebuild the translated document in the job's target language (see ``_render_download``).
+- **function `_render_download`** [L425-471]: `def _render_download(job, kind, source_path=None, font_id=None, partial=False)` - Rebuild the translated document from the job's current (possibly
+- **class `DocumentJobs`** [L474-1192] - One active document worker; durable local results, no background retries.
+- **method `DocumentJobs.__init__`** [L477-485]: `def __init__(self, root, adapter_factory=None, user_glossary_path=None)`
+- **method `DocumentJobs._folder`** [L487-490]: `def _folder(self, job_id)`
+- **method `DocumentJobs.get`** [L492-512]: `def get(self, job_id)`
+- **method `DocumentJobs._persist`** [L514-516]: `def _persist(self, job)`
+- **method `DocumentJobs.start`** [L518-566]: `def start(self, path, settings, paid_confirm=False, adapter_factory=None)`
+- **method `DocumentJobs.source_path`** [L568-573]: `def source_path(self, job_id, source_kind)` - The persisted original upload for a completed EPUB job's export,
+- **method `DocumentJobs._translation_adapter`** [L575-578]: `def _translation_adapter(self, request)`
+- **method `DocumentJobs._target_settings`** [L580-584]: `def _target_settings(self, job_id)`
+- **method `DocumentJobs._run`** [L586-588]: `def _run(self, job, path)`
+- **method `DocumentJobs._read_document`** [L590-602]: `def _read_document(self, job, path)`
+- **method `DocumentJobs._run_body`** [L604-677]: `def _run_body(self, job, path)` - A new job from its file, or a resumed one from its saved structure: finished journal steps
+- **method `DocumentJobs._read_scanned_pages`** [L679-717]: `def _read_scanned_pages(self, job, path, document)` - OCR stage for scanned PDF pages (None when every page has digital text):
+- **method `DocumentJobs._vision_review`** [L719-747]: `def _vision_review(self, job, bundle, document, progress)`
+- **method `DocumentJobs._run_auto_mode`** [L749-781]: `def _run_auto_mode(self, job, structure, glossary, units)` - Auto/mock mode: no configured provider, so no real cost and no
+- **method `DocumentJobs.blocker`** [L783-794]: `def blocker(self, job_id, job=None)` - Why this automation job cannot continue and the user's choices, or None.
+- **method `DocumentJobs.decide`** [L796-817]: `def decide(self, job_id, option_id, value=None)` - Apply the user's explicit choice for the current block. Sends nothing;
+- **method `DocumentJobs.recheck_saved_reviews`** [L819-823]: `def recheck_saved_reviews(self, job_id)` - Re-read saved review/QA answers with the current parser (no provider call)
+- **method `DocumentJobs._recheck_saved_reviews`** [L825-842]: `def _recheck_saved_reviews(self, job_id)`
+- **method `DocumentJobs.cross_chapter_review`** [L844-868]: `def cross_chapter_review(self, job_id)` - Prepare a cross-chapter review (name table + windows of chapters) for an existing
+- **method `DocumentJobs.apply_review_suggestions`** [L870-889]: `def apply_review_suggestions(self, job_id)` - Reopen the finished chapters whose review suggestions were never applied. Sends
+- **method `DocumentJobs.correct_term`** [L891-920]: `def correct_term(self, job_id, source, target, expected_revision=None)` - Correct one name or term inside this book. Without ``expected_revision`` only shows what
+- **method `DocumentJobs.delete`** [L922-936]: `def delete(self, job_id)` - Permanently remove a saved job folder (source copy, translation, journal,
+- **method `DocumentJobs._delete_uploaded_copies`** [L938-943]: `def _delete_uploaded_copies(self, folder)` - The browser's upload of the same file is a second copy of the source.
+- **method `DocumentJobs.pause`** [L945-965]: `def pause(self, job_id)` - Request a safe pause of a running automation job: the in-flight
+- **method `DocumentJobs.resume`** [L967-1009]: `def resume(self, job_id, path=None, adapter_factory=None)` - Resume a paused (or interrupted) automation job from its saved
+- **method `DocumentJobs.auto_retry_pending`** [L1011-1013]: `def auto_retry_pending(self, job_id)` - The stopped job is about to resume by itself (or that is being decided right now).
+- **method `DocumentJobs._auto_continue`** [L1015-1020]: `def _auto_continue(self, job)`
+- **method `DocumentJobs._schedule_auto_retry`** [L1022-1056]: `def _schedule_auto_retry(self, job)` - Apply the user's standing rule (job_blocks.auto_decision) to a job that
+- **method `DocumentJobs._auto_resume`** [L1058-1073]: `def _auto_resume(self, job_id, token)` - Resume after the automatic wait, unless the user acted meanwhile (resumed,
+- **method `DocumentJobs.preview`** [L1075-1081]: `def preview(self, path, settings)` - Thin cost/plan preview for a prospective automation run: no job
+- **method `DocumentJobs._preview`** [L1083-1126]: `def _preview(self, path, settings)`
+- **method `DocumentJobs._scanned_preview`** [L1128-1160]: `def _scanned_preview(self, document, settings, configuration)` - Preview for a PDF with scanned pages: the text does not exist before OCR,
+- **method `DocumentJobs.review`** [L1162-1164]: `def review(self, job_id, unit_index, target_text, expected_revision)`
+- **method `DocumentJobs._review_locked`** [L1166-1168]: `def _review_locked(self, job_id, unit_index, target_text, expected_revision)`
+- **method `DocumentJobs._review_locked_body`** [L1170-1192]: `def _review_locked_body(self, job_id, unit_index, target_text, expected_revision)`
 

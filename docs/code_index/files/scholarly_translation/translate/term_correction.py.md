@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/term_correction.py](../../../../../scholarly_translation/translate/term_correction.py)
 - Kind: python
-- Lines: 218
+- Lines: 219
 
 ## Module docstring
 
@@ -47,6 +47,7 @@
 
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 39, import)
 - [tests/translate/test_names_crossqa_integration.py](../../tests/translate/test_names_crossqa_integration.py.md) (line 14, import)
+- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 18, import)
 - [tests/translate/test_term_correction.py](../../tests/translate/test_term_correction.py.md) (line 8, import)
 
 ## Top-level constants
@@ -70,5 +71,5 @@
 - **function `estimate`** [L155-162]: `def estimate(job, plan, configuration)` - ``{"expected_usd", "ceiling_usd"}`` of the model calls the plan needs.
 - **function `apply_correction`** [L165-192]: `def apply_correction(job, plan)` - Carry out ``plan`` (made from this very job). Sends nothing.
 - **function `_correct_notebook`** [L195-204]: `def _correct_notebook(notebook, forms, replace)`
-- **function `_refresh_pending_contexts`** [L207-218]: `def _refresh_pending_contexts(job)` - Prompts are saved when a chapter starts. A chapter with no unit yet, or not yet reviewed, gets
+- **function `_refresh_pending_contexts`** [L207-219]: `def _refresh_pending_contexts(job)` - Prompts are saved when a chapter starts. A chapter with no unit yet, or not yet reviewed, gets
 

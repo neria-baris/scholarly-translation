@@ -1,8 +1,8 @@
 # Function key
 
-4865 classes, functions and methods, alphabetical (case-insensitive).
+4893 classes, functions and methods, alphabetical (case-insensitive).
 
 | Page | First name | Last name | Entries |
 |---|---|---|---|
-| [FUNCTIONS_01.md](FUNCTIONS_01.md) | `__call__` | `test_missing_usage_stops_further_live_calls` | 3728 |
-| [FUNCTIONS_02.md](FUNCTIONS_02.md) | `test_mixed_hebrew_japanese_latin_is_deterministic_and_bounded` | `write_setup_zip` | 1137 |
+| [FUNCTIONS_01.md](FUNCTIONS_01.md) | `__call__` | `test_missing_hebrew_script_needs_human` | 3728 |
+| [FUNCTIONS_02.md](FUNCTIONS_02.md) | `test_missing_key_preflight_blocks_start_with_zero_generation` | `write_setup_zip` | 1165 |
