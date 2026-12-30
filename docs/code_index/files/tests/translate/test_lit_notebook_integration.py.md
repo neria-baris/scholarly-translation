@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_lit_notebook_integration.py](../../../../../tests/translate/test_lit_notebook_integration.py)
 - Kind: python
-- Lines: 406
+- Lines: 419
 
 ## Module docstring
 
@@ -23,7 +23,7 @@
 - `from scholarly_translation.models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../../scholarly_translation/models/config.py.md) (line 23, via unique basename)
 - `from scholarly_translation.budget.runtime_controls import ControlStore` -> [scholarly_translation/budget/runtime_controls.py](../../scholarly_translation/budget/runtime_controls.py.md) (line 24, via unique basename)
 - `from scholarly_translation.core.work_journal import WorkJournal` -> [scholarly_translation/core/work_journal.py](../../scholarly_translation/core/work_journal.py.md) (line 25, via unique basename)
-- `from scholarly_translation.core import document_state` -> [scholarly_translation/core/document_state.py](../../scholarly_translation/core/document_state.py.md) (line 205, via unique basename) (inside a function)
+- `from scholarly_translation.core import document_state` -> [scholarly_translation/core/document_state.py](../../scholarly_translation/core/document_state.py.md) (line 218, via unique basename) (inside a function)
 
 ### External (third-party)
 
@@ -76,7 +76,7 @@
 
 - **function `config_dict`** [L44-53]: `def config_dict(with_state_builder=False)`
 - **function `keeper_json`** [L56-60]: `def keeper_json(chapter)`
-- **class `LitNotebookTests(unittest.TestCase)`** [L63-402]
+- **class `LitNotebookTests(unittest.TestCase)`** [L63-415]
 - **method `LitNotebookTests.setUpClass`** [L65-71]: `def setUpClass(cls)` decorators: @classmethod
 - **method `LitNotebookTests.tearDownClass`** [L74-75]: `def tearDownClass(cls)` decorators: @classmethod
 - **method `LitNotebookTests.setUp`** [L77-80]: `def setUp(self)`
@@ -87,21 +87,22 @@
 - **method `LitNotebookTests.prompts`** [L128-129]: `def prompts(self, kind)`
 - **test `LitNotebookTests.test_fast_mode_runs_translator_then_keeper_per_chapter`** [L132-142]: `def test_fast_mode_runs_translator_then_keeper_per_chapter(self)`
 - **test `LitNotebookTests.test_chapter_two_translation_sees_notebook_summary_and_previous_passage`** [L145-158]: `def test_chapter_two_translation_sees_notebook_summary_and_previous_passage(self)`
-- **test `LitNotebookTests.test_checked_qa_prompt_contains_updated_notebook`** [L161-169]: `def test_checked_qa_prompt_contains_updated_notebook(self)`
-- **test `LitNotebookTests.test_garbage_keeper_output_degrades_with_visible_note`** [L172-178]: `def test_garbage_keeper_output_degrades_with_visible_note(self)`
-- **test `LitNotebookTests.test_pause_before_keeper_resumes_without_resending_translation_and_same_keeper_prompt`** [L181-197]: `def test_pause_before_keeper_resumes_without_resending_translation_and_same_keeper_prompt(self)`
-- **test `LitNotebookTests.test_legacy_job_keeps_document_state_and_makes_no_keeper_calls`** [L200-216]: `def test_legacy_job_keeps_document_state_and_makes_no_keeper_calls(self)`
-- **test `LitNotebookTests.test_preview_includes_keeper_cost_in_every_mode`** [L219-234]: `def test_preview_includes_keeper_cost_in_every_mode(self)`
-- **test `LitNotebookTests.test_keeper_role_prefers_state_builder_then_qa_then_translator`** [L236-242]: `def test_keeper_role_prefers_state_builder_then_qa_then_translator(self)`
-- **test `LitNotebookTests.test_oversized_chapter_sends_bounded_keeper_prompt`** [L244-254]: `def test_oversized_chapter_sends_bounded_keeper_prompt(self)`
-- **test `LitNotebookTests.test_bridge_is_bounded_and_starts_at_a_boundary`** [L256-261]: `def test_bridge_is_bounded_and_starts_at_a_boundary(self)`
-- **test `LitNotebookTests.test_literary_risk_triggers_reach_unit_review_in_checked_mode`** [L264-271]: `def test_literary_risk_triggers_reach_unit_review_in_checked_mode(self)`
-- **test `LitNotebookTests.test_keeper_reads_chapter_from_the_cached_translation_prefix`** [L274-289]: `def test_keeper_reads_chapter_from_the_cached_translation_prefix(self)`
-- **test `LitNotebookTests.test_format_repairs_are_counted_once_per_accepted_answer`** [L291-306]: `def test_format_repairs_are_counted_once_per_accepted_answer(self)`
-- **test `LitNotebookTests.test_checked_reviews_every_unit_but_short_headings_with_notebook_entries`** [L308-320]: `def test_checked_reviews_every_unit_but_short_headings_with_notebook_entries(self)`
-- **test `LitNotebookTests.test_qa_corrects_automatically_only_consistency_and_continuity`** [L322-329]: `def test_qa_corrects_automatically_only_consistency_and_continuity(self)`
-- **test `LitNotebookTests.test_unit_review_issue_belongs_to_the_reviewed_unit`** [L331-339]: `def test_unit_review_issue_belongs_to_the_reviewed_unit(self)`
-- **test `LitNotebookTests.test_short_japanese_sentences_are_reviewed`** [L341-344]: `def test_short_japanese_sentences_are_reviewed(self)`
-- **test `LitNotebookTests.test_proper_names_are_kept_once_and_never_trigger_review`** [L346-355]: `def test_proper_names_are_kept_once_and_never_trigger_review(self)`
-- **test `LitNotebookTests.test_notebook_markdown_download_route`** [L358-402]: `def test_notebook_markdown_download_route(self)`
+- **test `LitNotebookTests.test_checked_qa_follows_the_chapters_before_not_its_own_draft`** [L161-171]: `def test_checked_qa_follows_the_chapters_before_not_its_own_draft(self)`
+- **test `LitNotebookTests.test_later_batch_sees_the_end_of_the_chapter_so_far`** [L173-182]: `def test_later_batch_sees_the_end_of_the_chapter_so_far(self)`
+- **test `LitNotebookTests.test_garbage_keeper_output_degrades_with_visible_note`** [L185-191]: `def test_garbage_keeper_output_degrades_with_visible_note(self)`
+- **test `LitNotebookTests.test_pause_before_keeper_resumes_without_resending_translation_and_same_keeper_prompt`** [L194-210]: `def test_pause_before_keeper_resumes_without_resending_translation_and_same_keeper_prompt(self)`
+- **test `LitNotebookTests.test_legacy_job_keeps_document_state_and_makes_no_keeper_calls`** [L213-229]: `def test_legacy_job_keeps_document_state_and_makes_no_keeper_calls(self)`
+- **test `LitNotebookTests.test_preview_includes_keeper_cost_in_every_mode`** [L232-247]: `def test_preview_includes_keeper_cost_in_every_mode(self)`
+- **test `LitNotebookTests.test_keeper_role_prefers_state_builder_then_qa_then_translator`** [L249-255]: `def test_keeper_role_prefers_state_builder_then_qa_then_translator(self)`
+- **test `LitNotebookTests.test_oversized_chapter_sends_bounded_keeper_prompt`** [L257-267]: `def test_oversized_chapter_sends_bounded_keeper_prompt(self)`
+- **test `LitNotebookTests.test_bridge_is_bounded_and_starts_at_a_boundary`** [L269-274]: `def test_bridge_is_bounded_and_starts_at_a_boundary(self)`
+- **test `LitNotebookTests.test_literary_risk_triggers_reach_unit_review_in_checked_mode`** [L277-284]: `def test_literary_risk_triggers_reach_unit_review_in_checked_mode(self)`
+- **test `LitNotebookTests.test_keeper_reads_chapter_from_the_cached_translation_prefix`** [L287-302]: `def test_keeper_reads_chapter_from_the_cached_translation_prefix(self)`
+- **test `LitNotebookTests.test_format_repairs_are_counted_once_per_accepted_answer`** [L304-319]: `def test_format_repairs_are_counted_once_per_accepted_answer(self)`
+- **test `LitNotebookTests.test_checked_reviews_every_unit_but_short_headings_with_notebook_entries`** [L321-333]: `def test_checked_reviews_every_unit_but_short_headings_with_notebook_entries(self)`
+- **test `LitNotebookTests.test_qa_corrects_automatically_only_consistency_and_continuity`** [L335-342]: `def test_qa_corrects_automatically_only_consistency_and_continuity(self)`
+- **test `LitNotebookTests.test_unit_review_issue_belongs_to_the_reviewed_unit`** [L344-352]: `def test_unit_review_issue_belongs_to_the_reviewed_unit(self)`
+- **test `LitNotebookTests.test_short_japanese_sentences_are_reviewed`** [L354-357]: `def test_short_japanese_sentences_are_reviewed(self)`
+- **test `LitNotebookTests.test_proper_names_are_kept_once_and_never_trigger_review`** [L359-368]: `def test_proper_names_are_kept_once_and_never_trigger_review(self)`
+- **test `LitNotebookTests.test_notebook_markdown_download_route`** [L371-415]: `def test_notebook_markdown_download_route(self)`
 

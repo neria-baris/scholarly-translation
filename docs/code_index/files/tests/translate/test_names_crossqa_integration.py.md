@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_names_crossqa_integration.py](../../../../../tests/translate/test_names_crossqa_integration.py)
 - Kind: python
-- Lines: 388
+- Lines: 439
 
 ## Module docstring
 
@@ -67,7 +67,7 @@
 ## Classes and functions
 
 - **function `chapter`** [L32-34]: `def chapter(i)`
-- **class `NamesCrossQATests(unittest.TestCase)`** [L37-353]
+- **class `NamesCrossQATests(unittest.TestCase)`** [L37-404]
 - **method `NamesCrossQATests.setUpClass`** [L39-45]: `def setUpClass(cls)` decorators: @classmethod
 - **method `NamesCrossQATests.tearDownClass`** [L48-49]: `def tearDownClass(cls)` decorators: @classmethod
 - **method `NamesCrossQATests.setUp`** [L51-54]: `def setUp(self)`
@@ -81,19 +81,23 @@
 - **test `NamesCrossQATests.test_windows_run_every_eight_chapters_with_the_overlap_chapter_as_reference`** [L147-173]: `def test_windows_run_every_eight_chapters_with_the_overlap_chapter_as_reference(self)`
 - **test `NamesCrossQATests.test_resume_does_not_repeat_completed_windows`** [L175-180]: `def test_resume_does_not_repeat_completed_windows(self)`
 - **test `NamesCrossQATests.test_resume_finishes_a_due_window_before_the_next_chapter`** [L182-197]: `def test_resume_finishes_a_due_window_before_the_next_chapter(self)`
-- **test `NamesCrossQATests.test_fast_quality_builds_the_table_but_runs_no_cross_qa`** [L199-203]: `def test_fast_quality_builds_the_table_but_runs_no_cross_qa(self)`
-- **test `NamesCrossQATests.test_broken_name_table_answer_is_skipped_with_a_note`** [L205-211]: `def test_broken_name_table_answer_is_skipped_with_a_note(self)`
-- **test `NamesCrossQATests.test_existing_book_is_prepared_then_reviewed_on_resume`** [L213-230]: `def test_existing_book_is_prepared_then_reviewed_on_resume(self)`
-- **test `NamesCrossQATests.test_name_table_reads_the_original_book_in_chunks`** [L232-244]: `def test_name_table_reads_the_original_book_in_chunks(self)`
-- **test `NamesCrossQATests.test_failed_chunk_keeps_names_and_resume_continues_with_the_next_chunk`** [L246-261]: `def test_failed_chunk_keeps_names_and_resume_continues_with_the_next_chunk(self)`
-- **test `NamesCrossQATests.test_completed_check_can_run_again`** [L263-274]: `def test_completed_check_can_run_again(self)`
-- **test `NamesCrossQATests.test_pause_between_correction_and_recheck_still_rechecks`** [L276-295]: `def test_pause_between_correction_and_recheck_still_rechecks(self)`
-- **test `NamesCrossQATests.test_human_edited_unit_is_reported_not_corrected`** [L297-309]: `def test_human_edited_unit_is_reported_not_corrected(self)`
-- **test `NamesCrossQATests.test_enable_refuses_fast_and_non_notebook_jobs`** [L311-318]: `def test_enable_refuses_fast_and_non_notebook_jobs(self)`
-- **test `NamesCrossQATests.test_successful_keeper_retires_its_chapter_failure_note`** [L320-323]: `def test_successful_keeper_retires_its_chapter_failure_note(self)`
-- **test `NamesCrossQATests.test_first_chunk_sets_the_book_voice`** [L325-343]: `def test_first_chunk_sets_the_book_voice(self)`
-- **test `NamesCrossQATests.test_broken_voice_changes_nothing_else`** [L345-353]: `def test_broken_voice_changes_nothing_else(self)`
-- **class `LongChapterQATests(NamesCrossQATests)`** [L356-380] - A chapter that only fits the reviewer in parts is reviewed in parts, not stopped after paying.
-- **method `LongChapterQATests.setUpClass`** [L360-367]: `def setUpClass(cls)` decorators: @classmethod
-- **test `LongChapterQATests.test_chapter_review_is_split_to_fit_the_real_prompt`** [L369-380]: `def test_chapter_review_is_split_to_fit_the_real_prompt(self)`
+- **method `NamesCrossQATests.reviewing`** [L199-220]: `def reviewing(self, recheck_severity)` - Unit reviews ask for WRONG -> RIGHT (MINOR); their recheck finds an issue in the new word.
+- **test `NamesCrossQATests.test_correction_that_makes_things_worse_is_undone`** [L222-234]: `def test_correction_that_makes_things_worse_is_undone(self)`
+- **test `NamesCrossQATests.test_notebook_learns_the_corrected_chapter`** [L236-241]: `def test_notebook_learns_the_corrected_chapter(self)`
+- **test `NamesCrossQATests.test_human_edit_is_never_undone`** [L243-248]: `def test_human_edit_is_never_undone(self)`
+- **test `NamesCrossQATests.test_fast_quality_builds_the_table_but_runs_no_cross_qa`** [L250-254]: `def test_fast_quality_builds_the_table_but_runs_no_cross_qa(self)`
+- **test `NamesCrossQATests.test_broken_name_table_answer_is_skipped_with_a_note`** [L256-262]: `def test_broken_name_table_answer_is_skipped_with_a_note(self)`
+- **test `NamesCrossQATests.test_existing_book_is_prepared_then_reviewed_on_resume`** [L264-281]: `def test_existing_book_is_prepared_then_reviewed_on_resume(self)`
+- **test `NamesCrossQATests.test_name_table_reads_the_original_book_in_chunks`** [L283-295]: `def test_name_table_reads_the_original_book_in_chunks(self)`
+- **test `NamesCrossQATests.test_failed_chunk_keeps_names_and_resume_continues_with_the_next_chunk`** [L297-312]: `def test_failed_chunk_keeps_names_and_resume_continues_with_the_next_chunk(self)`
+- **test `NamesCrossQATests.test_completed_check_can_run_again`** [L314-325]: `def test_completed_check_can_run_again(self)`
+- **test `NamesCrossQATests.test_pause_between_correction_and_recheck_still_rechecks`** [L327-346]: `def test_pause_between_correction_and_recheck_still_rechecks(self)`
+- **test `NamesCrossQATests.test_human_edited_unit_is_reported_not_corrected`** [L348-360]: `def test_human_edited_unit_is_reported_not_corrected(self)`
+- **test `NamesCrossQATests.test_enable_refuses_fast_and_non_notebook_jobs`** [L362-369]: `def test_enable_refuses_fast_and_non_notebook_jobs(self)`
+- **test `NamesCrossQATests.test_successful_keeper_retires_its_chapter_failure_note`** [L371-374]: `def test_successful_keeper_retires_its_chapter_failure_note(self)`
+- **test `NamesCrossQATests.test_first_chunk_sets_the_book_voice`** [L376-394]: `def test_first_chunk_sets_the_book_voice(self)`
+- **test `NamesCrossQATests.test_broken_voice_changes_nothing_else`** [L396-404]: `def test_broken_voice_changes_nothing_else(self)`
+- **class `LongChapterQATests(NamesCrossQATests)`** [L407-431] - A chapter that only fits the reviewer in parts is reviewed in parts, not stopped after paying.
+- **method `LongChapterQATests.setUpClass`** [L411-418]: `def setUpClass(cls)` decorators: @classmethod
+- **test `LongChapterQATests.test_chapter_review_is_split_to_fit_the_real_prompt`** [L420-431]: `def test_chapter_review_is_split_to_fit_the_real_prompt(self)`
 

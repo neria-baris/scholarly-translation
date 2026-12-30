@@ -47,7 +47,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 55, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 56, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 13, import)
 - [tests/export/test_library_html.py](../../tests/export/test_library_html.py.md) (line 23, import)
 - [tests/export/test_pdf_font_selection.py](../../tests/export/test_pdf_font_selection.py.md) (line 16, import)

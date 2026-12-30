@@ -13,7 +13,7 @@ python X:/shared-tools/code-index/python/build_code_index.py --check  # exit 1 i
 
 Input: `git ls-files` minus the excluded prefixes and minus `docs/code_index/` itself. No code is imported or executed (Python is parsed with `ast`). Output is sorted, has no timestamps, uses `/` separators, LF newlines and UTF-8.
 
-Sources digest: `7114791576b8f97e94b7339438e7b715b6c706ae91cf77b21f722ca69d205d4c`
+Sources digest: `41710c98bf3d0b520b0144f38e90903085e347a89b9feb9d858cdf08464c0aaa`
 
 ## Layout
 
@@ -38,10 +38,10 @@ Sources digest: `7114791576b8f97e94b7339438e7b715b6c706ae91cf77b21f722ca69d205d4
 - files indexed: 561
 - code files: 253
 - python files: 250
-- classes: 572
-- functions and methods (incl. tests): 4196
-- internal edges (file to file, with kind and line): 976
-- import statements, internal resolved: 973
+- classes: 573
+- functions and methods (incl. tests): 4213
+- internal edges (file to file, with kind and line): 978
+- import statements, internal resolved: 975
 - import statements, internal ambiguous: 39
 - import statements, internal unresolved: 0
 - import statements, standard library: 1299
@@ -49,4 +49,4 @@ Sources digest: `7114791576b8f97e94b7339438e7b715b6c706ae91cf77b21f722ca69d205d4
 - dynamic imports, internal: 0
 - dynamic imports, stdlib/external literal: 2
 - dynamic imports, dynamic expression or unresolved: 1
-- import cycles (strongly connected components): 3
+- import cycles (strongly connected components): 4

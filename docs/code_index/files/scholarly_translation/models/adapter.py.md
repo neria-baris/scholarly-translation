@@ -73,7 +73,7 @@
 - [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 25, import)
 - [scholarly_translation/sources/scanned_ocr.py](../sources/scanned_ocr.py.md) (line 27, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 25, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 57, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 58, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 24, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 332, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 13, import)

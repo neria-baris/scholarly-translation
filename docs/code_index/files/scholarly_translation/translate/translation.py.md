@@ -66,7 +66,7 @@
 - [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 31, import)
 - [scholarly_translation/review/semantic_review.py](../review/semantic_review.py.md) (line 35, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 27, import)
-- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 70, import)
+- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 71, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 17, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 36, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 527, import)

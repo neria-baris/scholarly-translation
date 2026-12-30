@@ -38,9 +38,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 715 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 718 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1305 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1308 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -663,7 +663,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 
 | File | Kind | Size | Purpose |
 |---|---|---|---|
-| `04_independent_semantic_review.md` | markdown | 81 lines | Independent Semantic Review Runtime Prompt |
+| `04_independent_semantic_review.md` | markdown | 83 lines | Independent Semantic Review Runtime Prompt |
 | `05_candidate_comparison.md` | markdown | 53 lines | Candidate Translation Comparison Runtime Prompt |
 | `06_chapter_level_qa.md` | markdown | 102 lines | Chapter-Level QA Runtime Prompt |
 | `07_book_notebook_keeper.md` | markdown | 45 lines | Book Notebook Keeper Runtime Prompt |
@@ -694,10 +694,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
-| [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 698 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2348 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 719 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2417 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 296 lines | Session D: semantic-unit, chapter-aware translation context selection. |
-| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1511 lines | Automated whole-document drafts, driven by the canonical translation |
+| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1542 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 300 lines | Versioned scholarly terminology glossary. |
 | [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 331 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
 | [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 517 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
@@ -729,7 +729,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | `ui-theme.css` | css | 334 lines |  |
 | `ui.css` | css | 74 lines |  |
 | `ui.html` | html | 169 lines |  |
-| `ui.js` | js | 1593 lines |  |
+| `ui.js` | js | 1594 lines |  |
 | [ui_decisions.py](files/scholarly_translation/ui/ui_decisions.py.md) | python | 145 lines | Validated action builders for local human source and glossary forms. |
 | [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1524 lines | Local browser shell over the existing CLI. No runtime service beyond localhost. |
 
@@ -806,7 +806,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [_article_pdf.py](files/tests/_article_pdf.py.md) | python | 84 lines | Synthetic journal article PDF for ARTICLE-NOTES tests (reportlab, no network). |
-| [_chapter_pipeline_reference.py](files/tests/_chapter_pipeline_reference.py.md) | python | 738 lines | FROZEN reference copy of the pre-LONG-DOCS planner (regression oracle). Do not edit. |
+| [_chapter_pipeline_reference.py](files/tests/_chapter_pipeline_reference.py.md) | python | 739 lines | FROZEN reference copy of the pre-LONG-DOCS planner (regression oracle). Do not edit. |
 | [_long_docs_synth.py](files/tests/_long_docs_synth.py.md) | python | 72 lines | Synthetic long-document builders for planner tests (no files, no network). |
 | [comic_fixtures.py](files/tests/comic_fixtures.py.md) | python | 161 lines | Synthetic comic pages for the COMIC tests (audit/contracts/comic_translation.md). |
 | [ocr_fixture.py](files/tests/ocr_fixture.py.md) | python | 130 lines | Tiny original image-only PDF and fake-engine fixtures for Gate 3 OCR tests. |
@@ -942,7 +942,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 | [__init__.py](files/tests/sources/__init__.py.md) | python | 0 lines |  |
 | [test_bundled_tesseract.py](files/tests/sources/test_bundled_tesseract.py.md) | python | 94 lines | The bundled Tesseract engine: pinned files, licenses, lookup order and a real run. |
 | [test_epub_extract.py](files/tests/sources/test_epub_extract.py.md) | python | 236 lines | Tests for the "digital-text" EPUB source-evidence schema extension |
-| [test_long_docs_input.py](files/tests/sources/test_long_docs_input.py.md) | python | 255 lines | LONG-DOCS layers 1, 2, 4 (plumbing) and 5: EPUB diagnosis/fallbacks, |
+| [test_long_docs_input.py](files/tests/sources/test_long_docs_input.py.md) | python | 272 lines | LONG-DOCS layers 1, 2, 4 (plumbing) and 5: EPUB diagnosis/fallbacks, |
 | [test_ocr.py](files/tests/sources/test_ocr.py.md) | python | 291 lines |  |
 | [test_pdf_extract.py](files/tests/sources/test_pdf_extract.py.md) | python | 301 lines |  |
 | [test_scanned_ocr.py](files/tests/sources/test_scanned_ocr.py.md) | python | 245 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDFs in the simple |
@@ -953,17 +953,17 @@ The generated index itself (`docs/code_index/`) is not indexed. 561 tracked file
 |---|---|---|---|
 | [__init__.py](files/tests/translate/__init__.py.md) | python | 0 lines |  |
 | [test_article_notes.py](files/tests/translate/test_article_notes.py.md) | python | 328 lines | ARTICLE-NOTES: footnotes, note marks, page furniture, reference lists and mathematics in |
-| [test_book_notebook.py](files/tests/translate/test_book_notebook.py.md) | python | 416 lines |  |
+| [test_book_notebook.py](files/tests/translate/test_book_notebook.py.md) | python | 435 lines |  |
 | [test_chapter_pipeline.py](files/tests/translate/test_chapter_pipeline.py.md) | python | 314 lines |  |
 | [test_context_strategy.py](files/tests/translate/test_context_strategy.py.md) | python | 590 lines | Session D: semantic-unit, chapter-aware translation context strategy. |
 | [test_document_draft.py](files/tests/translate/test_document_draft.py.md) | python | 813 lines |  |
-| [test_job_blocks.py](files/tests/translate/test_job_blocks.py.md) | python | 393 lines | BLOCK-DECISIONS: user-decided budget/stop blocks (audit/contracts/user_decided_blocks.md). |
+| [test_job_blocks.py](files/tests/translate/test_job_blocks.py.md) | python | 398 lines | BLOCK-DECISIONS: user-decided budget/stop blocks (audit/contracts/user_decided_blocks.md). |
 | [test_lit_budget_prompts.py](files/tests/translate/test_lit_budget_prompts.py.md) | python | 195 lines | LIT-NOTEBOOK component D: mandatory budget, sharper literary prompts, literary risk triggers. |
-| [test_lit_notebook_integration.py](files/tests/translate/test_lit_notebook_integration.py.md) | python | 406 lines | LIT-NOTEBOOK integration: rolling book notebook wired into the chapter engine, |
+| [test_lit_notebook_integration.py](files/tests/translate/test_lit_notebook_integration.py.md) | python | 419 lines | LIT-NOTEBOOK integration: rolling book notebook wired into the chapter engine, |
 | [test_long_docs_integration.py](files/tests/translate/test_long_docs_integration.py.md) | python | 148 lines | LONG-DOCS integration: structural chapters + size fitting + unit policy wired |
-| [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 403 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
+| [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 410 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
 | [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 377 lines |  |
-| [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 388 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
+| [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 439 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
 | [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 410 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |
 | [test_prompt_fixes.py](files/tests/translate/test_prompt_fixes.py.md) | python | 127 lines | PROMPT-FIXES (audit/contracts/prompt_fixes.md): contradictions removed from the runtime prompts. |

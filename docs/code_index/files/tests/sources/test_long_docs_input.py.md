@@ -2,7 +2,7 @@
 
 - Source: [tests/sources/test_long_docs_input.py](../../../../../tests/sources/test_long_docs_input.py)
 - Kind: python
-- Lines: 255
+- Lines: 272
 
 ## Module docstring
 
@@ -76,17 +76,18 @@
 - **test `EpubDiagnosisTests.test_bad_spine_item_code`** [L131-143]: `def test_bad_spine_item_code(self)`
 - **function `structure_for`** [L146-150]: `def structure_for(chapters)`
 - **function `big`** [L153-154]: `def big(title, n=30)`
-- **class `ChapterGroupTests(unittest.TestCase)`** [L157-215]
+- **class `ChapterGroupTests(unittest.TestCase)`** [L157-232]
 - **method `ChapterGroupTests.check_partition`** [L158-161]: `def check_partition(self, structure, groups)`
 - **test `ChapterGroupTests.test_one_group_per_spine_document`** [L163-169]: `def test_one_group_per_spine_document(self)`
 - **test `ChapterGroupTests.test_tiny_documents_merge_forward_and_backward`** [L171-177]: `def test_tiny_documents_merge_forward_and_backward(self)`
 - **test `ChapterGroupTests.test_deterministic_and_method_delegates`** [L179-184]: `def test_deterministic_and_method_delegates(self)`
 - **test `ChapterGroupTests.test_all_tiny_single_group`** [L186-188]: `def test_all_tiny_single_group(self)`
 - **test `ChapterGroupTests.test_pdf_like_flat_structure_single_group`** [L190-199]: `def test_pdf_like_flat_structure_single_group(self)`
-- **test `ChapterGroupTests.test_chapter_nodes_keep_existing_grouping`** [L201-215]: `def test_chapter_nodes_keep_existing_grouping(self)`
-- **class `LongBookTests(unittest.TestCase)`** [L218-243]
-- **test `LongBookTests.test_800k_chars_50_documents`** [L219-231]: `def test_800k_chars_50_documents(self)`
-- **test `LongBookTests.test_unit_policy_none_identical_and_narrow_smaller`** [L233-243]: `def test_unit_policy_none_identical_and_narrow_smaller(self)`
-- **class `LimitTests(unittest.TestCase)`** [L246-251]
-- **test `LimitTests.test_constants_and_budget`** [L247-251]: `def test_constants_and_budget(self)`
+- **test `ChapterGroupTests.test_running_headers_and_contents_lines_are_not_chapters`** [L201-216]: `def test_running_headers_and_contents_lines_are_not_chapters(self)`
+- **test `ChapterGroupTests.test_chapter_nodes_keep_existing_grouping`** [L218-232]: `def test_chapter_nodes_keep_existing_grouping(self)`
+- **class `LongBookTests(unittest.TestCase)`** [L235-260]
+- **test `LongBookTests.test_800k_chars_50_documents`** [L236-248]: `def test_800k_chars_50_documents(self)`
+- **test `LongBookTests.test_unit_policy_none_identical_and_narrow_smaller`** [L250-260]: `def test_unit_policy_none_identical_and_narrow_smaller(self)`
+- **class `LimitTests(unittest.TestCase)`** [L263-268]
+- **test `LimitTests.test_constants_and_budget`** [L264-268]: `def test_constants_and_budget(self)`
 

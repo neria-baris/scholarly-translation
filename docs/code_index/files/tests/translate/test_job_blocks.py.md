@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_job_blocks.py](../../../../../tests/translate/test_job_blocks.py)
 - Kind: python
-- Lines: 393
+- Lines: 398
 
 ## Module docstring
 
@@ -59,7 +59,7 @@
 ## Classes and functions
 
 - **function `raw`** [L22-23]: `def raw(status='completed', text='{"target":"עברית"}', output=10)`
-- **class `JobBlocksTests(unittest.TestCase)`** [L26-389]
+- **class `JobBlocksTests(unittest.TestCase)`** [L26-394]
 - **method `JobBlocksTests.setUp`** [L27-43]: `def setUp(self)`
 - **method `JobBlocksTests.call`** [L45-54]: `def call(self, response, stage='chapter-translate', role='translator', cap=1000, max_calls=20, hard=1.0, prompt='p', deps=None)`
 - **method `JobBlocksTests.fail`** [L56-58]: `def fail(self, response, **kwargs)`
@@ -94,4 +94,5 @@
 - **test `JobBlocksTests.test_call_limit_and_budget_limit_raise_settings_and_store`** [L362-376]: `def test_call_limit_and_budget_limit_raise_settings_and_store(self)`
 - **test `JobBlocksTests.test_unoffered_option_and_unblocked_job_are_refused`** [L378-384]: `def test_unoffered_option_and_unblocked_job_are_refused(self)`
 - **test `JobBlocksTests.test_keeper_cap_override_is_bounded_by_role`** [L386-389]: `def test_keeper_cap_override_is_bounded_by_role(self)`
+- **test `JobBlocksTests.test_reasoning_role_gets_room_for_the_notebook_answer`** [L391-394]: `def test_reasoning_role_gets_room_for_the_notebook_answer(self)`
 

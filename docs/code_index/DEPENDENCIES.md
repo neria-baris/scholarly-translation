@@ -13,13 +13,13 @@ Edge counts are file-to-file edges between different subpackages.
 | assets | - | - | 0 |
 | budget | core (1), models (4), translate (1) | (root) (2), comics (1), learning (2), review (2), translate (9) | 1 |
 | comics | budget (1), core (5), export (3), models (7), translate (3) | - | 11 |
-| core | - | (root) (4), budget (1), comics (5), export (10), learning (2), review (12), sources (6), translate (29), ui (2) | 18 |
+| core | - | (root) (4), budget (1), comics (5), export (10), learning (2), review (12), sources (6), translate (30), ui (2) | 18 |
 | export | core (10), sources (1) | comics (3), translate (4), ui (1) | 3 |
 | learning | budget (2), core (2), models (4), sources (2), translate (3) | ui (5) | 54 |
 | models | account (1) | (root) (3), account (1), budget (4), comics (7), learning (4), review (7), sources (1), translate (12), ui (6) | 7 |
 | review | budget (2), core (12), models (7), translate (6) | (root) (3), translate (6), ui (1) | 3 |
 | sources | core (6), models (1) | (root) (2), export (1), learning (2), translate (4) | 2 |
-| translate | budget (9), core (29), export (4), models (12), review (6), sources (4) | (root) (3), budget (1), comics (3), learning (3), review (6), ui (8) | 21 |
+| translate | budget (9), core (30), export (4), models (12), review (6), sources (4) | (root) (3), budget (1), comics (3), learning (3), review (6), ui (8) | 22 |
 | ui | (root) (1), account (3), core (2), export (1), learning (5), models (6), review (1), translate (8), update (1) | - | 2 |
 | update | (root) (1) | ui (1) | 1 |
 
@@ -113,7 +113,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- scholarly_translation/review/review_qa.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, tests/_chapter_pipeline_reference.py, tests/core/test_document_state.py, tests/translate/test_lit_notebook_integration.py
 ### `scholarly_translation/core/document_structure.py`
 - -> scholarly_translation/core/article_layout.py, scholarly_translation/core/formal_checks.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py
-- <- scholarly_translation/core/article_layout.py, scholarly_translation/core/segmentation.py, scholarly_translation/translate/chapter_pipeline.py, tests/core/test_cjk_structure.py, tests/core/test_indented_quotes.py, tests/core/test_structure_v2.py, tests/sources/test_epub_extract.py, tests/translate/test_scholarly_math.py
+- <- scholarly_translation/core/article_layout.py, scholarly_translation/core/segmentation.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, tests/core/test_cjk_structure.py, tests/core/test_indented_quotes.py, tests/core/test_structure_v2.py, tests/sources/test_epub_extract.py, tests/translate/test_scholarly_math.py
 ### `scholarly_translation/core/formal_checks.py`
 - -> scholarly_translation/core/target_languages.py
 - <- scholarly_translation/core/article_layout.py, scholarly_translation/core/document_structure.py, scholarly_translation/review/human_review.py, scholarly_translation/review/semantic_review.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, tests/_chapter_pipeline_reference.py, tests/core/test_target_languages.py, tests/review/test_human_review.py, tests/review/test_semantic_review.py, tests/translate/test_scholarly_math.py, tests/translate/test_translation.py
@@ -283,7 +283,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> none
 - <- none
 ### `scholarly_translation/translate/book_notebook.py`
-- -> scholarly_translation/budget/token_counting.py, scholarly_translation/core/target_languages.py
+- -> scholarly_translation/budget/token_counting.py, scholarly_translation/core/target_languages.py, scholarly_translation/translate/name_table.py
 - <- scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/name_table.py, scholarly_translation/ui/web_ui.py, tests/core/test_target_languages.py, tests/translate/test_book_notebook.py, tests/translate/test_job_blocks.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_prompt_fixes.py, tests/translate/test_scholarly_math.py, tests/translate/test_user_terms.py
 ### `scholarly_translation/translate/chapter_pipeline.py`
 - -> scholarly_translation/budget/reasoning_budget.py, scholarly_translation/budget/runtime_controls.py, scholarly_translation/budget/token_counting.py, scholarly_translation/core/article_layout.py, scholarly_translation/core/document_state.py, scholarly_translation/core/document_structure.py, scholarly_translation/core/formal_checks.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/target_languages.py, scholarly_translation/core/work_journal.py, scholarly_translation/models/adapter.py, scholarly_translation/models/catalog.py, scholarly_translation/models/config.py, scholarly_translation/models/timing.py, scholarly_translation/review/cross_chapter_qa.py, scholarly_translation/review/output_checks.py, scholarly_translation/review/review_qa.py, scholarly_translation/review/semantic_review.py, scholarly_translation/sources/epub_archive.py, scholarly_translation/translate/book_notebook.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/name_table.py, scholarly_translation/translate/translation.py, scholarly_translation/translate/translation_profiles.py, scholarly_translation/translate/user_glossary.py
@@ -292,7 +292,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> scholarly_translation/budget/token_counting.py, scholarly_translation/core/source_reading.py
 - <- scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, tests/_chapter_pipeline_reference.py, tests/sources/test_long_docs_input.py, tests/translate/test_context_strategy.py
 ### `scholarly_translation/translate/document_draft.py`
-- -> scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/document_state.py, scholarly_translation/core/formal_checks.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/target_languages.py, scholarly_translation/core/work_journal.py, scholarly_translation/export/common.py, scholarly_translation/export/epub.py, scholarly_translation/export/html.py, scholarly_translation/export/pdf.py, scholarly_translation/models/adapter.py, scholarly_translation/models/catalog.py, scholarly_translation/models/config.py, scholarly_translation/models/timing.py, scholarly_translation/review/review_qa.py, scholarly_translation/review/review_salvage.py, scholarly_translation/sources/epub_extract.py, scholarly_translation/sources/pdf_extract.py, scholarly_translation/sources/scanned_ocr.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/job_blocks.py, scholarly_translation/translate/translation.py, scholarly_translation/translate/translation_profiles.py, scholarly_translation/translate/user_glossary.py
+- -> scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/document_state.py, scholarly_translation/core/document_structure.py, scholarly_translation/core/formal_checks.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/target_languages.py, scholarly_translation/core/work_journal.py, scholarly_translation/export/common.py, scholarly_translation/export/epub.py, scholarly_translation/export/html.py, scholarly_translation/export/pdf.py, scholarly_translation/models/adapter.py, scholarly_translation/models/catalog.py, scholarly_translation/models/config.py, scholarly_translation/models/timing.py, scholarly_translation/review/review_qa.py, scholarly_translation/review/review_salvage.py, scholarly_translation/sources/epub_extract.py, scholarly_translation/sources/pdf_extract.py, scholarly_translation/sources/scanned_ocr.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/job_blocks.py, scholarly_translation/translate/translation.py, scholarly_translation/translate/translation_profiles.py, scholarly_translation/translate/user_glossary.py
 - <- scholarly_translation/learning/importer.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/ui/web_ui.py, tests/_chapter_pipeline_reference.py, tests/core/test_target_languages.py, tests/export/test_library_html.py, tests/review/test_cross_review_action.py, tests/review/test_review_salvage.py, tests/review/test_review_suggestions.py, tests/sources/test_long_docs_input.py, tests/sources/test_scanned_ocr.py, tests/translate/test_article_notes.py, tests/translate/test_chapter_pipeline.py, tests/translate/test_document_draft.py, tests/translate/test_lit_budget_prompts.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_long_docs_integration.py, tests/translate/test_names_crossqa_integration.py, tests/translate/test_pipeline_recovery_contract.py, tests/ui/test_automation_1_contract.py, tests/ui/test_automation_2_contract.py, tests/ui/test_job_blocks_http.py
 ### `scholarly_translation/translate/glossary.py`
 - -> scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py
@@ -302,7 +302,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- scholarly_translation/comics/pipeline.py, scholarly_translation/learning/service.py, scholarly_translation/translate/document_draft.py, tests/learning/test_learning_salvage.py, tests/sources/test_scanned_ocr.py, tests/translate/test_document_draft.py, tests/translate/test_job_blocks.py
 ### `scholarly_translation/translate/name_table.py`
 - -> scholarly_translation/budget/token_counting.py, scholarly_translation/core/target_languages.py, scholarly_translation/translate/book_notebook.py
-- <- scholarly_translation/review/cross_chapter_qa.py, scholarly_translation/review/output_checks.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/ui/web_ui.py, tests/core/test_target_languages.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_name_table.py, tests/translate/test_prompt_fixes.py, tests/translate/test_scholarly_math.py, tests/translate/test_user_terms.py
+- <- scholarly_translation/review/cross_chapter_qa.py, scholarly_translation/review/output_checks.py, scholarly_translation/translate/book_notebook.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/ui/web_ui.py, tests/core/test_target_languages.py, tests/translate/test_lit_notebook_integration.py, tests/translate/test_name_table.py, tests/translate/test_prompt_fixes.py, tests/translate/test_scholarly_math.py, tests/translate/test_user_terms.py
 ### `scholarly_translation/translate/translation.py`
 - -> scholarly_translation/budget/token_counting.py, scholarly_translation/core/document_state.py, scholarly_translation/core/formal_checks.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/core/store.py, scholarly_translation/models/adapter.py, scholarly_translation/models/catalog.py, scholarly_translation/models/config.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/translation_profiles.py
 - <- scholarly_translation/__main__.py, scholarly_translation/budget/runtime_controls.py, scholarly_translation/comics/pipeline.py, scholarly_translation/review/human_review.py, scholarly_translation/review/semantic_review.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, tests/budget/test_reasoning_caps.py, tests/budget/test_runtime_controls.py, tests/core/test_document_state.py, tests/models/test_model_config.py, tests/review/test_human_review.py, tests/review/test_semantic_review.py, tests/sources/test_epub_extract.py, tests/translate/test_context_strategy.py, tests/translate/test_pipeline_recovery_contract.py, tests/translate/test_translation.py, tests/ui/test_automation_1_contract.py
@@ -903,6 +903,7 @@ scripts/design/serve_ui_sandbox.py
                         scholarly_translation/translate/translation_profiles.py
                             scholarly_translation/core/target_languages.py (see above)
                 scholarly_translation/core/document_state.py (see above)
+                scholarly_translation/core/document_structure.py (see above)
                 scholarly_translation/core/formal_checks.py (see above)
                 scholarly_translation/core/segmentation.py (see above)
                 scholarly_translation/core/source_reading.py (see above)
@@ -971,6 +972,7 @@ scripts/design/serve_ui_sandbox.py
                                 scholarly_translation/translate/book_notebook.py
                                     scholarly_translation/budget/token_counting.py (see above)
                                     scholarly_translation/core/target_languages.py (see above)
+                                    scholarly_translation/translate/name_table.py (cycle)
                         scholarly_translation/review/output_checks.py
                             scholarly_translation/core/target_languages.py (see above)
                             scholarly_translation/translate/name_table.py (see above)
@@ -1204,6 +1206,7 @@ tests/_chapter_pipeline_reference.py
                 scholarly_translation/translate/book_notebook.py
                     scholarly_translation/budget/token_counting.py (see above)
                     scholarly_translation/core/target_languages.py (see above)
+                    scholarly_translation/translate/name_table.py (cycle)
         scholarly_translation/review/output_checks.py
             scholarly_translation/core/target_languages.py (see above)
             scholarly_translation/translate/name_table.py (see above)
@@ -1215,6 +1218,7 @@ tests/_chapter_pipeline_reference.py
         scholarly_translation/translate/document_draft.py
             scholarly_translation/budget/runtime_controls.py (see above)
             scholarly_translation/core/document_state.py (see above)
+            scholarly_translation/core/document_structure.py (see above)
             scholarly_translation/core/formal_checks.py (see above)
             scholarly_translation/core/segmentation.py (see above)
             scholarly_translation/core/source_reading.py (see above)
@@ -1384,6 +1388,7 @@ tests/budget/test_reasoning_caps.py
             scholarly_translation/translate/book_notebook.py
                 scholarly_translation/budget/token_counting.py (see above)
                 scholarly_translation/core/target_languages.py (see above)
+                scholarly_translation/translate/name_table.py (cycle)
     scholarly_translation/translate/chapter_pipeline.py
         scholarly_translation/budget/reasoning_budget.py (see above)
         scholarly_translation/budget/runtime_controls.py (see above)
@@ -1417,6 +1422,7 @@ tests/budget/test_reasoning_caps.py
         scholarly_translation/translate/document_draft.py
             scholarly_translation/budget/runtime_controls.py (see above)
             scholarly_translation/core/document_state.py (see above)
+            scholarly_translation/core/document_structure.py (see above)
             scholarly_translation/core/formal_checks.py (see above)
             scholarly_translation/core/segmentation.py (see above)
             scholarly_translation/core/source_reading.py (see above)
@@ -1649,6 +1655,7 @@ tests/comics/test_comic_edit.py
                     scholarly_translation/translate/book_notebook.py
                         scholarly_translation/budget/token_counting.py (see above)
                         scholarly_translation/core/target_languages.py (see above)
+                        scholarly_translation/translate/name_table.py (cycle)
             scholarly_translation/review/output_checks.py
                 scholarly_translation/core/target_languages.py (see above)
                 scholarly_translation/translate/name_table.py (see above)
@@ -1665,6 +1672,7 @@ tests/comics/test_comic_edit.py
             scholarly_translation/translate/document_draft.py
                 scholarly_translation/budget/runtime_controls.py (see above)
                 scholarly_translation/core/document_state.py (see above)
+                scholarly_translation/core/document_structure.py (see above)
                 scholarly_translation/core/formal_checks.py (see above)
                 scholarly_translation/core/segmentation.py (see above)
                 scholarly_translation/core/source_reading.py (see above)
@@ -1903,6 +1911,7 @@ tests/core/test_target_languages.py
             scholarly_translation/translate/book_notebook.py
                 scholarly_translation/budget/token_counting.py (see above)
                 scholarly_translation/core/target_languages.py (see above)
+                scholarly_translation/translate/name_table.py (cycle)
     scholarly_translation/review/output_checks.py
         scholarly_translation/core/target_languages.py (see above)
         scholarly_translation/translate/name_table.py (see above)
@@ -1935,6 +1944,7 @@ tests/core/test_target_languages.py
         scholarly_translation/translate/document_draft.py
             scholarly_translation/budget/runtime_controls.py (see above)
             scholarly_translation/core/document_state.py (see above)
+            scholarly_translation/core/document_structure.py (see above)
             scholarly_translation/core/formal_checks.py (see above)
             scholarly_translation/core/segmentation.py (see above)
             scholarly_translation/core/source_reading.py (see above)
@@ -2087,6 +2097,7 @@ tests/export/test_library_html.py
                 scholarly_translation/translate/translation_profiles.py
                     scholarly_translation/core/target_languages.py (see above)
         scholarly_translation/core/document_state.py (see above)
+        scholarly_translation/core/document_structure.py (see above)
         scholarly_translation/core/formal_checks.py (see above)
         scholarly_translation/core/segmentation.py (see above)
         scholarly_translation/core/source_reading.py (see above)
@@ -2141,6 +2152,7 @@ tests/export/test_library_html.py
                         scholarly_translation/translate/book_notebook.py
                             scholarly_translation/budget/token_counting.py (see above)
                             scholarly_translation/core/target_languages.py (see above)
+                            scholarly_translation/translate/name_table.py (cycle)
                 scholarly_translation/review/output_checks.py
                     scholarly_translation/core/target_languages.py (see above)
                     scholarly_translation/translate/name_table.py (see above)
@@ -2402,6 +2414,7 @@ tests/learning/test_learning_assets.py
                 scholarly_translation/translate/document_draft.py
                     scholarly_translation/budget/runtime_controls.py (see above)
                     scholarly_translation/core/document_state.py (see above)
+                    scholarly_translation/core/document_structure.py (see above)
                     scholarly_translation/core/formal_checks.py (see above)
                     scholarly_translation/core/segmentation.py (see above)
                     scholarly_translation/core/source_reading.py (see above)
@@ -2468,6 +2481,7 @@ tests/learning/test_learning_assets.py
                                     scholarly_translation/translate/book_notebook.py
                                         scholarly_translation/budget/token_counting.py (see above)
                                         scholarly_translation/core/target_languages.py (see above)
+                                        scholarly_translation/translate/name_table.py (cycle)
                             scholarly_translation/review/output_checks.py
                                 scholarly_translation/core/target_languages.py (see above)
                                 scholarly_translation/translate/name_table.py (see above)
@@ -2765,6 +2779,7 @@ tests/models/test_key_store.py
                         scholarly_translation/translate/translation_profiles.py
                             scholarly_translation/core/target_languages.py (see above)
                 scholarly_translation/core/document_state.py (see above)
+                scholarly_translation/core/document_structure.py (see above)
                 scholarly_translation/core/formal_checks.py (see above)
                 scholarly_translation/core/segmentation.py (see above)
                 scholarly_translation/core/source_reading.py (see above)
@@ -2833,6 +2848,7 @@ tests/models/test_key_store.py
                                 scholarly_translation/translate/book_notebook.py
                                     scholarly_translation/budget/token_counting.py (see above)
                                     scholarly_translation/core/target_languages.py (see above)
+                                    scholarly_translation/translate/name_table.py (cycle)
                         scholarly_translation/review/output_checks.py
                             scholarly_translation/core/target_languages.py (see above)
                             scholarly_translation/translate/name_table.py (see above)
@@ -3036,6 +3052,7 @@ tests/review/test_cross_chapter_qa.py
             scholarly_translation/translate/book_notebook.py
                 scholarly_translation/budget/token_counting.py (see above)
                 scholarly_translation/core/target_languages.py (see above)
+                scholarly_translation/translate/name_table.py (cycle)
 tests/review/test_cross_review_action.py
     scholarly_translation/translate/chapter_pipeline.py
         scholarly_translation/budget/reasoning_budget.py (see above)
@@ -3111,6 +3128,7 @@ tests/review/test_cross_review_action.py
         scholarly_translation/translate/document_draft.py
             scholarly_translation/budget/runtime_controls.py (see above)
             scholarly_translation/core/document_state.py (see above)
+            scholarly_translation/core/document_structure.py (see above)
             scholarly_translation/core/formal_checks.py (see above)
             scholarly_translation/core/segmentation.py (see above)
             scholarly_translation/core/source_reading.py (see above)
@@ -3325,6 +3343,7 @@ tests/sources/test_long_docs_input.py
                 scholarly_translation/models/catalog.py (see above)
             scholarly_translation/translate/translation.py (see above)
         scholarly_translation/core/document_state.py (see above)
+        scholarly_translation/core/document_structure.py (see above)
         scholarly_translation/core/formal_checks.py (see above)
         scholarly_translation/core/segmentation.py (see above)
         scholarly_translation/core/source_reading.py (see above)
@@ -3393,6 +3412,7 @@ tests/sources/test_long_docs_input.py
                         scholarly_translation/translate/book_notebook.py
                             scholarly_translation/budget/token_counting.py (see above)
                             scholarly_translation/core/target_languages.py (see above)
+                            scholarly_translation/translate/name_table.py (cycle)
                 scholarly_translation/review/output_checks.py
                     scholarly_translation/core/target_languages.py (see above)
                     scholarly_translation/translate/name_table.py (see above)
@@ -3584,6 +3604,7 @@ tests/translate/test_article_notes.py
                 scholarly_translation/translate/book_notebook.py
                     scholarly_translation/budget/token_counting.py (see above)
                     scholarly_translation/core/target_languages.py (see above)
+                    scholarly_translation/translate/name_table.py (cycle)
         scholarly_translation/review/output_checks.py
             scholarly_translation/core/target_languages.py (see above)
             scholarly_translation/translate/name_table.py (see above)
@@ -3600,6 +3621,7 @@ tests/translate/test_article_notes.py
         scholarly_translation/translate/document_draft.py
             scholarly_translation/budget/runtime_controls.py (see above)
             scholarly_translation/core/document_state.py (see above)
+            scholarly_translation/core/document_structure.py (see above)
             scholarly_translation/core/formal_checks.py (see above)
             scholarly_translation/core/segmentation.py (see above)
             scholarly_translation/core/source_reading.py (see above)
@@ -4028,6 +4050,7 @@ tests/ui/test_account_ui.py
                         scholarly_translation/translate/translation_profiles.py
                             scholarly_translation/core/target_languages.py (see above)
                 scholarly_translation/core/document_state.py (see above)
+                scholarly_translation/core/document_structure.py (see above)
                 scholarly_translation/core/formal_checks.py (see above)
                 scholarly_translation/core/segmentation.py (see above)
                 scholarly_translation/core/source_reading.py (see above)
@@ -4096,6 +4119,7 @@ tests/ui/test_account_ui.py
                                 scholarly_translation/translate/book_notebook.py
                                     scholarly_translation/budget/token_counting.py (see above)
                                     scholarly_translation/core/target_languages.py (see above)
+                                    scholarly_translation/translate/name_table.py (cycle)
                         scholarly_translation/review/output_checks.py
                             scholarly_translation/core/target_languages.py (see above)
                             scholarly_translation/translate/name_table.py (see above)
@@ -4302,6 +4326,7 @@ tests/update/test_updater.py
 - 3 files: scholarly_translation/core/article_layout.py, scholarly_translation/core/document_structure.py, scholarly_translation/core/segmentation.py
 - 4 files: scholarly_translation/learning/contracts.py, scholarly_translation/learning/dictionary.py, scholarly_translation/learning/lesson.py, scholarly_translation/learning/vocabulary.py
 - 4 files: scholarly_translation/review/review_salvage.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/job_blocks.py
+- 2 files: scholarly_translation/translate/book_notebook.py, scholarly_translation/translate/name_table.py
 
 ## (e) Unresolved and ambiguous imports
 

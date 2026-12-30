@@ -2,7 +2,7 @@
 
 - Source: [tests/_chapter_pipeline_reference.py](../../../../tests/_chapter_pipeline_reference.py)
 - Kind: python
-- Lines: 738
+- Lines: 739
 
 ## Module docstring
 
@@ -28,7 +28,7 @@
 - `from scholarly_translation.core.work_journal import WorkJournal, step_identity` -> [scholarly_translation/core/work_journal.py](../scholarly_translation/core/work_journal.py.md) (line 20, via unique basename)
 - `from scholarly_translation.models.catalog import resolve` -> [scholarly_translation/models/catalog.py](../scholarly_translation/models/catalog.py.md) (line 92, via unique basename) (inside a function)
 - `from scholarly_translation.translate.chapter_pipeline import _filler` -> [scholarly_translation/translate/chapter_pipeline.py](../scholarly_translation/translate/chapter_pipeline.py.md) (line 104, via unique basename)
-- `from scholarly_translation.translate.document_draft import DocumentJobs` -> [scholarly_translation/translate/document_draft.py](../scholarly_translation/translate/document_draft.py.md) (line 515, via unique basename) (inside a function)
+- `from scholarly_translation.translate.document_draft import DocumentJobs` -> [scholarly_translation/translate/document_draft.py](../scholarly_translation/translate/document_draft.py.md) (line 516, via unique basename) (inside a function)
 
 ### External (third-party)
 
@@ -41,7 +41,7 @@
 - `json` (lines 3)
 - `math` (lines 4)
 - `re` (lines 5)
-- `types` (lines 496)
+- `types` (lines 497)
 
 ### Unresolved internal-looking imports
 
@@ -94,16 +94,16 @@
 - **function `estimate_preview`** [L269-270]: `def estimate_preview(*args, **kwargs)`
 - **function `repartition_qa_groups`** [L272-280]: `def repartition_qa_groups(unit_records, capabilities, headroom_fraction=None)`
 - **function `detect_risk_triggers`** [L282-289]: `def detect_risk_triggers(record)`
-- **function `_correction_prompt`** [L291-298]: `def _correction_prompt(record, issues)`
-- **function `_correction_issue_limit`** [L300-305]: `def _correction_issue_limit(record, selection, cap)`
-- **function `parse_batch_translation_response`** [L308-352]: `def parse_batch_translation_response(raw_text, expected_unit_ids)` - Strict JSON-array parse: rejects missing/duplicate/unknown/out-of-order
-- **function `_state_candidates_from_chapter_qa`** [L357-378]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
-- **class `ResolvedCall`** [L384-390] decorators: @dataclass(frozen=True)
-- **function `_raw`** [L392-393]: `def _raw(result)`
-- **function `_controlled`** [L395-461]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
-- **function `dispatch_batch_translation`** [L463-472]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None)`
-- **function `_run_review`** [L474-489]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all')`
-- **function `_resolved_review_prompt`** [L491-503]: `def _resolved_review_prompt(request, role, records, prefix)`
-- **function `_issue_unit`** [L505-512]: `def _issue_unit(issue, records)`
-- **function `execute_document_chapters`** [L514-738]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
+- **function `_correction_prompt`** [L291-299]: `def _correction_prompt(record, issues)`
+- **function `_correction_issue_limit`** [L301-306]: `def _correction_issue_limit(record, selection, cap)`
+- **function `parse_batch_translation_response`** [L309-353]: `def parse_batch_translation_response(raw_text, expected_unit_ids)` - Strict JSON-array parse: rejects missing/duplicate/unknown/out-of-order
+- **function `_state_candidates_from_chapter_qa`** [L358-379]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
+- **class `ResolvedCall`** [L385-391] decorators: @dataclass(frozen=True)
+- **function `_raw`** [L393-394]: `def _raw(result)`
+- **function `_controlled`** [L396-462]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
+- **function `dispatch_batch_translation`** [L464-473]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None)`
+- **function `_run_review`** [L475-490]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all')`
+- **function `_resolved_review_prompt`** [L492-504]: `def _resolved_review_prompt(request, role, records, prefix)`
+- **function `_issue_unit`** [L506-513]: `def _issue_unit(issue, records)`
+- **function `execute_document_chapters`** [L515-739]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
 

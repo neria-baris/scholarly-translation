@@ -73,7 +73,7 @@
 - [scholarly_translation/sources/scanned_ocr.py](../sources/scanned_ocr.py.md) (line 28, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 29, import)
 - [scholarly_translation/translate/context_strategy.py](../translate/context_strategy.py.md) (line 31, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 51, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 52, import)
 - [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 12, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 35, import)
 - [scholarly_translation/translate/translation_memory.py](../translate/translation_memory.py.md) (line 11, import)
