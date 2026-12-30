@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/core/work_journal.py](../../../../../scholarly_translation/core/work_journal.py)
 - Kind: python
-- Lines: 313
+- Lines: 318
 
 ## Module docstring
 
@@ -49,14 +49,14 @@
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 42, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 528, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 38, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 52, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 49, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 20, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 18, import)
 - [tests/core/test_work_journal.py](../../tests/core/test_work_journal.py.md) (line 5, import)
 - [tests/learning/test_learning_controls.py](../../tests/learning/test_learning_controls.py.md) (line 11, import)
 - [tests/models/test_reasoning_choice.py](../../tests/models/test_reasoning_choice.py.md) (line 19, import)
 - [tests/review/test_review_salvage.py](../../tests/review/test_review_salvage.py.md) (line 18, import)
-- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 16, import)
+- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 17, import)
 - [tests/translate/test_job_blocks.py](../../tests/translate/test_job_blocks.py.md) (line 15, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 25, import)
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 18, import)
@@ -76,7 +76,7 @@
 - **class `StepCorruptionError(WorkJournalError)`** [L42-43]
 - **function `_now`** [L46-47]: `def _now()`
 - **function `step_identity`** [L50-57]: `def step_identity(*, job_id, role, stage, model, call_output_cap, prompt_text, dependencies)` - Deterministic step identity: distinct prompt text, role, stage, model,
-- **class `WorkJournal`** [L60-313]
+- **class `WorkJournal`** [L60-318]
 - **method `WorkJournal.__init__`** [L61-85]: `def __init__(self, path, create=True)`
 - **method `WorkJournal.close`** [L87-90]: `def close(self)`
 - **method `WorkJournal.__enter__`** [L92-93]: `def __enter__(self)`
@@ -105,5 +105,6 @@
 - **method `WorkJournal.pause`** [L292-297]: `def pause(self, job_id)`
 - **method `WorkJournal.resume`** [L299-304]: `def resume(self, job_id)`
 - **method `WorkJournal.is_paused`** [L306-308]: `def is_paused(self, job_id)`
-- **method `WorkJournal.job_steps`** [L310-313]: `def job_steps(self, job_id)`
+- **method `WorkJournal.count`** [L310-313]: `def count(self, job_id, *statuses)` - How many of the job's steps are in one of ``statuses`` (without loading their answers).
+- **method `WorkJournal.job_steps`** [L315-318]: `def job_steps(self, job_id)`
 

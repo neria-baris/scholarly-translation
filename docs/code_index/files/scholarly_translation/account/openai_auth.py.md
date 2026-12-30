@@ -56,7 +56,7 @@
 ## Imported by
 
 - [scholarly_translation/models/chatgpt_plan.py](../models/chatgpt_plan.py.md) (line 186, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 81, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 69, import)
 - [tests/account/test_openai_auth.py](../../tests/account/test_openai_auth.py.md) (line 8, import)
 - [tests/account/test_openai_auth.py](../../tests/account/test_openai_auth.py.md) (line 140, import)
 - [tests/account/test_openai_auth.py](../../tests/account/test_openai_auth.py.md) (line 438, import)

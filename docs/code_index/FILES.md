@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 568 tracked files; 258 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 564 tracked files; 254 code files (linked to their pages).
 
 ## (repo root)
 
@@ -114,6 +114,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | `review_effect.md` | markdown | 96 lines | REVIEW-EFFECT — unblock, grounded review that actually corrects, notebook context |
 | `review_fixes_1.md` | markdown | 22 lines | REVIEW-FIXES-1 — eight bugs found by the 2026-12-30 code review |
 | `review_fixes_2.md` | markdown | 25 lines | REVIEW-FIXES-2 — the remaining bugs and slowness of the 2026-12-30 code review |
+| `review_fixes_3.md` | markdown | 21 lines | REVIEW-FIXES-3 — the rest of the 2026-12-30 code review: small bugs and superfluous code |
 | `review_suggestions.md` | markdown | 37 lines | REVIEW-SUGGESTIONS — apply review suggestions automatically; idiomatic translation |
 | `scanned_ocr_vision.md` | markdown | 44 lines | SCANNED-OCR — scanned PDFs in the simple flow, with model vision review |
 | `scholarly_parity.md` | markdown | 44 lines | SCHOLARLY-PARITY — notebook, name table and cross-chapter QA for scholarly books |
@@ -233,7 +234,6 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | `app.ico` | ico | 52053 bytes |  |
-| `book-sprite.svg` | svg | 51 lines |  |
 
 ## scholarly_translation/assets/fonts/
 
@@ -527,7 +527,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/budget/__init__.py.md) | python | 0 lines |  |
 | [reasoning_budget.py](files/scholarly_translation/budget/reasoning_budget.py.md) | python | 41 lines | Local review output planning: answer allowance plus reasoning headroom. |
-| [runtime_controls.py](files/scholarly_translation/budget/runtime_controls.py.md) | python | 788 lines | Persistent local call reservations, verified raw-result cache and usage events. |
+| [runtime_controls.py](files/scholarly_translation/budget/runtime_controls.py.md) | python | 790 lines | Persistent local call reservations, verified raw-result cache and usage events. |
 | [token_counting.py](files/scholarly_translation/budget/token_counting.py.md) | python | 183 lines | Deterministic local token counting with explicitly labelled uncertainty. |
 | [usage.py](files/scholarly_translation/budget/usage.py.md) | python | 59 lines | Append-only usage event logging. |
 
@@ -560,7 +560,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | [store.py](files/scholarly_translation/core/store.py.md) | python | 43 lines | Atomic JSON persistence for Document records. |
 | [target_languages.py](files/scholarly_translation/core/target_languages.py.md) | python | 180 lines | Target-language packs (audit/contracts/target_languages.md). |
 | [typography.py](files/scholarly_translation/core/typography.py.md) | python | 45 lines | Mechanical clean-up of a translated unit (audit/contracts/clean_text.md): one form for each mark, |
-| [work_journal.py](files/scholarly_translation/core/work_journal.py.md) | python | 313 lines | Durable per-job step journal for resumable automated chapter processing. |
+| [work_journal.py](files/scholarly_translation/core/work_journal.py.md) | python | 318 lines | Durable per-job step journal for resumable automated chapter processing. |
 
 ## scholarly_translation/core/target_languages/
 
@@ -698,9 +698,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 719 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2564 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
-| [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 296 lines | Session D: semantic-unit, chapter-aware translation context selection. |
-| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1574 lines | Automated whole-document drafts, driven by the canonical translation |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2563 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 304 lines | Session D: semantic-unit, chapter-aware translation context selection. |
+| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1183 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 300 lines | Versioned scholarly terminology glossary. |
 | [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 334 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
 | [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 517 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
@@ -717,25 +717,23 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | [__init__.py](files/scholarly_translation/ui/__init__.py.md) | python | 0 lines |  |
 | `bindery.js` | js | 35 lines |  |
 | `cat.css` | css | 152 lines |  |
-| `cat.js` | js | 941 lines |  |
-| [gui.py](files/scholarly_translation/ui/gui.py.md) | python | 149 lines | Declarative command forms for the local browser UI. |
+| `cat.js` | js | 933 lines |  |
 | `help.html` | html | 332 lines |  |
 | `keys_guide.html` | html | 118 lines |  |
 | `learning-theme.css` | css | 51 lines |  |
 | `learning.css` | css | 136 lines |  |
 | `learning.html` | html | 143 lines |  |
-| `learning.js` | js | 768 lines |  |
+| `learning.js` | js | 793 lines |  |
 | `learning_help.html` | html | 68 lines |  |
 | `profile.css` | css | 35 lines |  |
 | `profile.js` | js | 232 lines |  |
 | `segments.js` | js | 63 lines |  |
 | `shelf.js` | js | 167 lines |  |
-| `ui-theme.css` | css | 334 lines |  |
-| `ui.css` | css | 75 lines |  |
-| `ui.html` | html | 179 lines |  |
-| `ui.js` | js | 1631 lines |  |
-| [ui_decisions.py](files/scholarly_translation/ui/ui_decisions.py.md) | python | 145 lines | Validated action builders for local human source and glossary forms. |
-| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1531 lines | Local browser shell over the existing CLI. No runtime service beyond localhost. |
+| `ui-theme.css` | css | 333 lines |  |
+| `ui.css` | css | 65 lines |  |
+| `ui.html` | html | 178 lines |  |
+| `ui.js` | js | 1636 lines |  |
+| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1291 lines | The local browser interface. No runtime service beyond localhost. |
 
 ## scholarly_translation/update/
 
@@ -749,7 +747,6 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 
 | File | Kind | Size | Purpose |
 |---|---|---|---|
-| [build_book_sprite.py](files/scripts/build_book_sprite.py.md) | python | 162 lines | Build code-native pixel art modelled on the user's gold/cream book reference. |
 | [handoff_to_claude.ps1](files/scripts/handoff_to_claude.ps1.md) | powershell | 36 lines |  |
 
 ## scripts/design/
@@ -947,7 +944,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | [__init__.py](files/tests/sources/__init__.py.md) | python | 0 lines |  |
 | [test_bundled_tesseract.py](files/tests/sources/test_bundled_tesseract.py.md) | python | 94 lines | The bundled Tesseract engine: pinned files, licenses, lookup order and a real run. |
 | [test_epub_extract.py](files/tests/sources/test_epub_extract.py.md) | python | 236 lines | Tests for the "digital-text" EPUB source-evidence schema extension |
-| [test_long_docs_input.py](files/tests/sources/test_long_docs_input.py.md) | python | 272 lines | LONG-DOCS layers 1, 2, 4 (plumbing) and 5: EPUB diagnosis/fallbacks, |
+| [test_long_docs_input.py](files/tests/sources/test_long_docs_input.py.md) | python | 270 lines | LONG-DOCS layers 1, 2, 4 (plumbing) and 5: EPUB diagnosis/fallbacks, |
 | [test_ocr.py](files/tests/sources/test_ocr.py.md) | python | 291 lines |  |
 | [test_pdf_extract.py](files/tests/sources/test_pdf_extract.py.md) | python | 301 lines |  |
 | [test_scanned_ocr.py](files/tests/sources/test_scanned_ocr.py.md) | python | 245 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDFs in the simple |
@@ -961,16 +958,16 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | [test_book_notebook.py](files/tests/translate/test_book_notebook.py.md) | python | 435 lines |  |
 | [test_chapter_pipeline.py](files/tests/translate/test_chapter_pipeline.py.md) | python | 314 lines |  |
 | [test_context_strategy.py](files/tests/translate/test_context_strategy.py.md) | python | 590 lines | Session D: semantic-unit, chapter-aware translation context strategy. |
-| [test_document_draft.py](files/tests/translate/test_document_draft.py.md) | python | 813 lines |  |
-| [test_job_blocks.py](files/tests/translate/test_job_blocks.py.md) | python | 398 lines | BLOCK-DECISIONS: user-decided budget/stop blocks (audit/contracts/user_decided_blocks.md). |
-| [test_lit_budget_prompts.py](files/tests/translate/test_lit_budget_prompts.py.md) | python | 195 lines | LIT-NOTEBOOK component D: mandatory budget, sharper literary prompts, literary risk triggers. |
+| [test_document_draft.py](files/tests/translate/test_document_draft.py.md) | python | 492 lines |  |
+| [test_job_blocks.py](files/tests/translate/test_job_blocks.py.md) | python | 404 lines | BLOCK-DECISIONS: user-decided budget/stop blocks (audit/contracts/user_decided_blocks.md). |
+| [test_lit_budget_prompts.py](files/tests/translate/test_lit_budget_prompts.py.md) | python | 192 lines | LIT-NOTEBOOK component D: mandatory budget, sharper literary prompts, literary risk triggers. |
 | [test_lit_notebook_integration.py](files/tests/translate/test_lit_notebook_integration.py.md) | python | 419 lines | LIT-NOTEBOOK integration: rolling book notebook wired into the chapter engine, |
 | [test_long_docs_integration.py](files/tests/translate/test_long_docs_integration.py.md) | python | 148 lines | LONG-DOCS integration: structural chapters + size fitting + unit policy wired |
 | [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 410 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
 | [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 377 lines |  |
 | [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 471 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
 | [test_parallel_calls.py](files/tests/translate/test_parallel_calls.py.md) | python | 126 lines | SPEED-1: calls that do not depend on each other run together (offline, fake adapter). |
-| [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 411 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
+| [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 432 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |
 | [test_prompt_fixes.py](files/tests/translate/test_prompt_fixes.py.md) | python | 127 lines | PROMPT-FIXES (audit/contracts/prompt_fixes.md): contradictions removed from the runtime prompts. |
 | [test_rejection_retry.py](files/tests/translate/test_rejection_retry.py.md) | python | 125 lines | Automatic resend only after an explicit unprocessed provider rejection (HTTP 429/5xx |
@@ -986,7 +983,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 |---|---|---|---|
 | [__init__.py](files/tests/ui/__init__.py.md) | python | 0 lines |  |
 | [test_account_sync.py](files/tests/ui/test_account_sync.py.md) | python | 82 lines | One OpenAI account state across the app, project reasoning defaults, and the blinking key light |
-| [test_account_ui.py](files/tests/ui/test_account_ui.py.md) | python | 421 lines | CLOUD-LIBRARY C3: account routes, background Drive sync and the account UI. |
+| [test_account_ui.py](files/tests/ui/test_account_ui.py.md) | python | 412 lines | CLOUD-LIBRARY C3: account routes, background Drive sync and the account UI. |
 | [test_automation_1.py](files/tests/ui/test_automation_1.py.md) | python | 264 lines | Focused tests for the AUTOMATION-1 model-catalogue/token-counting slice. |
 | [test_automation_1_contract.py](files/tests/ui/test_automation_1_contract.py.md) | python | 102 lines |  |
 | [test_automation_2_contract.py](files/tests/ui/test_automation_2_contract.py.md) | python | 73 lines |  |
@@ -994,22 +991,21 @@ The generated index itself (`docs/code_index/`) is not indexed. 568 tracked file
 | [test_help_en.py](files/tests/ui/test_help_en.py.md) | python | 65 lines | Text-level checks for the bilingual help page. |
 | [test_installer_scripts.py](files/tests/ui/test_installer_scripts.py.md) | python | 178 lines | Static, offline checks of the Windows installer/launcher scripts. |
 | [test_job_blocks_http.py](files/tests/ui/test_job_blocks_http.py.md) | python | 139 lines | BLOCK-DECISIONS over HTTP: in-progress listing, partial download and decide. |
-| [test_job_polling.py](files/tests/ui/test_job_polling.py.md) | python | 84 lines | Node checks: polling through an automatic retry, and saving an empty key on the learning page. |
+| [test_job_polling.py](files/tests/ui/test_job_polling.py.md) | python | 121 lines | Node checks: polling through an automatic retry, and saving an empty key on the learning page. |
 | [test_keys_guide.py](files/tests/ui/test_keys_guide.py.md) | python | 70 lines | Static checks for the C4 bring-your-own-key guide. |
 | [test_keys_in_dialog.py](files/tests/ui/test_keys_in_dialog.py.md) | python | 56 lines | API keys are entered, remembered and deleted only in the key window (the key icon in the header); |
 | [test_library_ui.py](files/tests/ui/test_library_ui.py.md) | python | 138 lines | Static checks for the translation library UI (LIBRARY-HTML-INSTALLER B2). |
-| [test_openai_account_ui.py](files/tests/ui/test_openai_account_ui.py.md) | python | 406 lines | OPENAI-ACCOUNT builder B: server routes, credential acceptance and adapter wrapping. |
+| [test_openai_account_ui.py](files/tests/ui/test_openai_account_ui.py.md) | python | 405 lines | OPENAI-ACCOUNT builder B: server routes, credential acceptance and adapter wrapping. |
 | [test_profile_everywhere.py](files/tests/ui/test_profile_everywhere.py.md) | python | 111 lines | PROFILE-EVERYWHERE: a drawn profile button and a sign-in window on every page. |
-| [test_server_text_en.py](files/tests/ui/test_server_text_en.py.md) | python | 216 lines | Client-side English for server-produced Hebrew text (SERVER_EN / serverText in ui.js). |
+| [test_server_text_en.py](files/tests/ui/test_server_text_en.py.md) | python | 221 lines | Client-side English for server-produced Hebrew text (SERVER_EN / serverText in ui.js). |
 | [test_single_instance.py](files/tests/ui/test_single_instance.py.md) | python | 43 lines |  |
 | [test_ui_automation_contract.py](files/tests/ui/test_ui_automation_contract.py.md) | python | 216 lines | Real HTTP-to-worker acceptance with injected providers; no external calls. |
-| [test_ui_decisions.py](files/tests/ui/test_ui_decisions.py.md) | python | 137 lines |  |
 | [test_ui_fit.py](files/tests/ui/test_ui_fit.py.md) | python | 57 lines | Static checks for the one-screen layout (UI-POLISH / UI-FIT). Text-level only. |
 | [test_ui_language.py](files/tests/ui/test_ui_language.py.md) | python | 215 lines | Static and node checks for UI-EN: English interface switch for the main UI. |
 | [test_ui_redesign.py](files/tests/ui/test_ui_redesign.py.md) | python | 182 lines | UI-LIBRARY-REDESIGN: theme layer, bundled typeface, logo and the library cat (contract |
 | [test_ui_status.py](files/tests/ui/test_ui_status.py.md) | python | 102 lines | Static and node checks for UI-STATUS: short result card and clear processing rows. |
 | [test_update_ui.py](files/tests/ui/test_update_ui.py.md) | python | 134 lines | CLOUD-LIBRARY C6 integration in the web UI: update status route, the |
-| [test_web_ui.py](files/tests/ui/test_web_ui.py.md) | python | 208 lines |  |
+| [test_web_ui.py](files/tests/ui/test_web_ui.py.md) | python | 168 lines |  |
 
 ## tests/update/
 

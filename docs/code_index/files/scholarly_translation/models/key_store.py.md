@@ -45,7 +45,7 @@
 - [scholarly_translation/account/google_auth.py](../account/google_auth.py.md) (line 324, import)
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 240, import)
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 1304, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1504, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1264, import)
 - [tests/models/test_key_store.py](../../tests/models/test_key_store.py.md) (line 21, import)
 
 ## Top-level constants

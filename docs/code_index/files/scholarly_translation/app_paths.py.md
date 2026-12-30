@@ -49,9 +49,8 @@
 ## Imported by
 
 - [scholarly_translation/account/openai_auth.py](account/openai_auth.py.md) (line 416, import)
-- [scholarly_translation/ui/web_ui.py](ui/web_ui.py.md) (line 31, import)
+- [scholarly_translation/ui/web_ui.py](ui/web_ui.py.md) (line 24, import)
 - [scholarly_translation/update/updater.py](update/updater.py.md) (line 29, import)
-- [tests/ui/test_account_ui.py](../tests/ui/test_account_ui.py.md) (line 21, import)
 - [tests/ui/test_single_instance.py](../tests/ui/test_single_instance.py.md) (line 7, import)
 - [tests/ui/test_update_ui.py](../tests/ui/test_update_ui.py.md) (line 13, import)
 - [tests/update/test_app_paths.py](../tests/update/test_app_paths.py.md) (line 5, import)

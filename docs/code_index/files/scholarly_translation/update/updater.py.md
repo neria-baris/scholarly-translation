@@ -53,9 +53,9 @@
 
 ## Imported by
 
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 53, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 60, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1515, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 41, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 48, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1275, import)
 - [tests/ui/test_update_ui.py](../../tests/ui/test_update_ui.py.md) (line 98, import)
 - [tests/update/__init__.py](../../tests/update/__init__.py.md) (line 11, import)
 - [tests/update/test_updater.py](../../tests/update/test_updater.py.md) (line 9, import)

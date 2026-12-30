@@ -49,7 +49,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 56, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 53, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 273, import)
 - [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 10, import)
 - [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 460, import)

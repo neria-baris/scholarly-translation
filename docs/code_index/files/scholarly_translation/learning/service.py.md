@@ -78,7 +78,7 @@
 
 ## Imported by
 
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 366, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 255, import)
 - [tests/learning/test_learning_assets.py](../../tests/learning/test_learning_assets.py.md) (line 9, import)
 - [tests/learning/test_learning_assets.py](../../tests/learning/test_learning_assets.py.md) (line 68, import)
 - [tests/learning/test_learning_controls.py](../../tests/learning/test_learning_controls.py.md) (line 10, import)

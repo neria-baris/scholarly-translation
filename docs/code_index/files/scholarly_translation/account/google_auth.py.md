@@ -52,10 +52,10 @@
 ## Imported by
 
 - [scholarly_translation/account/drive_library.py](drive_library.py.md) (line 34, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 32, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 25, import)
 - [tests/account/test_drive_library.py](../../tests/account/test_drive_library.py.md) (line 13, import)
 - [tests/account/test_google_auth.py](../../tests/account/test_google_auth.py.md) (line 10, import)
-- [tests/ui/test_account_ui.py](../../tests/ui/test_account_ui.py.md) (line 25, import)
+- [tests/ui/test_account_ui.py](../../tests/ui/test_account_ui.py.md) (line 24, import)
 
 ## Top-level constants
 

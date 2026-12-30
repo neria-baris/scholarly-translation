@@ -52,12 +52,9 @@
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 1045, import)
 - [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 21, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 26, import)
-- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 58, import)
+- [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 55, import)
 - [scholarly_translation/translate/translation.py](translation.py.md) (line 23, import)
 - [scholarly_translation/translate/translation_memory.py](translation_memory.py.md) (line 12, import)
-- [scholarly_translation/ui/ui_decisions.py](../ui/ui_decisions.py.md) (line 5, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1437, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1443, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 12, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 13, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 353, import)
@@ -87,7 +84,6 @@
 - [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 16, import)
 - [tests/ui/test_automation_1_contract.py](../../tests/ui/test_automation_1_contract.py.md) (line 13, import)
 - [tests/ui/test_automation_2_contract.py](../../tests/ui/test_automation_2_contract.py.md) (line 9, import)
-- [tests/ui/test_ui_decisions.py](../../tests/ui/test_ui_decisions.py.md) (line 12, import)
 
 ## Top-level constants
 

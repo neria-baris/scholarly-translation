@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/budget/runtime_controls.py](../../../../../scholarly_translation/budget/runtime_controls.py)
 - Kind: python
-- Lines: 788
+- Lines: 790
 
 ## Module docstring
 
@@ -14,20 +14,20 @@
 
 - `from ..core.source_reading import fingerprint` -> [scholarly_translation/core/source_reading.py](../core/source_reading.py.md) (line 20, via relative)
 - `from ..models.adapter import estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 104, via relative) (inside a function)
-- `from ..models.adapter import estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 515, via relative) (inside a function)
-- `from ..models.adapter import PRICING_VERSION, OPENAI_MAX_OUTPUT_TOKENS` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 571, via relative) (inside a function)
-- `from ..models.adapter import estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 598, via relative) (inside a function)
-- `from ..translate.translation import TranslationBudgetError` -> [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 599, via relative) (inside a function)
-- `from .token_counting import count_tokens` -> [scholarly_translation/budget/token_counting.py](token_counting.py.md) (line 600, via relative) (inside a function)
-- `from ..models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 601, via relative) (inside a function)
-- `from ..translate.translation import TranslationBudgetError` -> [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 630, via relative) (inside a function)
-- `from ..translate.translation import TranslationBudgetError` -> [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 637, via relative) (inside a function)
-- `from ..models.adapter import estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 659, via relative) (inside a function)
-- `from ..models.adapter import TextGenerationResult` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 672, via relative) (inside a function)
-- `from ..models.adapter import TextGenerationResult, OpenAIConfigurationError, estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 685, via relative) (inside a function)
-- `from ..models.catalog import CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 686, via relative) (inside a function)
-- `from ..translate.translation import TranslationBudgetError` -> [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 687, via relative) (inside a function)
-- `from ..models.chatgpt_plan import PLAN_PROVIDER_ID` -> [scholarly_translation/models/chatgpt_plan.py](../models/chatgpt_plan.py.md) (line 767, via relative) (inside a function)
+- `from ..models.adapter import estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 517, via relative) (inside a function)
+- `from ..models.adapter import PRICING_VERSION, OPENAI_MAX_OUTPUT_TOKENS` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 573, via relative) (inside a function)
+- `from ..models.adapter import estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 600, via relative) (inside a function)
+- `from ..translate.translation import TranslationBudgetError` -> [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 601, via relative) (inside a function)
+- `from .token_counting import count_tokens` -> [scholarly_translation/budget/token_counting.py](token_counting.py.md) (line 602, via relative) (inside a function)
+- `from ..models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 603, via relative) (inside a function)
+- `from ..translate.translation import TranslationBudgetError` -> [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 632, via relative) (inside a function)
+- `from ..translate.translation import TranslationBudgetError` -> [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 639, via relative) (inside a function)
+- `from ..models.adapter import estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 661, via relative) (inside a function)
+- `from ..models.adapter import TextGenerationResult` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 674, via relative) (inside a function)
+- `from ..models.adapter import TextGenerationResult, OpenAIConfigurationError, estimate_model_cost` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 687, via relative) (inside a function)
+- `from ..models.catalog import CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 688, via relative) (inside a function)
+- `from ..translate.translation import TranslationBudgetError` -> [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 689, via relative) (inside a function)
+- `from ..models.chatgpt_plan import PLAN_PROVIDER_ID` -> [scholarly_translation/models/chatgpt_plan.py](../models/chatgpt_plan.py.md) (line 769, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -74,7 +74,7 @@
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 385, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 527, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 31, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 69, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 58, import)
 - [scholarly_translation/translate/job_blocks.py](../translate/job_blocks.py.md) (line 17, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 15, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 16, import)
@@ -84,7 +84,6 @@
 - [tests/models/test_model_config.py](../../tests/models/test_model_config.py.md) (line 16, import)
 - [tests/review/test_review_salvage.py](../../tests/review/test_review_salvage.py.md) (line 17, import)
 - [tests/review/test_review_suggestions.py](../../tests/review/test_review_suggestions.py.md) (line 15, import)
-- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 406, import)
 - [tests/translate/test_job_blocks.py](../../tests/translate/test_job_blocks.py.md) (line 14, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 24, import)
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 17, import)
@@ -121,7 +120,7 @@
 - **function `_policy_fingerprint`** [L78-79]: `def _policy_fingerprint(max_calls, hard_list_usd, pricing_version, output_cap)`
 - **function `validate_store_path`** [L82-100]: `def validate_store_path(path, protected_paths=())`
 - **function `_raw_result`** [L103-116]: `def _raw_result(result, provider, status, model=None, custom_rates=None)`
-- **class `ControlStore`** [L124-564]
+- **class `ControlStore`** [L124-566]
 - **method `ControlStore.__init__`** [L125-153]: `def __init__(self, path, create=True)`
 - **method `ControlStore.close`** [L155-158]: `def close(self)`
 - **method `ControlStore.__enter__`** [L160-161]: `def __enter__(self)`
@@ -138,32 +137,32 @@
 - **method `ControlStore.reserve`** [L294-320]: `def reserve(self, task_id, *, stage, worst_case_usd, document_id=None, unit_id=None, reason=None, provider=None, model=None, prompt_hash=None, policy_hash=None, cache_key=None, metadata=None, protect_tail_usd=0.0)`
 - **method `ControlStore.release_unstarted`** [L322-330]: `def release_unstarted(self, event_id)`
 - **method `ControlStore.settle`** [L332-365]: `def settle(self, event_id, *, token_usage, estimate, observed_model=None, actual_charge='unknown', latency=None, outcome='completed', cache_entry=None)`
-- **method `ControlStore.mark_interrupted`** [L367-377]: `def mark_interrupted(self, task_id)` - No worker runs this task (caller guarantees it): every call still
-- **method `ControlStore.uncertain_calls`** [L381-395]: `def uncertain_calls(self, task_id)` - Uncertain reservations with their settlement facts: ``known_usd`` is the
-- **method `ControlStore.user_settle`** [L397-416]: `def user_settle(self, task_id, event_id)` - User accepts an uncertain call's charge: the observed list estimate when
-- **method `ControlStore.user_resume`** [L418-425]: `def user_resume(self, task_id)` - User releases the stop flag; refused while any call is still uncertain.
-- **method `ControlStore.user_evict_cache`** [L427-446]: `def user_evict_cache(self, task_id, *, stage, prompt_hash)` - User asked to send a step again after its saved response failed validation:
-- **method `ControlStore.user_raise_limits`** [L448-464]: `def user_raise_limits(self, task_id, *, max_calls=None, hard_list_usd=None)` - User raises the task's call count and/or list-price ceiling (never lowers).
-- **method `ControlStore.cache_lookup`** [L466-479]: `def cache_lookup(self, cache_key, expected=None)`
-- **method `ControlStore._cache_write`** [L481-486]: `def _cache_write(self, cache_key, *, stage, provider, model, status, result, event_id=None)`
-- **method `ControlStore.cache_store`** [L488-490]: `def cache_store(self, cache_key, **kwargs)`
-- **method `ControlStore.record_cache_hit`** [L492-497]: `def record_cache_hit(self, task_id, *, stage, cache_hash, source_event_id, document_id=None, unit_id=None, metadata=None)`
-- **method `ControlStore.remaining_list_usd`** [L499-505]: `def remaining_list_usd(self, task_id)` - Hard list-price ceiling minus everything already spent or held in
-- **method `ControlStore.settled_cleanly`** [L507-510]: `def settled_cleanly(self, event_id)` - True when this call ended with known usage inside its reservation.
-- **method `ControlStore.reconcile_received`** [L512-533]: `def reconcile_received(self, event_id, result, *, task_id, stage, provider, model, prompt_text, pricing_provider, custom_rates=None)` - Settle exactly the journal's original reservation, never send again.
-- **method `ControlStore.status`** [L535-537]: `def status(self, task_id)`
-- **method `ControlStore._read_status`** [L539-564]: `def _read_status(self, task_id)`
-- **class `PersistentBudget`** [L567-663]
-- **method `PersistentBudget.__init__`** [L568-595]: `def __init__(self, store, task_id, *, max_calls, hard_list_usd, stage, provider, model, document_id=None, unit_id=None, pricing_version=None, output_cap=None, max_prompt_bytes=None, call_output_cap=None, custom_rates=None, pricing_provider=None)`
-- **method `PersistentBudget.amount`** [L597-619]: `def amount(self, prompt_text)`
-- **method `PersistentBudget.remaining_list_usd`** [L621-622]: `def remaining_list_usd(self)`
-- **method `PersistentBudget.require_tail`** [L624-634]: `def require_tail(self, tail_usd)` - Fail closed, before reserving a call, unless enough of the hard
-- **method `PersistentBudget.reserve`** [L636-652]: `def reserve(self, prompt_text, protect_tail_usd=0.0)`
-- **method `PersistentBudget.release_unstarted`** [L654-656]: `def release_unstarted(self)`
-- **method `PersistentBudget.record`** [L658-663]: `def record(self, token_usage)`
-- **class `RuntimeCache`** [L666-788]
-- **method `RuntimeCache.__init__`** [L667-669]: `def __init__(self, store, *, stage, provider, model)`
-- **method `RuntimeCache.lookup`** [L671-677]: `def lookup(self, cache_key)`
-- **method `RuntimeCache.put`** [L679-681]: `def put(self, cache_key, result)`
-- **method `RuntimeCache.execute`** [L683-788]: `def execute(self, identity, prompt_text, model, call, *, stage, metadata, budget=None, protect_tail_usd=0.0, on_dispatched=None, on_received=None)`
+- **method `ControlStore.mark_interrupted`** [L367-379]: `def mark_interrupted(self, task_id, received=())` - No worker runs this task (caller guarantees it): every call still
+- **method `ControlStore.uncertain_calls`** [L383-397]: `def uncertain_calls(self, task_id)` - Uncertain reservations with their settlement facts: ``known_usd`` is the
+- **method `ControlStore.user_settle`** [L399-418]: `def user_settle(self, task_id, event_id)` - User accepts an uncertain call's charge: the observed list estimate when
+- **method `ControlStore.user_resume`** [L420-427]: `def user_resume(self, task_id)` - User releases the stop flag; refused while any call is still uncertain.
+- **method `ControlStore.user_evict_cache`** [L429-448]: `def user_evict_cache(self, task_id, *, stage, prompt_hash)` - User asked to send a step again after its saved response failed validation:
+- **method `ControlStore.user_raise_limits`** [L450-466]: `def user_raise_limits(self, task_id, *, max_calls=None, hard_list_usd=None)` - User raises the task's call count and/or list-price ceiling (never lowers).
+- **method `ControlStore.cache_lookup`** [L468-481]: `def cache_lookup(self, cache_key, expected=None)`
+- **method `ControlStore._cache_write`** [L483-488]: `def _cache_write(self, cache_key, *, stage, provider, model, status, result, event_id=None)`
+- **method `ControlStore.cache_store`** [L490-492]: `def cache_store(self, cache_key, **kwargs)`
+- **method `ControlStore.record_cache_hit`** [L494-499]: `def record_cache_hit(self, task_id, *, stage, cache_hash, source_event_id, document_id=None, unit_id=None, metadata=None)`
+- **method `ControlStore.remaining_list_usd`** [L501-507]: `def remaining_list_usd(self, task_id)` - Hard list-price ceiling minus everything already spent or held in
+- **method `ControlStore.settled_cleanly`** [L509-512]: `def settled_cleanly(self, event_id)` - True when this call ended with known usage inside its reservation.
+- **method `ControlStore.reconcile_received`** [L514-535]: `def reconcile_received(self, event_id, result, *, task_id, stage, provider, model, prompt_text, pricing_provider, custom_rates=None)` - Settle exactly the journal's original reservation, never send again.
+- **method `ControlStore.status`** [L537-539]: `def status(self, task_id)`
+- **method `ControlStore._read_status`** [L541-566]: `def _read_status(self, task_id)`
+- **class `PersistentBudget`** [L569-665]
+- **method `PersistentBudget.__init__`** [L570-597]: `def __init__(self, store, task_id, *, max_calls, hard_list_usd, stage, provider, model, document_id=None, unit_id=None, pricing_version=None, output_cap=None, max_prompt_bytes=None, call_output_cap=None, custom_rates=None, pricing_provider=None)`
+- **method `PersistentBudget.amount`** [L599-621]: `def amount(self, prompt_text)`
+- **method `PersistentBudget.remaining_list_usd`** [L623-624]: `def remaining_list_usd(self)`
+- **method `PersistentBudget.require_tail`** [L626-636]: `def require_tail(self, tail_usd)` - Fail closed, before reserving a call, unless enough of the hard
+- **method `PersistentBudget.reserve`** [L638-654]: `def reserve(self, prompt_text, protect_tail_usd=0.0)`
+- **method `PersistentBudget.release_unstarted`** [L656-658]: `def release_unstarted(self)`
+- **method `PersistentBudget.record`** [L660-665]: `def record(self, token_usage)`
+- **class `RuntimeCache`** [L668-790]
+- **method `RuntimeCache.__init__`** [L669-671]: `def __init__(self, store, *, stage, provider, model)`
+- **method `RuntimeCache.lookup`** [L673-679]: `def lookup(self, cache_key)`
+- **method `RuntimeCache.put`** [L681-683]: `def put(self, cache_key, result)`
+- **method `RuntimeCache.execute`** [L685-790]: `def execute(self, identity, prompt_text, model, call, *, stage, metadata, budget=None, protect_tail_usd=0.0, on_dispatched=None, on_received=None)`
 

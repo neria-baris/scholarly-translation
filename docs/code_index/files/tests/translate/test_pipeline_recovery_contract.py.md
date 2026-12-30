@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_pipeline_recovery_contract.py](../../../../../tests/translate/test_pipeline_recovery_contract.py)
 - Kind: python
-- Lines: 411
+- Lines: 432
 
 ## Module docstring
 
@@ -13,7 +13,7 @@
 ### Internal (repo files)
 
 - `from scholarly_translation.translate import chapter_pipeline` -> [scholarly_translation/translate/chapter_pipeline.py](../../scholarly_translation/translate/chapter_pipeline.py.md) (line 12, via unique basename)
-- `from scholarly_translation.translate.document_draft import extract_structure` -> [scholarly_translation/translate/document_draft.py](../../scholarly_translation/translate/document_draft.py.md) (line 13, via unique basename)
+- `from scholarly_translation.translate.document_draft import DocumentJobs, extract_structure` -> [scholarly_translation/translate/document_draft.py](../../scholarly_translation/translate/document_draft.py.md) (line 13, via unique basename)
 - `from scholarly_translation.translate.glossary import new_store` -> [scholarly_translation/translate/glossary.py](../../scholarly_translation/translate/glossary.py.md) (line 14, via unique basename)
 - `from scholarly_translation.models.adapter import AnthropicTextGenerationAdapter, CacheablePrompt, OpenAIConfigurationError, OpenAITextGenerationAdapter, TextGenerationResult` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 15, via unique basename)
 - `from scholarly_translation.models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../../scholarly_translation/models/catalog.py.md) (line 19, via unique basename)
@@ -63,37 +63,39 @@
 
 - **function `configuration`** [L26-36]: `def configuration(writer='writer', context=100000)`
 - **function `result`** [L39-40]: `def result(text, model)`
-- **class `PipelineRecoveryAcceptanceTests(unittest.TestCase)`** [L43-345]
+- **class `PipelineRecoveryAcceptanceTests(unittest.TestCase)`** [L43-366]
 - **method `PipelineRecoveryAcceptanceTests.setUp`** [L44-51]: `def setUp(self)`
 - **method `PipelineRecoveryAcceptanceTests.control`** [L53-61]: `def control(self, store, journal, factory, **overrides)`
 - **method `PipelineRecoveryAcceptanceTests.factory`** [L63-67]: `def factory(self, role, descriptor)`
-- **test `PipelineRecoveryAcceptanceTests.test_received_raw_survives_accounting_crash_and_settles_original_event_once`** [L69-94]: `def test_received_raw_survives_accounting_crash_and_settles_original_event_once(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_unknown_dispatch_blocks_same_and_different_new_steps`** [L96-110]: `def test_unknown_dispatch_blocks_same_and_different_new_steps(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_failed_validation_revalidates_preserved_raw_without_resend`** [L112-128]: `def test_failed_validation_revalidates_preserved_raw_without_resend(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_failed_provider_outcome_is_never_revalidated`** [L130-142]: `def test_failed_provider_outcome_is_never_revalidated(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_protected_tail_rejection_never_dispatches_or_consumes_call_limit`** [L144-150]: `def test_protected_tail_rejection_never_dispatches_or_consumes_call_limit(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_proven_local_missing_key_is_retryable_without_duplicate_paid_call`** [L152-161]: `def test_proven_local_missing_key_is_retryable_without_duplicate_paid_call(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_changed_provider_binding_does_not_replay_prior_provider_result`** [L163-169]: `def test_changed_provider_binding_does_not_replay_prior_provider_result(self)`
-- **method `PipelineRecoveryAcceptanceTests.document_fixture`** [L171-182]: `def document_fixture(self, quality='checked', pages=1)`
-- **method `PipelineRecoveryAcceptanceTests.document_factory`** [L184-207]: `def document_factory(self, pause_at=None, revise=False, qa_text=None)`
-- **method `PipelineRecoveryAcceptanceTests.execute`** [L209-213]: `def execute(self, job, structure, factory)`
-- **method `PipelineRecoveryAcceptanceTests.resume_journal`** [L215-217]: `def resume_journal(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types`** [L219-240]: `def test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_untranslatable_unit_passes_through_without_review`** [L242-277]: `def test_untranslatable_unit_passes_through_without_review(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_provider_usage_excludes_verified_local_cache_hit`** [L279-294]: `def test_provider_usage_excludes_verified_local_cache_hit(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_malformed_chapter_qa_is_visible_as_draft_with_exceptions`** [L296-301]: `def test_malformed_chapter_qa_is_visible_as_draft_with_exceptions(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions`** [L303-310]: `def test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_pause_after_translation_resumes_without_translator_resend`** [L312-322]: `def test_pause_after_translation_resumes_without_translator_resend(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_pause_after_correction_resumes_only_pending_recheck`** [L324-336]: `def test_pause_after_correction_resumes_only_pending_recheck(self)`
-- **test `PipelineRecoveryAcceptanceTests.test_source_prefix_remains_stable_across_target_batches`** [L338-345]: `def test_source_prefix_remains_stable_across_target_batches(self)`
-- **class `FakeStream`** [L348-367]
-- **method `FakeStream.__init__`** [L349-352]: `def __init__(self, final)`
-- **method `FakeStream.__enter__`** [L354-355]: `def __enter__(self)`
-- **method `FakeStream.__exit__`** [L357-358]: `def __exit__(self, *_)`
-- **method `FakeStream.__iter__`** [L360-361]: `def __iter__(self)`
-- **method `FakeStream.get_final_response`** [L363-365]: `def get_final_response(self)`
-- **class `StreamingCapacityAcceptanceTests(unittest.TestCase)`** [L370-407]
-- **method `StreamingCapacityAcceptanceTests.clients`** [L371-385]: `def clients(self)`
-- **test `StreamingCapacityAcceptanceTests.test_large_generation_preserves_final_complete_text_and_cache_usage`** [L387-396]: `def test_large_generation_preserves_final_complete_text_and_cache_usage(self)`
-- **test `StreamingCapacityAcceptanceTests.test_stream_wall_deadline_closes_stream_and_marks_unknown_usage`** [L398-407]: `def test_stream_wall_deadline_closes_stream_and_marks_unknown_usage(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_resume_after_a_saved_answer_does_not_charge_the_worst_case`** [L69-84]: `def test_resume_after_a_saved_answer_does_not_charge_the_worst_case(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_one_corrected_unit_may_come_without_the_array`** [L86-88]: `def test_one_corrected_unit_may_come_without_the_array(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_received_raw_survives_accounting_crash_and_settles_original_event_once`** [L90-115]: `def test_received_raw_survives_accounting_crash_and_settles_original_event_once(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_unknown_dispatch_blocks_same_and_different_new_steps`** [L117-131]: `def test_unknown_dispatch_blocks_same_and_different_new_steps(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_failed_validation_revalidates_preserved_raw_without_resend`** [L133-149]: `def test_failed_validation_revalidates_preserved_raw_without_resend(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_failed_provider_outcome_is_never_revalidated`** [L151-163]: `def test_failed_provider_outcome_is_never_revalidated(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_protected_tail_rejection_never_dispatches_or_consumes_call_limit`** [L165-171]: `def test_protected_tail_rejection_never_dispatches_or_consumes_call_limit(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_proven_local_missing_key_is_retryable_without_duplicate_paid_call`** [L173-182]: `def test_proven_local_missing_key_is_retryable_without_duplicate_paid_call(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_changed_provider_binding_does_not_replay_prior_provider_result`** [L184-190]: `def test_changed_provider_binding_does_not_replay_prior_provider_result(self)`
+- **method `PipelineRecoveryAcceptanceTests.document_fixture`** [L192-203]: `def document_fixture(self, quality='checked', pages=1)`
+- **method `PipelineRecoveryAcceptanceTests.document_factory`** [L205-228]: `def document_factory(self, pause_at=None, revise=False, qa_text=None)`
+- **method `PipelineRecoveryAcceptanceTests.execute`** [L230-234]: `def execute(self, job, structure, factory)`
+- **method `PipelineRecoveryAcceptanceTests.resume_journal`** [L236-238]: `def resume_journal(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types`** [L240-261]: `def test_checked_execution_passes_resolved_caps_and_prices_alias_provider_types(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_untranslatable_unit_passes_through_without_review`** [L263-298]: `def test_untranslatable_unit_passes_through_without_review(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_provider_usage_excludes_verified_local_cache_hit`** [L300-315]: `def test_provider_usage_excludes_verified_local_cache_hit(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_malformed_chapter_qa_is_visible_as_draft_with_exceptions`** [L317-322]: `def test_malformed_chapter_qa_is_visible_as_draft_with_exceptions(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions`** [L324-331]: `def test_nonpassing_minor_chapter_qa_is_visible_as_draft_with_exceptions(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_pause_after_translation_resumes_without_translator_resend`** [L333-343]: `def test_pause_after_translation_resumes_without_translator_resend(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_pause_after_correction_resumes_only_pending_recheck`** [L345-357]: `def test_pause_after_correction_resumes_only_pending_recheck(self)`
+- **test `PipelineRecoveryAcceptanceTests.test_source_prefix_remains_stable_across_target_batches`** [L359-366]: `def test_source_prefix_remains_stable_across_target_batches(self)`
+- **class `FakeStream`** [L369-388]
+- **method `FakeStream.__init__`** [L370-373]: `def __init__(self, final)`
+- **method `FakeStream.__enter__`** [L375-376]: `def __enter__(self)`
+- **method `FakeStream.__exit__`** [L378-379]: `def __exit__(self, *_)`
+- **method `FakeStream.__iter__`** [L381-382]: `def __iter__(self)`
+- **method `FakeStream.get_final_response`** [L384-386]: `def get_final_response(self)`
+- **class `StreamingCapacityAcceptanceTests(unittest.TestCase)`** [L391-428]
+- **method `StreamingCapacityAcceptanceTests.clients`** [L392-406]: `def clients(self)`
+- **test `StreamingCapacityAcceptanceTests.test_large_generation_preserves_final_complete_text_and_cache_usage`** [L408-417]: `def test_large_generation_preserves_final_complete_text_and_cache_usage(self)`
+- **test `StreamingCapacityAcceptanceTests.test_stream_wall_deadline_closes_stream_and_marks_unknown_usage`** [L419-428]: `def test_stream_wall_deadline_closes_stream_and_marks_unknown_usage(self)`
 

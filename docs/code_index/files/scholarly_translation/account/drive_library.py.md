@@ -53,10 +53,10 @@
 
 ## Imported by
 
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 35, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 28, import)
 - [tests/account/test_drive_library.py](../../tests/account/test_drive_library.py.md) (line 9, import)
 - [tests/account/test_drive_library.py](../../tests/account/test_drive_library.py.md) (line 10, import)
-- [tests/ui/test_account_ui.py](../../tests/ui/test_account_ui.py.md) (line 22, import)
+- [tests/ui/test_account_ui.py](../../tests/ui/test_account_ui.py.md) (line 21, import)
 
 ## Top-level constants
 

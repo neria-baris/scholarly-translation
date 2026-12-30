@@ -2,7 +2,7 @@
 
 - Source: [tests/ui/test_openai_account_ui.py](../../../../../tests/ui/test_openai_account_ui.py)
 - Kind: python
-- Lines: 406
+- Lines: 405
 
 ## Module docstring
 
@@ -103,7 +103,7 @@
 - **test `RouteTests.test_sign_out_resets`** [L249-253]: `def test_sign_out_resets(self)`
 - **test `RouteTests.test_settings_persist_in_non_secret_json`** [L255-264]: `def test_settings_persist_in_non_secret_json(self)`
 - **test `RouteTests.test_key_available_reflects_entered_key`** [L266-269]: `def test_key_available_reflects_entered_key(self)`
-- **class `CredentialAndAdapterTests(ServerCase)`** [L272-371]
+- **class `CredentialAndAdapterTests(ServerCase)`** [L272-370]
 - **method `CredentialAndAdapterTests.setUp`** [L276-285]: `def setUp(self)`
 - **method `CredentialAndAdapterTests._start`** [L287-289]: `def _start(self, source, settings, paid_confirm=None, adapter_factory=None)`
 - **method `CredentialAndAdapterTests._build`** [L291-294]: `def _build(self, provider, model, **kwargs)`
@@ -115,11 +115,11 @@
 - **test `CredentialAndAdapterTests.test_plan_granted_replaces_key_requirement_and_wraps_without_key`** [L320-331]: `def test_plan_granted_replaces_key_requirement_and_wraps_without_key(self)`
 - **test `CredentialAndAdapterTests.test_plan_with_key_falls_back_to_the_key_adapter_and_honours_setting`** [L333-343]: `def test_plan_with_key_falls_back_to_the_key_adapter_and_honours_setting(self)`
 - **test `CredentialAndAdapterTests.test_not_signed_in_uses_plain_key_adapter`** [L345-351]: `def test_not_signed_in_uses_plain_key_adapter(self)`
-- **test `CredentialAndAdapterTests.test_requirements_and_document_config_report_plan`** [L353-360]: `def test_requirements_and_document_config_report_plan(self)`
-- **test `CredentialAndAdapterTests.test_custom_endpoint_is_never_covered_by_the_plan`** [L362-371]: `def test_custom_endpoint_is_never_covered_by_the_plan(self)`
-- **class `StaticTests(unittest.TestCase)`** [L374-402]
-- **method `StaticTests.setUpClass`** [L376-379]: `def setUpClass(cls)` decorators: @classmethod
-- **test `StaticTests.test_translation_options_only_summarise_the_account`** [L381-388]: `def test_translation_options_only_summarise_the_account(self)`
-- **test `StaticTests.test_js_wiring_uses_routes_and_never_tokens`** [L390-398]: `def test_js_wiring_uses_routes_and_never_tokens(self)`
-- **test `StaticTests.test_guide_mentions_account_and_fallback`** [L400-402]: `def test_guide_mentions_account_and_fallback(self)`
+- **test `CredentialAndAdapterTests.test_requirements_and_document_config_report_plan`** [L353-359]: `def test_requirements_and_document_config_report_plan(self)`
+- **test `CredentialAndAdapterTests.test_custom_endpoint_is_never_covered_by_the_plan`** [L361-370]: `def test_custom_endpoint_is_never_covered_by_the_plan(self)`
+- **class `StaticTests(unittest.TestCase)`** [L373-401]
+- **method `StaticTests.setUpClass`** [L375-378]: `def setUpClass(cls)` decorators: @classmethod
+- **test `StaticTests.test_translation_options_only_summarise_the_account`** [L380-387]: `def test_translation_options_only_summarise_the_account(self)`
+- **test `StaticTests.test_js_wiring_uses_routes_and_never_tokens`** [L389-397]: `def test_js_wiring_uses_routes_and_never_tokens(self)`
+- **test `StaticTests.test_guide_mentions_account_and_fallback`** [L399-401]: `def test_guide_mentions_account_and_fallback(self)`
 

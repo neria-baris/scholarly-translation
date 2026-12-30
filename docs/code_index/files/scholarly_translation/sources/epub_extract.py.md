@@ -50,7 +50,7 @@
 ## Imported by
 
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 18, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 49, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 46, import)
 - [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 8, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 18, import)
 - [tests/sources/test_long_docs_input.py](../../tests/sources/test_long_docs_input.py.md) (line 14, import)

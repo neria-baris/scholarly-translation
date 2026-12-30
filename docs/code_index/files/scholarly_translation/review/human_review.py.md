@@ -56,7 +56,7 @@
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 1046, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 354, import)
 - [tests/review/test_human_review.py](../../tests/review/test_human_review.py.md) (line 11, import)
-- [tests/translate/test_lit_budget_prompts.py](../../tests/translate/test_lit_budget_prompts.py.md) (line 184, import)
+- [tests/translate/test_lit_budget_prompts.py](../../tests/translate/test_lit_budget_prompts.py.md) (line 181, import)
 
 ## Top-level constants
 

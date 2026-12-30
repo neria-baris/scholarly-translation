@@ -13,7 +13,7 @@ python X:/shared-tools/code-index/python/build_code_index.py --check  # exit 1 i
 
 Input: `git ls-files` minus the excluded prefixes and minus `docs/code_index/` itself. No code is imported or executed (Python is parsed with `ast`). Output is sorted, has no timestamps, uses `/` separators, LF newlines and UTF-8.
 
-Sources digest: `07a9e1068e100d04108a8d1a930f6146bdbd093f3b4fc545dbadf17a7cf45048`
+Sources digest: `abb68c579e0266fe2ade62ad582cb48be6f847d69be9896c8e71d9ca5ff6fb35`
 
 ## Layout
 
@@ -35,17 +35,17 @@ Sources digest: `07a9e1068e100d04108a8d1a930f6146bdbd093f3b4fc545dbadf17a7cf4504
 
 ## Counts at generation time
 
-- files indexed: 568
-- code files: 258
-- python files: 255
-- classes: 578
-- functions and methods (incl. tests): 4262
-- internal edges (file to file, with kind and line): 1001
-- import statements, internal resolved: 993
+- files indexed: 564
+- code files: 254
+- python files: 251
+- classes: 570
+- functions and methods (incl. tests): 4193
+- internal edges (file to file, with kind and line): 984
+- import statements, internal resolved: 975
 - import statements, internal ambiguous: 40
 - import statements, internal unresolved: 0
-- import statements, standard library: 1319
-- import statements, external: 136
+- import statements, standard library: 1304
+- import statements, external: 134
 - dynamic imports, internal: 0
 - dynamic imports, stdlib/external literal: 2
 - dynamic imports, dynamic expression or unresolved: 1

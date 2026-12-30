@@ -46,7 +46,7 @@
 ## Imported by
 
 - [scholarly_translation/__main__.py](../__main__.py.md) (line 173, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 50, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 47, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 19, import)
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 14, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 9, import)
@@ -60,7 +60,6 @@
 - [tests/translate/test_context_strategy.py](../../tests/translate/test_context_strategy.py.md) (line 21, import)
 - [tests/translate/test_terminology.py](../../tests/translate/test_terminology.py.md) (line 16, import)
 - [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 26, import)
-- [tests/ui/test_ui_decisions.py](../../tests/ui/test_ui_decisions.py.md) (line 13, import)
 
 ## Top-level constants
 

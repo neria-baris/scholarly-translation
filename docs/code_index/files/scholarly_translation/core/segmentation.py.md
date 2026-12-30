@@ -62,12 +62,11 @@
 - [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 36, import)
 - [scholarly_translation/review/human_review.py](../review/human_review.py.md) (line 22, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 27, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 51, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 48, import)
 - [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 11, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 34, import)
 - [scholarly_translation/translate/translation_memory.py](../translate/translation_memory.py.md) (line 10, import)
 - [scholarly_translation/translate/translation_memory.py](../translate/translation_memory.py.md) (line 67, import)
-- [scholarly_translation/ui/ui_decisions.py](../ui/ui_decisions.py.md) (line 6, import)
 - [tests/_long_docs_synth.py](../../tests/_long_docs_synth.py.md) (line 4, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 29, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 20, import)
@@ -81,7 +80,6 @@
 - [tests/translate/test_context_strategy.py](../../tests/translate/test_context_strategy.py.md) (line 22, import)
 - [tests/translate/test_terminology.py](../../tests/translate/test_terminology.py.md) (line 17, import)
 - [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 28, import)
-- [tests/ui/test_ui_decisions.py](../../tests/ui/test_ui_decisions.py.md) (line 14, import)
 
 ## Top-level constants
 
