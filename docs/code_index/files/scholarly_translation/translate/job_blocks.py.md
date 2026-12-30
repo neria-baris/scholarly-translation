@@ -47,11 +47,11 @@
 ## Imported by
 
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 42, import)
-- [scholarly_translation/learning/service.py](../learning/service.py.md) (line 750, import)
+- [scholarly_translation/learning/service.py](../learning/service.py.md) (line 751, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 38, import)
 - [tests/learning/test_learning_salvage.py](../../tests/learning/test_learning_salvage.py.md) (line 262, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 19, import)
-- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 15, import)
+- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 16, import)
 - [tests/translate/test_job_blocks.py](../../tests/translate/test_job_blocks.py.md) (line 11, import)
 - [tests/translate/test_parallel_calls.py](../../tests/translate/test_parallel_calls.py.md) (line 15, import)
 

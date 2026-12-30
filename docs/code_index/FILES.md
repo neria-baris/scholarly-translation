@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 567 tracked files; 253 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 568 tracked files; 253 code files (linked to their pages).
 
 ## (repo root)
 
@@ -33,13 +33,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 165 lines | Current state - COMICS-LOGIC, COMICS-SCREEN and WHATS-NEW done, not yet released (Claude Code conductor, 2026-12-30) |
+| `current_state.md` | markdown | 174 lines | Current state - QUEUE and REFUSED-KEY done, not yet released (Claude Code conductor, 2026-12-30) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 745 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 748 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1335 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1338 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -109,6 +109,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | `profile_everywhere.md` | markdown | 57 lines | PROFILE-EVERYWHERE: a drawn profile picture and a sign-in window on every screen |
 | `prompt_fixes.md` | markdown | 43 lines | PROMPT-FIXES — contradictions and gaps in the runtime prompts |
 | `provider_model_selection.md` | markdown | 93 lines | Provider and model selection contract |
+| `queue_and_refused_key.md` | markdown | 24 lines | QUEUE and REFUSED-KEY (2026-12-30) |
 | `reasoning_caps.md` | markdown | 19 lines | REASONING-CAPS — user-directed fix, 2026-10-07 |
 | `reasoning_choice.md` | markdown | 46 lines | REASONING-CHOICE — per-role reasoning effort selectable in the UI |
 | `remember_keys.md` | markdown | 35 lines | REMEMBER-KEYS — opt-in local persistence of API keys, header key indicator |
@@ -541,7 +542,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1642 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
 | [records.py](files/scholarly_translation/comics/records.py.md) | python | 248 lines | COMIC data spine (audit/contracts/comic_translation.md). |
 | [review.py](files/scholarly_translation/comics/review.py.md) | python | 319 lines | COMIC review on the literary engine's mechanism (audit/contracts/comic_review.md). |
-| [service.py](files/scholarly_translation/comics/service.py.md) | python | 301 lines | Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start, |
+| [service.py](files/scholarly_translation/comics/service.py.md) | python | 324 lines | Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start, |
 | [typeset.py](files/scholarly_translation/comics/typeset.py.md) | python | 554 lines | COMIC-B: typeset translated text into comic regions and render the page |
 
 ## scholarly_translation/core/
@@ -599,7 +600,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | [lesson.py](files/scholarly_translation/learning/lesson.py.md) | python | 207 lines | Per-chapter grammar lesson: one Luna call after a chapter's chunks are accepted. |
 | [planner.py](files/scholarly_translation/learning/planner.py.md) | python | 185 lines | Pure, deterministic chunk planning for language learning (LEARN builder A). |
 | [render.py](files/scholarly_translation/learning/render.py.md) | python | 70 lines | LEARN builder C: safe RTL HTML rendering for a prepared reading chunk. |
-| [service.py](files/scholarly_translation/learning/service.py.md) | python | 949 lines | Isolated learning orchestration; the translation worker is never invoked. |
+| [service.py](files/scholarly_translation/learning/service.py.md) | python | 950 lines | Isolated learning orchestration; the translation worker is never invoked. |
 | [state.py](files/scholarly_translation/learning/state.py.md) | python | 106 lines | Pure learner-state transition for the single "קראתי" completion event. |
 | [store.py](files/scholarly_translation/learning/store.py.md) | python | 366 lines | Small local filesystem store for language learning state (LEARN builder A). |
 | [vocabulary.py](files/scholarly_translation/learning/vocabulary.py.md) | python | 97 lines | Bounded model proposals and persistent definitions; no model or file I/O. |
@@ -640,7 +641,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/models/__init__.py.md) | python | 0 lines |  |
-| [adapter.py](files/scholarly_translation/models/adapter.py.md) | python | 699 lines | Provider-independent text-generation adapters (provider plumbing only). |
+| [adapter.py](files/scholarly_translation/models/adapter.py.md) | python | 721 lines | Provider-independent text-generation adapters (provider plumbing only). |
 | [catalog.py](files/scholarly_translation/models/catalog.py.md) | python | 217 lines | Secret-free model catalogue: dated list pricing and context/output limits. |
 | [chatgpt_plan.py](files/scholarly_translation/models/chatgpt_plan.py.md) | python | 350 lines | Plan-first text generation through "Sign in with ChatGPT" plan usage. |
 | [config.py](files/scholarly_translation/models/config.py.md) | python | 244 lines | Versioned, secret-free provider/model configuration. |
@@ -696,7 +697,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 717 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
 | [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2714 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 299 lines | Session D: semantic-unit, chapter-aware translation context selection. |
-| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1192 lines | Automated whole-document drafts, driven by the canonical translation |
+| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1231 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 271 lines | Versioned scholarly terminology glossary. |
 | [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 334 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
 | [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 569 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
@@ -715,13 +716,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | `cat.js` | js | 933 lines |  |
 | `comics.css` | css | 18 lines |  |
 | `comics.html` | html | 50 lines |  |
-| `comics.js` | js | 211 lines |  |
-| `help.html` | html | 346 lines |  |
+| `comics.js` | js | 217 lines |  |
+| `help.html` | html | 348 lines |  |
 | `keys_guide.html` | html | 118 lines |  |
 | `learning-theme.css` | css | 51 lines |  |
 | `learning.css` | css | 136 lines |  |
 | `learning.html` | html | 143 lines |  |
-| `learning.js` | js | 794 lines |  |
+| `learning.js` | js | 795 lines |  |
 | `learning_help.html` | html | 68 lines |  |
 | `profile.css` | css | 35 lines |  |
 | `profile.js` | js | 232 lines |  |
@@ -730,9 +731,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | `ui-theme.css` | css | 351 lines |  |
 | `ui.css` | css | 65 lines |  |
 | `ui.html` | html | 183 lines |  |
-| `ui.js` | js | 1675 lines |  |
-| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1389 lines | The local browser interface. No runtime service beyond localhost. |
-| `whats_new.json` | json | 25 lines |  |
+| `ui.js` | js | 1702 lines |  |
+| [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1394 lines | The local browser interface. No runtime service beyond localhost. |
+| `whats_new.json` | json | 29 lines |  |
 
 ## scholarly_translation/update/
 
@@ -843,7 +844,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | [test_comic_pipeline.py](files/tests/comics/test_comic_pipeline.py.md) | python | 710 lines | COMIC pipeline (audit/contracts/comic_translation.md): input loading, mock end-to-end, |
 | [test_comic_records.py](files/tests/comics/test_comic_records.py.md) | python | 79 lines | COMIC-0 data spine and fixture (audit/contracts/comic_translation.md). |
 | [test_comic_review.py](files/tests/comics/test_comic_review.py.md) | python | 106 lines | COMIC review on the literary mechanism (audit/contracts/comic_review.md). |
-| [test_comic_service.py](files/tests/comics/test_comic_service.py.md) | python | 224 lines | COMICS-SCREEN (audit/contracts/comics_screen.md): the service behind the comics window and its |
+| [test_comic_service.py](files/tests/comics/test_comic_service.py.md) | python | 232 lines | COMICS-SCREEN (audit/contracts/comics_screen.md): the service behind the comics window and its |
 | [test_comic_typeset.py](files/tests/comics/test_comic_typeset.py.md) | python | 239 lines | COMIC-B acceptance tests (audit/contracts/comic_translation.md), offline. |
 
 ## tests/core/
@@ -959,7 +960,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | [test_book_notebook.py](files/tests/translate/test_book_notebook.py.md) | python | 459 lines |  |
 | [test_chapter_pipeline.py](files/tests/translate/test_chapter_pipeline.py.md) | python | 314 lines |  |
 | [test_context_strategy.py](files/tests/translate/test_context_strategy.py.md) | python | 517 lines | Session D: semantic-unit, chapter-aware translation context strategy. |
-| [test_document_draft.py](files/tests/translate/test_document_draft.py.md) | python | 492 lines |  |
+| [test_document_draft.py](files/tests/translate/test_document_draft.py.md) | python | 526 lines |  |
 | [test_job_blocks.py](files/tests/translate/test_job_blocks.py.md) | python | 404 lines | BLOCK-DECISIONS: user-decided budget/stop blocks (audit/contracts/user_decided_blocks.md). |
 | [test_lit_budget_prompts.py](files/tests/translate/test_lit_budget_prompts.py.md) | python | 187 lines | LIT-NOTEBOOK component D: mandatory budget, sharper literary prompts, literary risk triggers. |
 | [test_lit_notebook_integration.py](files/tests/translate/test_lit_notebook_integration.py.md) | python | 419 lines | LIT-NOTEBOOK integration: rolling book notebook wired into the chapter engine, |
@@ -972,7 +973,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 567 tracked file
 | [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 442 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |
 | [test_prompt_fixes.py](files/tests/translate/test_prompt_fixes.py.md) | python | 119 lines | PROMPT-FIXES (audit/contracts/prompt_fixes.md): contradictions removed from the runtime prompts. |
-| [test_rejection_retry.py](files/tests/translate/test_rejection_retry.py.md) | python | 125 lines | Automatic resend only after an explicit unprocessed provider rejection (HTTP 429/5xx |
+| [test_rejection_retry.py](files/tests/translate/test_rejection_retry.py.md) | python | 133 lines | Automatic resend only after an explicit unprocessed provider rejection (HTTP 429/5xx |
 | [test_scholarly_math.py](files/tests/translate/test_scholarly_math.py.md) | python | 253 lines | SCHOLARLY-MATH (audit/contracts/scholarly_profile_and_math.md): profile-aware |
 | [test_term_correction.py](files/tests/translate/test_term_correction.py.md) | python | 122 lines | TRANSLATION-LOGIC D: correcting a name or a term inside a book (pure part, offline). |
 | [test_terminology.py](files/tests/translate/test_terminology.py.md) | python | 303 lines |  |

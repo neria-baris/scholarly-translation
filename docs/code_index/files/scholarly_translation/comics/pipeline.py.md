@@ -78,12 +78,12 @@
 
 ## Imported by
 
-- [scholarly_translation/comics/service.py](service.py.md) (line 17, import)
+- [scholarly_translation/comics/service.py](service.py.md) (line 18, import)
 - [tests/comics/test_comic_edit.py](../../tests/comics/test_comic_edit.py.md) (line 176, import)
 - [tests/comics/test_comic_logic.py](../../tests/comics/test_comic_logic.py.md) (line 13, import)
 - [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 20, import)
 - [tests/comics/test_comic_review.py](../../tests/comics/test_comic_review.py.md) (line 98, import)
-- [tests/comics/test_comic_service.py](../../tests/comics/test_comic_service.py.md) (line 20, import)
+- [tests/comics/test_comic_service.py](../../tests/comics/test_comic_service.py.md) (line 21, import)
 
 ## Top-level constants
 

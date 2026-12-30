@@ -59,7 +59,7 @@
 - [scholarly_translation/export/pdf.py](pdf.py.md) (line 29, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 51, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 326, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 223, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 227, import)
 - [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 11, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 11, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 136, import)

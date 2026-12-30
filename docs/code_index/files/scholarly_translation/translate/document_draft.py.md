@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/document_draft.py](../../../../../scholarly_translation/translate/document_draft.py)
 - Kind: python
-- Lines: 1192
+- Lines: 1231
 
 ## Module docstring
 
@@ -41,8 +41,8 @@
 - `from .translation_profiles import SUPPORTED_PROFILE_IDS` -> [scholarly_translation/translate/translation_profiles.py](translation_profiles.py.md) (line 66, via relative)
 - `from ..export.common import list_pdf_fonts` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 326, via relative) (inside a function)
 - `from ..export.html import export_html` -> [scholarly_translation/export/html.py](../export/html.py.md) (line 452, via relative) (inside a function)
-- `from ..models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1132, via relative) (inside a function)
-- `from ..models.timing import planned_seconds` -> [scholarly_translation/models/timing.py](../models/timing.py.md) (line 1133, via relative) (inside a function)
+- `from ..models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1171, via relative) (inside a function)
+- `from ..models.timing import planned_seconds` -> [scholarly_translation/models/timing.py](../models/timing.py.md) (line 1172, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -84,7 +84,7 @@
 
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 17, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2339, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 219, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 223, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 516, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 13, import)
 - [tests/export/test_library_html.py](../../tests/export/test_library_html.py.md) (line 20, import)
@@ -96,10 +96,10 @@
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 22, import)
 - [tests/translate/test_article_notes.py](../../tests/translate/test_article_notes.py.md) (line 18, import)
 - [tests/translate/test_chapter_pipeline.py](../../tests/translate/test_chapter_pipeline.py.md) (line 15, import)
-- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 12, import)
-- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 15, import)
-- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 80, import)
-- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 388, import)
+- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 13, import)
+- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 16, import)
+- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 81, import)
+- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 422, import)
 - [tests/translate/test_lit_budget_prompts.py](../../tests/translate/test_lit_budget_prompts.py.md) (line 9, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 18, import)
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 13, import)
@@ -148,40 +148,44 @@
 - **function `_partial_translations_mapping`** [L411-416]: `def _partial_translations_mapping(job)` - Translated units plus every not-yet-translated unit in its source text.
 - **function `render_download`** [L419-422]: `def render_download(job, kind, source_path=None, font_id=None, partial=False)` - Rebuild the translated document in the job's target language (see ``_render_download``).
 - **function `_render_download`** [L425-471]: `def _render_download(job, kind, source_path=None, font_id=None, partial=False)` - Rebuild the translated document from the job's current (possibly
-- **class `DocumentJobs`** [L474-1192] - One active document worker; durable local results, no background retries.
-- **method `DocumentJobs.__init__`** [L477-485]: `def __init__(self, root, adapter_factory=None, user_glossary_path=None)`
-- **method `DocumentJobs._folder`** [L487-490]: `def _folder(self, job_id)`
-- **method `DocumentJobs.get`** [L492-512]: `def get(self, job_id)`
-- **method `DocumentJobs._persist`** [L514-516]: `def _persist(self, job)`
-- **method `DocumentJobs.start`** [L518-566]: `def start(self, path, settings, paid_confirm=False, adapter_factory=None)`
-- **method `DocumentJobs.source_path`** [L568-573]: `def source_path(self, job_id, source_kind)` - The persisted original upload for a completed EPUB job's export,
-- **method `DocumentJobs._translation_adapter`** [L575-578]: `def _translation_adapter(self, request)`
-- **method `DocumentJobs._target_settings`** [L580-584]: `def _target_settings(self, job_id)`
-- **method `DocumentJobs._run`** [L586-588]: `def _run(self, job, path)`
-- **method `DocumentJobs._read_document`** [L590-602]: `def _read_document(self, job, path)`
-- **method `DocumentJobs._run_body`** [L604-677]: `def _run_body(self, job, path)` - A new job from its file, or a resumed one from its saved structure: finished journal steps
-- **method `DocumentJobs._read_scanned_pages`** [L679-717]: `def _read_scanned_pages(self, job, path, document)` - OCR stage for scanned PDF pages (None when every page has digital text):
-- **method `DocumentJobs._vision_review`** [L719-747]: `def _vision_review(self, job, bundle, document, progress)`
-- **method `DocumentJobs._run_auto_mode`** [L749-781]: `def _run_auto_mode(self, job, structure, glossary, units)` - Auto/mock mode: no configured provider, so no real cost and no
-- **method `DocumentJobs.blocker`** [L783-794]: `def blocker(self, job_id, job=None)` - Why this automation job cannot continue and the user's choices, or None.
-- **method `DocumentJobs.decide`** [L796-817]: `def decide(self, job_id, option_id, value=None)` - Apply the user's explicit choice for the current block. Sends nothing;
-- **method `DocumentJobs.recheck_saved_reviews`** [L819-823]: `def recheck_saved_reviews(self, job_id)` - Re-read saved review/QA answers with the current parser (no provider call)
-- **method `DocumentJobs._recheck_saved_reviews`** [L825-842]: `def _recheck_saved_reviews(self, job_id)`
-- **method `DocumentJobs.cross_chapter_review`** [L844-868]: `def cross_chapter_review(self, job_id)` - Prepare a cross-chapter review (name table + windows of chapters) for an existing
-- **method `DocumentJobs.apply_review_suggestions`** [L870-889]: `def apply_review_suggestions(self, job_id)` - Reopen the finished chapters whose review suggestions were never applied. Sends
-- **method `DocumentJobs.correct_term`** [L891-920]: `def correct_term(self, job_id, source, target, expected_revision=None)` - Correct one name or term inside this book. Without ``expected_revision`` only shows what
-- **method `DocumentJobs.delete`** [L922-936]: `def delete(self, job_id)` - Permanently remove a saved job folder (source copy, translation, journal,
-- **method `DocumentJobs._delete_uploaded_copies`** [L938-943]: `def _delete_uploaded_copies(self, folder)` - The browser's upload of the same file is a second copy of the source.
-- **method `DocumentJobs.pause`** [L945-965]: `def pause(self, job_id)` - Request a safe pause of a running automation job: the in-flight
-- **method `DocumentJobs.resume`** [L967-1009]: `def resume(self, job_id, path=None, adapter_factory=None)` - Resume a paused (or interrupted) automation job from its saved
-- **method `DocumentJobs.auto_retry_pending`** [L1011-1013]: `def auto_retry_pending(self, job_id)` - The stopped job is about to resume by itself (or that is being decided right now).
-- **method `DocumentJobs._auto_continue`** [L1015-1020]: `def _auto_continue(self, job)`
-- **method `DocumentJobs._schedule_auto_retry`** [L1022-1056]: `def _schedule_auto_retry(self, job)` - Apply the user's standing rule (job_blocks.auto_decision) to a job that
-- **method `DocumentJobs._auto_resume`** [L1058-1073]: `def _auto_resume(self, job_id, token)` - Resume after the automatic wait, unless the user acted meanwhile (resumed,
-- **method `DocumentJobs.preview`** [L1075-1081]: `def preview(self, path, settings)` - Thin cost/plan preview for a prospective automation run: no job
-- **method `DocumentJobs._preview`** [L1083-1126]: `def _preview(self, path, settings)`
-- **method `DocumentJobs._scanned_preview`** [L1128-1160]: `def _scanned_preview(self, document, settings, configuration)` - Preview for a PDF with scanned pages: the text does not exist before OCR,
-- **method `DocumentJobs.review`** [L1162-1164]: `def review(self, job_id, unit_index, target_text, expected_revision)`
-- **method `DocumentJobs._review_locked`** [L1166-1168]: `def _review_locked(self, job_id, unit_index, target_text, expected_revision)`
-- **method `DocumentJobs._review_locked_body`** [L1170-1192]: `def _review_locked_body(self, job_id, unit_index, target_text, expected_revision)`
+- **class `DocumentJobs`** [L474-1231] - One active document worker; durable local results. A document started or continued meanwhile
+- **method `DocumentJobs.__init__`** [L479-488]: `def __init__(self, root, adapter_factory=None, user_glossary_path=None)`
+- **method `DocumentJobs._folder`** [L490-493]: `def _folder(self, job_id)`
+- **method `DocumentJobs.get`** [L495-518]: `def get(self, job_id)`
+- **method `DocumentJobs._persist`** [L520-522]: `def _persist(self, job)`
+- **method `DocumentJobs.queue_position`** [L524-527]: `def queue_position(self, job_id)` - ``(place in line or None, how many documents wait)``.
+- **method `DocumentJobs._launch`** [L529-538]: `def _launch(self, job)` - Run ``job`` now, or put it in line (the lock is held). A stopped document that is about to
+- **method `DocumentJobs._begin`** [L540-544]: `def _begin(self, job)`
+- **method `DocumentJobs._start_next`** [L546-555]: `def _start_next(self)`
+- **method `DocumentJobs.start`** [L557-601]: `def start(self, path, settings, paid_confirm=False, adapter_factory=None)`
+- **method `DocumentJobs.source_path`** [L603-608]: `def source_path(self, job_id, source_kind)` - The persisted original upload for a completed EPUB job's export,
+- **method `DocumentJobs._translation_adapter`** [L610-613]: `def _translation_adapter(self, request)`
+- **method `DocumentJobs._target_settings`** [L615-619]: `def _target_settings(self, job_id)`
+- **method `DocumentJobs._run`** [L621-623]: `def _run(self, job, path)`
+- **method `DocumentJobs._read_document`** [L625-637]: `def _read_document(self, job, path)`
+- **method `DocumentJobs._run_body`** [L639-713]: `def _run_body(self, job, path)` - A new job from its file, or a resumed one from its saved structure: finished journal steps
+- **method `DocumentJobs._read_scanned_pages`** [L715-753]: `def _read_scanned_pages(self, job, path, document)` - OCR stage for scanned PDF pages (None when every page has digital text):
+- **method `DocumentJobs._vision_review`** [L755-783]: `def _vision_review(self, job, bundle, document, progress)`
+- **method `DocumentJobs._run_auto_mode`** [L785-817]: `def _run_auto_mode(self, job, structure, glossary, units)` - Auto/mock mode: no configured provider, so no real cost and no
+- **method `DocumentJobs.blocker`** [L819-830]: `def blocker(self, job_id, job=None)` - Why this automation job cannot continue and the user's choices, or None.
+- **method `DocumentJobs.decide`** [L832-853]: `def decide(self, job_id, option_id, value=None)` - Apply the user's explicit choice for the current block. Sends nothing;
+- **method `DocumentJobs.recheck_saved_reviews`** [L855-859]: `def recheck_saved_reviews(self, job_id)` - Re-read saved review/QA answers with the current parser (no provider call)
+- **method `DocumentJobs._recheck_saved_reviews`** [L861-878]: `def _recheck_saved_reviews(self, job_id)`
+- **method `DocumentJobs.cross_chapter_review`** [L880-904]: `def cross_chapter_review(self, job_id)` - Prepare a cross-chapter review (name table + windows of chapters) for an existing
+- **method `DocumentJobs.apply_review_suggestions`** [L906-925]: `def apply_review_suggestions(self, job_id)` - Reopen the finished chapters whose review suggestions were never applied. Sends
+- **method `DocumentJobs.correct_term`** [L927-956]: `def correct_term(self, job_id, source, target, expected_revision=None)` - Correct one name or term inside this book. Without ``expected_revision`` only shows what
+- **method `DocumentJobs.delete`** [L958-974]: `def delete(self, job_id)` - Permanently remove a saved job folder (source copy, translation, journal,
+- **method `DocumentJobs._delete_uploaded_copies`** [L976-981]: `def _delete_uploaded_copies(self, folder)` - The browser's upload of the same file is a second copy of the source.
+- **method `DocumentJobs.pause`** [L983-1006]: `def pause(self, job_id)` - Request a safe pause of a running automation job: the in-flight
+- **method `DocumentJobs.resume`** [L1008-1047]: `def resume(self, job_id, path=None, adapter_factory=None)` - Resume a paused (or interrupted) automation job from its saved
+- **method `DocumentJobs.auto_retry_pending`** [L1049-1051]: `def auto_retry_pending(self, job_id)` - The stopped job is about to resume by itself (or that is being decided right now).
+- **method `DocumentJobs._auto_continue`** [L1053-1058]: `def _auto_continue(self, job)`
+- **method `DocumentJobs._schedule_auto_retry`** [L1060-1094]: `def _schedule_auto_retry(self, job)` - Apply the user's standing rule (job_blocks.auto_decision) to a job that
+- **method `DocumentJobs._auto_resume`** [L1096-1112]: `def _auto_resume(self, job_id, token)` - Resume after the automatic wait, unless the user acted meanwhile (resumed,
+- **method `DocumentJobs.preview`** [L1114-1120]: `def preview(self, path, settings)` - Thin cost/plan preview for a prospective automation run: no job
+- **method `DocumentJobs._preview`** [L1122-1165]: `def _preview(self, path, settings)`
+- **method `DocumentJobs._scanned_preview`** [L1167-1199]: `def _scanned_preview(self, document, settings, configuration)` - Preview for a PDF with scanned pages: the text does not exist before OCR,
+- **method `DocumentJobs.review`** [L1201-1203]: `def review(self, job_id, unit_index, target_text, expected_revision)`
+- **method `DocumentJobs._review_locked`** [L1205-1207]: `def _review_locked(self, job_id, unit_index, target_text, expected_revision)`
+- **method `DocumentJobs._review_locked_body`** [L1209-1231]: `def _review_locked_body(self, job_id, unit_index, target_text, expected_revision)`
 

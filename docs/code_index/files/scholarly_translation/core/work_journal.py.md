@@ -56,7 +56,7 @@
 - [tests/learning/test_learning_controls.py](../../tests/learning/test_learning_controls.py.md) (line 11, import)
 - [tests/models/test_reasoning_choice.py](../../tests/models/test_reasoning_choice.py.md) (line 19, import)
 - [tests/review/test_review_salvage.py](../../tests/review/test_review_salvage.py.md) (line 18, import)
-- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 17, import)
+- [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 18, import)
 - [tests/translate/test_job_blocks.py](../../tests/translate/test_job_blocks.py.md) (line 15, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 25, import)
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 18, import)

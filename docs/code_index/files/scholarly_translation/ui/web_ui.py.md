@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/ui/web_ui.py](../../../../../scholarly_translation/ui/web_ui.py)
 - Kind: python
-- Lines: 1389
+- Lines: 1394
 
 ## Module docstring
 
@@ -24,36 +24,36 @@
 - `from ..update import updater` -> [scholarly_translation/update/updater.py](../update/updater.py.md) (line 48, via relative) (inside a function)
 - `from ..account.openai_auth import default_openai_account` -> [scholarly_translation/account/openai_auth.py](../account/openai_auth.py.md) (line 69, via relative) (inside a function)
 - `from ..models.chatgpt_plan import ChatGPTPlanAdapter, PlanFirstAdapter, PlanState` -> [scholarly_translation/models/chatgpt_plan.py](../models/chatgpt_plan.py.md) (line 78, via relative) (inside a function)
-- `from ..translate.document_draft import DocumentDraftError, DocumentJobs, MAX_FILE_BYTES, render_download, validate_settings` -> [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 219, via relative) (inside a function)
-- `from ..translate import chapter_pipeline` -> [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 222, via relative) (inside a function)
-- `from ..export.common import list_pdf_fonts` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 223, via relative) (inside a function)
-- `from ..models.adapter import build_translation_adapter` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 224, via relative) (inside a function)
-- `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 225, via relative) (inside a function)
-- `from ..learning.service import LearningService` -> [scholarly_translation/learning/service.py](../learning/service.py.md) (line 255, via relative) (inside a function)
-- `from ..comics.service import ComicJobs` -> [scholarly_translation/comics/service.py](../comics/service.py.md) (line 264, via relative) (inside a function)
-- `from ..learning.contracts import require` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 325, via relative) (inside a function)
-- `from ..learning.controls import learning_model_selection` -> [scholarly_translation/learning/controls.py](../learning/controls.py.md) (line 326, via relative) (inside a function)
-- `from ..comics.service import require` -> [scholarly_translation/comics/service.py](../comics/service.py.md) (line 345, via relative) (inside a function)
-- `from ..learning.controls import learning_model_options` -> [scholarly_translation/learning/controls.py](../learning/controls.py.md) (line 348, via relative) (inside a function)
-- `from ..learning.contracts import require` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 368, via relative) (inside a function)
-- `from ..learning.controls import learning_model_options` -> [scholarly_translation/learning/controls.py](../learning/controls.py.md) (line 371, via relative) (inside a function)
-- `from ..learning.importer import import_translation_job` -> [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 378, via relative) (inside a function)
-- `from scholarly_translation.learning.catalog import WORDLIST_DIR` -> [scholarly_translation/learning/catalog.py](../learning/catalog.py.md) (line 835, via unique basename) (inside a function)
-- `from ..models.catalog import CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 875, via relative) (inside a function)
-- `from ..comics.service import ComicServiceError` -> [scholarly_translation/comics/service.py](../comics/service.py.md) (line 928, via relative) (inside a function)
-- `from ..comics.service import ComicServiceError` -> [scholarly_translation/comics/service.py](../comics/service.py.md) (line 941, via relative) (inside a function)
-- `from ..learning.contracts import LearningError` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 987, via relative) (inside a function)
-- `from ..learning.importer import title_from_filename` -> [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 998, via relative) (inside a function)
-- `from ..learning.contracts import LearningError` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 1063, via relative) (inside a function)
-- `from ..models.catalog import CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1239, via relative) (inside a function)
-- `from ..translate.book_notebook import render_markdown` -> [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 1306, via relative) (inside a function)
-- `from ..translate.name_table import render_markdown` -> [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 1307, via relative) (inside a function)
-- `from ..models.key_store import default_key_store` -> [scholarly_translation/models/key_store.py](../models/key_store.py.md) (line 1362, via relative) (inside a function)
-- `from ..update import updater` -> [scholarly_translation/update/updater.py](../update/updater.py.md) (line 1373, via relative) (inside a function)
+- `from ..translate.document_draft import DocumentDraftError, DocumentJobs, MAX_FILE_BYTES, render_download, validate_settings` -> [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 223, via relative) (inside a function)
+- `from ..translate import chapter_pipeline` -> [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 226, via relative) (inside a function)
+- `from ..export.common import list_pdf_fonts` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 227, via relative) (inside a function)
+- `from ..models.adapter import build_translation_adapter` -> [scholarly_translation/models/adapter.py](../models/adapter.py.md) (line 228, via relative) (inside a function)
+- `from ..models.config import ModelConfiguration` -> [scholarly_translation/models/config.py](../models/config.py.md) (line 229, via relative) (inside a function)
+- `from ..learning.service import LearningService` -> [scholarly_translation/learning/service.py](../learning/service.py.md) (line 259, via relative) (inside a function)
+- `from ..comics.service import ComicJobs` -> [scholarly_translation/comics/service.py](../comics/service.py.md) (line 268, via relative) (inside a function)
+- `from ..learning.contracts import require` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 329, via relative) (inside a function)
+- `from ..learning.controls import learning_model_selection` -> [scholarly_translation/learning/controls.py](../learning/controls.py.md) (line 330, via relative) (inside a function)
+- `from ..comics.service import require` -> [scholarly_translation/comics/service.py](../comics/service.py.md) (line 349, via relative) (inside a function)
+- `from ..learning.controls import learning_model_options` -> [scholarly_translation/learning/controls.py](../learning/controls.py.md) (line 352, via relative) (inside a function)
+- `from ..learning.contracts import require` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 372, via relative) (inside a function)
+- `from ..learning.controls import learning_model_options` -> [scholarly_translation/learning/controls.py](../learning/controls.py.md) (line 375, via relative) (inside a function)
+- `from ..learning.importer import import_translation_job` -> [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 382, via relative) (inside a function)
+- `from scholarly_translation.learning.catalog import WORDLIST_DIR` -> [scholarly_translation/learning/catalog.py](../learning/catalog.py.md) (line 840, via unique basename) (inside a function)
+- `from ..models.catalog import CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 880, via relative) (inside a function)
+- `from ..comics.service import ComicServiceError` -> [scholarly_translation/comics/service.py](../comics/service.py.md) (line 933, via relative) (inside a function)
+- `from ..comics.service import ComicServiceError` -> [scholarly_translation/comics/service.py](../comics/service.py.md) (line 946, via relative) (inside a function)
+- `from ..learning.contracts import LearningError` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 992, via relative) (inside a function)
+- `from ..learning.importer import title_from_filename` -> [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 1003, via relative) (inside a function)
+- `from ..learning.contracts import LearningError` -> [scholarly_translation/learning/contracts.py](../learning/contracts.py.md) (line 1068, via relative) (inside a function)
+- `from ..models.catalog import CATALOG_VERSION` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1244, via relative) (inside a function)
+- `from ..translate.book_notebook import render_markdown` -> [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 1311, via relative) (inside a function)
+- `from ..translate.name_table import render_markdown` -> [scholarly_translation/translate/name_table.py](../translate/name_table.py.md) (line 1312, via relative) (inside a function)
+- `from ..models.key_store import default_key_store` -> [scholarly_translation/models/key_store.py](../models/key_store.py.md) (line 1367, via relative) (inside a function)
+- `from ..update import updater` -> [scholarly_translation/update/updater.py](../update/updater.py.md) (line 1378, via relative) (inside a function)
 
 ### External (third-party)
 
-- `reportlab` (lines 1320)
+- `reportlab` (lines 1325)
 
 ### Standard library
 
@@ -91,7 +91,7 @@
 ## Imported by
 
 - [scripts/design/serve_ui_sandbox.py](../../scripts/design/serve_ui_sandbox.py.md) (line 27, import)
-- [tests/comics/test_comic_service.py](../../tests/comics/test_comic_service.py.md) (line 21, import)
+- [tests/comics/test_comic_service.py](../../tests/comics/test_comic_service.py.md) (line 22, import)
 - [tests/export/test_library_html.py](../../tests/export/test_library_html.py.md) (line 19, import)
 - [tests/export/test_library_html.py](../../tests/export/test_library_html.py.md) (line 24, import)
 - [tests/learning/test_learning_http.py](../../tests/learning/test_learning_http.py.md) (line 11, import)
@@ -135,8 +135,8 @@
 - **function `_sign_in_page`** [L97-108]: `def _sign_in_page(ok: bool, detail: str = '') -> bytes`
 - **function `_drive_error`** [L111-123]: `def _drive_error(exc: Exception) -> tuple[int, dict]` - Map a Drive/sign-in failure to (status, safe JSON). Never includes raw detail.
 - **function `_document_library`** [L132-178]: `def _document_library(document_jobs) -> list[dict]` - Completed document jobs, newest first, without source text or local
-- **function `_document_in_progress`** [L181-214]: `def _document_in_progress(document_jobs) -> list[dict]` - Unfinished automation jobs with saved work, newest first: progress, spend
-- **function `make_handler`** [L217-1334]: `def make_handler(token: str, model_config_path: str | None = None, *, learning_service=None, key_store=None, account_factory=None, drive_factory=None, openai_account_factory=None, plan_state=None)`
-- **function `running_instance_url`** [L1337-1343]: `def running_instance_url(folder: Path) -> str | None` - The address the live server recorded, if it is a local UI address.
-- **function `main`** [L1346-1385]: `def main() -> int`
+- **function `_document_in_progress`** [L181-218]: `def _document_in_progress(document_jobs) -> list[dict]` - Unfinished automation jobs with saved work, newest first: progress, spend
+- **function `make_handler`** [L221-1339]: `def make_handler(token: str, model_config_path: str | None = None, *, learning_service=None, key_store=None, account_factory=None, drive_factory=None, openai_account_factory=None, plan_state=None)`
+- **function `running_instance_url`** [L1342-1348]: `def running_instance_url(folder: Path) -> str | None` - The address the live server recorded, if it is a local UI address.
+- **function `main`** [L1351-1390]: `def main() -> int`
 

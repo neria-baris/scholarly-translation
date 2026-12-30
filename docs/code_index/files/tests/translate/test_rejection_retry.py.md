@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_rejection_retry.py](../../../../../tests/translate/test_rejection_retry.py)
 - Kind: python
-- Lines: 125
+- Lines: 133
 
 ## Module docstring
 
@@ -14,7 +14,7 @@
 
 ### Internal (repo files)
 
-- `from scholarly_translation.models.adapter import AnthropicTextGenerationAdapter, OpenAITextGenerationAdapter, REJECTION_RETRY_DELAYS` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 7, via unique basename)
+- `from scholarly_translation.models.adapter import AnthropicTextGenerationAdapter, OpenAITextGenerationAdapter, ProviderRefusedError, REJECTION_RETRY_DELAYS` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 7, via unique basename)
 
 ### External (third-party)
 
@@ -58,14 +58,15 @@
 - **class `Scripted`** [L33-43] - Raises/returns the scripted outcomes in order and counts sends.
 - **method `Scripted.__init__`** [L35-36]: `def __init__(self, *outcomes)`
 - **method `Scripted.__call__`** [L38-43]: `def __call__(self, **payload)`
-- **class `RejectionRetryTests(unittest.TestCase)`** [L46-121]
+- **class `RejectionRetryTests(unittest.TestCase)`** [L46-129]
 - **method `RejectionRetryTests.adapter`** [L47-53]: `def adapter(self, *outcomes, max_output_tokens=1000)`
 - **test `RejectionRetryTests.test_rate_limit_and_overload_are_resent_with_backoff`** [L55-59]: `def test_rate_limit_and_overload_are_resent_with_backoff(self)`
 - **test `RejectionRetryTests.test_retry_after_header_is_honoured_within_bound`** [L61-65]: `def test_retry_after_header_is_honoured_within_bound(self)`
 - **test `RejectionRetryTests.test_gives_up_after_bounded_attempts`** [L67-71]: `def test_gives_up_after_bounded_attempts(self)`
 - **test `RejectionRetryTests.test_ambiguous_and_client_errors_are_never_resent`** [L73-78]: `def test_ambiguous_and_client_errors_are_never_resent(self)`
-- **test `RejectionRetryTests.test_connection_that_never_opened_is_resent`** [L80-84]: `def test_connection_that_never_opened_is_resent(self)`
-- **test `RejectionRetryTests.test_dropped_connection_is_not_resent_and_names_the_error`** [L86-89]: `def test_dropped_connection_is_not_resent_and_names_the_error(self)`
-- **test `RejectionRetryTests.test_stream_failure_after_output_started_is_not_resent`** [L91-110]: `def test_stream_failure_after_output_started_is_not_resent(self)`
-- **test `RejectionRetryTests.test_anthropic_overloaded_is_resent`** [L112-121]: `def test_anthropic_overloaded_is_resent(self)`
+- **test `RejectionRetryTests.test_a_refused_key_or_an_empty_account_stops_at_once`** [L80-86]: `def test_a_refused_key_or_an_empty_account_stops_at_once(self)`
+- **test `RejectionRetryTests.test_connection_that_never_opened_is_resent`** [L88-92]: `def test_connection_that_never_opened_is_resent(self)`
+- **test `RejectionRetryTests.test_dropped_connection_is_not_resent_and_names_the_error`** [L94-97]: `def test_dropped_connection_is_not_resent_and_names_the_error(self)`
+- **test `RejectionRetryTests.test_stream_failure_after_output_started_is_not_resent`** [L99-118]: `def test_stream_failure_after_output_started_is_not_resent(self)`
+- **test `RejectionRetryTests.test_anthropic_overloaded_is_resent`** [L120-129]: `def test_anthropic_overloaded_is_resent(self)`
 
