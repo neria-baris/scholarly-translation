@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 557 tracked files; 253 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 559 tracked files; 253 code files (linked to their pages).
 
 ## (repo root)
 
@@ -20,6 +20,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 557 tracked file
 | `model_config.example.json` | json | 31 lines |  |
 | `requirements.txt` | text | 7 lines |  |
 | [run-ui.ps1](files/run-ui.ps1.md) | powershell | 179 lines |  |
+
+## .githooks/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `post-commit` | other | 3 lines |  |
+| `post-merge` | other | 3 lines |  |
 
 ## audit/
 
