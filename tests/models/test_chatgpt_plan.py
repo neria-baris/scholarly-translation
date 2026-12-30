@@ -251,10 +251,11 @@ class PlanAdapterTests(unittest.TestCase):
             adapter.generate("x", "gpt-6-luna")
         self.assertEqual(ctx.exception.reason, "signed_out")
         self.assertEqual(client.responses.calls, [])
-        account.error = OpenAISignInError("refresh_failed")
-        with self.assertRaises(PlanUnavailableError) as ctx:
-            adapter.generate("x", "gpt-6-luna")
-        self.assertEqual(ctx.exception.reason, "unavailable")
+        for error in (OpenAISignInError("refresh_failed"), PermissionError("file in use")):
+            account.error = error
+            with self.assertRaises(PlanUnavailableError) as ctx:
+                adapter.generate("x", "gpt-6-luna")
+            self.assertEqual(ctx.exception.reason, "unavailable")
 
     def test_error_messages_are_hebrew_and_token_free(self):
         for reason in ("exhausted", "not_eligible", "signed_out", "unsupported", "unavailable"):

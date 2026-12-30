@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -20,6 +22,13 @@ V2 = {
     "scholarly_translation/b.py": b"B1\n",
     "scholarly_translation/new.py": b"NEW\n",
 }
+
+
+def run_cli(command, root):
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        up.main([command, "--install-root", str(root)])
+    return json.loads(buffer.getvalue())
 
 
 class Base(unittest.TestCase):
@@ -145,6 +154,20 @@ class StagingTests(Base):
         self.assertIn("newer installer", status.last_error)
         self.assertIsNone(status.staged)
 
+    def test_min_launcher_is_compared_with_the_launcher_in_the_install_root(self):
+        self.assertIn("newer installer", self.updater(self.transport_v2(min_launcher=2)).check().last_error)
+        (self.root / "run-ui.ps1").write_text("$x = 1\r\n$launcherVersion = 2\r\n", newline="")
+        self.assertEqual(self.updater(self.transport_v2(min_launcher=2)).check().staged, "1.1.0")
+
+    def test_withdrawn_release_is_no_longer_staged(self):
+        self.updater(self.transport_v2()).check()
+        transport = FakeTransport()
+        transport.release_routes("1.0.0", V1, self.key)
+        status = self.updater(transport).check()
+        self.assertIsNone(status.staged)
+        self.assertFalse((self.root / "app" / "staged.txt").exists())
+        self.assertFalse((self.root / "app" / "1.1.0").exists())
+
     def test_requirements_change_is_flagged(self):
         files = dict(V2)
         files["requirements.txt"] = b"pkg==2\n"
@@ -184,6 +207,17 @@ class UpdateDisabledTests(Base):
         self.assertFalse(status.auto_update)
         self.assertFalse((self.root / "app" / "1.1.0").exists())
         self.assertEqual([u for u in updater.transport.calls if "raw.githubusercontent.com" in u], [])
+
+    def test_a_staged_update_waits_while_automatic_updates_are_off(self):
+        updater = self.updater(self.transport_v2())
+        updater.check()
+        with unittest.mock.patch.object(up, "verify_staged", return_value={"status": "ready"}):
+            updater.set_auto_update(False)
+            self.assertEqual(run_cli("prepare", self.root)["status"], "none")
+            self.assertIsNone(updater.status().staged)
+            updater.set_auto_update(True)
+            self.assertEqual(run_cli("prepare", self.root)["status"], "ready")
+            self.assertEqual(updater.status().staged, "1.1.0")
 
     def test_default_on_and_setting_persists_in_data_root(self):
         updater = self.updater(FakeTransport())
@@ -229,6 +263,20 @@ class SwitchAndRollbackTests(Base):
         status = self.updater(self.transport_v2()).check()
         self.assertIn("previously failed", status.last_error)
         self.assertIsNone(status.staged)
+
+    def test_packages_left_by_a_rolled_back_version_are_replaced(self):
+        files = {**V2, "requirements.txt": b"pkg==2\n"}
+        self.updater(self.transport_v2(files)).check()
+        with unittest.mock.patch.object(mf, "PUBLIC_KEY_B64", self.pub):
+            self.assertTrue(run_cli("prepare", self.root)["requirements_changed"])   # pip would now install pkg==2
+            up.switch_to_staged(self.root)
+            outcome = up.rollback(self.root, "x")
+            self.assertEqual(Path(outcome["requirements"]).read_bytes(), b"pkg==1\n")
+            # The next version needs the same packages as 1.0.0, but the environment holds others.
+            transport = FakeTransport()
+            transport.release_routes("1.2.0", V2, self.key)
+            self.assertEqual(self.updater(transport).check().staged, "1.2.0")
+            self.assertTrue(run_cli("prepare", self.root)["requirements_changed"])
 
     def test_choose_rollback_target(self):
         self.assertEqual(up.choose_rollback_target("1.1.0", "1.0.0", ["1.0.0", "1.1.0"]), "1.0.0")

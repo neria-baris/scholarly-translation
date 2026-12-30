@@ -111,7 +111,6 @@ def _validate_other(data: dict) -> dict:
         "base_url": base_url.rstrip("/") if base_url else None,
         "context_window": context_window, "usable_context_tokens": usable,
         "max_output_tokens": max_output_tokens, "custom_pricing": custom_pricing,
-        "unknown_assumption": custom_pricing is None,
         "credential_env": _CREDENTIAL_ENV[provider_type],
     }
 
@@ -196,11 +195,6 @@ def build_configuration(role_selections) -> ModelConfiguration:
         if chosen is None:
             chosen = translator_selection
         provider_id, provider_dict, model_fields = _resolve_role_selection(chosen)
-        if provider_id in providers and providers[provider_id] != provider_dict:
-            # Same provider type/id but a different endpoint/model config for
-            # this role (e.g. a different "Other" compatible endpoint): keep
-            # both configurations distinct instead of silently colliding.
-            provider_id = f"{provider_id}-{role}"
         providers[provider_id] = provider_dict
         models[role] = {"provider": provider_id, **model_fields}
     config_dict = {"schema_version": 1, "providers": providers, "models": models}

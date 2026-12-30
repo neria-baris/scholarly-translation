@@ -53,7 +53,6 @@ class ModelPricing:
     rates_per_million: dict
     reasoning_values: tuple = ()
     long_context: bool = False
-    thinking_always_on: bool = False
     # The project's default effort when the user picks none; must be one of reasoning_values.
     default_reasoning: str | None = None
 
@@ -79,21 +78,21 @@ _CATALOG = {
         context_window=1_000_000, max_output_tokens=128_000,
         rates_per_million={"input": 2.0, "output": 10.0, "cached": 0.20,
                             "cache_write": 2.50, "cache_write_1h": 4.0},
-        reasoning_values=(), long_context=False, thinking_always_on=False,
+        reasoning_values=(), long_context=False,
     ),
     ("anthropic", "claude-opus-5-5"): ModelPricing(
         provider="anthropic", model="claude-opus-5-5",
         context_window=1_000_000, max_output_tokens=128_000,
         rates_per_million={"input": 4.0, "output": 20.0, "cached": 0.20,
                             "cache_write": 5.0, "cache_write_1h": 8.0},
-        reasoning_values=(), long_context=False, thinking_always_on=True,
+        reasoning_values=(), long_context=False,
     ),
     ("anthropic", "claude-haiku-4-5"): ModelPricing(
         provider="anthropic", model="claude-haiku-4-5",
         context_window=200_000, max_output_tokens=64_000,
         rates_per_million={"input": 1.0, "output": 5.0, "cached": 0.10,
                             "cache_write": 1.25, "cache_write_1h": 2.0},
-        reasoning_values=(), long_context=False, thinking_always_on=False,
+        reasoning_values=(), long_context=False,
     ),
 }
 
@@ -103,11 +102,6 @@ def default_reasoning(entry):
     if entry is None or not entry.reasoning_values:
         return None
     return entry.default_reasoning if entry.default_reasoning in entry.reasoning_values else entry.reasoning_values[0]
-
-
-def known_models(provider=None):
-    """Sorted model identifiers in the catalogue, optionally filtered by provider."""
-    return sorted(model for prov, model in _CATALOG if provider is None or prov == provider)
 
 
 def resolve(provider, model):

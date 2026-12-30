@@ -14,6 +14,10 @@ $verifyModules = @('pdfplumber', 'reportlab', 'PIL', 'tiktoken', 'openai', 'anth
 $releaseInfoPath = Join-Path $projectRoot 'release.json'
 $installMode = (Test-Path -LiteralPath $releaseInfoPath) -and (Test-Path -LiteralPath (Join-Path $projectRoot 'scholarly_translation'))
 $runtimeRoot = $projectRoot   # where scholarly_translation\ and requirements.txt are used from
+# app\<version>\ of an installed copy: setup from here would build a second environment and
+# point the shortcut past the launcher that applies updates (see Run-Install).
+$insideInstalledCopy = ((Split-Path -Leaf (Split-Path -Parent $projectRoot)) -eq 'app') -and
+    (Test-Path -LiteralPath (Join-Path $projectRoot '..\..\install.marker'))
 $envRoot = $projectRoot       # where .venv lives
 $launchRoot = $projectRoot    # where the launcher .vbs and the shortcut target live
 $installRoot = $null
@@ -371,6 +375,8 @@ function Install-AppLayout {
     if (Test-Path -LiteralPath $legacyOutputs) { Write-AtomicText (Join-Path $installRoot 'legacy_outputs.txt') $legacyOutputs }
     Write-AtomicText (Join-Path $installRoot 'install.marker') "1`n"
     Write-AtomicText (Join-Path $appRoot 'current.txt') "$appVersion`n"
+    # A version installed by Setup is not an update on trial.
+    Remove-Item -LiteralPath (Join-Path $appRoot 'trial.txt') -Force -ErrorAction SilentlyContinue
 }
 
 function Test-VenvHealthy {
@@ -394,6 +400,10 @@ function Run-Install {
     $retryButton.Enabled = $false
     $closeButton.Enabled = $false
     try {
+        if ($insideInstalledCopy) {
+            throw ('This folder belongs to an installed copy. To repair it, download the Setup file again and run it: ' +
+                'https://github.com/neria-baris/scholarly-translation-app/releases/latest (your books and settings are kept).')
+        }
         Write-Log 'Looking for Python 3.10 or newer...'
         Set-Progress 5
         $python = Find-Python

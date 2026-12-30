@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import threading
@@ -35,6 +36,7 @@ STAGED_FILE = "staged.txt"
 CURRENT_FILE = "current.txt"
 PREVIOUS_FILE = "previous.txt"
 STATUS_FILE = "update_status.json"
+PIP_FILE = "pip_requirements.sha256"  # the requirements last handed to pip for the shared environment
 SETTINGS_REL = Path("settings") / "update.json"
 LOG_NAME = "update.log"
 KEEP_VERSIONS = 2
@@ -62,7 +64,8 @@ class UrllibTransport:
             return super().redirect_request(req, fp, code, msg, headers, newurl)
 
     def get(self, url: str, timeout: float, max_bytes: int) -> Response:
-        opener = urllib.request.build_opener(self._Redirects)
+        opener = urllib.request.build_opener(
+            self._Redirects, urllib.request.HTTPSHandler(context=app_paths.tls_context()))
         request = urllib.request.Request(url, headers={"User-Agent": "ScholarlyTranslation-updater"})
         with opener.open(request, timeout=timeout) as handle:
             body = handle.read(max_bytes + 1)
@@ -124,6 +127,24 @@ def load_status(root: Path) -> UpdateStatus:
 
 def save_status(root: Path, status: UpdateStatus) -> None:
     app_paths.atomic_write_text(app_dir(root) / STATUS_FILE, json.dumps(status.to_dict(), indent=2))
+
+
+def launcher_version(root: Path) -> int:
+    """The version run-ui.ps1 in the install root states: only Setup replaces that file, so the
+    app's own version says nothing about it. Launchers from before the line exist are version 1."""
+    try:
+        text = (Path(root) / "run-ui.ps1").read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        return 1
+    found = re.search(r"^\$launcherVersion = (\d+)", text, re.MULTILINE)
+    return int(found[1]) if found else 1
+
+
+def last_pip_sha256(root: Path) -> str | None:
+    try:
+        return (app_dir(root) / PIP_FILE).read_text(encoding="utf-8").strip() or None
+    except OSError:
+        return None
 
 
 def settings_path(data_dir: Path) -> Path:
@@ -226,7 +247,8 @@ class Updater:
         status.current = self.current_version()
         status.auto_update = self.auto_update_enabled()
         staged = app_paths.read_pointer(self.app / STAGED_FILE)
-        status.staged = staged if staged and (self.app / staged).is_dir() else None
+        # With automatic updates off a staged version waits (see ``prepare``).
+        status.staged = staged if staged and status.auto_update and (self.app / staged).is_dir() else None
         return status
 
     # -- network --
@@ -259,11 +281,15 @@ class Updater:
         data = self._fetch(mf.manifest_url(self.dist_repo), mf.MAX_MANIFEST_BYTES)
         sig = self._fetch(mf.signature_url(self.dist_repo), 4096)
         manifest = mf.load_verified_manifest(data, sig, self.public_key_b64)
+        staged = app_paths.read_pointer(self.app / STAGED_FILE)
+        if staged and mf.compare_versions(staged, manifest.version) > 0:
+            reject_staged(self.root, "the release was withdrawn", self.clock)
+            status.staged = None
         if mf.compare_versions(manifest.version, self.current_version()) <= 0:
             status.available = None
             status.notes_he = status.notes_en = ""
             return
-        if manifest.min_launcher > mf.LAUNCHER_VERSION:
+        if manifest.min_launcher > launcher_version(self.root):
             raise UpdateError("this update needs a newer installer; download the latest setup")
         if manifest.version in status.rejected:
             raise UpdateError(f"version {manifest.version} previously failed to start; skipped")
@@ -340,7 +366,9 @@ def verify_staged(root: Path, public_key_b64: str | None = None) -> dict:
             if found.is_file() and relative not in known and "__pycache__" not in relative.split("/"):
                 raise UpdateError(f"unexpected file in staged folder: {relative}")
         old_req = base / current / "requirements.txt" if current else None
-        changed = not (old_req and old_req.is_file() and sha256_file(old_req) == manifest.requirements_sha256)
+        # A failed or rolled-back update may have left its packages in the shared environment.
+        changed = (not (old_req and old_req.is_file() and sha256_file(old_req) == manifest.requirements_sha256)
+                   or last_pip_sha256(root) not in (None, manifest.requirements_sha256))
     except (UpdateError, mf.ManifestError, OSError) as exc:
         return {"status": "invalid", "version": version, "reason": str(exc)}
     return {"status": "ready", "version": version, "previous": current,
@@ -386,7 +414,7 @@ def switch_to_staged(root: Path, clock=time.time, public_key_b64: str | None = N
     status = load_status(root)
     status.updated_to = version
     status.updated_notes_he, status.updated_notes_en = manifest.notes_he, manifest.notes_en
-    status.staged = None
+    status.staged = status.available = None
     status.last_error = ""
     save_status(root, status)
     write_log(app_paths.data_root_for_install(root), f"switched from {previous} to {version}", clock)
@@ -411,7 +439,11 @@ def rollback(root: Path, reason: str, clock=time.time) -> dict:
     status.last_error = f"version {current} failed to start and was rolled back: {reason}"
     save_status(root, status)
     write_log(data_dir, f"rolled back from {current} to {target}: {reason}", clock)
-    return {"rolled_back": True, "from": current, "to": target}
+    result = {"rolled_back": True, "from": current, "to": target}
+    requirements = base / target / "requirements.txt"
+    if requirements.is_file() and last_pip_sha256(root) not in (None, sha256_file(requirements)):
+        result["requirements"] = str(requirements)  # the launcher reinstalls the old packages
+    return result
 
 
 # --- app integration -------------------------------------------------------------
@@ -448,12 +480,18 @@ def main(argv=None) -> int:
         if args.command == "prepare":
             # A second launch only opens the running app's page: switching now would be read as
             # a failed start and the new version rejected for good. It stays staged instead.
-            running = app_paths.claim_single_instance(app_paths.data_root_for_install(root))
-            if running is None:
+            data_dir = app_paths.data_root_for_install(root)
+            running = app_paths.claim_single_instance(data_dir)
+            if running is not None:
+                running.close()
+            if running is None or not get_auto_update(data_dir):
                 result = {"status": "none"}
             else:
-                running.close()
                 result = verify_staged(root)
+                if result.get("requirements_changed"):
+                    # Written before pip runs, so a failed or interrupted pip counts too.
+                    app_paths.atomic_write_text(app_dir(root) / PIP_FILE,
+                                                sha256_file(Path(result["requirements"])) + "\n")
         elif args.command == "switch":
             result = switch_to_staged(root)
         elif args.command == "reject":

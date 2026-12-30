@@ -34,6 +34,10 @@ _FALLBACK_ENCODING = "o200k_base"
 # by this assumption; its limits and resulting estimates remain provisional.
 _DEFAULT_MARGIN = 1.15
 
+# Expected ``count`` when no encoding is loadable (an installed app ships none). o200k_base
+# measured 3.6-4.8 bytes per token on English, French, Hebrew, Japanese and Chinese prose.
+_BYTES_PER_TOKEN = 4
+
 
 class TokenCountingError(ValueError):
     """Invalid input to the counter; never includes the text itself."""
@@ -133,7 +137,8 @@ def count_tokens(text, model=None):
       ``model``), ``"tiktoken_estimate_<encoding>"`` (fallback encoding, an
       explicitly labelled estimate -- not exact model counting), or
       ``"byte_upper_bound_estimate"`` if no tiktoken encoding is loadable at
-      all (dependency/cache unavailable).
+      all (dependency/cache unavailable); ``count`` is then a typical
+      bytes-per-token ratio and only ``upper_bound`` is a bound.
     - ``exact``: ``True`` only for ``"tiktoken_exact"``.
     - ``upper_bound``: a safe ceiling for fit/reservation sizing. When exact,
       this equals ``count``; otherwise it is the deterministic
@@ -153,7 +158,7 @@ def count_tokens(text, model=None):
     bound = byte_upper_bound(text)
     encoding = _load_encoding(_FALLBACK_ENCODING)
     if encoding is None:
-        return {"count": bound, "method": "byte_upper_bound_estimate", "exact": False, "upper_bound": bound}
+        return {"count": math.ceil(len(text.encode("utf-8")) / _BYTES_PER_TOKEN), "method": "byte_upper_bound_estimate", "exact": False, "upper_bound": bound}
 
     count = len(encoding.encode(text, disallowed_special=()))
     return {"count": count, "method": f"tiktoken_estimate_{_FALLBACK_ENCODING}",
