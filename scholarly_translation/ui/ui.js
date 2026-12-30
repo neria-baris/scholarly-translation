@@ -63,6 +63,7 @@ const SERVER_EN={
 "טבלת השמות לא נבנתה לפני התרגום (תקציב, כשל בקריאה או תשובה לא תקינה); השמות יירשמו פרק אחר פרק.": "The name table was not built before translation (budget, call failure or invalid response); names will be recorded chapter by chapter.",
 "טבלת השמות: אותה צורה עברית לשמות שונים ({1}); הבדיקה הרוחבית תבדוק זאת.": "Name table: the same Hebrew form for different names ({1}); the cross-chapter review will check this.",
 "מחברת הספר לא עודכנה אחרי פרק {1}: הפרק גדול מדי עבור מודל המחברת.": "The book notebook was not updated after chapter {1}: the chapter is too large for the notebook model.",
+"מחברת הספר, פרק {1}: ל״{2}״ נשמר התרגום הקודם ({3}); הוצע: {4}.": "Book notebook, chapter {1}: \"{2}\" keeps its earlier rendering ({3}); proposed: {4}.",
 "מחברת הספר: עדכון פרק {1} חלקי או לא תקין; ההמשך לא הושפע.": "Book notebook: the update for chapter {1} was partial or invalid; later work was not affected.",
 "הפרקים גדולים מדי עבור מודל הבדיקה": "The chapters are too large for the review model",
 "בניית טבלת השמות של הספר": "Building the book's name table",

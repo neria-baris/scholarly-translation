@@ -110,6 +110,25 @@ class BookNotebookTests(unittest.TestCase):
         self.assertGreaterEqual(len(rep["warnings"]), 5)
         bn.validate_notebook(nb)
 
+    def test_changed_rendering_never_disappears(self):
+        nb, _ = bn.apply_keeper_response(self.nb, resp([
+            add("consciousness", tags=["term"], hebrew_rendering="תודעה"),
+            add("the running joke", tags=["humor"], hebrew_rendering="בדיחה ראשונה")]), 0)
+        term, joke = nb["entries"]
+        nb, rep = bn.apply_keeper_response(nb, resp([
+            {"op": "update", "entry_id": term["entry_id"], "hebrew_rendering": "הכרה"},
+            {"op": "update", "entry_id": joke["entry_id"], "hebrew_rendering": "בדיחה אחרת"}]), 4)
+        term, joke = nb["entries"]
+        self.assertEqual(term["hebrew_rendering"], "תודעה")
+        self.assertEqual(rep["kept_renderings"], [("consciousness", "תודעה", "הכרה")])
+        self.assertEqual((joke["hebrew_rendering"], joke["earlier_renderings"]), ("בדיחה אחרת", ["בדיחה ראשונה"]))
+        self.assertIn("(in earlier chapters: בדיחה ראשונה)", bn._entry_line(joke))
+        # A fuller form of the same rendering is no change of mind.
+        nb, rep = bn.apply_keeper_response(nb, resp([
+            {"op": "update", "entry_id": term["entry_id"], "hebrew_rendering": "תודעה עצמית"}]), 5)
+        self.assertEqual(nb["entries"][0]["hebrew_rendering"], "תודעה עצמית")
+        bn.validate_notebook(nb)
+
     def test_update_supersede_dedupe(self):
         nb, _ = bn.apply_keeper_response(self.nb, resp([add("Ana", match_terms=["Ana"])]), 0)
         eid = nb["entries"][0]["entry_id"]

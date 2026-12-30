@@ -198,6 +198,23 @@ class ChapterGroupTests(unittest.TestCase):
         self.assertEqual(len(groups), 1)
         self.check_partition(structure, groups)
 
+    def test_running_headers_and_contents_lines_are_not_chapters(self):
+        lines = [("heading", "Contents"), ("chapter", "Chapter 1 The War 7"), ("chapter", "Chapter 2 The Peace 90"),
+                 ("chapter", "Chapter 1"), ("paragraph", "a"), ("chapter", "Chapter 1 The War"), ("paragraph", "b"),
+                 ("chapter", "Chapter 1 The War"), ("paragraph", "c"),
+                 ("chapter", "Chapter 2"), ("paragraph", "d"), ("chapter", "Chapter 2 The Peace"), ("paragraph", "e")]
+        nodes, parent = [], None
+        for i, (kind, text) in enumerate(lines):
+            nodes.append({"node_id": str(i), "kind": kind, "text": text,
+                          "parent_node_id": parent if kind == "paragraph" else None})
+            parent = str(i) if kind == "chapter" else parent
+        structure = {"nodes": nodes, "readings": [],
+                     "unit_node_links": [{"unit_id": n["node_id"], "node_ids": [n["node_id"]]} for n in nodes]}
+        units = [{"unit_id": n["node_id"], "text": n["text"], "page_id": "p"} for n in nodes]
+        groups = dd.chapter_groups(structure, units)
+        self.assertEqual(["".join(u["text"] for u in g if len(u["text"]) == 1) for g in groups], ["abc", "de"])
+        self.check_partition({"units": units}, groups)
+
     def test_chapter_nodes_keep_existing_grouping(self):
         structure = structure_for([big("one"), big("two")])
         units = structure["units"]

@@ -1303,3 +1303,6 @@ User asked for a code review, then for eight of its findings to be fixed without
 
 ## 2026-12-30T16:01:07Z | REVIEW-FIXES-2 | the remaining review bugs and slowness fixed
 User: continue to the other bugs and the slowness; also find problematic logic in the translation process, to discuss. Contract audit/contracts/review_fixes_2.md. Conductor; one read-only reviewer for the translation logic (12 findings, nothing changed there; main claims re-checked by the conductor on the saved jobs). Each new test failed before its fix. Full suite, Python 3.12 runtime venv: 1910 tests, 0 failures, 0 skipped (nine parallel parts plus the timing test alone, 51 s wall). On the largest saved job (read-only): name lookup 2.43 -> 0.012 s per unit; /document-job payload 23.7 -> 2.3 MB while running, 8.9 MB when idle. Language and line kinds of all saved books are unchanged. No paid provider calls; no release published.
+
+## 2026-12-30T16:19:15Z | TRANSLATION-LOGIC A
+User: do all eleven discussed items as recommended, and item 10. Contract audit/contracts/translation_logic.md. Conductor alone. Short names stay short; a unit review's issue belongs to its unit; omissions can be cited; labels; shared surname. No paid provider calls.

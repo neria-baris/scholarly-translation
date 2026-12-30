@@ -196,6 +196,57 @@ class NamesCrossQATests(unittest.TestCase):
         order = self.kinds()
         self.assertLess(order.index('cross'), order.index('translate'))
 
+    def reviewing(self, recheck_severity):
+        """Unit reviews ask for WRONG -> RIGHT (MINOR); their recheck finds an issue in the new word."""
+        inner = self.factory(cross_issue_window=99)
+        def make(role, descriptor):
+            def generate(prompt, model):
+                text = str(prompt)
+                translation = text.partition('<HEBREW_TRANSLATION>')[2].partition('</HEBREW_TRANSLATION>')[0]
+                if role != 'semantic_reviewer' or 'Shae' not in text.partition('TARGET_UNIT_IDS')[2]:
+                    return inner(role, descriptor).generate(prompt, model)
+                again = RIGHT in translation
+                if not again and WRONG not in translation:
+                    return inner(role, descriptor).generate(prompt, model)
+                self.calls.append(('recheck' if again else 'review', text))
+                uid = json.loads(re.search(r'TARGET_UNIT_IDS: (\[[^\n]*\])', text).group(1))[0]
+                if 'Shae' not in {u['unit_id']: u['text'] for u in self.structure['units']}[uid]:
+                    return TextGenerationResult('completed', 'VERDICT: PASS\nISSUES: none', {'input': 1, 'output': 1}, model, 0)
+                answer = ('VERDICT: REVISE\nISSUES:\n1. Severity: %s\n   Source span: Shae\n   Translation span: %s\n'
+                          '   Problem: p\n   Suggested correction: %s' % (
+                              (recheck_severity, RIGHT, 'אחר') if again else ('MINOR', WRONG, RIGHT)))
+                return TextGenerationResult('completed', answer, {'input': 1, 'output': 1}, model, 0)
+            return SimpleNamespace(generate=generate)
+        return make
+
+    def test_correction_that_makes_things_worse_is_undone(self):
+        job = self.job()
+        self.execute(job, self.reviewing('MAJOR'))
+        undone = [r for r in job['units'] if any(v['reason'] == 'correction_undone' for v in r['target_versions'])]
+        self.assertTrue(undone)
+        for record in undone:
+            self.assertIn(WRONG, record['target_text'])
+            self.assertIn(RIGHT, record['target_versions'][-1]['text'])     # the corrected text is kept too
+            self.assertTrue(record['unresolved'])
+        self.assertTrue(all('NAMES (binding' in p for p in self.prompts('recheck')))
+        before = len(self.calls)
+        self.execute(job, self.reviewing('MAJOR'))          # nothing is asked or corrected again
+        self.assertEqual(len(self.calls), before)
+
+    def test_notebook_learns_the_corrected_chapter(self):
+        job = self.job()
+        self.execute(job, self.reviewing('MINOR'))
+        self.assertFalse(any(v['reason'] == 'correction_undone' for r in job['units'] for v in r['target_versions']))
+        translation = self.prompts('keeper')[0].partition('## Hebrew translation of this chapter')[2]
+        self.assertIn(RIGHT, translation)
+
+    def test_human_edit_is_never_undone(self):
+        record = {'unit_id': 'u', 'source_text': 'x', 'source_language': 'en', 'target_text': 'שלי', 'human_edited': True,
+                  'target_versions': [{'text': 'קודם', 'reason': 'bounded_model_correction', 'severity': 'MINOR'}]}
+        pipeline._undo_worse_correction({'revision': 0}, record, {'issues': [
+            {'severity': 'CRITICAL', 'translation_span': 'שלי'}]}, None, None)
+        self.assertEqual(record['target_text'], 'שלי')
+
     def test_fast_quality_builds_the_table_but_runs_no_cross_qa(self):
         job = self.job('fast')
         self.execute(job, self.factory())

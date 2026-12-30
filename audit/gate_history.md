@@ -713,3 +713,6 @@ Base afb44eb. Every new test failed before its fix and passes after it. Full sui
 
 ## 2026-12-30T16:01:07Z | REVIEW-FIXES-2 | software acceptance PASS
 Each new test failed before its fix. Full suite, Python 3.12 runtime venv: 1910 tests, 0 failures, 0 skipped (nine parallel parts plus the timing test alone, 51 s wall). On the largest saved job (read-only): name lookup 2.43 -> 0.012 s per unit; /document-job payload 23.7 -> 2.3 MB while running, 8.9 MB when idle. Language and line kinds of all saved books are unchanged. Not exercised: live provider calls, the page in a real browser.
+
+## 2026-12-30T16:19:15Z | TRANSLATION-LOGIC A | software acceptance PASS
+Full suite on a clean checkout of the stage: 1914 tests, 0 failures, 1 skipped (nine parallel parts plus the timing test). Not exercised: the effect of the new prompt wording on a live model.

@@ -64,6 +64,13 @@ def assert_plans_close(case, old, new, tolerance):
         case.assertEqual(old, new)
 
 
+class HeadingBoundaryTests(unittest.TestCase):
+    def test_only_headings_are_good_places_to_cut(self):
+        structure = {'nodes': [{'node_id': k, 'kind': k} for k in ('note', 'quotation', 'section', 'paragraph')],
+                     'unit_node_links': [{'unit_id': k, 'node_ids': [k]} for k in ('note', 'quotation', 'section', 'paragraph')]}
+        self.assertEqual(pipeline._heading_boundaries(structure, ['note', 'quotation', 'section', 'paragraph', 'none']), {2})
+
+
 class PlannerEquivalenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

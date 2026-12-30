@@ -388,6 +388,11 @@ class JobBlocksTests(unittest.TestCase):
         self.assertEqual(pipeline.keeper_output_cap(selection), pipeline.KEEPER_MAX_OUTPUT_TOKENS)
         self.assertEqual(pipeline.keeper_output_cap(selection, 10 ** 9), 100000 // 3)
 
+    def test_reasoning_role_gets_room_for_the_notebook_answer(self):
+        capabilities = SimpleNamespace(reasoning="xhigh", max_output_tokens=128000, usable_context_tokens=400000)
+        selection = SimpleNamespace(model="gpt-6-luna", capabilities=capabilities)
+        self.assertEqual(pipeline.keeper_output_cap(selection), pipeline.KEEPER_MAX_OUTPUT_TOKENS + 16384)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -158,15 +158,28 @@ class LitNotebookTests(unittest.TestCase):
         self.assertLess(second.index('SOURCE_UNITS'), second.index(HEADER))
 
     # (c)
-    def test_checked_qa_prompt_contains_updated_notebook(self):
+    def test_checked_qa_follows_the_chapters_before_not_its_own_draft(self):
         job = self.job('checked')
         self.execute(job, self.factory())
         qa = self.prompts('qa')
         self.assertEqual(len(qa), 2)
-        self.assertIn('Captain Ahab', qa[0])  # chapter 1's QA sees the keeper's chapter-1 update
-        self.assertIn('Summary of chapter 2', qa[1])
+        self.assertNotIn('Summary of chapter 1', qa[0])
+        self.assertIn('Summary of chapter 1', qa[1])
+        self.assertNotIn('Summary of chapter 2', qa[1])
         order = self.kinds()
-        self.assertLess(order.index('keeper'), order.index('qa'))
+        self.assertLess(order.index('qa'), order.index('keeper'))
+        self.assertLess(order.index('keeper'), len(order) - 1 - order[::-1].index('translate'))   # before chapter 2
+
+    def test_later_batch_sees_the_end_of_the_chapter_so_far(self):
+        with unittest.mock.patch.object(pipeline, '_pack_translation',
+                                        side_effect=lambda units, *a: [units[:1], units[1:]] if units[1:] else [units]):
+            self.execute(self.job(), self.factory())
+        first, second, third = self.prompts('translate')[:3]
+        self.assertNotIn('PREVIOUS_PASSAGE', first)
+        self.assertIn('right before these units in this chapter', second)
+        self.assertIn(HEBREW, second.split('PREVIOUS_PASSAGE', 1)[1])
+        self.assertIn('end of the previous chapter', third)
+        self.assertEqual(self.prompts('translate')[3].count('PREVIOUS_PASSAGE'), 1)   # one passage, not both
 
     # (d)
     def test_garbage_keeper_output_degrades_with_visible_note(self):

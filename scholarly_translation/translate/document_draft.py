@@ -44,6 +44,7 @@ from ..core import target_languages
 from . import user_glossary
 from . import context_strategy
 from ..core import document_state as document_state_module
+from ..core import document_structure
 from ..sources import epub_extract
 from ..sources import pdf_extract
 from ..core import segmentation
@@ -92,6 +93,7 @@ MAX_PAGES = 2_000
 MAX_BUDGET_USD = None
 BUDGET_REQUIRED_MESSAGE = "יש להגדיר תקציב מרבי למסמך (מספר חיובי) לפני תרגום בתשלום."
 MIN_CHAPTER_CHARS = 1500
+_JAPANESE_CHAPTER_RE = re.compile(r"\u7b2c\s*\S+?\s*[\u90e8\u7ae0]")
 LANGUAGES = {"auto", "en", "fr", "ja"}
 QUALITY_MODES = {"fast", "checked", "thorough"}
 MODEL_CHOICES = {"auto", "configured"}
@@ -242,8 +244,8 @@ _EPUB_ERROR_MESSAGES = {
 def chapter_groups(structure, units):
     """Pure partition of ``units`` (document order) into contiguous groups.
 
-    Units with an enclosing chapter/part node are grouped by that node
-    (historical behaviour). When no unit has one and the structure is of
+    Units with an enclosing chapter/part node are grouped by the chapter it names
+    (a repeated heading continues it). When no unit has one and the structure is of
     EPUB ("digital-text") origin, each spine document (``page_id``) is a
     boundary and documents shorter than ``MIN_CHAPTER_CHARS`` merge forward
     into the next group (a small final group merges backward). Other
@@ -251,7 +253,7 @@ def chapter_groups(structure, units):
     keys = []
     for unit in units:
         node = context_strategy.find_enclosing_chapter_node(structure, unit)
-        keys.append(node["node_id"] if node else None)
+        keys.append(_chapter_label(node) if node else None)
     if units and all(key is None for key in keys) and _is_epub_structure(structure):
         return _spine_groups(units)
     groups, current_key, current = [], object(), []
@@ -262,7 +264,36 @@ def chapter_groups(structure, units):
         current_key, current = key, current + [unit]
     if current:
         groups.append(current)
-    return groups
+    return _join_bare_headings(structure, groups)
+
+
+def _chapter_label(node):
+    """What names a chapter: its number when it has one, so a running header ("Chapter 1 The War",
+    repeated on every page) continues the chapter it names."""
+    text = " ".join((node.get("text") or "").casefold().split())
+    numbered = _JAPANESE_CHAPTER_RE.match(text)
+    if numbered:
+        return numbered.group(0)
+    word, _, rest = text.partition(" ")
+    number = document_structure._HEADING_NUMBER_RE.match(rest)
+    return word + " " + number.group(0) if number else text or node["node_id"]
+
+
+def _join_bare_headings(structure, groups):
+    """A group without any text of its own (a contents line, a part title) joins the next group."""
+    kinds = {n["node_id"]: n["kind"] for n in structure.get("nodes", [])}
+    bare = chapter_pipeline.HEADING_KINDS | {"page_furniture"}
+    has_text = {l["unit_id"] for l in structure.get("unit_node_links", [])
+                if not l["node_ids"] or any(kinds.get(i) not in bare for i in l["node_ids"])}
+    joined, pending = [], []
+    for group in groups:
+        pending = pending + group
+        if any(unit["unit_id"] in has_text for unit in group):
+            joined.append(pending)
+            pending = []
+    if pending:
+        joined[-1:] = [joined[-1] + pending] if joined else [pending]
+    return joined
 
 
 def _is_epub_structure(structure):

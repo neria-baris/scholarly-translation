@@ -29,6 +29,8 @@ For literary text, also treat as fidelity issues (not as style preferences):
 
 Do not flag harmless {{T:TARGET}} stylistic variation, and do not nitpick style.
 
+SOURCE_TARGET may begin or end in the middle of a sentence, where the source breaks at a page. Then the translation does too: that is not an omission, and a correction never completes the sentence.
+
 Classify each real issue as:
 - CRITICAL — changes the claim, event, speaker, or argument materially;
 - MAJOR — significant loss/addition/interpretive or terminology problem;

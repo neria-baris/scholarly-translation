@@ -16,6 +16,7 @@ import unicodedata
 from pathlib import Path
 
 from ..core.target_languages import localize
+from .name_table import plain_form
 
 SCHEMA = "book-notebook@1"
 SUGGESTED_TAGS = (
@@ -66,6 +67,7 @@ MAX_TITLE = 120
 MAX_NOTE = 2000
 MAX_RENDERING = 600
 MAX_MATCH_TERMS = 24
+MAX_EARLIER_RENDERINGS = 3
 MAX_MATCH_TERM_LEN = 60
 MAX_SUMMARY = 5000
 MAX_STORY = 60000  # safety bound only; the summary keeps every thread the book needs
@@ -421,6 +423,23 @@ def _shadowed_ids(entries):
             and any(_norm_text(t) in human for t in e["match_terms"])}
 
 
+_TERM_TAGS = {"term", "key-word"}
+
+
+def _set_rendering(entry, rendering, rep):
+    """A changed rendering never disappears silently: a term with one form keeps it (reported in
+    ``rep["kept_renderings"]``); other entries keep their last earlier renderings, which prompts show."""
+    old = entry["hebrew_rendering"]
+    plain_old, plain_new = _norm_text(plain_form(old)), _norm_text(plain_form(rendering))
+    if old and plain_old not in plain_new:
+        if rendering and _TERM_TAGS & set(entry["tags"]) and not re.search("[;,/]", old):
+            rep.setdefault("kept_renderings", []).append((entry["title"], old, rendering))
+            return
+        earlier = [r for r in entry.get("earlier_renderings", []) if r not in (old, rendering)]
+        entry["earlier_renderings"] = (earlier + [old])[-MAX_EARLIER_RENDERINGS:]
+    entry["hebrew_rendering"] = rendering
+
+
 def _protected(entry):
     return bool(entry.get("pinned")) or entry.get("origin") == "human"
 
@@ -483,7 +502,7 @@ def _apply_op(nb, op, i, chapter, by_id, by_title, rep):
         if isinstance(op.get("note"), str):
             target["note"] = _clip(op["note"], MAX_NOTE)
         if isinstance(op.get("hebrew_rendering"), str):
-            target["hebrew_rendering"] = _clip(op["hebrew_rendering"], MAX_RENDERING)
+            _set_rendering(target, _clip(op["hebrew_rendering"], MAX_RENDERING), rep)
         terms = _norm_terms(op.get("match_terms"))
         if terms:
             target["match_terms"] = _norm_terms(list(target["match_terms"]) + terms)
@@ -547,6 +566,8 @@ def _entry_line(e, with_id=False):
             ", ".join(e["tags"]), e["title"], e["note"])
     if e.get("hebrew_rendering"):
         line += localize(" ({{T:TARGET}}: ") + e["hebrew_rendering"] + ")"
+    if e.get("earlier_renderings"):
+        line += " (in earlier chapters: " + " | ".join(e["earlier_renderings"]) + ")"
     if with_id:
         line += " {entry_id: %s}" % e["entry_id"]
     return line
