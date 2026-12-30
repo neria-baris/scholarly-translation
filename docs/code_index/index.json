@@ -2127,7 +2127,7 @@
    "scholarly_translation/translate/name_table.py",
    "scholarly_translation/budget/token_counting.py",
    "import",
-   441
+   440
   ],
   [
    "scholarly_translation/translate/name_table.py",
@@ -2145,13 +2145,13 @@
    "scholarly_translation/translate/name_table.py",
    "scholarly_translation/translate/book_notebook.py",
    "import",
-   338
+   337
   ],
   [
    "scholarly_translation/translate/name_table.py",
    "scholarly_translation/translate/book_notebook.py",
    "import",
-   347
+   346
   ],
   [
    "scholarly_translation/translate/term_correction.py",
@@ -8262,7 +8262,7 @@
    "kind": "python",
    "lines": 2564,
    "purpose": "Chapter planning and bounded, journalled execution. All outputs are drafts.",
-   "sha256": "c8d3f8d3faafdc365b34f17c7ad421860489a2b028f5f35816fb0bf18eb31c56"
+   "sha256": "621d28d4ead4ddda9f49808e888f3ae470272678fab75993a0b19a72339754ce"
   },
   "scholarly_translation/translate/context_strategy.py": {
    "kind": "python",
@@ -8290,9 +8290,9 @@
   },
   "scholarly_translation/translate/name_table.py": {
    "kind": "python",
-   "lines": 527,
+   "lines": 526,
    "purpose": "Book name table (``name-table@1``): one binding Hebrew form per name.",
-   "sha256": "4e491bdf6632c773ef201cdeb56c00175153ff2972c954b06f47469335622c92"
+   "sha256": "91d43258dcc21e05b3132cd17dc79c70b4c74445331f9f95d041731d007a7972"
   },
   "scholarly_translation/translate/term_correction.py": {
    "kind": "python",
@@ -9210,7 +9210,7 @@
    "kind": "python",
    "lines": 386,
    "purpose": "",
-   "sha256": "78e5167691fd73acbf35f0a3d61c9499c4e8c430d5e6b1e13ca78c3a5f50aae1"
+   "sha256": "e9b5c1b99b1d1e5888a2ca9a8a7ba4dc37540975014f2ad6cff8870340f39039"
   },
   "tests/translate/test_names_crossqa_integration.py": {
    "kind": "python",
@@ -40780,7 +40780,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 338,
+     "line": 337,
      "module": "",
      "names": [
       "book_notebook"
@@ -40797,7 +40797,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 347,
+     "line": 346,
      "module": "",
      "names": [
       "book_notebook"
@@ -40814,7 +40814,7 @@
      "how": "relative",
      "lazy": true,
      "level": 2,
-     "line": 441,
+     "line": 440,
      "module": "budget",
      "names": [
       "token_counting"
@@ -40932,174 +40932,174 @@
     {
      "decorators": [],
      "doc": "Capitalized words/sequences for the name-table prompt; ``[]`` for uncased languages.",
-     "end": 192,
+     "end": 191,
      "kind": "function",
      "name": "name_candidates",
      "qual": "name_candidates",
-     "sig": "def name_candidates(texts, language, limit=400, min_count=2, snippet_chars=0)",
+     "sig": "def name_candidates(texts, language, limit=400, min_count=2)",
      "start": 137
     },
     {
      "decorators": [],
      "doc": "Prompt for one source-pass step: consecutive ORIGINAL chapters ``[{\"index\",\"source\"}]``.",
-     "end": 281,
+     "end": 280,
      "kind": "function",
      "name": "build_source_pass_prompt",
      "qual": "build_source_pass_prompt",
      "sig": "def build_source_pass_prompt(chapters, names_text, candidates, profile_id, source_language, ask_voice=False)",
-     "start": 253
+     "start": 252
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 318,
+     "end": 317,
      "kind": "function",
      "name": "_clean_entry",
      "qual": "_clean_entry",
      "sig": "def _clean_entry(item, origin)",
-     "start": 286
+     "start": 285
     },
     {
      "decorators": [],
      "doc": "``value`` (model output) -> ``(entries, dropped)``; never raises.",
-     "end": 334,
+     "end": 333,
      "kind": "function",
      "name": "parse_names",
      "qual": "parse_names",
      "sig": "def parse_names(value, origin='prepass')",
-     "start": 321
+     "start": 320
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 342,
+     "end": 341,
      "kind": "function",
      "name": "parse_prepass_response",
      "qual": "parse_prepass_response",
      "sig": "def parse_prepass_response(raw)",
-     "start": 337
+     "start": 336
     },
     {
      "decorators": [],
      "doc": "The optional ``voice`` of a first source-pass answer -> cleaned dict or ``None``; never raises.",
-     "end": 377,
+     "end": 376,
      "kind": "function",
      "name": "parse_voice",
      "qual": "parse_voice",
      "sig": "def parse_voice(raw)",
-     "start": 345
+     "start": 344
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 385,
+     "end": 384,
      "kind": "function",
      "name": "_add_warning",
      "qual": "_add_warning",
      "sig": "def _add_warning(table, text)",
-     "start": 382
+     "start": 381
     },
     {
      "decorators": [],
      "doc": "Add-only merge; returns ``(new_table, report)`` and never mutates the inputs.",
-     "end": 435,
+     "end": 434,
      "kind": "function",
      "name": "merge_names",
      "qual": "merge_names",
      "sig": "def merge_names(table, entries, chapter_index, origin)",
-     "start": 388
+     "start": 387
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 442,
+     "end": 441,
      "kind": "function",
      "name": "_default_count",
      "qual": "_default_count",
      "sig": "def _default_count(text)",
-     "start": 440
+     "start": 439
     },
     {
      "decorators": [
       "functools.lru_cache(maxsize=8)"
      ],
      "doc": "",
-     "end": 448,
+     "end": 447,
      "kind": "function",
      "name": "_search_text",
      "qual": "_search_text",
      "sig": "def _search_text(text, ignore_case)",
-     "start": 446
+     "start": 445
     },
     {
      "decorators": [],
      "doc": "``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no",
-     "end": 465,
+     "end": 464,
      "kind": "function",
      "name": "_occurs",
      "qual": "_occurs",
      "sig": "def _occurs(form, text, ignore_case=False)",
-     "start": 451
+     "start": 450
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 471,
+     "end": 470,
      "kind": "function",
      "name": "_line",
      "qual": "_line",
      "sig": "def _line(e, hebrew)",
-     "start": 468
+     "start": 467
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 477,
+     "end": 476,
      "kind": "function",
      "name": "_alike_key",
      "qual": "_alike_key",
      "sig": "def _alike_key(hebrew)",
-     "start": 474
+     "start": 473
     },
     {
      "decorators": [],
      "doc": "Plain forms, except where two different stored forms would read alike without niqqud.",
-     "end": 486,
+     "end": 485,
      "kind": "function",
      "name": "_shown_forms",
      "qual": "_shown_forms",
      "sig": "def _shown_forms(entries)",
-     "start": 480
+     "start": 479
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 510,
+     "end": 509,
      "kind": "function",
      "name": "render_names",
      "qual": "render_names",
      "sig": "def render_names(table, text=None, token_budget=None, count_tokens=None)",
-     "start": 489
+     "start": 488
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 514,
+     "end": 513,
      "kind": "function",
      "name": "_cell",
      "qual": "_cell",
      "sig": "def _cell(value)",
-     "start": 513
+     "start": 512
     },
     {
      "decorators": [],
      "doc": "The table as a Markdown section for the notebook download; \"\" when it has no entries.",
-     "end": 527,
+     "end": 526,
      "kind": "function",
      "name": "render_markdown",
      "qual": "render_markdown",
      "sig": "def render_markdown(table)",
-     "start": 517
+     "start": 516
     }
    ],
    "syspath": []
@@ -104663,5 +104663,5 @@
    "invokes": []
   }
  },
- "sources_digest": "5d3c1b337845f748eee3a41c0eeebab66694a6a67b0d6d50610fa42609e3a3c1"
+ "sources_digest": "c3450a7e21e846f3793efc6c71344bb150073e482e2056aca468f8f2fd8ef994"
 }

@@ -702,7 +702,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 566 tracked file
 | [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1183 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 300 lines | Versioned scholarly terminology glossary. |
 | [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 334 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
-| [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 527 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
+| [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 526 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
 | [term_correction.py](files/scholarly_translation/translate/term_correction.py.md) | python | 218 lines | Correct one name or term inside a book that is being, or was, translated (TRANSLATION-LOGIC D). |
 | [translation.py](files/scholarly_translation/translate/translation.py.md) | python | 715 lines | Gate 7: smallest source-bound scholarly translation job. |
 | [translation_memory.py](files/scholarly_translation/translate/translation_memory.py.md) | python | 163 lines | Exact source-bound, human-approved translation memory. |

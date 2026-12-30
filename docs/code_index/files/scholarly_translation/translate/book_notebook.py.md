@@ -49,8 +49,8 @@
 ## Imported by
 
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 14, import)
-- [scholarly_translation/translate/name_table.py](name_table.py.md) (line 338, import)
-- [scholarly_translation/translate/name_table.py](name_table.py.md) (line 347, import)
+- [scholarly_translation/translate/name_table.py](name_table.py.md) (line 337, import)
+- [scholarly_translation/translate/name_table.py](name_table.py.md) (line 346, import)
 - [scholarly_translation/translate/term_correction.py](term_correction.py.md) (line 13, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1209, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 10, import)

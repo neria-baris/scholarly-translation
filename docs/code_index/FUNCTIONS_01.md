@@ -122,10 +122,10 @@
 | `_accumulate_arm_metrics` | function | `_accumulate_arm_metrics` | [scholarly_translation/review/evaluation.py:290](../../scholarly_translation/review/evaluation.py#L290) | Compute one metrics block from a list of (unit, arm) pairs sharing an arm_id (optionally one language). |
 | `_adapter` | method | `PlanSettleTests._adapter` | [tests/budget/test_runtime_controls.py:465](../../tests/budget/test_runtime_controls.py#L465) |  |
 | `_add_source` | method | `LearningService._add_source` | [scholarly_translation/learning/service.py:141](../../scholarly_translation/learning/service.py#L141) |  |
-| `_add_warning` | function | `_add_warning` | [scholarly_translation/translate/name_table.py:382](../../scholarly_translation/translate/name_table.py#L382) |  |
+| `_add_warning` | function | `_add_warning` | [scholarly_translation/translate/name_table.py:381](../../scholarly_translation/translate/name_table.py#L381) |  |
 | `_added_dash` | function | `_added_dash` | [scholarly_translation/review/output_checks.py:89](../../scholarly_translation/review/output_checks.py#L89) |  |
 | `_adds_niqqud_only` | function | `_adds_niqqud_only` | [scholarly_translation/review/cross_chapter_qa.py:116](../../scholarly_translation/review/cross_chapter_qa.py#L116) | True when the correction is the span with niqqud added (removing niqqud is a real fix). |
-| `_alike_key` | function | `_alike_key` | [scholarly_translation/translate/name_table.py:474](../../scholarly_translation/translate/name_table.py#L474) |  |
+| `_alike_key` | function | `_alike_key` | [scholarly_translation/translate/name_table.py:473](../../scholarly_translation/translate/name_table.py#L473) |  |
 | `_Analysis` | class | `_Analysis` | [scholarly_translation/comics/detect.py:147](../../scholarly_translation/comics/detect.py#L147) |  |
 | `_anchor_box` | function | `_anchor_box` | [scholarly_translation/core/article_layout.py:73](../../scholarly_translation/core/article_layout.py#L73) | The anchor's box, or None. A word the vision review of a scan changed carries the box of |
 | `_annotation` | function | `_annotation` | [tests/review/test_evaluation.py:21](../../tests/review/test_evaluation.py#L21) |  |
@@ -230,7 +230,7 @@
 | `_catalogue_selection` | function | `_catalogue_selection` | [scholarly_translation/comics/pipeline.py:1343](../../scholarly_translation/comics/pipeline.py#L1343) |  |
 | `_category` | function | `_category` | [scholarly_translation/comics/review.py:202](../../scholarly_translation/comics/review.py#L202) |  |
 | `_cell` | function | `_cell` | [scholarly_translation/comics/pipeline.py:1108](../../scholarly_translation/comics/pipeline.py#L1108) |  |
-| `_cell` | function | `_cell` | [scholarly_translation/translate/name_table.py:513](../../scholarly_translation/translate/name_table.py#L513) |  |
+| `_cell` | function | `_cell` | [scholarly_translation/translate/name_table.py:512](../../scholarly_translation/translate/name_table.py#L512) |  |
 | `_changes_nothing` | function | `_changes_nothing` | [scholarly_translation/review/review_qa.py:344](../../scholarly_translation/review/review_qa.py#L344) | The correction repeats the span, as it stands in the text or as the model cited it. |
 | `_chapter_body` | function | `_chapter_body` | [scholarly_translation/learning/export.py:211](../../scholarly_translation/learning/export.py#L211) |  |
 | `_chapter_ids` | method | `LearningService._chapter_ids` | [scholarly_translation/learning/service.py:71](../../scholarly_translation/learning/service.py#L71) |  |
@@ -267,7 +267,7 @@
 | `_clean` | function | `_clean` | [scholarly_translation/translate/chapter_pipeline.py:106](../../scholarly_translation/translate/chapter_pipeline.py#L106) | The mechanical clean-up of new books; a book begun before it keeps one style. |
 | `_clean` | function | `_clean` | [scholarly_translation/translate/user_glossary.py:35](../../scholarly_translation/translate/user_glossary.py#L35) |  |
 | `_clean_and_letter` | method | `SignEditor._clean_and_letter` | [scholarly_translation/comics/edit.py:239](../../scholarly_translation/comics/edit.py#L239) | Fallback with a located quadrilateral: clean only the lettering polygon (locally on a |
-| `_clean_entry` | function | `_clean_entry` | [scholarly_translation/translate/name_table.py:286](../../scholarly_translation/translate/name_table.py#L286) |  |
+| `_clean_entry` | function | `_clean_entry` | [scholarly_translation/translate/name_table.py:285](../../scholarly_translation/translate/name_table.py#L285) |  |
 | `_clean_text` | function | `_clean_text` | [scholarly_translation/comics/model.py:403](../../scholarly_translation/comics/model.py#L403) |  |
 | `_clear_keeper_notes` | function | `_clear_keeper_notes` | [scholarly_translation/translate/chapter_pipeline.py:957](../../scholarly_translation/translate/chapter_pipeline.py#L957) | A successful keeper update of chapter ``index`` retires that chapter's earlier failure notes. |
 | `_clip` | function | `_clip` | [scholarly_translation/translate/book_notebook.py:89](../../scholarly_translation/translate/book_notebook.py#L89) |  |
@@ -316,7 +316,7 @@
 | `_decode_signature` | function | `_decode_signature` | [scholarly_translation/update/manifest.py:122](../../scholarly_translation/update/manifest.py#L122) |  |
 | `_decode_with_repair` | function | `_decode_with_repair` | [scholarly_translation/translate/book_notebook.py:211](../../scholarly_translation/translate/book_notebook.py#L211) | raw_decode at ``start``; delete a stray ] or } at the error position (<= 4 times). |
 | `_default_account` | function | `_default_account` | [scholarly_translation/ui/web_ui.py:52](../../scholarly_translation/ui/web_ui.py#L52) | The production Google account object, or None when the feature is unavailable |
-| `_default_count` | function | `_default_count` | [scholarly_translation/translate/name_table.py:440](../../scholarly_translation/translate/name_table.py#L440) |  |
+| `_default_count` | function | `_default_count` | [scholarly_translation/translate/name_table.py:439](../../scholarly_translation/translate/name_table.py#L439) |  |
 | `_default_counter` | function | `_default_counter` | [scholarly_translation/translate/book_notebook.py:545](../../scholarly_translation/translate/book_notebook.py#L545) |  |
 | `_default_openai_account` | function | `_default_openai_account` | [scholarly_translation/ui/web_ui.py:65](../../scholarly_translation/ui/web_ui.py#L65) | The production OpenAI account object, or None when the feature is unavailable |
 | `_default_provider` | function | `_default_provider` | [scholarly_translation/models/adapter.py:950](../../scholarly_translation/models/adapter.py#L950) |  |
@@ -548,7 +548,7 @@
 | `_lettering` | function | `_lettering` | [scholarly_translation/comics/detect.py:386](../../scholarly_translation/comics/detect.py#L386) | ``(core, grow)``: glyph components of the lettering block in ``box`` (crop |
 | `_level_by_id` | function | `_level_by_id` | [scholarly_translation/learning/planner.py:21](../../scholarly_translation/learning/planner.py#L21) |  |
 | `_light_runs` | function | `_light_runs` | [scholarly_translation/comics/detect.py:485](../../scholarly_translation/comics/detect.py#L485) |  |
-| `_line` | function | `_line` | [scholarly_translation/translate/name_table.py:468](../../scholarly_translation/translate/name_table.py#L468) |  |
+| `_line` | function | `_line` | [scholarly_translation/translate/name_table.py:467](../../scholarly_translation/translate/name_table.py#L467) |  |
 | `_line_blocks` | function | `_line_blocks` | [scholarly_translation/sources/pdf_extract.py:49](../../scholarly_translation/sources/pdf_extract.py#L49) | The line's ``[x0, x1]`` stretches of characters, cut at gaps as wide as a gutter. |
 | `_line_box` | function | `_line_box` | [scholarly_translation/sources/pdf_extract.py:130](../../scholarly_translation/sources/pdf_extract.py#L130) |  |
 | `_line_gap` | function | `_line_gap` | [scholarly_translation/core/article_layout.py:141](../../scholarly_translation/core/article_layout.py#L141) | Document-wide normal gap between consecutive lines (gaps under two body heights). |
@@ -639,7 +639,7 @@
 | `_numeric_entity` | function | `_numeric_entity` | [scholarly_translation/sources/epub_archive.py:79](../../scholarly_translation/sources/epub_archive.py#L79) |  |
 | `_object` | function | `_object` | [scholarly_translation/comics/model.py:137](../../scholarly_translation/comics/model.py#L137) |  |
 | `_object` | function | `_object` | [scholarly_translation/models/config.py:34](../../scholarly_translation/models/config.py#L34) |  |
-| `_occurs` | function | `_occurs` | [scholarly_translation/translate/name_table.py:451](../../scholarly_translation/translate/name_table.py#L451) | ``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no |
+| `_occurs` | function | `_occurs` | [scholarly_translation/translate/name_table.py:450](../../scholarly_translation/translate/name_table.py#L450) | ``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no |
 | `_ocr_page` | function | `_ocr_page` | [scholarly_translation/sources/ocr.py:234](../../scholarly_translation/sources/ocr.py#L234) |  |
 | `_open_runtime_controls` | function | `_open_runtime_controls` | [scholarly_translation/__main__.py:584](../../scholarly_translation/__main__.py#L584) | Open (or create) a control store and build its budget/cache for one call site. |
 | `_openai_image_client` | function | `_openai_image_client` | [scholarly_translation/comics/pipeline.py:1330](../../scholarly_translation/comics/pipeline.py#L1330) | OpenAI client for image edits; the key comes from OPENAI_API_KEY or the saved key store. |
@@ -864,7 +864,7 @@
 | `_schedule` | method | `LearningService._schedule` | [scholarly_translation/learning/service.py:718](../../scholarly_translation/learning/service.py#L718) |  |
 | `_schedule_auto_retry` | method | `DocumentJobs._schedule_auto_retry` | [scholarly_translation/translate/document_draft.py:1017](../../scholarly_translation/translate/document_draft.py#L1017) | Apply the user's standing rule (job_blocks.auto_decision) to a job that |
 | `_scope_set` | function | `_scope_set` | [scholarly_translation/account/openai_auth.py:117](../../scholarly_translation/account/openai_auth.py#L117) |  |
-| `_search_text` | function | `_search_text` | [scholarly_translation/translate/name_table.py:446](../../scholarly_translation/translate/name_table.py#L446) |  |
+| `_search_text` | function | `_search_text` | [scholarly_translation/translate/name_table.py:445](../../scholarly_translation/translate/name_table.py#L445) |  |
 | `_section` | function | `_section` | [scholarly_translation/learning/generation.py:65](../../scholarly_translation/learning/generation.py#L65) |  |
 | `_section` | function | `_section` | [scholarly_translation/learning/lesson.py:37](../../scholarly_translation/learning/lesson.py#L37) |  |
 | `_section` | function | `_section` | [tests/ui/test_keys_in_dialog.py:10](../../tests/ui/test_keys_in_dialog.py#L10) |  |
@@ -893,7 +893,7 @@
 | `_shared_words` | function | `_shared_words` | [scholarly_translation/translate/term_correction.py:79](../../scholarly_translation/translate/term_correction.py#L79) | ``{"words", "sources"}``: changed words that other names hold too (a family's surname), so |
 | `_short_unit` | function | `_short_unit` | [scholarly_translation/translate/chapter_pipeline.py:499](../../scholarly_translation/translate/chapter_pipeline.py#L499) | Headings and labels (at most three words; a Japanese character counts as a word): |
 | `_shorter` | function | `_shorter` | [scholarly_translation/translate/book_notebook.py:587](../../scholarly_translation/translate/book_notebook.py#L587) |  |
-| `_shown_forms` | function | `_shown_forms` | [scholarly_translation/translate/name_table.py:480](../../scholarly_translation/translate/name_table.py#L480) | Plain forms, except where two different stored forms would read alike without niqqud. |
+| `_shown_forms` | function | `_shown_forms` | [scholarly_translation/translate/name_table.py:479](../../scholarly_translation/translate/name_table.py#L479) | Plain forms, except where two different stored forms would read alike without niqqud. |
 | `_sign_in_page` | function | `_sign_in_page` | [scholarly_translation/ui/web_ui.py:97](../../scholarly_translation/ui/web_ui.py#L97) |  |
 | `_single_image_document` | method | `FakeEngineOutcomeTests._single_image_document` | [tests/sources/test_ocr.py:149](../../tests/sources/test_ocr.py#L149) |  |
 | `_single_page_structure` | function | `_single_page_structure` | [tests/core/test_document_state.py:32](../../tests/core/test_document_state.py#L32) |  |
@@ -1178,7 +1178,7 @@
 | `build_semantic_review_request` | function | `build_semantic_review_request` | [scholarly_translation/review/semantic_review.py:296](../../scholarly_translation/review/semantic_review.py#L296) | Bind a Gate-7 draft to its canonical source/policy identity before any provider call. |
 | `build_semantic_review_request_for_role` | function | `build_semantic_review_request_for_role` | [scholarly_translation/review/semantic_review.py:385](../../scholarly_translation/review/semantic_review.py#L385) |  |
 | `build_setup_exe` | function | `build_setup_exe` | [scripts/release/build_release.py:167](../../scripts/release/build_release.py#L167) | Compile the self-extracting Setup.exe with the Setup zip embedded. |
-| `build_source_pass_prompt` | function | `build_source_pass_prompt` | [scholarly_translation/translate/name_table.py:253](../../scholarly_translation/translate/name_table.py#L253) | Prompt for one source-pass step: consecutive ORIGINAL chapters ``[{"index","source"}]``. |
+| `build_source_pass_prompt` | function | `build_source_pass_prompt` | [scholarly_translation/translate/name_table.py:252](../../scholarly_translation/translate/name_table.py#L252) | Prompt for one source-pass step: consecutive ORIGINAL chapters ``[{"index","source"}]``. |
 | `build_structure` | function | `build_structure` | [scholarly_translation/core/segmentation.py:299](../../scholarly_translation/core/segmentation.py#L299) | Build logical nodes and semantic units (schema 2). |
 | `build_structure_v2` | function | `build_structure_v2` | [scholarly_translation/core/document_structure.py:657](../../scholarly_translation/core/document_structure.py#L657) |  |
 | `build_translation_adapter` | function | `build_translation_adapter` | [scholarly_translation/models/adapter.py:959](../../scholarly_translation/models/adapter.py#L959) | Build exactly the configured adapter; never substitutes a fallback. |
@@ -1886,7 +1886,7 @@
 | `MathTextTests` | class | `MathTextTests` | [tests/translate/test_scholarly_math.py:149](../../tests/translate/test_scholarly_math.py#L149) |  |
 | `MemoryError` | class | `MemoryError` | [scholarly_translation/translate/translation_memory.py:26](../../scholarly_translation/translate/translation_memory.py#L26) | Invalid translation-memory contract input; messages exclude supplied source text. |
 | `MemoryStore` | class | `MemoryStore` | [tests/models/test_key_store.py:24](../../tests/models/test_key_store.py#L24) |  |
-| `merge_names` | function | `merge_names` | [scholarly_translation/translate/name_table.py:388](../../scholarly_translation/translate/name_table.py#L388) | Add-only merge; returns ``(new_table, report)`` and never mutates the inputs. |
+| `merge_names` | function | `merge_names` | [scholarly_translation/translate/name_table.py:387](../../scholarly_translation/translate/name_table.py#L387) | Add-only merge; returns ``(new_table, report)`` and never mutates the inputs. |
 | `merge_notebook` | function | `merge_notebook` | [scholarly_translation/comics/model.py:554](../../scholarly_translation/comics/model.py#L554) | Notebook with ``updates`` merged in, and the warnings. Earlier decisions win: an update |
 | `merge_reviewed_entry` | function | `merge_reviewed_entry` | [scholarly_translation/sources/scanned_ocr.py:200](../../scholarly_translation/sources/scanned_ocr.py#L200) | OCR page entry carrying the reviewed text. Words that match the Tesseract |
 | `merge_vocabulary` | function | `merge_vocabulary` | [scholarly_translation/learning/vocabulary.py:72](../../scholarly_translation/learning/vocabulary.py#L72) |  |
@@ -2024,10 +2024,10 @@
 | `parse_entries` | function | `parse_entries` | [scholarly_translation/learning/dictionary.py:69](../../scholarly_translation/learning/dictionary.py#L69) | Entries for eligible lexical ids (first one wins); invalid rows are dropped. |
 | `parse_lesson` | function | `parse_lesson` | [scholarly_translation/learning/lesson.py:139](../../scholarly_translation/learning/lesson.py#L139) | Strict JSON shape; examples that are not grounded in the chapter are dropped and counted. |
 | `parse_manifest` | function | `parse_manifest` | [scholarly_translation/update/manifest.py:174](../../scholarly_translation/update/manifest.py#L174) | Validate manifest JSON (call only after the signature verified). |
-| `parse_names` | function | `parse_names` | [scholarly_translation/translate/name_table.py:321](../../scholarly_translation/translate/name_table.py#L321) | ``value`` (model output) -> ``(entries, dropped)``; never raises. |
+| `parse_names` | function | `parse_names` | [scholarly_translation/translate/name_table.py:320](../../scholarly_translation/translate/name_table.py#L320) | ``value`` (model output) -> ``(entries, dropped)``; never raises. |
 | `parse_pages` | function | `parse_pages` | [scholarly_translation/comics/pipeline.py:91](../../scholarly_translation/comics/pipeline.py#L91) | ``"1-5,8"`` -> sorted set of 1-based page numbers (None = all pages). |
 | `parse_placement` | function | `parse_placement` | [scholarly_translation/comics/model.py:502](../../scholarly_translation/comics/model.py#L502) | Validator: every number once; a wrong placement carries a corrected 0..1000 box. |
-| `parse_prepass_response` | function | `parse_prepass_response` | [scholarly_translation/translate/name_table.py:337](../../scholarly_translation/translate/name_table.py#L337) |  |
+| `parse_prepass_response` | function | `parse_prepass_response` | [scholarly_translation/translate/name_table.py:336](../../scholarly_translation/translate/name_table.py#L336) |  |
 | `parse_quad` | function | `parse_quad` | [scholarly_translation/comics/edit.py:430](../../scholarly_translation/comics/edit.py#L430) | Validator: four corners in 0..1000, a non-degenerate quadrilateral. |
 | `parse_recognition` | function | `parse_recognition` | [scholarly_translation/comics/model.py:188](../../scholarly_translation/comics/model.py#L188) | Validator for the recognition answer. Returns ``{"regions", "summary", "characters"}``. |
 | `parse_reread` | function | `parse_reread` | [scholarly_translation/comics/review.py:298](../../scholarly_translation/comics/review.py#L298) |  |
@@ -2038,7 +2038,7 @@
 | `parse_translation` | function | `parse_translation` | [scholarly_translation/comics/model.py:456](../../scholarly_translation/comics/model.py#L456) | Validator for the translation answer: every id exactly once, no extras, non-empty text |
 | `parse_version` | function | `parse_version` | [scholarly_translation/update/manifest.py:60](../../scholarly_translation/update/manifest.py#L60) |  |
 | `parse_vision_text` | function | `parse_vision_text` | [scholarly_translation/sources/scanned_ocr.py:187](../../scholarly_translation/sources/scanned_ocr.py#L187) | Validator for the reviewer's answer: non-empty source-language page text. |
-| `parse_voice` | function | `parse_voice` | [scholarly_translation/translate/name_table.py:345](../../scholarly_translation/translate/name_table.py#L345) | The optional ``voice`` of a first source-pass answer -> cleaned dict or ``None``; never raises. |
+| `parse_voice` | function | `parse_voice` | [scholarly_translation/translate/name_table.py:344](../../scholarly_translation/translate/name_table.py#L344) | The optional ``voice`` of a first source-pass answer -> cleaned dict or ``None``; never raises. |
 | `parse_xml` | function | `parse_xml` | [scholarly_translation/sources/epub_archive.py:102](../../scholarly_translation/sources/epub_archive.py#L102) |  |
 | `ParseRecognitionTests` | class | `ParseRecognitionTests` | [tests/comics/test_comic_model.py:90](../../tests/comics/test_comic_model.py#L90) |  |
 | `ParseResponseTests` | class | `ParseResponseTests` | [tests/learning/test_learning_generation.py:87](../../tests/learning/test_learning_generation.py#L87) |  |
@@ -2210,8 +2210,8 @@
 | `render_entries_for_text` | function | `render_entries_for_text` | [scholarly_translation/translate/book_notebook.py:661](../../scholarly_translation/translate/book_notebook.py#L661) | Only the pinned entries and the entries whose match terms occur in ``text`` |
 | `render_for_chapter` | function | `render_for_chapter` | [scholarly_translation/translate/book_notebook.py:592](../../scholarly_translation/translate/book_notebook.py#L592) | Deterministic, budgeted excerpt of the notebook for the chapter about to be handled. |
 | `render_markdown` | function | `render_markdown` | [scholarly_translation/translate/book_notebook.py:681](../../scholarly_translation/translate/book_notebook.py#L681) |  |
-| `render_markdown` | function | `render_markdown` | [scholarly_translation/translate/name_table.py:517](../../scholarly_translation/translate/name_table.py#L517) | The table as a Markdown section for the notebook download; "" when it has no entries. |
-| `render_names` | function | `render_names` | [scholarly_translation/translate/name_table.py:489](../../scholarly_translation/translate/name_table.py#L489) |  |
+| `render_markdown` | function | `render_markdown` | [scholarly_translation/translate/name_table.py:516](../../scholarly_translation/translate/name_table.py#L516) | The table as a Markdown section for the notebook download; "" when it has no entries. |
+| `render_names` | function | `render_names` | [scholarly_translation/translate/name_table.py:488](../../scholarly_translation/translate/name_table.py#L488) |  |
 | `render_page` | function | `render_page` | [scholarly_translation/comics/typeset.py:505](../../scholarly_translation/comics/typeset.py#L505) | Erase the source lettering and draw the translations on a copy of ``image`` |
 | `render_pages` | function | `render_pages` | [scholarly_translation/sources/pdf_extract.py:228](../../scholarly_translation/sources/pdf_extract.py#L228) | Render each PDF page to a PNG at RENDER_DPI for visual comparison. No network. |
 | `render_persistent_state_text` | function | `render_persistent_state_text` | [scholarly_translation/core/document_state.py:239](../../scholarly_translation/core/document_state.py#L239) | Bounded, labelled rendering of the current latest state for the |
