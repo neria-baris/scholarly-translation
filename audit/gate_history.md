@@ -725,3 +725,6 @@ Focused suites pass; the window, preview and approval were tried in the built-in
 
 ## 2026-12-30T16:54:13Z | SPEED-1 | software acceptance PASS
 Full suite on a clean copy of 'SPEED-1': all parts pass, 0 failures (this run also covers TRANSLATION-LOGIC B-D). Replay of saved call durations: 56-78% of today's time for books, 34-37% for single-chapter articles. Not measured on a live provider.
+
+## 2026-12-30T16:58:57Z | CLEAN-TEXT-1 | software acceptance PASS
+Full suite on a clean copy: 1940 tests in nine parts, 0 failures, 1 skipped (only on the copy), and the timing test passes (45 s). Not exercised on a live model.

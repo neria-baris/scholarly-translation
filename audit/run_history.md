@@ -1315,3 +1315,6 @@ Conductor alone. Correct a name or term inside a book: preview, then text replac
 
 ## 2026-12-30T16:54:13Z | SPEED-1
 User: the program in 20% of today's time, better and cleaner translations, without harming quality or continuity. Contract audit/contracts/parallel_calls.md. Conductor alone. A chapter's independent calls run up to six at a time with unchanged prompts. No paid provider calls.
+
+## 2026-12-30T16:58:57Z | CLEAN-TEXT-1
+User: cleaner translations. Contract audit/contracts/clean_text.md. Conductor alone. Mechanical clean-up of new books, typing defects sent with the chapter's corrections, time estimate adjusted to the parallel calls. Tried read-only on eight saved books. No paid provider calls.

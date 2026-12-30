@@ -1,10 +1,11 @@
-# Current state - TRANSLATION-LOGIC A-D done; SPEED + QUALITY started (Claude Code conductor, 2026-12-30)
-All eleven discussed translation-logic items are implemented (contract audit/contracts/translation_logic.md; evidence in run_history). Item 10: "correct a name or term" inside a book (translate/term_correction.py, routes /document-term-preview and /document-term-correct): names are replaced in the text, terms go to the model unit by unit on resume; hand-edited units are only shown.
-Not verified: the new prompt wording on a live model (no paid calls were made). Installed copies get all this only from a new release (1.0.2), which the user decides on.
-User request now in progress (2026-12-30): better and cleaner translations, and the program in 20% of today's time. Measured on the saved jobs: 90-97% of the working time is provider calls sent one after the other; the program's own code is 3-8%.
+# Current state - TRANSLATION-LOGIC A-D, SPEED-1, CLEAN-TEXT-1 done (Claude Code conductor, 2026-12-30)
+All eleven translation-logic items (contract audit/contracts/translation_logic.md), including correcting a name or term inside a book (translate/term_correction.py). SPEED-1 (audit/contracts/parallel_calls.md): the independent calls of a chapter run up to six at a time with unchanged prompts; replayed on saved call durations a book takes 56-78% of the former time, a single-chapter article 34-37%. CLEAN-TEXT-1 (audit/contracts/clean_text.md): one form for each mark in new books, typing defects corrected.
+Not verified on a live model (no paid calls were made): the new prompt wording and the real speed; with ChatGPT-plan billing, six calls at once could reach the plan's limit sooner.
+Installed copies get all this only from a new release (1.0.2), which the user decides on.
+Waiting for the user's choice: translating several chapters at once, which is what reaching 20% of the former time needs (20-26% of it with four), because a chapter would not see the end of the previous one or its notebook update.
 Still open: removing unused code, about 50 smaller findings, truststore in the updater, uploads that never became a job.
 Uncommitted: only the untracked comic PDF (do not commit).
-Next action: run a chapter's independent calls in parallel (contract first), keeping what each prompt contains.
+Next action: the user decides about several chapters at once; write a contract for it only on their yes.
 
 ---
 # Current state - REVIEW-FIXES-1 and -2 done (Claude Code conductor, 2026-12-30)
