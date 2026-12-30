@@ -397,6 +397,8 @@ def merge_names(table, entries, chapter_index, origin):
     report = {"added": [], "ignored": [], "conflicts": []}
     taken = {}
     hebrew = {}
+    firm = {_key(f) for e in new["entries"] for f in
+            ([e["source"], *e["aliases"]] if e["origin"] == "human" else [e["source"]])}
     for e in new["entries"]:
         for form in [e["source"], *e["aliases"]]:
             taken.setdefault(_key(form), e)
@@ -410,11 +412,15 @@ def merge_names(table, entries, chapter_index, origin):
             continue
         entry["first_chapter"] = fc
         forms = [entry["source"], *entry["aliases"]]
-        clash = next((f for f in forms if _key(f) in taken), None)
+        # A form that is only an alias elsewhere (the surname of two people) does not make two
+        # names one: the new entry stays, without that alias.
+        clash = next((f for f in forms if _key(f) in firm or (f is entry["source"] and _key(f) in taken)), None)
         if clash is not None:
             report["ignored"].append({"source": entry["source"],
                                       "reason": f"'{clash}' already in table as '{taken[_key(clash)]['source']}'"})
             continue
+        entry["aliases"] = [a for a in entry["aliases"] if _key(a) not in taken]
+        forms = [entry["source"], *entry["aliases"]]
         if len(new["entries"]) >= MAX_ENTRIES:
             report["ignored"].append({"source": entry["source"], "reason": "table full"})
             _add_warning(new, f"name table full ({MAX_ENTRIES}); further names ignored")
@@ -428,6 +434,7 @@ def merge_names(table, entries, chapter_index, origin):
         hebrew.setdefault(_nfc(entry["hebrew"]), entry["source"])
         for f in forms:
             taken[_key(f)] = entry
+        firm.update(_key(f) for f in (forms if origin == "human" else [entry["source"]]))
     return new, report
 
 

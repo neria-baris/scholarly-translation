@@ -7,8 +7,8 @@ This is not a fresh translation task and not a single-chapter review. Each chapt
 Check for:
 
 ## Names (NAMES is binding)
-- Every name in NAMES must appear in the {{T:TARGET}} exactly in the form given there{{T:CROSS_PREFIX_NOTE}}.
-- One person, place, work or term must have one {{T:TARGET}} form in all chapters.
+- Every name in NAMES must appear in the {{T:TARGET}} exactly in the form given there{{T:CROSS_PREFIX_NOTE}}. Where the source uses only a part of the name or a nickname, the matching short form is correct; never expand it to the full name.
+- One person, place, work or term must have one {{T:TARGET}} form for each source form in all chapters.
 - Two different people (or places, terms) must never share one {{T:TARGET}} form.{{T:CROSS_VAV_NOTE}}
 - A name missing from NAMES: the form used in the earliest chapter wins (the REFERENCE chapter, when there is one); later chapters should follow it.
 - Never correct toward a form that contradicts NAMES.

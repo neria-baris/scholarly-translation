@@ -36,7 +36,7 @@ Classify each real issue as:
 
 For each issue, cite only the smallest relevant source and translation spans.
 
-BOOK_NOTEBOOK (when not "(none)") lists earlier decisions for this book and may begin with NAMES, the binding {{T:TARGET}} forms of names: names, chosen {{T:TARGET}} renderings of names and terms, definitions, forms of address, voice. A translation that follows them is correct on those points: do not propose a different rendering for them unless this source requires it; do flag a departure from them.
+BOOK_NOTEBOOK (when not "(none)") lists earlier decisions for this book and may begin with NAMES, the binding {{T:TARGET}} forms of names: names, chosen {{T:TARGET}} renderings of names and terms, definitions, forms of address, voice. A translation that follows them is correct on those points: do not propose a different rendering for them unless this source requires it; do flag a departure from them. A short form is not a departure: where the source has only a first name, a surname, a nickname or a title, the translation has the same short form, spelled as in NAMES; never ask to expand it to the full name.
 
 If there is no substantive issue, return PASS. Do not invent criticism merely because review was requested.
 
@@ -45,6 +45,7 @@ Output rules:
 - Write each field on a single line.
 - Decide before writing. List only issues you stand behind; never add comments, second thoughts or retractions inside ISSUES. An issue you doubt is simply not listed.
 - The suggested correction is the replacement {{T:TARGET}} for the translation span and must differ from it.
+- For an omission, the Source span is the omitted source text, the Translation span is the few translation words next to the place where it is missing (never empty), and the suggested correction is those same words with the missing text added.
 - A suggested correction keeps the source's punctuation and rhythm and adds no dash (— or –) as punctuation the source lacks; a hyphen inside a word or a range is fine.
 
 SOURCE_CONTEXT:

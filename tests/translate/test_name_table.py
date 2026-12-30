@@ -170,13 +170,28 @@ class MergeTests(unittest.TestCase):
         t = merged(SHAE)
         new, rep = nt.merge_names(t, [
             {"source": "SHAE", "hebrew": "שיי"},
-            {"source": "Other", "aliases": ["shaelinsan"], "hebrew": "אחר"},
+            {"source": "Other", "aliases": ["shae"], "hebrew": "אחר"},
+            {"source": "Shaelinsan", "hebrew": "שיילינסן"},
             {"source": "Fine", "hebrew": "פיין"},
         ], 3, "keeper")
         self.assertEqual([e["source"] for e in new["entries"]], ["Shae", "Fine"])
         self.assertEqual(new["entries"][0]["hebrew"], "שֵׁאי")
-        self.assertEqual(len(rep["ignored"]), 2)
+        self.assertEqual(len(rep["ignored"]), 3)
         self.assertEqual(rep["added"], ["Fine"])
+
+    def test_shared_surname_keeps_both_people(self):
+        john = {"source": "John Smith", "aliases": ["Smith"], "hebrew": "ג'ון סמית", "gender": "male"}
+        mary = {"source": "Mary Smith", "aliases": ["Smith", "Molly"], "hebrew": "מרי סמית", "gender": "female"}
+        new, rep = nt.merge_names(merged(john), [mary], 1, "keeper")
+        self.assertEqual([(e["source"], e["aliases"]) for e in new["entries"]],
+                         [("John Smith", ["Smith"]), ("Mary Smith", ["Molly"])])
+        # A form the user decided is never opened again.
+        kept, rep = nt.merge_names(merged(john, origin="human"), [mary], 1, "keeper")
+        self.assertEqual(len(kept["entries"]), 1)
+
+    def test_prompts_keep_short_forms_short(self):
+        self.assertIn("never expand it to the full name", nt.render_names(merged(SHAE)))
+        self.assertIn("alias = form", nt.build_source_pass_prompt([{"index": 0, "source": "x"}], "", [], "literary", "en"))
 
     def test_identical_hebrew_conflict_added(self):
         t = merged(WEN)

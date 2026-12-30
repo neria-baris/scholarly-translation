@@ -52,7 +52,7 @@ hebrew_quality is the fixed name of the category for the quality of the English 
 - "hebrew" (the field keeps its historical name) holds only the English name itself, no explanation. "note" is optional and short (<= 300 characters).
 
 ## NAMES_HEADER
-NAMES (binding English forms for this book; use exactly these forms, inflected as English grammar requires; two different names never share an English form):
+NAMES (binding English forms for this book; use exactly these spellings, inflected as English grammar requires; two different names never share an English form. When the source uses only part of a name, a nickname or another listed form, use the corresponding short English form, spelled as here or as its note gives it; never expand it to the full name):
 
 ## NT_SCH_BASE
 Give the base English form (singular); it inflects as English grammar requires.

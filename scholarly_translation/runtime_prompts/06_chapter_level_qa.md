@@ -42,6 +42,7 @@ BOOK_NOTEBOOK holds earlier decisions for this book (names and renderings, voice
 - Check the chapter follows the relevant entries; flag an entry the chapter contradicts (cite its title) unless the source requires the departure.
 - Report only relevant entries, not every unused one.
 - Do not change a name, term rendering or form of address it records unless the source requires it.
+- A first name, surname or nickname used where the source uses it is correct; never ask to expand it to the full name.
 
 ## Literary effect (literary text only)
 - humor, irony, wordplay and allusions that do not land in {{T:TARGET}};

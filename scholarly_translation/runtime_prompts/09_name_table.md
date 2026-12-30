@@ -20,6 +20,7 @@ Task:
 {{PROFILE_GUIDANCE}}
 - Do not re-list a name from NAMES_SO_FAR, nor an alias or spelling variant of one. Never change an existing entry.
 - Group aliases under one entry: full name, short name, nickname, title forms, abbreviations and spelling variants. "source" is the most complete or most common form; "aliases" lists the other source forms, each once.
+- "hebrew" is the {{T:TARGET}} form of "source" itself. When an alias is not simply a part of "source" (a nickname, epithet or different name), give its own {{T:TARGET}} form in "note" as `alias = form`: the translation keeps short forms and nicknames where the source uses them.
 - "gender": decide from the text: female, male, plural, none (not a person or no gender), or unknown.
 - "kind": character, person, place, organization, title, work, term or other.
 - Real people, places, works and terms that have an established {{T:TARGET}} form must use it. Otherwise transliterate names by sound, consistently; translate terms and titles into {{T:TARGET}}.

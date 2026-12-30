@@ -52,7 +52,7 @@ In Hebrew in particular: drop subject pronouns the verb marks; prefer a possessi
 - "hebrew" holds only the Hebrew name itself (no Latin letters, no explanation). "note" is optional and short (<= 300 characters).
 
 ## NAMES_HEADER
-NAMES (binding Hebrew forms for this book; use exactly these forms, Hebrew prefixes attach as usual and terms inflect as Hebrew grammar requires; two different names never share a Hebrew form):
+NAMES (binding Hebrew forms for this book; use exactly these spellings, Hebrew prefixes attach as usual and terms inflect as Hebrew grammar requires; two different names never share a Hebrew form. When the source uses only part of a name, a nickname or another listed form, use the corresponding short Hebrew form, spelled as here or as its note gives it; never expand it to the full name):
 
 ## NT_SCH_BASE
 Give the base Hebrew form (singular, not in construct state); it inflects as Hebrew grammar requires.

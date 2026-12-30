@@ -139,12 +139,13 @@ def _sent_issue_keys(record, located):
 def _chapter_issue_plan(job, key, records, chapter):
     """Pure. ``({unit_id: (issues to send, keys already sent)}, exceptions)`` for one chapter's
     stored unit reviews and chapter QA. Issues are located on the text the reviews saw."""
-    results = [r['review'] for r in records if r.get('review')] + [
-        value for name, value in job.get('automation_qa', {}).items() if name.startswith(key + ':')]
+    # A unit review's issues belong to the unit it reviewed; only chapter QA needs locating.
+    results = [(r['review'], r) for r in records if r.get('review')] + [
+        (value, None) for name, value in job.get('automation_qa', {}).items() if name.startswith(key + ':')]
     frozen = [dict(r, target_text=_text_at_review(r)) for r in records]
     by_id = {r['unit_id']: r for r in records}
     located, exceptions = {r['unit_id']: [] for r in records}, []
-    for result in results:
+    for result, reviewed in results:
         reported = result.get('issues', [])
         # A parser failure or an unlocated negative verdict is not
         # a clean quality result. Keep it visible after export.
@@ -156,11 +157,11 @@ def _chapter_issue_plan(job, key, records, chapter):
             if not _applies_automatically(issue):
                 exceptions.append({'type': 'qa_note_retained', 'chapter': chapter, 'issue': issue})
                 continue
-            affected = _issue_unit(issue, frozen)
+            affected = reviewed or _issue_unit(issue, frozen)
             if affected:
                 located[affected['unit_id']].append(issue)
             else:
-                exceptions.append({'type': 'ambiguous_qa_location', 'chapter': chapter})
+                exceptions.append({'type': 'ambiguous_qa_location', 'chapter': chapter, 'issue': issue})
     plan = {}
     for uid, issues in located.items():
         record, sent = by_id[uid], _sent_issue_keys(by_id[uid], issues)
@@ -421,9 +422,11 @@ def _unit_review_cap(selection, record):
 SHORT_UNIT_WORDS = 3
 
 def _short_unit(record):
-    """Headings and labels (at most three words): chapter QA still sees them, but the
-    'checked' quality does not spend a separate unit review on them."""
-    return len(re.findall(r'\w+', record['source_text'])) <= SHORT_UNIT_WORDS
+    """Headings and labels (at most three words; a Japanese character counts as a word):
+    chapter QA still sees them, but the 'checked' quality does not spend a separate unit
+    review on them."""
+    return len(re.findall(r'[\u3040-\u30ff\u3400-\u9fff]|[^\W\u3040-\u30ff\u3400-\u9fff]+',
+                          record['source_text'])) <= SHORT_UNIT_WORDS
 
 UNIT_NOTEBOOK_TOKEN_BUDGET = 3000
 NOTEBOOK_QA_STATE_RULE = ('In this job the BOOK_NOTEBOOK is the persistent state for later chapters: '

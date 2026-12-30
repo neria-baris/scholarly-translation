@@ -328,6 +328,21 @@ class LitNotebookTests(unittest.TestCase):
                 {'category': category, 'severity': 'MAJOR', 'span': 'x'}), expected)
         self.assertFalse(pipeline._corrects_automatically({'category': 'consistency', 'severity': 'MINOR', 'span': 'x'}))
 
+    def test_unit_review_issue_belongs_to_the_reviewed_unit(self):
+        # The same words stand in two units: the review of the second one still says which unit it is.
+        issue = {'severity': 'MAJOR', 'source_span': 'Senlin', 'translation_span': 'סנלין', 'problem': 'p',
+                 'suggested_correction': 'סנלן'}
+        records = [{'unit_id': uid, 'source_text': 'Senlin ran.', 'target_text': 'סנלין רץ.', 'review': review}
+                   for uid, review in (('a', {'status': 'completed', 'verdict': 'PASS', 'issues': []}),
+                                       ('b', {'status': 'completed', 'verdict': 'REVISE', 'issues': [issue]}))]
+        plan, exceptions = pipeline._chapter_issue_plan({}, '0', records, 1)
+        self.assertEqual((plan['a'][0], plan['b'][0], exceptions), ([], [issue], []))
+
+    def test_short_japanese_sentences_are_reviewed(self):
+        self.assertFalse(pipeline._short_unit({'source_text': '彼は静かに笑った。'}))
+        self.assertTrue(pipeline._short_unit({'source_text': '序章'}))
+        self.assertTrue(pipeline._short_unit({'source_text': 'Chapter 12: Harbour'}))
+
     def test_proper_names_are_kept_once_and_never_trigger_review(self):
         findings = pipeline._unit_findings('Ahab met Ahab and Starbuck.', 'אחאב פגש את אחאב ואת סטארבק.', 'en')
         names = [f['source_token'] for f in findings if f['type'] == 'proper_name_candidate']
