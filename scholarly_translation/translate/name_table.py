@@ -134,9 +134,8 @@ def _is_sentence_initial(text, start):
     return i == 0 or text[i - 1] in ".!?…" or "\n" in text[i:start]
 
 
-def name_candidates(texts, language, limit=400, min_count=2, snippet_chars=0):
-    """Capitalized words/sequences for the name-table prompt; ``[]`` for uncased languages.
-    ``snippet_chars`` is ignored; chapter_pipeline still passes it."""
+def name_candidates(texts, language, limit=400, min_count=2):
+    """Capitalized words/sequences for the name-table prompt; ``[]`` for uncased languages."""
     lang = re.split(r"[-_]", str(language or "").strip().lower())[0]
     if lang not in CASED_LANGUAGES:
         return []

@@ -1063,7 +1063,7 @@ def _source_prompt(job, groups, first, last, selection, profile, language, ask_v
     the first chunk (``ask_voice``) also asks for the book's register and key words (BOOK-VOICE)."""
     chapters = [{'index': i, 'source': '\n\n'.join(u['text'] for u in groups[i])} for i in range(first, last + 1)]
     candidates = [{'name': c['name'], 'count': c['count']}
-                  for c in nt.name_candidates([c['source'] for c in chapters], language, snippet_chars=0)]
+                  for c in nt.name_candidates([c['source'] for c in chapters], language)]
     return nt.build_source_pass_prompt(chapters, _names_text(job, None, selection, notebook_budget(selection)),
                                        candidates, profile, language, ask_voice)
 

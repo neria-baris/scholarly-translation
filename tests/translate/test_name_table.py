@@ -112,7 +112,7 @@ class PromptTests(unittest.TestCase):
         self.assertIn("=== CHAPTER 5 ===\nText {{NAMES_SO_FAR}} and {{CANDIDATES}} {{PROFILE_ID}}", p)
 
     def test_candidates_without_snippet_and_old_function_gone(self):
-        self.assertEqual(nt.name_candidates(["x Shae y Shae"], "en", snippet_chars=0), [{"name": "Shae", "count": 2}])
+        self.assertEqual(nt.name_candidates(["x Shae y Shae"], "en"), [{"name": "Shae", "count": 2}])
         self.assertFalse(hasattr(nt, "build_prepass_prompt"))
 
 
