@@ -1,0 +1,58 @@
+# `scholarly_translation/models/timing.py`
+
+- Source: [scholarly_translation/models/timing.py](../../../../../scholarly_translation/models/timing.py)
+- Kind: python
+- Lines: 38
+
+## Module docstring
+
+> Wall-time planning estimate for provider calls: a hypothesis, not a provider promise.
+
+## Imports
+
+### Internal (repo files)
+
+- none
+
+### External (third-party)
+
+- none
+
+### Standard library
+
+- `__future__` (lines 14)
+
+### Unresolved internal-looking imports
+
+- none
+
+### Ambiguous imports (several candidate files)
+
+- none
+
+### Dynamic imports
+
+- none
+
+### sys.path additions
+
+- none
+
+## Imported by
+
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 32, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 1441, import)
+- [tests/models/test_timing.py](../../tests/models/test_timing.py.md) (line 10, import)
+
+## Top-level constants
+
+- `DEFAULT_PROFILE`
+- `OUTPUT_SHARE`
+- `PROFILES`
+- `TIMING_VERSION`
+
+## Classes and functions
+
+- **function `call_seconds`** [L26-31]: `def call_seconds(provider_type, model, input_tokens, output_tokens)` - Expected wall seconds of one provider call; a mock call takes none.
+- **function `planned_seconds`** [L34-38]: `def planned_seconds(provider_type, model, input_tokens, output_cap)` - Low/expected/high wall seconds of a planned first pass, its share of
+
