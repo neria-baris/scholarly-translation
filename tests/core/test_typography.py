@@ -1,0 +1,34 @@
+"""CLEAN-TEXT-1: mechanical clean-up of a translated unit."""
+import unittest
+
+from scholarly_translation.core import target_languages, typography
+
+
+class TypographyTests(unittest.TestCase):
+    def test_one_form_for_each_mark(self):
+        for text, expected in (
+                ("ג'וזיה ואוז'יה", 'ג׳וזיה ואוז׳יה'), ("עמ' 343", 'עמ׳ 343'), ("אינץ',", 'אינץ׳,'),
+                ('בע"מ וארה"ב', 'בע״מ וארה״ב'), ('„המעגל הגדול” שימש', '״המעגל הגדול״ שימש'),
+                ('הן “אמיתיות”, כלומר', 'הן ״אמיתיות״, כלומר'), ('"בוא" "הנה"', '״בוא״ ״הנה״'),
+                ('אבל...״', 'אבל…״'), ('לאחר מכן . . .', 'לאחר מכן…'), ('תודעה **של דבר מה**.', 'תודעה של דבר מה.'),
+                ('שתי  מילים', 'שתי מילים')):
+            self.assertEqual(typography.clean('source', text), expected)
+            self.assertEqual(typography.clean('source', expected), expected)
+
+    def test_leaves_what_is_not_a_typing_matter(self):
+        for text in ("הוא אמר 'שלום' והלך", 'הספר "The Tower" יצא', "O'Brien", 'עמ׳ 5–7 — כך', 'ארבע.... נקודות',
+                     'שורה  \n  שורה', '5*3**2'):
+            self.assertEqual(typography.clean('source', text), text)
+        self.assertEqual(typography.clean('**bold**  x', '**מודגש**  א'), '**מודגש**  א')
+        with target_languages.use('en'):
+            self.assertEqual(typography.clean('source', "it's **fine**..."), "it's **fine**...")
+
+    def test_defects(self):
+        self.assertEqual(typography.defects('He lay there.', 'הגוף лежה שם. מאיק וןרושיין.'),
+                         [('stray_script', 'лежה'), ('broken_word', 'וןרושיין')])
+        self.assertEqual(typography.defects('Слово', 'המילה Слово'), [])
+        self.assertEqual(typography.defects('x', 'שָׁלוֹם לכם, אדון. אוּם־כּוּלְת׳וּם'), [])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -248,6 +248,18 @@ class NamesCrossQATests(unittest.TestCase):
             {'severity': 'CRITICAL', 'translation_span': 'שלי'}]}, None, None)
         self.assertEqual(record['target_text'], 'שלי')
 
+    def test_text_is_cleaned_and_a_typing_defect_is_sent_for_correction(self):
+        with unittest.mock.patch(__name__ + '.HEBREW', "ג'ון אמר \"בוא\"... **מהר** והגוף леж שם."):
+            job = self.job()
+            self.execute(job, self.factory(cross_issue_window=99))
+        first = job['units'][0]
+        self.assertEqual(first['target_versions'][0]['text'], 'ג׳ון אמר ״בוא״… מהר והגוף леж שם.')
+        self.assertTrue(first['correction_done'])
+        self.assertIn('леж', [i['translation_span'] for i in pipeline._defect_issues(first)])
+        sent = [p for p in self.prompts('correct') if first['unit_id'] in p.split(CORRECTION_MARK)[1]]
+        self.assertEqual(len(sent), 1)
+        self.assertIn('foreign script', sent[0])
+
     def test_corrected_term_is_sent_once_per_unit_on_resume(self):
         job = self.job()
         self.execute(job, self.factory(cross_issue_window=99))

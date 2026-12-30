@@ -15,7 +15,7 @@ from . import book_notebook as bn
 from . import context_strategy
 from ..core import document_state as document_state_module
 from ..review import review_qa as rq
-from ..core import article_layout
+from ..core import article_layout, typography
 from ..review import cross_chapter_qa as cq
 from . import name_table as nt
 from . import user_glossary
@@ -32,7 +32,7 @@ from ..budget.runtime_controls import ControlStore, PersistentBudget, RuntimeCac
 from ..core.source_reading import fingerprint
 from ..budget.token_counting import count_tokens, upper_bound_tokens
 from ..models.catalog import estimate_cost, CATALOG_VERSION
-from ..models.timing import TIMING_VERSION, planned_seconds
+from ..models.timing import PARALLEL_TIME_SHARE, TIMING_VERSION, planned_seconds
 from ..budget.reasoning_budget import review_output_cap, review_reasoning_headroom, REVIEW_CAP_VERSION
 from .translation_profiles import style_profile_text, SUPPORTED_PROFILE_IDS, PROMPT_VERSIONS, CONFIG_VERSIONS
 from ..core.work_journal import WorkJournal, step_identity
@@ -105,6 +105,20 @@ def _unit_findings(source, target, language, job=None, structure=None, glossary=
     findings.extend(run_output_checks(source, target, language, names=names, terms=terms))
     return findings
 
+def _clean(job, record_source, text):
+    """The mechanical clean-up of new books; a book begun before it keeps one style."""
+    return typography.clean(record_source, text) if job.get('clean_text') else text
+
+_DEFECT_PROBLEMS = {'stray_script': 'Letters of a foreign script stand inside the translation.',
+                    'broken_word': 'A misspelled word, or two words run together.'}
+
+def _defect_issues(record):
+    """Typing defects found without a model, phrased like review issues."""
+    return [{'severity': 'MAJOR', 'source_span': '', 'translation_span': f['target_evidence'],
+             'problem': _DEFECT_PROBLEMS[f['type']],
+             'suggested_correction': 'Write what the source says here, correctly spelled.'}
+            for f in record.get('findings') or [] if f.get('type') in _DEFECT_PROBLEMS]
+
 def _corrects_automatically(issue):
     """Unit-review issues have no category; chapter-QA issues do. The cross-chapter QA rule,
     and the chapter rule before 2026-10-10 (what legacy corrections already sent)."""
@@ -156,6 +170,7 @@ def _undo_worse_correction(job, record, recheck, structure, glossary):
 
 def set_corrected_term(job, record, text):
     """Replace a unit's text after the user corrected a name or term; the earlier text is kept."""
+    text = _clean(job, record['source_text'], text)
     record['target_versions'].append({'text': record['target_text'], 'reason': 'term_correction',
                                       **({} if record.get('review') else {'before_review': True})})
     record['target_text'] = text
@@ -222,6 +237,8 @@ def _chapter_issue_plan(job, key, records, chapter):
                 located[affected['unit_id']].append(issue)
             else:
                 exceptions.append({'type': 'ambiguous_qa_location', 'chapter': chapter, 'issue': issue})
+    for record in records:
+        located[record['unit_id']] += _defect_issues(record)
     plan = {}
     for uid, issues in located.items():
         record, sent = by_id[uid], _sent_issue_keys(by_id[uid], issues)
@@ -949,6 +966,7 @@ def _clear_keeper_notes(job, index, partial=True):
 
 def _merge_names(job, entries, chapter_index, origin):
     """Add-only merge into the job's name table; identical Hebrew for different names is noted."""
+    entries = [dict(e, hebrew=_clean(job, e.get('source', ''), e.get('hebrew'))) for e in entries]
     table, report = nt.merge_names(job['name_table'], entries, chapter_index, origin)
     job['name_table'] = dict(table, status=job['name_table'].get('status', table.get('status')))
     for conflict in report.get('conflicts', []):
@@ -1003,6 +1021,8 @@ def _run_keeper(job, key, index, records, configuration, profile, store, journal
                 adapter_factory, tail_usd)
             job['local_replays'] = job.get('local_replays', 0) + int(replay)
             notebook, report = bn.apply_keeper_response(notebook, parsed['text'], index)
+            for entry in notebook['entries']:
+                entry['hebrew_rendering'] = _clean(job, '', entry['hebrew_rendering'])
             if report.pop('format_repaired', False):
                 job['format_repairs'] = job.get('format_repairs', 0) + 1
             for title, kept, proposed in report.pop('kept_renderings', []):
@@ -1075,7 +1095,8 @@ def _seed_user_terms(job, structure):
     terms = job.get('user_terms') or []
     if not terms:
         return
-    found = user_glossary.applicable(terms, '\n'.join(u['text'] for u in structure['units']))
+    found = [dict(t, target=_clean(job, '', t['target'])) for t in
+             user_glossary.applicable(terms, '\n'.join(u['text'] for u in structure['units']))]
     job['user_terms_applied'] = [t['source'] for t in found]
     if not found:
         return
@@ -1299,7 +1320,7 @@ def _run_cross_window(job, groups, structure, glossary, configuration, profile, 
         def apply(result):
             job['local_replays'] = job.get('local_replays', 0) + int(result[1])
             record['target_versions'].append(_correction_version(record, 'cross_chapter_correction', material))
-            record['target_text'] = result[0][uid]['translation']
+            record['target_text'] = _clean(job, record['source_text'], result[0][uid]['translation'])
             record['findings'] = _unit_findings(record['source_text'], record['target_text'], record['source_language'],
                                                 job, structure, glossary, uid)
             job['revision'] += 1
@@ -1449,7 +1470,7 @@ def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_
         # Time counts the expected first passes; their calibrated output share
         # already carries the time of rechecks and corrections.
         for name, value in planned_seconds(definition.provider_type, selection.model, q['input'], cap).items():
-            row[f'{name}_seconds'] += value * expected_factor
+            row[f'{name}_seconds'] += value * expected_factor * (1 if quality == 'fast' else PARALLEL_TIME_SHARE)
         return q
     batch_plans = []
     for group in batches:
@@ -1844,7 +1865,7 @@ def _unit_record(job, structure, unit, translated, state_version, passthrough=No
     (reference entry, running header, bare formula) keeps its source text untranslated."""
     source = article_layout.marked_text(structure, unit)
     enclosing = context_strategy.find_enclosing_chapter_node(structure, unit)
-    target = unit['text'] if passthrough else translated['translation']
+    target = unit['text'] if passthrough else _clean(job, source, translated['translation'])
     findings = [] if passthrough else _unit_findings(source, target, unit['language'], job, structure, glossary,
                                                      unit['unit_id'])
     if translated and translated.get('note_marks_relocated'):
@@ -2230,6 +2251,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
         job['name_table'] = nt.new_table()
         job['cross_qa'] = {'windows': {}}
         job['glossary'] = glossary
+        job['clean_text'] = True
         _seed_user_terms(job, structure)
         persist(job)
     notebook_mode = is_notebook_job(job)
@@ -2490,7 +2512,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                     def apply(result):
                         pending.pop('correct:'+uid, None)
                         record['target_versions'].append(_correction_version(record, 'bounded_model_correction', material))
-                        record['target_text'] = result[0][uid]['translation']
+                        record['target_text'] = _clean(job, record['source_text'], result[0][uid]['translation'])
                         record['findings'] = _unit_findings(record['source_text'], record['target_text'],
                                                             record['source_language'], job, structure, glossary, uid)
                         record['correction_done'], record['correction_pending_recheck'] = True, True

@@ -4,7 +4,9 @@ Each profile is (overhead seconds, seconds per 1000 input tokens, seconds per 10
 output tokens incl. reasoning), fitted by least squares on 2026-10-15 to the
 latency of completed calls in the local ledgers against their metered usage:
 gpt-6-luna 3364 calls (about 118 output tokens/s), gpt-6.1-sol 166 calls (about 67/s).
-Calls in a job run one after another, so a job's time is the sum of its calls.
+The sum of a job's calls is its time when they run one after another; a checked job runs the
+independent calls of a chapter together, which takes PARALLEL_TIME_SHARE of that sum (median of
+eight saved jobs replayed on 2026-12-30: books 56%-78%, single-chapter articles 34%-37%).
 
 The output share of a planned call's cap was calibrated on the same date against
 eight completed "checked" jobs: their whole provider time (passes, rechecks and
@@ -13,7 +15,8 @@ median 18%-20%. Rechecks and corrections are therefore folded into that share.
 """
 from __future__ import annotations
 
-TIMING_VERSION = "2026-10-15"
+TIMING_VERSION = "2026-12-30"
+PARALLEL_TIME_SHARE = .62
 PROFILES = {
     "gpt-6-luna": (0.0, 0.03, 8.5),
     "gpt-6.1-sol": (3.5, 0.13, 15.0),

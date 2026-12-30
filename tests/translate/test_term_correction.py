@@ -34,6 +34,7 @@ class NameTests(unittest.TestCase):
         for text, expected in (('שאי הלכה.', 'שיי הלכה.'), ('ולשאי אמר', 'ולשיי אמר'), ('שֵׁאי ישבה', 'שיי ישבה'),
                                ('בית־שאי', 'בית־שיי'), ('ראשאי', 'ראשאי'), ('שאינו כאן', 'שאינו כאן')):
             self.assertEqual(self.replace('שאי', 'שיי', text), expected)
+        self.assertEqual(self.replace("ג'ון", 'יוחנן', "ג׳ון, ולג'ון"), 'יוחנן, וליוחנן')
         self.assertEqual(self.replace('ון', 'דן', 'לוון ולון'), 'לדן ולדן')      # a vav is doubled after a prefix
         self.assertEqual(self.replace('דן', 'ון', 'לדן ודן'), 'לוון וון')        # ... and added when it is needed
         self.assertEqual(self.replace('רון', 'דן', 'שרון ורון', ['שרון']), 'שרון ודן')   # another name, no prefix

@@ -30,7 +30,7 @@ def _pattern(form):
     """``form`` as a whole word, with or without niqqud; Hebrew prefix letters may stand before it."""
     hebrew = target_languages.current().hebrew_prefixes
     body = "".join(r"\s+" if ch.isspace() else "[-\u2010\u2011\u05be]" if ch in "-\u2010\u2011\u05be"
-                   else re.escape(ch) + (_MARKS if hebrew else "") for ch in nt.plain_form(form))
+                   else "['’׳]" if hebrew and ch in "'’׳" else re.escape(ch) + (_MARKS if hebrew else "") for ch in nt.plain_form(form))
     if not hebrew:
         return re.compile(r"(?<!\w)()" + body + r"(?!\w)")
     prefix = "(?:" + _PREFIX_LETTER + _MARKS + "){1,3}?"
@@ -113,6 +113,7 @@ def plan_correction(job, source, target):
         raise TermCorrectionError("יש להזין מונח מקור ותרגום קצרים.")
     if not nt._has_hebrew(target):
         raise TermCorrectionError("התרגום החדש אינו בשפת היעד.")
+    target = pipeline._clean(job, source, target)
     old, forms, kind = _find(job, source)
     if nt._nfc(old) == nt._nfc(target):
         raise TermCorrectionError("זה כבר התרגום המחייב.")

@@ -1312,3 +1312,6 @@ Conductor alone. Notebook after corrections, recheck with the notebook, narrow u
 
 ## 2026-12-30T16:27:42Z | TRANSLATION-LOGIC D
 Conductor alone. Correct a name or term inside a book: preview, then text replacement (names) or one bounded correction per unit on resume (terms). Dry-run on two saved books without writing (22 units / 112 places; 45 units / 694 places). No paid provider calls.
+
+## 2026-12-30T16:54:13Z | SPEED-1
+User: the program in 20% of today's time, better and cleaner translations, without harming quality or continuity. Contract audit/contracts/parallel_calls.md. Conductor alone. A chapter's independent calls run up to six at a time with unchanged prompts. No paid provider calls.

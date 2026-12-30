@@ -722,3 +722,6 @@ Full suite on a clean copy of 'TRANSLATION-LOGIC B+C': 1 failure, a recovery tes
 
 ## 2026-12-30T16:27:42Z | TRANSLATION-LOGIC D | software acceptance PASS
 Focused suites pass; the window, preview and approval were tried in the built-in browser on a temporary book. The full-suite result is recorded with the next entry.
+
+## 2026-12-30T16:54:13Z | SPEED-1 | software acceptance PASS
+Full suite on a clean copy of 'SPEED-1': all parts pass, 0 failures (this run also covers TRANSLATION-LOGIC B-D). Replay of saved call durations: 56-78% of today's time for books, 34-37% for single-chapter articles. Not measured on a live provider.

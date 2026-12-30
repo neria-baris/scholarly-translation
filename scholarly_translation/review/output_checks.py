@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from ..core import target_languages
+from ..core import target_languages, typography
 from ..translate.name_table import _occurs as _name_occurs
 
 MIN_RATIO_CHARS = 80          # shorter units vary too much for a length ratio
@@ -37,7 +37,8 @@ def _finding(kind, token=None, start=None, end=None, evidence=None):
 
 
 def _plain(text):
-    return unicodedata.normalize("NFC", _NIQQUD_RE.sub("", unicodedata.normalize("NFD", text or "")))
+    text = unicodedata.normalize("NFC", _NIQQUD_RE.sub("", unicodedata.normalize("NFD", text or "")))
+    return re.sub("(?<=[א-ת])['’]", "׳", text)      # one spelling of a geresh
 
 
 def _sentences(text):
@@ -158,6 +159,7 @@ def run_output_checks(source_text, target_text, source_language, *, names=None, 
     findings += _sentence_count(source_text, target_text)
     findings += _copied_run(source_text, target_text)
     findings += _added_dash(source_text, target_text)
+    findings += [_finding(kind, evidence=piece) for kind, piece in typography.defects(source_text, target_text)]
     findings += _names(source_text, target_text, names, pack)
     findings += _terms(source_text, target_text, terms, pack)
     return findings
