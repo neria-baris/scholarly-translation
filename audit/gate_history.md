@@ -737,3 +737,6 @@ https://github.com/neria-baris/scholarly-translation-app/releases/tag/v1.0.2. Fu
 
 ## 2026-12-30T18:24:20Z | LEARNING-SPEED | software acceptance PASS
 All tests/learning modules and two UI language modules pass. On a copy of the real data (7.2 MB): saving the place 0.06/0.11 s -> 0.02/0.03 s, saving service.json 0.22 s -> 0.09 s.
+
+## 2026-12-30T18:53:21Z | OVERLAP-1, CLI-CHAIN-REMOVED, headline | software acceptance PASS
+Whole suite on a clean copy of ea9f368 in nine parts (interrupted once by an application exit, the three unfinished parts run again on the same commit): 1,849 tests, 0 failures, 1 skipped (optional OCR weights), plus the 50-chapter timing test in 48 s. After it only the headline changed: ui language, redesign, fit and web_ui suites pass. Browser check on an isolated demo server: the choice is on the start screen outside the closed options, disabled with Auto, kept after a reload, both languages, phone width. Real pipeline with a slow fake provider, ten chapters: 32 s of 95 s of calls with the choice, 89 s without, 67 calls both times. Not checked: a live provider.

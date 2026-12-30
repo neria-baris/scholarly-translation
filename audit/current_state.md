@@ -1,3 +1,15 @@
+# Current state - OVERLAP-1 and CLI-CHAIN-REMOVED done, not yet released (Claude Code conductor, 2026-12-30)
+OVERLAP-1 (audit/contracts/overlapping_chapters.md): a visible checkbox on the start screen, off by default and only with a configured model, translates up to four chapters together; a chapter starts on the finished draft of the one before it. The real pipeline with a slow fake provider and a ten-chapter book took 34% of the calls' sum (93% without the choice: that book has one long passage per chapter).
+CLI-CHAIN-REMOVED: `python -m scholarly_translation` and the modules only it used (human approval records, translation memory, correction critic, pilot evaluation, provider probe, demo) are deleted with their tests and manual sections; commit before the removal: fecbe7a. The comics command `python -m scholarly_translation.comics.pipeline` stays.
+Comics (manga): the engine ships inside the application package, so an application update brings its fixes too, but no screen offers it.
+Learning reader: saving the place no longer renders the chapter and service.json is written faster; the file still grows with every book.
+All of the above is on main only; installed copies (1.0.2) get it with a new release, which the user decides on.
+Not verified on a live model (no paid calls): prompt wording, the outlines' usefulness, real speed, and the provider's rate limits with eight calls at once.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3; a comics screen in the application; 23 old upload folders; abandoning a prepared learning book.
+Next action: if the user agrees, publish 1.0.3 by the recipe used for 1.0.2 (run_history).
+
+---
 # Current state - REVIEW-FIXES-3 done, release 1.0.2 published (Claude Code conductor, 2026-12-30)
 The rest of the code review is fixed and the superfluous code removed (contract audit/contracts/review_fixes_3.md, evidence in run_history and gate_history). The user asked for a new version when this is finished; 1.0.2 carries everything since 1.0.1.
 Learning reader: saving the place no longer renders the chapter and service.json is written faster (after 1.0.2, on main only); the file still grows with every book. Without a control store the semantic-review command counts its default budget at Luna rates.

@@ -1327,3 +1327,6 @@ User: make a new version when finished. Built from 0cca768, 265 runtime files, d
 
 ## 2026-12-30T18:24:20Z | LEARNING-SPEED
 User asked about the two learning speed items left partly done. Conductor alone. Saving the reading place renders nothing; service.json is written with the C encoder. Its size still grows with every book: storing only unit ids would be unreadable to an older version after an automatic rollback. No provider calls.
+
+## 2026-12-30T18:53:21Z | OVERLAP-1, CLI-CHAIN-REMOVED, headline
+Overlapping chapters (contract audit/contracts/overlapping_chapters.md) written by the conductor; the deletion of the command-line approval chain by one scoped builder (cb46012, merged ee4b386: 3,796 package lines and 2,476 test lines removed; no surviving definition changed). Start-screen headline changed at the user's request to 'המסמך - בעברית' / 'The document - in English'. No paid calls.
