@@ -485,6 +485,23 @@ class BlockWalkTests(unittest.TestCase):
                 _, (chapter,) = self._export(self._epub(f"<p>{source}</p>"), text=lambda _: translation)
                 self.assertEqual(chapter, f"<p>{expected}</p></body></html>")
 
+    def test_the_table_of_contents_takes_the_translated_headings(self):
+        lines = {"src/a.xhtml": [("i", "ראשון"), ("theherosreturn", "שיבת הגיבור"), ("some text", "טקסט")]}
+        ncx = ('<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" xml:lang="fr"><docTitle><text>Titre</text></docTitle><navMap>'
+               '<navPoint id="n1"><navLabel><text>I: The Hero’s Return</text></navLabel><content src="src/a.xhtml#x"/>'
+               '<navPoint id="n2"><navLabel><text>Cover</text></navLabel><content src="cover.xhtml"/></navPoint>'
+               '<navPoint id="n3"><navLabel><text>Out</text></navLabel><content src="../../a"/></navPoint></navPoint></navMap></ncx>').encode()
+        out = epub._rewrite_contents(ncx, "toc.ncx", lines).decode()
+        self.assertEqual(re.findall("<text>(.*?)</text>", out), ["Titre", "ראשון: שיבת הגיבור", "Cover", "Out"])
+        self.assertEqual(re.findall('src="(.*?)"', out), ["src/a.xhtml#x", "cover.xhtml", "../../a"])
+        self.assertIn('xml:lang="he"', out)
+        nav = ('<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><body><nav epub:type="toc">'
+               '<a href="a.xhtml"><b>The</b> Hero’s Return</a></nav></body></html>').encode()
+        out = epub._rewrite_contents(nav, "src/nav.xhtml", lines).decode()
+        self.assertIn('<nav epub:type="toc"><a href="a.xhtml">שיבת הגיבור</a></nav>', out)
+        self.assertIn('dir="rtl"', out)
+        self.assertIs(epub._rewrite_contents(ncx, "toc.ncx", {}), ncx)
+
     def test_signs_of_the_speakers_are_not_turned_round(self):
         for text, expected in ((") שלום", "<>)<> שלום"), ("¿’ שלום", "<>¿’<> שלום"), ("‘, שלום", "<>‘,<> שלום"),
                                ("π שלום", "π שלום"), ("— שלום", "— שלום"), ("?! שלום", "?! שלום"), ("(כך) שלום", "(כך) שלום"),

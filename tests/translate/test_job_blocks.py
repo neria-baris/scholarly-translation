@@ -226,6 +226,26 @@ class JobBlocksTests(unittest.TestCase):
         self.assertNotIn("cache_hit", [e["outcome"] for e in events])
         self.store.status(JOB)   # integrity still holds
 
+    def test_an_answer_that_failed_its_checks_is_asked_for_again_automatically(self):
+        def run():
+            self.sent.clear()
+            with self.assertRaises(ValueError):
+                pipeline._controlled(JOB, "translator", "chapter-translate", CacheablePrompt("s\n", "p"), self.config,
+                    1000, self.store, self.journal, 1.0, 20, 4096, lambda r: json.loads(r.text), {"source": 1},
+                    lambda role, d: SimpleNamespace(generate=lambda text, model: (self.sent.append(1), raw(text="[1"))[1]))
+            self.assertEqual(len(self.sent), 1)
+            self.job["error"] = "התרגום האוטומטי נעצר: response validation failed"
+        run()
+        cost = job_blocks.diagnose(self.job, self.store, self.journal)["details"]["refused_usd"]
+        self.assertGreater(cost, 0)
+        with mock.patch.object(job_blocks, "AUTO_ACCEPT_BELOW_USD", cost * 2.5):
+            for _ in range(2):
+                option = job_blocks.auto_decision(self.job, self.store, self.journal)
+                self.assertEqual(option, "accept_and_retry")
+                job_blocks.apply_decision(self.job, self.store, self.journal, option, auto=True)
+                run()
+            self.assertIsNone(job_blocks.auto_decision(self.job, self.store, self.journal))     # the row reached the limit
+
     def test_unknown_outcome_retry_after_worst_case_acceptance(self):
         self.fail(RuntimeError("connection lost"))
         block = job_blocks.diagnose(self.job, self.store, self.journal)

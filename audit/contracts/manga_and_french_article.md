@@ -92,3 +92,41 @@ up to date with the list of changes, whose wording the user supplied.
   340 and Jade City unit 234 (1 of 18 paragraphs, the whole scene missing) are complete, paragraph for paragraph.
   Files: `outputs/la-horde-du-contrevent/..._HE_Reviewed_v3.epub`, `outputs/jade-city/Jade_City_HE_complete.epub`. The
   saved jobs were not changed. Speaker signs in v3: 640, as in the source.
+
+## Fourth part: the notes of the "Gagner la guerre" run (GW-01 to GW-09, 2026-12-31)
+Source: `outputs/french-fantasy-queue/Gagner_la_guerre_run_incidents.md` (ignored by Git). Each note was checked against
+the saved answers and the code before anything was changed.
+- GW-05: the second request asked for the unit as a whole and lost the same 20 paragraphs. It now gives every paragraph
+  an id of its own (`unit_id#n`, `output_checks.paragraphs`) and is refused unless each is there once, in order. It is
+  also sent when a long unit has fewer lines than the source, but not under 60 percent (there the lines of the file
+  are not its paragraphs): 21 of about 850 long units in the saved books. The notes missed units 38, 95, 196 and 203 of the
+  same book (13 paragraphs) and unit 86 of Jade City (several paragraphs), all of a plausible length.
+- GW-02: a bare quotation mark between two Hebrew letters is text, never JSON; the saved answer of the run is accepted
+  without a new call. Any other broken JSON is refused as before.
+- GW-03: a repeated id is still refused. An answer that fails its checks is now asked for again automatically, under the
+  user's rule for cheap failures (row below 1 USD with the cost of the refused answers, at most 10).
+- GW-01, GW-04: a refusal says whether it is the key, the permission or the credit; a transport error names the code word
+  of the provider. GW-07: a write to a store opened for reading says so.
+- GW-08: the labels of the NCX and of a navigation file outside the spine take the translated headings; a label without
+  a heading of the same words stays. Links are unchanged. In six saved books nothing else in the EPUB changed.
+- GW-06: 2009-2012 and 2009–2012 are the same range. A lost asterisk is reported as before, not restored.
+- GW-09 is a fault of the helper script, not of the program: no change.
+- Live, through the code of the program (Luna, 0.0027 USD): unit 86 of Jade City, 24 of 24 paragraphs, not reviewed by the
+  model. File: `outputs/jade-city/Jade_City_HE_complete_v2.epub`.
+- On the user's approval (Luna, 0.0260 USD of 0.10): units 38, 95, 196 and 203 of Gagner la guerre through the code of the
+  program, each complete at the first answer. Only the 13 missing paragraphs were put into the text, five wordings in them
+  edited by hand. File: `outputs/french-fantasy-queue/Gagner_la_guerre_HE_complete.epub`; against the earlier file no word
+  is lost and three chapters gained text. The saved job was not changed.
+- Checked over seven saved EPUB translations, about 20,000 paragraphs: no long paragraph is much shorter than its source.
+  1,144 automatic corrections: none lost a paragraph. Not caught: a short sentence left out of a long paragraph; texts whose
+  lines are not paragraphs (PDF). The other Jade City translation in the library (40c8ea9c) lacked text in units 86 and 323.
+- On the user's request (Luna, 0.0107 USD, same ceiling): those two units, 24 of 24 and 40 of 40 paragraphs at the first
+  answer. Only the missing text was put in; the terms follow the rest of the book. File:
+  `outputs/jade-city/Jade_City_HE_second_translation_complete.epub`; no word lost, two chapters gained text. On the user's
+  word both library translations were then completed through the edit function of the app (earlier text kept there and in
+  `outputs/jade-city/library-backup/`); a download now equals the two files.
+- The user's proposal, a count against the source at the end: `_note_missing_text` compares every long unit with its source
+  when a run ends (texts as they are then) and one note of the document names the segments where text may be missing; it
+  goes when they are completed. A unit with fewer paragraphs also gets the finding `paragraph_count`, shown in the review
+  screen and given to the reviewing model. Before this a unit still short after the second request was kept without a word.
+  On ten saved translations it names every unit known to lack text; some others there were only joined.

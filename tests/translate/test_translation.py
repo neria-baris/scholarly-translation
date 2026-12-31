@@ -479,6 +479,8 @@ class FormalChecksTests(unittest.TestCase):
         types = {f["type"] for f in findings}
         self.assertIn("missing_footnote_marker", types)
         self.assertIn("missing_formula_token", types)
+        self.assertNotIn("missing_formula_token", {f["type"] for f in run_formal_checks(
+            "Paris, 2009-2012.", "פריז, 2009–2012.", "fr")})
 
     def test_citation_missing_flagged(self):
         findings = run_formal_checks("As shown (Smith, 2020).", "כפי שהוצג.", "en")

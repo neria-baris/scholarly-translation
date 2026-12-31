@@ -22,7 +22,7 @@ from ..review import cross_chapter_qa as cq
 from . import name_table as nt
 from . import user_glossary
 from ..core.formal_checks import has_translatable_words, run_formal_checks
-from ..review.output_checks import NOTE_ONLY_TYPES, length_error, run_output_checks
+from ..review.output_checks import NOTE_ONLY_TYPES, length_error, lost_paragraphs, paragraphs, run_output_checks
 from ..sources.epub_archive import MATH_CLOSE, MATH_OPEN
 from ..review.semantic_review import detect_risk_triggers as semantic_risks
 from .glossary import validate_glossary
@@ -463,18 +463,20 @@ NOTE_MARK_RULE = (' [^n] is a footnote mark: copy each one exactly once, right a
 SPLIT_UNIT_RULE = (' A unit may begin or end mid-sentence where the source breaks at a page: translate only '
                    "that unit's own words, so the units read as one text when joined in order. Never repeat "
                    'or complete content that belongs to a neighbouring unit.')
-WHOLE_UNIT_RULE = (' An earlier answer left out part of a target unit or went on into the text after it. Translate '
-                   'every paragraph of each target unit, from its first line to its last, keep its line breaks, '
-                   'and stop where the unit ends.')
+PARAGRAPH_RULE = (' An earlier answer left out paragraphs of these units or went on into the text after them, so each '
+                  'id here is one paragraph, "unit_id#number", listed under TARGET_PARAGRAPHS. Translate every one of '
+                  'them, whole, under its own id, so that they read as one text in order; keep the line breaks inside '
+                  'a paragraph, and never join paragraphs or move words between them.\nTARGET_PARAGRAPHS:\n')
 NOTE_UNIT_RULE = (' A unit that starts with a note number is a footnote: keep that number first, then the '
                   'translated note.')
 
 def build_batch_translation_prompt(structure, glossary, unit_ids, profile_id, document_state=None, source_unit_ids=None,
-                                   _resolver=None, _prefix_text=None):
+                                   _resolver=None, _prefix_text=None, paragraphs=None):
+    """``paragraphs`` ({"unit_id#n": text}) asks for the units paragraph by paragraph."""
     prefix = _prefix_text if _prefix_text is not None else _prefix(
         structure, glossary, list(source_unit_ids or unit_ids), profile_id, _resolver)
-    suffix = _batch_suffix(unit_ids, document_state)
-    if len(unit_ids) > 1:
+    suffix = _batch_suffix(paragraphs or unit_ids, document_state)
+    if len(unit_ids) > 1 and not paragraphs:
         suffix += SPLIT_UNIT_RULE
     wanted = set(unit_ids)
     if any(MATH_OPEN in u['text'] for u in structure['units'] if u['unit_id'] in wanted):
@@ -485,6 +487,9 @@ def build_batch_translation_prompt(structure, glossary, unit_ids, profile_id, do
         suffix += localize(NOTE_MARK_RULE)
     if any(uid in notes['notes'] for uid in wanted):
         suffix += NOTE_UNIT_RULE
+    if paragraphs:
+        suffix += PARAGRAPH_RULE + '\n'.join(json.dumps({'unit_id': pid, 'source_text': text}, ensure_ascii=False)
+                                             for pid, text in paragraphs.items())
     return CacheablePrompt(prefix, suffix)
 
 def _envelope_tokens(unit_id):
@@ -600,12 +605,13 @@ REVIEW_FOCUS_TEXT = {
     'literary_wordplay_marker': 'wordplay or emphasised words keep their effect',
     # Deterministic output checks (output_checks.py) on this unit's translation:
     'length_ratio': 'the translation is unusually short or long for the source: look for omissions, additions or a summary',
+    'paragraph_count': 'the translation has fewer paragraphs than the source: look for an omitted paragraph',
     'sentence_count': 'the translation has far fewer or more sentences than the source: look for omitted or merged material',
     'copied_source_run': 'a passage of the source appears untranslated in the translation',
     'name_form_missing': 'a name listed in NAMES does not appear in its binding form',
     'term_missing': 'an approved terminology rendering does not appear in the translation',
 }
-OUTPUT_FOCUS_TYPES = {'length_ratio', 'sentence_count', 'copied_source_run', 'name_form_missing', 'term_missing'}
+OUTPUT_FOCUS_TYPES = {'length_ratio', 'paragraph_count', 'sentence_count', 'copied_source_run', 'name_form_missing', 'term_missing'}
 
 def _review_focus(flag_types):
     lines = [REVIEW_FOCUS_TEXT[t] for t in sorted(flag_types) if t in REVIEW_FOCUS_TEXT]
@@ -821,6 +827,7 @@ KEEPER_TOO_LARGE_NOTE = 'מחברת הספר לא עודכנה אחרי פרק %
 KEEPER_PARTIAL_NOTE = 'מחברת הספר: עדכון פרק %d חלקי או לא תקין; ההמשך לא הושפע.'
 KEEPER_SKIPPED_NOTE = 'מחברת הספר לא עודכנה אחרי פרק %d (תקציב או כשל בקריאה); ההמשך לא הושפע.'
 KEEPER_KEPT_NOTE = 'מחברת הספר, פרק %d: ל״%s״ נשמר התרגום הקודם (%s); הוצע: %s.'
+MISSING_TEXT_NOTE = 'השוואה למקור: ייתכן שחסר טקסט במקטעים %s. אפשר לפתוח אותם במסך הבדיקה והעריכה.'
 _OMIT_MARKER = '\n[... middle omitted for length ...]\n'
 
 def is_notebook_job(job):
@@ -972,6 +979,14 @@ def _has_role(configuration, role):
 def _keeper_note(job, text):
     if text not in job.setdefault('review_notes', []):
         job['review_notes'].append(text)
+
+def _note_missing_text(job):
+    """Compare every long unit with its source once more, on the texts as they are now."""
+    notes = [n for n in job.get('review_notes', []) if not n.startswith(MISSING_TEXT_NOTE.split('%s')[0])]
+    found = [str(i) for i, r in enumerate(job['units'], 1) if lost_paragraphs(r['source_text'], r['target_text'])
+             or length_error(r['source_text'], r['target_text'], r['source_language'])]
+    if found or 'review_notes' in job:
+        job['review_notes'] = notes + ([MISSING_TEXT_NOTE % ', '.join(found)] if found else [])
 
 def _clear_keeper_notes(job, index, partial=True):
     """A successful keeper update of chapter ``index`` retires that chapter's earlier failure notes."""
@@ -1850,6 +1865,7 @@ def _correction_issue_limit(record, selection, cap):
 
 _ITEM_PUNCTUATION = ' \t\r\n[],}'
 _ARRAY_START_RE = re.compile(r'\[\s*\{')
+_HEBREW_QUOTE_RE = re.compile(r'(?<=[\u05d0-\u05ea])"(?=[\u05d0-\u05ea])')   # in רס"ן: never a quotation mark of the JSON itself
 
 
 def _json_items(raw_text):
@@ -1857,12 +1873,18 @@ def _json_items(raw_text):
     stream of complete JSON objects: brackets, commas, stray closing braces and code
     fences around or between them are punctuation slips and are skipped. Text before
     the answer (stray characters, reasoning) is skipped when everything from an array
-    start ``[{`` to the end reads that way; the earliest such start is used. Any other
+    start ``[{`` to the end reads that way; the earliest such start is used. A bare
+    quotation mark between two Hebrew letters is read as part of the text. Any other
     text, or an object cut off before its end (truncation), fails. Validity is then
     decided by the caller's content checks (every expected item, once, in order)."""
     text = raw_text.strip()
     try:
         return json.loads(text), False
+    except ValueError:
+        pass
+    text = _HEBREW_QUOTE_RE.sub(r'\\"', text)
+    try:
+        return json.loads(text), True
     except ValueError:
         pass
     try:
@@ -2288,6 +2310,25 @@ def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal,
     journal.mark_completed(identity)
     return parsed, replay
 
+def _units_of_paragraphs(raw_text, paragraphs):
+    """The answer to a request by paragraphs as an answer by units, or an error unless every paragraph
+    is there once, in order, and has a text."""
+    try:
+        items, _ = _json_items(raw_text or '')
+    except ValueError:
+        raise ChapterPipelineError('translation response was not valid JSON (possibly truncated)') from None
+    _require(isinstance(items, list) and all(isinstance(item, dict) for item in items)
+             and [item.get('unit_id') for item in items] == list(paragraphs)
+             and all(isinstance(item.get('translation'), str) and item['translation'].strip() for item in items),
+             'translation response does not hold every paragraph once, in order')
+    units = {}
+    for item in items:
+        unit = units.setdefault(item['unit_id'].rpartition('#')[0], ([], []))
+        unit[0].append(item['translation'].strip())
+        unit[1].extend([item['translation_note']] if isinstance(item.get('translation_note'), str) else [])
+    return json.dumps([{'unit_id': uid, 'translation': '\n'.join(texts), 'translation_note': ' '.join(notes) or None}
+                       for uid, (texts, notes) in units.items()], ensure_ascii=False)
+
 def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration,
         store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0,
         document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None):
@@ -2295,25 +2336,30 @@ def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id
                                            document_state, source_unit_ids)
     units = _units_by_id(structure)
     sources = {uid: article_layout.marked_text(structure, units[uid]) for uid in unit_ids}
-    def call(ids, prompt, cap):
+    def call(ids, prompt, cap, paragraphs=None):
         return _controlled(job_id, 'translator', 'chapter-translate', prompt, configuration, cap,
             store, journal, hard_list_usd, max_calls, shared_output_cap,
-            lambda result: parse_batch_translation_response(result.text, ids, {uid: sources[uid] for uid in ids},
-                on_format_repair, set(source_unit_ids or ()) | set(unit_ids)),
+            lambda result: parse_batch_translation_response(
+                _units_of_paragraphs(result.text, paragraphs) if paragraphs else result.text, ids,
+                {uid: sources[uid] for uid in ids}, on_format_repair, set(source_unit_ids or ()) | set(unit_ids)),
             {'ids': list(ids), 'source': fingerprint(structure), 'glossary': fingerprint(glossary), 'profile': profile_id},
             adapter_factory, qa_tail_usd)
     translations, replay = call(unit_ids, prompt, call_output_cap)
     def error(uid, answer):
         return length_error(sources[uid], answer[uid]['translation'], units[uid]['language'])
-    wrong = [uid for uid in unit_ids if error(uid, translations)]
+    wrong = [uid for uid in unit_ids if error(uid, translations)
+             or lost_paragraphs(sources[uid], translations[uid]['translation'])]
     if wrong:
-        # The model stopped early in a unit, or went on into the next one: once more, for these units only.
+        # The model left out part of a unit, or went on into the next one: once more, for these units only,
+        # with an id for every paragraph. Asked for as a whole again, it may leave out the same part.
+        parts = {f'{uid}#{n}': text for uid in wrong for n, text in enumerate(paragraphs(sources[uid]), 1)}
         again = build_batch_translation_prompt(structure, glossary, wrong, profile_id, document_state,
-                                               source_unit_ids or unit_ids)
-        second, _ = call(wrong, CacheablePrompt(again.stable_prefix, again.suffix + WHOLE_UNIT_RULE),
-                         min(call_output_cap, _translation_cap([units[uid] for uid in wrong])))
-        translations = {**translations, **{uid: second[uid] for uid in wrong
-                                           if error(uid, second) < error(uid, translations)}}
+                                               source_unit_ids or unit_ids, paragraphs=parts)
+        cap = min(shared_output_cap, _translation_cap([{'unit_id': pid, 'text': text} for pid, text in parts.items()]))
+        if _fits(again, configuration.resolve('translator')[0], cap):
+            second, _ = call(wrong, again, cap, parts)
+            translations = {**translations, **{uid: second[uid] for uid in wrong
+                                               if error(uid, second) <= error(uid, translations)}}
     return translations, replay
 
 def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd,
@@ -2733,6 +2779,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
             if all(job['chapter_completion'].get(str(i)) for i in range(len(groups))):
                 break
         cross_windows()
+    _note_missing_text(job)
     job['quality_status'] = ('unreviewed_draft' if quality == 'fast' else
         'draft_with_exceptions' if job.get('exceptions') or any(r.get('unresolved') or _material_findings(r['findings']) or
             (r.get('review') or {}).get('status') in ('failed', 'needs_human') for r in job['units']) else 'checked_draft')

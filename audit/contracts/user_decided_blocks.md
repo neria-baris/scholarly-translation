@@ -90,3 +90,8 @@ row rule (accepted charges in the row plus this call's known cost below $1; at m
 same 15/60/120/300 s waits; stage note "תשובת הספק נכשלה; ניסיון חוזר אוטומטי"). A truncated
 chapter notebook (`notebook_truncated`: retrying the same cap cannot help) and a step that failed
 response validation without an open provider charge still wait for the user.
+
+### Addendum AUTO-RETRY-REFUSED-ANSWER (2026-12-31)
+A step whose answer failed its checks no longer waits for the user: `auto_decision` applies `accept_and_retry` under the
+same row rule. `refused_usd` in the block and in the decision is what the refused answer cost. A saved answer that newer
+code may accept is still offered to the user first.

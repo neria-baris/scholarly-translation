@@ -75,14 +75,18 @@ class RejectionRetryTests(unittest.TestCase):
             result = self.adapter(error, openai_response()).generate("p", "gpt-6-luna")
             self.assertEqual(result.status, "failed_transport")
             self.assertEqual(self.create.sent, 1, error)
+        for code, shown in (("server_error", "APIError server_error)"), ("Text of the book", "APIError)")):
+            error = type("APIError", (Exception,), {"code": code})("message")
+            self.assertTrue(self.adapter(error).generate("p", "gpt-6-luna").error.endswith(shown))
             self.assertEqual(self.slept, [])
 
     def test_a_refused_key_or_an_empty_account_stops_at_once(self):
         empty = StatusError(429)
         empty.code = "insufficient_quota"
-        for error in (StatusError(401), StatusError(403), empty):
-            with self.assertRaises(ProviderRefusedError):
+        for error, reason in ((StatusError(401), "key"), (StatusError(403), "permission"), (empty, "credit")):
+            with self.assertRaises(ProviderRefusedError) as refused:
                 self.adapter(error, openai_response()).generate("p", "gpt-6-luna")
+            self.assertEqual(str(refused.exception), ProviderRefusedError.MESSAGES[reason])
             self.assertEqual((self.create.sent, self.slept), (1, []))
 
     def test_an_empty_account_reported_inside_the_stream_stops_at_once(self):

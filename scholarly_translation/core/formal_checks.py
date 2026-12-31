@@ -129,7 +129,8 @@ def run_formal_checks(source_text, target_text, source_language):
     findings.extend(_missing_findings(_NUMBER_RE, "missing_number", source_text, target_text))
     findings.extend(_missing_findings(_FOOTNOTE_RE, "missing_footnote_marker", source_text, target_text))
     findings.extend(_missing_findings(_CITATION_RE, "missing_citation_reference", source_text, target_text))
-    findings.extend(_missing_findings(_FORMULA_RE, "missing_formula_token", source_text, target_text))
+    findings.extend(_missing_findings(_FORMULA_RE, "missing_formula_token", source_text,
+                                      re.sub("[‑–−]", "-", target_text or "")))     # 2009-2012, 2009–2012
 
     if source_language in ("en", "fr"):
         for start, end, token in _spans(_PROPER_NAME_RE, source_text):

@@ -170,6 +170,8 @@ class ControlStore:
                 if self._conn.in_transaction:
                     self._conn.execute("ROLLBACK")
                 if isinstance(exc, sqlite3.Error):
+                    if "readonly" in str(exc):
+                        raise RuntimeControlsError("the control store is open for reading only (create=False)") from None
                     raise StoreCorruptionError("control-store transaction failed") from None
                 raise
 

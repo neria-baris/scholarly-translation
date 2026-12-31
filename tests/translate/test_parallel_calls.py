@@ -59,10 +59,10 @@ class ParallelCallTests(unittest.TestCase):
 
     def test_a_unit_cut_short_or_doubled_is_asked_for_once_more(self):
         sources = {'a': 'word ' * 400, 'b': 'word ' * 400, 'c': 'word ' * 400, 'short': 'a title'}
-        structure = {'units': [{'unit_id': uid, 'text': text, 'language': 'en'} for uid, text in sources.items()]}
-        full = 'מילה ' * 320
+        full = ('מילה ' * 320).strip()
 
-        def run(job, first, second):
+        def run(job, first, second, sources=sources):
+            structure = {'units': [{'unit_id': uid, 'text': text, 'language': 'en'} for uid, text in sources.items()]}
             answers, asked = [first, second], []
 
             def answer(prompt, model):
@@ -71,8 +71,8 @@ class ParallelCallTests(unittest.TestCase):
                 texts = answers.pop(0)
                 return TextGenerationResult('completed', json.dumps([{'unit_id': uid, 'translation': texts[uid],
                     'translation_note': None} for uid in ids]), {'input': 10, 'output': 10}, model, 0)
-            with unittest.mock.patch.object(pipeline, 'build_batch_translation_prompt', lambda s, g, ids, *rest:
-                                            pipeline.CacheablePrompt('p', json.dumps(list(ids)))), \
+            with unittest.mock.patch.object(pipeline, 'build_batch_translation_prompt', lambda s, g, ids, *rest, paragraphs=None:
+                                            pipeline.CacheablePrompt('p', json.dumps(list(paragraphs or ids)))), \
                  unittest.mock.patch.object(pipeline.article_layout, 'marked_text', lambda s, unit: unit['text']):
                 for _ in range(2):              # the second time reads the saved answers
                     result, _ = pipeline.dispatch_batch_translation(job, structure, {}, list(sources), 'literary',
@@ -80,11 +80,48 @@ class ParallelCallTests(unittest.TestCase):
             return asked, {uid: item['translation'] for uid, item in result.items()}
         everything = list(sources)
         first = {'a': full[:300], 'b': full, 'c': full * 2, 'short': 'שם'}
-        asked, result = run('one', first, dict(first, a=full, c=full[:100]))
-        self.assertEqual(asked, [everything, ['a', 'c']])
+        asked, result = run('one', first, {'a#1': full, 'c#1': full[:100]})
+        self.assertEqual(asked, [everything, ['a#1', 'c#1']])
         self.assertEqual(result, {'a': full, 'b': full, 'c': full * 2, 'short': 'שם'})     # c: the first was nearer
         good = dict(first, a=full, c=full)
         self.assertEqual(run('two', good, None), ([everything], good))
+
+        # Paragraphs left out in the middle of a unit whose length is still within the range.
+        source = {'d': '\n'.join('word ' * 40 + 'and so\non %d.' % n for n in range(10))}
+        lines = ['מילה ' * 35 + 'וכך\nהלאה %d.' % n for n in range(10)]
+        cut = '\n'.join(lines[:4] + lines[6:])
+        self.assertEqual(pipeline.length_error(source['d'], cut, 'en'), 0)
+        asked, result = run('three', {'d': cut}, {'d#%d' % (n + 1): line for n, line in enumerate(lines)}, source)
+        self.assertEqual(asked, [['d'], ['d#%d' % n for n in range(1, 11)]])
+        self.assertEqual(result, {'d': '\n'.join(lines)})
+
+    def test_the_end_of_a_run_names_the_units_that_may_lack_text(self):
+        source, target = '\n'.join(['word ' * 40 + 'end.'] * 10), '\n'.join(['מילה ' * 33 + 'סוף.'] * 10)
+        def unit(text, target):
+            return {'source_text': text, 'target_text': target, 'source_language': 'en'}
+        lost = target.split('\n', 2)[2]
+        job = {'units': [unit(source, target), unit(source, lost), unit('a title', 'שם'), unit(source, target[:300])],
+               'review_notes': ['אחר']}
+        pipeline._note_missing_text(job)
+        self.assertEqual(job['review_notes'], ['אחר', pipeline.MISSING_TEXT_NOTE % '2, 4'])
+        self.assertIn('paragraph_count', [f['type'] for f in pipeline._unit_findings(source, lost, 'en')])
+        for u in job['units'][1::2]:
+            u['target_text'] = target
+        pipeline._note_missing_text(job)                       # completed since: the note goes
+        self.assertEqual(job['review_notes'], ['אחר'])
+
+    def test_an_answer_by_paragraphs_holds_each_once(self):
+        def answer(*items):
+            return json.dumps([{'unit_id': pid, 'translation': text} for pid, text in items])
+        read = pipeline._units_of_paragraphs
+        parts = dict.fromkeys(('a#1', 'a#2', 'b#1'))
+        self.assertEqual(json.loads(read(answer(('a#1', 'א'), ('a#2', 'ב'), ('b#1', 'ג')), parts)), [
+            {'unit_id': 'a', 'translation': 'א\nב', 'translation_note': None},
+            {'unit_id': 'b', 'translation': 'ג', 'translation_note': None}])
+        for wrong in (answer(('a#1', 'א'), ('b#1', 'ג')), answer(('a#1', 'א'), ('a#2', ' '), ('b#1', 'ג')),
+                      answer(('a#1', 'א'), ('a#2', 'ב'), ('b#1', 'ג'), ('b#1', 'ד')), '[{"unit_id": "a#1"'):
+            with self.assertRaises(pipeline.ChapterPipelineError):
+                read(wrong, parts)
 
     def test_runs_together_and_applies_in_order(self):
         prompts = ['prompt %d' % i for i in range(40)]

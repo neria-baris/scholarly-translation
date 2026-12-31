@@ -54,6 +54,7 @@ _SILENT_TAGS = {"audio", "head", "rp", "rt", "script", "style", "svg", "video"}
 ET.register_namespace("", "http://www.w3.org/1999/xhtml")
 ET.register_namespace("opf", "http://www.idpf.org/2007/opf")
 ET.register_namespace("dc", "http://purl.org/dc/elements/1.1/")
+ET.register_namespace("epub", "http://www.idpf.org/2007/ops")
 
 
 class EpubArchiveError(Exception):

@@ -44,6 +44,10 @@ class ReviewSuggestionTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def setUp(self):
+        # The fake translator answers a long unit with one sentence: no second request for its length.
+        length = patch.object(pipeline, 'length_error', return_value=0)
+        length.start()
+        self.addCleanup(length.stop)
         self.folder = Path(tempfile.mkdtemp(dir=self.temp.name))
         self.config = ModelConfiguration.from_dict(config_dict())
         self.calls, self.sent = [], []
@@ -111,8 +115,10 @@ class ReviewSuggestionTests(unittest.TestCase):
         self.assertFalse(any(e['type'] == 'qa_note_retained' for e in job.get('exceptions', [])))
         self.assertEqual(pipeline.review_suggestions(job), {})
         self.calls.clear()
-        self.execute(job)
+        with patch.object(pipeline, 'length_error', return_value=1):
+            self.execute(job)
         self.assertNotIn('correct', self.calls)
+        self.assertTrue(job['review_notes'][-1].startswith(pipeline.MISSING_TEXT_NOTE.split('%s')[0]))
 
     def test_minor_consistency_stays_a_retained_note(self):
         self.qa_category = 'consistency'

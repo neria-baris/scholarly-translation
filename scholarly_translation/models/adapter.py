@@ -7,6 +7,7 @@ installed.
 """
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass
 from typing import Optional
@@ -56,9 +57,15 @@ class ProviderRefusedError(OpenAIConfigurationError):
     """The provider refused the key, the permission or the empty account before doing any work:
     nothing is charged, and sending the same call again cannot help until the user fixes it."""
 
-    def __init__(self):
-        super().__init__("הספק דחה את המפתח, או שאין לחשבון הרשאה או יתרה לשימוש במודל. "
-                         "בדקו את מפתח ה־API ואת החשבון אצל הספק והמשיכו; על הקריאה הזו לא חויבתם.")
+    MESSAGES = {
+        "key": "הספק דחה את מפתח ה־API: הוא שגוי, בוטל או פג תוקפו. הזינו מפתח תקף והמשיכו; על הקריאה הזו לא חויבתם.",
+        "permission": "למפתח ה־API או לחשבון אין הרשאה להשתמש במודל. בדקו את ההרשאות אצל הספק או בחרו מודל אחר "
+                      "והמשיכו; על הקריאה הזו לא חויבתם.",
+        "credit": "אין בחשבון אצל הספק יתרה לשימוש במודל. הוסיפו יתרה והמשיכו; על הקריאה הזו לא חויבתם.",
+    }
+
+    def __init__(self, reason):
+        super().__init__(self.MESSAGES[reason])
 
 
 def compute_estimate(token_usage: object, pricing_version: str = PRICING_VERSION) -> object:
@@ -190,18 +197,22 @@ def _rejected_unprocessed(exc):
 
 
 def _refused(exc):
-    """A bad key, a missing permission or an account without credit. OpenAI may say the last as an
-    event inside the stream (no HTTP status); Anthropic says it only in the message of a 400."""
-    return (getattr(exc, "status_code", None) in (401, 402, 403)
-            or "insufficient_quota" in (getattr(exc, "code", None), getattr(exc, "type", None))
-            or "credit balance is too low" in str(exc))
+    """"credit", "key" or "permission" when the provider refused the account, the key or the use of the
+    model; else None. OpenAI may say the first as an event inside the stream (no HTTP status);
+    Anthropic says it only in the message of a 400."""
+    if ("insufficient_quota" in (getattr(exc, "code", None), getattr(exc, "type", None))
+            or "credit balance is too low" in str(exc)):
+        return "credit"
+    return {401: "key", 402: "credit", 403: "permission"}.get(getattr(exc, "status_code", None))
 
 
 def _failure_kind(exc):
     """The exception class (and its cause's) for the error text, e.g.
-    "APIConnectionError <- ConnectError"; never the message, which may echo input."""
-    cause = exc.__cause__
-    return type(exc).__name__ + (" <- " + type(cause).__name__ if cause is not None else "")
+    "APIConnectionError <- ConnectError", with the provider's own code word when there is one
+    ("APIError server_error"); never the message, which may echo input."""
+    cause, code = exc.__cause__, getattr(exc, "code", None)
+    word = " " + code if isinstance(code, str) and re.fullmatch("[a-z_]{1,40}", code) else ""
+    return type(exc).__name__ + word + (" <- " + type(cause).__name__ if cause is not None else "")
 
 
 def _retry_delay(exc, default):
@@ -223,7 +234,7 @@ def _with_rejection_retry(call, start, wall_seconds, sleep):
             return call(progress)
         except Exception as exc:
             if not progress["received"] and _refused(exc):
-                raise ProviderRefusedError() from None
+                raise ProviderRefusedError(_refused(exc)) from None
             if attempt == len(REJECTION_RETRY_DELAYS) or progress["received"] or not _rejected_unprocessed(exc):
                 raise
             delay = _retry_delay(exc, REJECTION_RETRY_DELAYS[attempt])

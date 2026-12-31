@@ -69,6 +69,28 @@ def length_error(source, target, language):
     return abs(math.log(len(target.strip()) / len(source.strip()) / pack.ratio(language)))
 
 
+_PARAGRAPH_END_RE = re.compile(r"[.!?\u2026:\u2014\u2013\u201d\"'\u00bb\u05f4\u2019)\]*\u3002\uff01\uff1f]\s*$")
+
+
+def paragraphs(text):
+    """The paragraphs of a unit: its lines, joined where a line stops before the end of a sentence."""
+    found, open_ = [], False
+    for line in filter(str.strip, text.splitlines()):
+        if open_:
+            found[-1] += "\n" + line
+        else:
+            found.append(line)
+        open_ = not _PARAGRAPH_END_RE.search(line)
+    return found
+
+
+def lost_paragraphs(source, target):
+    """A long unit came back with fewer lines: paragraphs are missing, or merely joined. With far fewer,
+    the lines of the file are not its paragraphs (a scan) and their number says nothing."""
+    before, after = (len([line for line in text.splitlines() if line.strip()]) for text in (source, target))
+    return len(source.strip()) >= LONG_CHARS and before * 0.6 <= after < before
+
+
 def _sentence_count(source, target):
     src, tgt = _sentences(source), _sentences(target)
     if src < MIN_SENTENCES or src * 0.5 <= tgt <= src * 2:
@@ -174,6 +196,8 @@ def run_output_checks(source_text, target_text, source_language, *, names=None, 
     pack = pack or target_languages.current()
     findings = []
     findings += _length_ratio(source_text, target_text, source_language, pack)
+    if lost_paragraphs(source_text, target_text):
+        findings.append(_finding("paragraph_count"))
     findings += _sentence_count(source_text, target_text)
     findings += _copied_run(source_text, target_text)
     findings += _added_dash(source_text, target_text)

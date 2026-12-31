@@ -21,14 +21,15 @@ EPUB-specific structure (schema ``epub-structure@1``, *not* claiming to be
 units, unit_node_links, unit_id/node_id traceability) so
 :func:`export_epub` can substitute translated text into the existing
 elements exactly, then :func:`export_epub` rebuilds the archive, copying
-every other file (package metadata, CSS, images, nav/TOC, fonts) through
-byte-for-byte unchanged.
+every other file (package metadata, CSS, images, fonts) through byte-for-byte
+unchanged, but for the labels of a table of contents.
 """
 from __future__ import annotations
 
 import copy
 import io
 import itertools
+import posixpath
 import re
 import unicodedata
 import zipfile
@@ -43,6 +44,7 @@ from ..sources.epub_archive import (
     MATH_OPEN,
     MEDIA_TAGS as _MEDIA_TAGS,
     WALK_VERSION,
+    archive_path as _archive_path,
     block_text as _block_text,
     chapter_body as _chapter_body,
     local_tag as _local,
@@ -303,9 +305,10 @@ def export_epub(path_or_bytes, epub_structure, translations, emptied=()) -> Epub
     """Rebuild the EPUB at ``path_or_bytes`` with translated Hebrew text
     substituted into the blocks described by ``epub_structure`` (from
     :func:`extract_epub_structure`). Every file in the archive that is not
-    a rewritten spine chapter -- package metadata, CSS, images, fonts,
-    nav/TOC -- is copied through byte-for-byte unchanged, so spine order,
-    manifest, CSS links and image references all keep working.
+    a rewritten spine chapter -- package metadata, CSS, images, fonts
+    -- is copied through byte-for-byte unchanged, so spine order,
+    manifest, CSS links and image references all keep working. Only the labels
+    of a table of contents outside the spine take the words of their headings.
 
     ``translations`` maps ``unit_id -> {"text", "approved", ...}``; a unit
     with no entry keeps its original (untranslated) source text and
@@ -326,10 +329,12 @@ def export_epub(path_or_bytes, epub_structure, translations, emptied=()) -> Epub
 
     manifest, limitations = [], []
     package_path = epub_structure.get("package_path")
+    labels = _contents_labels(epub_structure, units_by_node_id, translations)
     out_buf = io.BytesIO()
     try:
         source_archive = _open_validated_archive(path_or_bytes)
         with source_archive:
+            contents = _contents_files(source_archive) - set(nodes_by_chapter)
             with zipfile.ZipFile(out_buf, "w", zipfile.ZIP_DEFLATED) as out_archive:
                 for item in source_archive.infolist():
                     raw = source_archive.read(item.filename)
@@ -341,6 +346,8 @@ def export_epub(path_or_bytes, epub_structure, translations, emptied=()) -> Epub
                         manifest.extend(chapter_manifest)
                     elif item.filename == package_path:
                         raw = _rewrite_package_language(raw)
+                    elif item.filename in contents:
+                        raw = _rewrite_contents(raw, item.filename, labels)
                     out_archive.writestr(item, raw)
     except ExportError:
         raise
@@ -543,6 +550,75 @@ def _rewrite_package_language(raw: bytes) -> bytes:
             found = True
     if not found:
         return raw
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+_NCX = "http://www.daisy.org/z3986/2005/ncx/"
+
+
+def _contents_files(archive) -> set:
+    """The tables of contents: the NCX of EPUB 2 and the navigation document of EPUB 3."""
+    _, package, base = _resolve_package(archive)
+    return {_archive_path(base, item.get("href")) for item in package.iter() if _local(item.tag) == "item" and (
+        item.get("media-type") == "application/x-dtbncx+xml" or "nav" in (item.get("properties") or "").split())}
+
+
+def _label_key(text) -> str:
+    return re.sub(r"[\W_]+", "", text).casefold()
+
+
+def _contents_labels(epub_structure, units_by_node_id, translations) -> dict:
+    """``chapter path -> [(key of a source line, its translation)]``."""
+    labels = {}
+    for node in epub_structure["nodes"]:
+        record = translations.get(units_by_node_id[node["node_id"]])
+        if record is None:
+            continue
+        before, after = ([line.strip() for line in text.splitlines() if line.strip()] for text in (node["text"], record["text"]))
+        if len(before) != len(after):
+            before, after = [" ".join(before)], [" ".join(after)]
+        labels.setdefault(node["chapter_path"], []).extend((_label_key(line), new) for line, new in zip(before, after))
+    return labels
+
+
+def _translated_label(label, lines):
+    """The translation of one to three lines in a row whose words are those of ``label``, or None."""
+    wanted = _label_key(label)
+    for i in range(len(lines)) if wanted else ():
+        for size in (1, 2, 3):
+            run = lines[i:i + size]
+            if "".join(key for key, _ in run) == wanted:
+                return (": " if ":" in label and size == 2 else " ").join(new.rstrip(":") if size > 1 else new for _, new in run)
+    return None
+
+
+def _rewrite_contents(raw: bytes, path: str, labels: dict) -> bytes:
+    """A label whose heading was translated takes its translation; links and the other labels stay."""
+    root, changed = _xml(raw), False
+    for entry in root.iter():
+        if _local(entry.tag) == "navPoint":
+            held = next((e for e in entry if _local(e.tag) == "navLabel"), None)
+            held = next((e for e in held if _local(e.tag) == "text"), None) if held is not None else None
+            link = next((e.get("src") for e in entry if _local(e.tag) == "content"), None)
+        elif _local(entry.tag) == "a":
+            held, link = entry, entry.get("href")
+        else:
+            continue
+        try:
+            target = _archive_path(posixpath.dirname(path), link or "")
+        except EpubArchiveError:
+            continue
+        label = _translated_label("".join(held.itertext()), labels.get(target, [])) if held is not None else None
+        if label:
+            held[:], held.text, changed = [], label, True
+    if not changed:
+        return raw
+    _set_rtl_attributes(root)
+    if _local(root.tag) == "ncx":
+        root.set("{http://www.w3.org/XML/1998/namespace}lang", target_languages.current().html_lang)
+        for el in root.iter():      # written without a prefix: some readers look for the bare names
+            el.tag = el.tag.replace("{%s}" % _NCX, "")
+        root.set("xmlns", _NCX)
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 

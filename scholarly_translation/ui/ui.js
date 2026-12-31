@@ -49,6 +49,7 @@ const SERVER_EN={
 "הגדרת ההמשך האוטומטי אינה תקינה.": "The automatic-continue setting is not valid.",
 "שמירת ההגדרה נכשלה.": "Saving the setting failed.",
 "מחברת הספר לא עודכנה אחרי פרק {1} (תקציב או כשל בקריאה); ההמשך לא הושפע.": "The book notebook was not updated after chapter {1} (budget or call failure); later work was not affected.",
+"השוואה למקור: ייתכן שחסר טקסט במקטעים {1}. אפשר לפתוח אותם במסך הבדיקה והעריכה.": "Comparison with the source: text may be missing in segments {1}. You can open them in the review and editing screen.",
 "הבדיקה הרוחבית של פרקים {1}–{2} לא בוצעה ({3}); אפשר להפעיל אותה שוב מכפתור הבדיקה הרוחבית.": "The cross-chapter review of chapters {1}–{2} did not run ({3}); you can run it again from the cross-chapter review button.",
 "בדיקה רוחבית של פרקים {1}–{2}": "Cross-chapter review of chapters {1}–{2}",
 "תקציב או כשל בקריאה": "budget or call failure",
@@ -142,6 +143,9 @@ const SERVER_EN={
 "התרגום האוטומטי נעצר: {1}": "The automatic translation stopped: {1}",
 "תצורת הספק שגויה: {1}": "The provider configuration is wrong: {1}",
 "הספק דחה את המפתח, או שאין לחשבון הרשאה או יתרה לשימוש במודל. בדקו את מפתח ה־API ואת החשבון אצל הספק והמשיכו; על הקריאה הזו לא חויבתם.": "The provider refused the key, or the account has no permission or credit for this model. Check the API key and the account at the provider, then continue; you were not charged for this call.",
+"הספק דחה את מפתח ה־API: הוא שגוי, בוטל או פג תוקפו. הזינו מפתח תקף והמשיכו; על הקריאה הזו לא חויבתם.": "The provider refused the API key: it is wrong, revoked or expired. Enter a valid key and continue; you were not charged for this call.",
+"למפתח ה־API או לחשבון אין הרשאה להשתמש במודל. בדקו את ההרשאות אצל הספק או בחרו מודל אחר והמשיכו; על הקריאה הזו לא חויבתם.": "The API key or the account has no permission to use this model. Check the permissions at the provider or choose another model, then continue; you were not charged for this call.",
+"אין בחשבון אצל הספק יתרה לשימוש במודל. הוסיפו יתרה והמשיכו; על הקריאה הזו לא חויבתם.": "The account at the provider has no credit for this model. Add credit and continue; you were not charged for this call.",
 "בקרת התקציב/המטמון נכשלה: {1}": "The budget/cache control failed: {1}",
 "לא ניתן לתכנן את התרגום עם המודלים שנבחרו: {1}": "Cannot plan the translation with the selected models: {1}",
 "יש להגדיר תקציב מרבי למסמך (מספר חיובי) לפני תרגום בתשלום.": "Set a maximum budget per document (a positive number) before a paid translation.",
@@ -1197,7 +1201,7 @@ function renderReviewLabels(unit){
   $('review-findings').textContent=reviewFindingsText(unit);
 }
 function reviewFindingsText(unit){
-  const labels={stray_script:t('אותיות משפה אחרת בתרגום',"Letters of another script in the translation"),broken_word:t('מילה שבורה או מילים שנדבקו',"A broken word, or words run together"),missing_number:t('מספר חסר',"Missing number"),missing_footnote_marker:t('סימון הערה חסר',"Missing footnote marker"),missing_citation_reference:t('הפניה לבדיקה',"Reference to check"),missing_formula_token:t('נוסחה לבדיקה',"Formula to check"),proper_name_candidate:t('שם לבדיקה',"Name to check"),missing_hebrew_script:t('הטקסט אינו תרגום עברי',"The text is not a Hebrew translation"),missing_target_script:t('הטקסט אינו בשפת היעד',"The text is not in the target language"),length_ratio:t('אורך חריג ביחס למקור',"Unusual length compared with the source"),sentence_count:t('מספר משפטים שונה מהמקור',"Sentence count differs from the source"),copied_source_run:t('קטע מהמקור לא תורגם',"A source passage was left untranslated"),added_dash:t('נוסף מקף שאין במקור',"A dash the source lacks was added"),name_form_missing:t('צורת שם מטבלת השמות חסרה',"A name form from the name table is missing"),term_missing:t('מונח מאושר חסר',"An approved term is missing")};
+  const labels={stray_script:t('אותיות משפה אחרת בתרגום',"Letters of another script in the translation"),broken_word:t('מילה שבורה או מילים שנדבקו',"A broken word, or words run together"),missing_number:t('מספר חסר',"Missing number"),missing_footnote_marker:t('סימון הערה חסר',"Missing footnote marker"),missing_citation_reference:t('הפניה לבדיקה',"Reference to check"),missing_formula_token:t('נוסחה לבדיקה',"Formula to check"),proper_name_candidate:t('שם לבדיקה',"Name to check"),missing_hebrew_script:t('הטקסט אינו תרגום עברי',"The text is not a Hebrew translation"),missing_target_script:t('הטקסט אינו בשפת היעד',"The text is not in the target language"),length_ratio:t('אורך חריג ביחס למקור',"Unusual length compared with the source"),paragraph_count:t('פחות פסקאות מבמקור',"Fewer paragraphs than the source"),sentence_count:t('מספר משפטים שונה מהמקור',"Sentence count differs from the source"),copied_source_run:t('קטע מהמקור לא תורגם',"A source passage was left untranslated"),added_dash:t('נוסף מקף שאין במקור',"A dash the source lacks was added"),name_form_missing:t('צורת שם מטבלת השמות חסרה',"A name form from the name table is missing"),term_missing:t('מונח מאושר חסר',"An approved term is missing")};
   const findings=unit.findings||[];
   const latest=unit.recheck||unit.review;
   const review=latest?(' · '+(unit.recheck?t('בדיקה חוזרת: ',"Re-check: "):t('בדיקה: ',"Review: "))+(latest.verdict||latest.status)+

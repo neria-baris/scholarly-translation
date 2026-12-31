@@ -1360,3 +1360,6 @@ EPUB line breaks and speakers' signs keep their place; single foreign words and 
 
 ## 2026-12-31T12:00:54Z | SECOND-REQUEST
 A long unit translated much too short or too long is asked for once more; EPUB breaks never in the middle of a sentence of a file that wraps its lines. Three missing passages of two books completed with Luna, 0.0174 USD.
+
+## 2026-12-31T14:29:39Z | Notes of the Gagner la guerre run: missing paragraphs, refused answers, Hebrew contents
+Luna: 0.0027 + 0.0367 USD, approved by the user

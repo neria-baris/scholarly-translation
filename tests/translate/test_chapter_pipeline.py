@@ -142,6 +142,16 @@ class ChapterPipelineTests(unittest.TestCase):
             with self.assertRaises(ChapterPipelineError):
                 parse_batch_translation_response(raw, ["u1"])
 
+    def test_a_bare_quotation_mark_inside_a_hebrew_word_is_text(self):
+        raw = '[{"unit_id":"u1","translation":"אמר המש"ק לרס"ן","translation_note":null},{"unit_id":"u2","translation":"שלום"}]'
+        repairs = []
+        result = parse_batch_translation_response(raw, ["u1", "u2"], on_format_repair=lambda: repairs.append(1))
+        self.assertEqual([result[u]["translation"] for u in ("u1", "u2")], ['אמר המש"ק לרס"ן', "שלום"])
+        self.assertEqual(repairs, [1])
+        for raw in (raw[:-6], '[{"unit_id":"u1","translation":"אמר "שלום" והלך"}]'):    # cut off; unclear where it ends
+            with self.assertRaises(ChapterPipelineError):
+                parse_batch_translation_response(raw, ["u1", "u2"])
+
     def test_text_before_the_answer_is_skipped_and_counted(self):
         # job c69bb5fc local corrections: stray characters, or reasoning, before the array
         items = [{"unit_id": u, "translation": HEBREW, "translation_note": None} for u in ("u1", "u2")]

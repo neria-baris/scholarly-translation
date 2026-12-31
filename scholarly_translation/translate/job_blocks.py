@@ -174,8 +174,12 @@ def diagnose(job, store, journal):
                            "ניסיון חוזר ישלח קריאה חדשה לספק." % (step["stage"], step["error"]))
         if step["stage"] == _VISION_STAGE:
             options.append(_option("skip_ocr_review", _SKIP_VISION_LABEL))
-        return {"kind": "failed_call", "details": dict(details, stage=step["stage"], identity=step["identity"]),
-                "message": message, "options": options}
+        details = dict(details, stage=step["stage"], identity=step["identity"])
+        if saved and options[0]["id"] == "accept_and_retry":
+            # What the refused answer cost; it is settled already.
+            details["refused_usd"] = sum(json.loads(e["observed_usd"]) for e in status["events"]
+                                         if e["outcome"] == "settled" and e["parent_event_id"] == step["event_id"])
+        return {"kind": "failed_call", "details": details, "message": message, "options": options}
     return None
 
 
@@ -193,8 +197,8 @@ def _auto_row(job, completed):
 
 def auto_decision(job, store, journal):
     """The option to apply without asking, or None when the user must decide.
-    An unknown-outcome block and a failed provider call with known usage qualify,
-    only while the charges accepted automatically in the current row plus the
+    An unknown-outcome block, a failed provider call with known usage and an answer
+    that failed its checks qualify, only while the charges accepted automatically in the current row plus the
     charge now stay below ``AUTO_ACCEPT_BELOW_USD`` (and the row is shorter than
     ``AUTO_ACCEPT_MAX_STREAK``)."""
     block = diagnose(job, store, journal)
@@ -202,13 +206,14 @@ def auto_decision(job, store, journal):
         return None
     if block["kind"] == "unknown_outcome":
         option = "accept_worst_case_and_retry"
-    elif block["kind"] == "failed_call" and "call" in block["details"]:
+    elif block["kind"] == "failed_call" and ("call" in block["details"] or "refused_usd" in block["details"]):
         option = "accept_and_retry"
     else:
         return None
     row = _auto_row(job, block["details"]["completed"])
-    accepted = sum(c.get("charged_usd") or 0.0 for d in row for c in d.get("accepted_charges", []))
-    now = sum(c["held_usd"] if c["known_usd"] is None else c["known_usd"] for c in store.uncertain_calls(job["job_id"]))
+    accepted = sum(d.get("refused_usd", 0.0) + sum(c.get("charged_usd") or 0.0 for c in d.get("accepted_charges", []))
+                   for d in row)
+    now = block["details"].get("refused_usd", 0.0) + sum(c["held_usd"] if c["known_usd"] is None else c["known_usd"] for c in store.uncertain_calls(job["job_id"]))
     if accepted + now >= AUTO_ACCEPT_BELOW_USD or len(row) >= AUTO_ACCEPT_MAX_STREAK:
         return None
     return option
@@ -331,7 +336,8 @@ def apply_decision(job, store, journal, option_id, value=None, auto=False):
                 "value": settings.get("budget_usd") if option_id == "raise_budget" else offered[option_id].get("value"),
                 "accepted_charges": accepted}
     if auto:
-        decision.update(auto=True, completed=block["details"]["completed"])
+        decision.update(auto=True, completed=block["details"]["completed"],
+                        refused_usd=block["details"].get("refused_usd", 0.0))
     job.setdefault("decisions", []).append(decision)
     job["error"] = None
     return job

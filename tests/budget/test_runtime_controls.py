@@ -729,6 +729,8 @@ class DurableBoundaryRegressionTests(unittest.TestCase):
             self._controls(store)
         before = self.path.read_bytes()
         with ControlStore(self.path, create=False) as store:
+            with self.assertRaisesRegex(RuntimeControlsError, "reading only"):
+                store.user_resume("doc-1")
             self.assertEqual(store.status("doc-1")["attempted_calls"], 0)
         missing = self.path.parent / "missing.sqlite3"
         with self.assertRaises(StoreCorruptionError):

@@ -770,3 +770,6 @@ Whole suite in a clean worktree: 1910 tests, 0 failures, 0 errors. All 540 edito
 
 ## 2026-12-31T12:00:54Z | SECOND-REQUEST | software acceptance PASS
 Whole suite in a clean worktree: 1911 tests, 0 failures, 0 errors, after ten tests whose fake model answers a long unit with one sentence were told not to check its length. Export compared before and after on six saved EPUB jobs, clean-up on 18 saved jobs.
+
+## 2026-12-31T14:29:39Z | Notes of the Gagner la guerre run: missing paragraphs, refused answers, Hebrew contents | software acceptance PASS
+whole suite in 16 parts, no failure

@@ -1,3 +1,11 @@
+# Current state - GW-NOTES done, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/manga_and_french_article.md, fourth part. The notes of the Gagner la guerre run are checked and the faults of the program fixed: paragraph-by-paragraph second request, automatic resend of a refused answer, Hebrew table of contents, clearer errors, and at the end of a run a note of the segments where text may be missing. The new book and Jade City have complete copies (ignored by Git).
+Paid (Luna): 0.0027 USD (Jade City, together 0.0201 of 0.20) and 0.0367 USD of the approved 0.10 (Gagner la guerre 0.0260, second Jade City translation 0.0107).
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 only on the user's word.
+Next action: none pending; on the user's word, publish 1.0.3 by the recipe of 1.0.2 (run_history).
+
+---
 # Current state - SECOND-REQUEST done, missing passages of two books completed, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/manga_and_french_article.md, third part. A long unit whose translation is much too short or too long is asked for once more. The French novel and Jade City have complete new copies (ignored by Git); the saved jobs were not changed. The export was compared before and after on all saved books.
 Paid (Luna): 0.0174 USD of the approved 0.20.
