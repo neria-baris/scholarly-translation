@@ -2182,7 +2182,7 @@ def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=N
     translation. Raises ``ChapterPipelineError`` (never a partial/best-effort
     result) on any violation, including JSON truncation. Punctuation slips
     around complete items and text before them are tolerated (see ``_json_items``),
-    as are a boolean ``approved`` key (dropped), an empty note (read as null) and
+    as are a boolean ``approved`` key or an ``approval_status`` "unapproved" (dropped), an empty note (read as null) and
     an extra item for a ``context_unit_ids`` unit (dropped: the prompt showed that
     unit as chapter context and its own batch translates it);
     ``on_format_repair()`` is called once when an accepted answer needed that.
@@ -2206,9 +2206,9 @@ def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=N
     seen_order = []
     by_id = {}
     for item in data:
-        if isinstance(item, dict) and isinstance(item.get("approved"), bool):
+        if isinstance(item, dict) and (isinstance(item.get("approved"), bool) or item.get("approval_status") == "unapproved"):
             # Echo of "the result remains unapproved"; approval is never taken from a model.
-            item = {key: value for key, value in item.items() if key != "approved"}
+            item = {key: value for key, value in item.items() if key not in ("approved", "approval_status")}
             repaired = True
         if (not isinstance(item, dict) or not {"unit_id", "translation"} <= set(item)
                 or set(item) - {"unit_id", "translation", "translation_note"}):

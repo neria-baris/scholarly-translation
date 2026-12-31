@@ -1390,3 +1390,6 @@ A remark that differs in quotation marks no longer goes to a model; words a mode
 
 ## 2026-12-31T20:29:55Z | Quotation marks lost in a model's correction are put back
 _keep_quotes: marks that a correction by a model left out beside words that stayed or were replaced return without a call.
+
+## 2026-12-31T20:36:44Z | An answer with an extra approval_status field is accepted
+Luna echoed approval_status 'unapproved'; the answer was refused and would have been paid for again. The field is dropped like its sibling 'approved'.

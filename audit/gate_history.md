@@ -800,3 +800,6 @@ Whole suite in 16 parts: all passed. Replay: 549 corrections, 0 left for a model
 
 ## 2026-12-31T20:29:55Z | Quotation marks lost in a model's correction are put back | software acceptance PASS
 Whole suite in 16 parts: all passed. Replay on 1,147 saved corrections: one changes outside the Gagner trial, rightly.
+
+## 2026-12-31T20:36:44Z | An answer with an extra approval_status field is accepted | software acceptance PASS
+Whole suite in 16 parts: all passed; the preserved answer was accepted without a new call.

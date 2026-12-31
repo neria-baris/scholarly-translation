@@ -172,13 +172,13 @@ class ChapterPipelineTests(unittest.TestCase):
 
     def test_approved_echo_and_empty_note_are_repaired(self):
         for extra in ({"approved": False}, {"approved": True}, {"translation_note": ""}, {"translation_note": "  "},
-                      {"translation_note": "", "approved": False}):
+                      {"translation_note": "", "approved": False}, {"approval_status": "unapproved"}):
             item = dict({"unit_id": "u1", "translation": HEBREW, "translation_note": None}, **extra)
             repairs = []
             result = parse_batch_translation_response(json.dumps([item]), ["u1"], on_format_repair=lambda: repairs.append(1))
             self.assertEqual(result["u1"], {"translation": HEBREW, "translation_note": None}, extra)
             self.assertEqual(repairs, [1], extra)
-        for extra in ({"approved": "no"}, {"status": "draft"}, {"translation_note": 5}):
+        for extra in ({"approved": "no"}, {"approval_status": "approved"}, {"status": "draft"}, {"translation_note": 5}):
             item = dict({"unit_id": "u1", "translation": HEBREW}, **extra)
             with self.assertRaises(ChapterPipelineError, msg=extra):
                 parse_batch_translation_response(json.dumps([item]), ["u1"])
