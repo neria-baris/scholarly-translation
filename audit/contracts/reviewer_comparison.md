@@ -18,3 +18,20 @@ Correct / doubtful / wrong is the conductor's reading of every remark beside the
 - Limits: two books, one language, one run each; the meaning paragraph was written after the error types were known; model, reasoning
   and prompt changed together, so their shares are not separated. The rechecks after corrections are not in the cost of a book.
 - Not tested: whether the correction (Luna) applies these remarks well, and Sol as the translator.
+
+## Second trial (same day): a chapter in one request, and Luna correcting by the remarks of Sol
+User approval: both, ceiling 1.15 USD. Paid: 0.2793 USD (0.2558 Sol, 0.0235 Luna). The books were not changed.
+
+**Chapter window.** Sol, the same prompt, three whole chapters of Gagner (4 or 5 long units each).
+- Of the 30 correct remarks it had made on three of these units alone, it repeated 21 (4 of 10, 11 of 12, 6 of 8), and it added none there.
+- 81 remarks for 13 long units: about 6 a unit, against 12 a unit alone. Remarks on the other units were only sampled.
+- Cost for a long unit 0.0197 USD against 0.0282 alone (both with the chapter text cached): 30% less for 30% fewer errors found.
+- 100 to 150 seconds a request; single units run in parallel, so no time is saved.
+Decision proposed: one unit a request stays.
+
+**Correction by Luna.** All 78 remarks sent through the program's own plan and prompt, one request a unit.
+- All 78 applied, in the right place; nothing outside the remarks changed, except the same verb once more in the next sentence (rightly).
+- One loss: "flottilles" disappeared with the corrected ship type.
+- **Names and terms must not be corrected in one unit.** "autoursier" is bound as "צייד העקבים" in the name table of La Horde (63 times);
+  the two corrected units got two different new names. The same holds for "cyclotheisme". Such a remark belongs to the name table
+  and to every occurrence in the book.
