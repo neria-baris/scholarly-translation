@@ -7956,7 +7956,7 @@
    "kind": "json",
    "lines": 31,
    "purpose": "",
-   "sha256": "ae84e9ae2f61692a88440987571029233f09e7426ee0a44fdea91049a4460868"
+   "sha256": "46c85a28dc2ef623c5893ad2290b6b7c66e345a67e96bf38c5a392589df2ae9e"
   },
   "scholarly_translation/update/__init__.py": {
    "kind": "python",
@@ -100108,5 +100108,5 @@
    "invokes": []
   }
  },
- "sources_digest": "8b312a4347338001bbd77e6a9a9fa552c499648d3182920ef82442446307a4b6"
+ "sources_digest": "1e0d8982a29b0521ef7c718a3946962fb95de07074059ea5187f59b30c5374de"
 }
