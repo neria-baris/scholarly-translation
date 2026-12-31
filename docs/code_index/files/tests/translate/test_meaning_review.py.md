@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_meaning_review.py](../../../../../tests/translate/test_meaning_review.py)
 - Kind: python
-- Lines: 154
+- Lines: 157
 
 ## Module docstring
 
@@ -66,8 +66,8 @@
 - **test `MeaningReviewTests.test_a_title_is_corrected_once_in_the_whole_book`** [L81-92]: `def test_a_title_is_corrected_once_in_the_whole_book(self)`
 - **test `MeaningReviewTests.test_a_book_without_the_choice_is_reviewed_as_before`** [L94-98]: `def test_a_book_without_the_choice_is_reviewed_as_before(self)`
 - **test `MeaningReviewTests.test_the_choice_is_saved_and_priced`** [L100-113]: `def test_the_choice_is_saved_and_priced(self)`
-- **class `AnchorTests(unittest.TestCase)`** [L116-150]
+- **class `AnchorTests(unittest.TestCase)`** [L116-153]
 - **method `AnchorTests.corrected`** [L117-124]: `def corrected(self, text, *rows)`
 - **test `AnchorTests.test_only_an_unambiguous_span_is_replaced`** [L126-138]: `def test_only_an_unambiguous_span_is_replaced(self)`
-- **test `AnchorTests.test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence`** [L140-150]: `def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self)`
+- **test `AnchorTests.test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence`** [L140-153]: `def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self)`
 

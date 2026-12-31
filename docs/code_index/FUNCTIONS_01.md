@@ -119,7 +119,7 @@
 | `_add_warning` | function | `_add_warning` | [scholarly_translation/translate/name_table.py:424](../../scholarly_translation/translate/name_table.py#L424) |  |
 | `_added_dash` | function | `_added_dash` | [scholarly_translation/review/output_checks.py:125](../../scholarly_translation/review/output_checks.py#L125) |  |
 | `_adds_niqqud_only` | function | `_adds_niqqud_only` | [scholarly_translation/review/cross_chapter_qa.py:116](../../scholarly_translation/review/cross_chapter_qa.py#L116) | True when the correction is the span with niqqud added (removing niqqud is a real fix). |
-| `_alike_key` | function | `_alike_key` | [scholarly_translation/translate/name_table.py:567](../../scholarly_translation/translate/name_table.py#L567) |  |
+| `_alike_key` | function | `_alike_key` | [scholarly_translation/translate/name_table.py:568](../../scholarly_translation/translate/name_table.py#L568) |  |
 | `_Analysis` | class | `_Analysis` | [scholarly_translation/comics/detect.py:153](../../scholarly_translation/comics/detect.py#L153) |  |
 | `_anchor_box` | function | `_anchor_box` | [scholarly_translation/core/article_layout.py:73](../../scholarly_translation/core/article_layout.py#L73) | The anchor's box, or None. A word the vision review of a scan changed carries the box of |
 | `_anthropic_text` | function | `_anthropic_text` | [scholarly_translation/models/adapter.py:467](../../scholarly_translation/models/adapter.py#L467) |  |
@@ -222,7 +222,7 @@
 | `_catalogue_selection` | function | `_catalogue_selection` | [scholarly_translation/comics/pipeline.py:1664](../../scholarly_translation/comics/pipeline.py#L1664) |  |
 | `_category` | function | `_category` | [scholarly_translation/comics/review.py:204](../../scholarly_translation/comics/review.py#L204) |  |
 | `_cell` | function | `_cell` | [scholarly_translation/comics/pipeline.py:1334](../../scholarly_translation/comics/pipeline.py#L1334) |  |
-| `_cell` | function | `_cell` | [scholarly_translation/translate/name_table.py:611](../../scholarly_translation/translate/name_table.py#L611) |  |
+| `_cell` | function | `_cell` | [scholarly_translation/translate/name_table.py:612](../../scholarly_translation/translate/name_table.py#L612) |  |
 | `_changes_nothing` | function | `_changes_nothing` | [scholarly_translation/review/review_qa.py:347](../../scholarly_translation/review/review_qa.py#L347) | The correction repeats the span, as it stands in the text or as the model cited it. |
 | `_chapter_body` | function | `_chapter_body` | [scholarly_translation/learning/export.py:211](../../scholarly_translation/learning/export.py#L211) |  |
 | `_chapter_ids` | method | `LearningService._chapter_ids` | [scholarly_translation/learning/service.py:71](../../scholarly_translation/learning/service.py#L71) |  |
@@ -549,7 +549,7 @@
 | `_lettering` | function | `_lettering` | [scholarly_translation/comics/detect.py:395](../../scholarly_translation/comics/detect.py#L395) | ``(core, grow)``: glyph components of the lettering block in ``box`` (crop |
 | `_level_by_id` | function | `_level_by_id` | [scholarly_translation/learning/planner.py:21](../../scholarly_translation/learning/planner.py#L21) |  |
 | `_light_runs` | function | `_light_runs` | [scholarly_translation/comics/detect.py:517](../../scholarly_translation/comics/detect.py#L517) |  |
-| `_line` | function | `_line` | [scholarly_translation/translate/name_table.py:561](../../scholarly_translation/translate/name_table.py#L561) |  |
+| `_line` | function | `_line` | [scholarly_translation/translate/name_table.py:562](../../scholarly_translation/translate/name_table.py#L562) |  |
 | `_line_blocks` | function | `_line_blocks` | [scholarly_translation/sources/pdf_extract.py:46](../../scholarly_translation/sources/pdf_extract.py#L46) | The line's ``[x0, x1]`` stretches of characters, cut at gaps as wide as a gutter. |
 | `_line_box` | function | `_line_box` | [scholarly_translation/sources/pdf_extract.py:185](../../scholarly_translation/sources/pdf_extract.py#L185) |  |
 | `_line_breaks` | function | `_line_breaks` | [scholarly_translation/export/epub.py:161](../../scholarly_translation/export/epub.py#L161) | How many ``<br>`` stand between each two text lines of the block; 0 is a line end of the file itself. |
@@ -894,7 +894,7 @@
 | `_shared_words` | function | `_shared_words` | [scholarly_translation/translate/term_correction.py:90](../../scholarly_translation/translate/term_correction.py#L90) | ``{"words", "sources"}``: changed words that other names hold too (a family's surname), so |
 | `_short_unit` | function | `_short_unit` | [scholarly_translation/translate/chapter_pipeline.py:538](../../scholarly_translation/translate/chapter_pipeline.py#L538) | Headings and labels (at most three words; a Japanese character counts as a word): |
 | `_shorter` | function | `_shorter` | [scholarly_translation/translate/book_notebook.py:587](../../scholarly_translation/translate/book_notebook.py#L587) |  |
-| `_shown_forms` | function | `_shown_forms` | [scholarly_translation/translate/name_table.py:576](../../scholarly_translation/translate/name_table.py#L576) | Plain forms, except where two different stored forms would read alike without niqqud, a form that |
+| `_shown_forms` | function | `_shown_forms` | [scholarly_translation/translate/name_table.py:577](../../scholarly_translation/translate/name_table.py#L577) | Plain forms, except where two different stored forms would read alike without niqqud, a form that |
 | `_sign_in_page` | function | `_sign_in_page` | [scholarly_translation/ui/web_ui.py:97](../../scholarly_translation/ui/web_ui.py#L97) |  |
 | `_single_image_document` | method | `FakeEngineOutcomeTests._single_image_document` | [tests/sources/test_ocr.py:106](../../tests/sources/test_ocr.py#L106) |  |
 | `_single_page_structure` | function | `_single_page_structure` | [tests/core/test_document_state.py:32](../../tests/core/test_document_state.py#L32) |  |
@@ -2213,8 +2213,8 @@
 | `render_entries_for_text` | function | `render_entries_for_text` | [scholarly_translation/translate/book_notebook.py:661](../../scholarly_translation/translate/book_notebook.py#L661) | Only the pinned entries and the entries whose match terms occur in ``text`` |
 | `render_for_chapter` | function | `render_for_chapter` | [scholarly_translation/translate/book_notebook.py:592](../../scholarly_translation/translate/book_notebook.py#L592) | Deterministic, budgeted excerpt of the notebook for the chapter about to be handled. |
 | `render_markdown` | function | `render_markdown` | [scholarly_translation/translate/book_notebook.py:681](../../scholarly_translation/translate/book_notebook.py#L681) |  |
-| `render_markdown` | function | `render_markdown` | [scholarly_translation/translate/name_table.py:615](../../scholarly_translation/translate/name_table.py#L615) | The table as a Markdown section for the notebook download; "" when it has no entries. |
-| `render_names` | function | `render_names` | [scholarly_translation/translate/name_table.py:587](../../scholarly_translation/translate/name_table.py#L587) |  |
+| `render_markdown` | function | `render_markdown` | [scholarly_translation/translate/name_table.py:616](../../scholarly_translation/translate/name_table.py#L616) | The table as a Markdown section for the notebook download; "" when it has no entries. |
+| `render_names` | function | `render_names` | [scholarly_translation/translate/name_table.py:588](../../scholarly_translation/translate/name_table.py#L588) |  |
 | `render_outline` | function | `render_outline` | [scholarly_translation/translate/name_table.py:382](../../scholarly_translation/translate/name_table.py#L382) |  |
 | `render_page` | function | `render_page` | [scholarly_translation/comics/typeset.py:565](../../scholarly_translation/comics/typeset.py#L565) | Erase the source lettering and draw the translations on a copy of ``image`` |
 | `render_persistent_state_text` | function | `render_persistent_state_text` | [scholarly_translation/core/document_state.py:239](../../scholarly_translation/core/document_state.py#L239) | Bounded, labelled rendering of the current latest state for the |
