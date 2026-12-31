@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/name_table.py](../../../../../scholarly_translation/translate/name_table.py)
 - Kind: python
-- Lines: 569
+- Lines: 585
 
 ## Module docstring
 
@@ -130,10 +130,11 @@
 - **function `_default_count`** [L482-484]: `def _default_count(text)`
 - **function `_search_text`** [L488-490]: `def _search_text(text, ignore_case)` decorators: @functools.lru_cache(maxsize=8)
 - **function `_occurs`** [L493-507]: `def _occurs(form, text, ignore_case=False)` - ``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no
-- **function `_line`** [L510-513]: `def _line(e, hebrew)`
-- **function `_alike_key`** [L516-519]: `def _alike_key(hebrew)`
-- **function `_shown_forms`** [L522-528]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
-- **function `render_names`** [L531-552]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
-- **function `_cell`** [L555-556]: `def _cell(value)`
-- **function `render_markdown`** [L559-569]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
+- **function `lengthens_name`** [L510-523]: `def lengthens_name(table, issue, source, target)` - The correction of ``issue`` adds a full name although the text already has it as often as the
+- **function `_line`** [L526-529]: `def _line(e, hebrew)`
+- **function `_alike_key`** [L532-535]: `def _alike_key(hebrew)`
+- **function `_shown_forms`** [L538-544]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
+- **function `render_names`** [L547-568]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
+- **function `_cell`** [L571-572]: `def _cell(value)`
+- **function `render_markdown`** [L575-585]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
 

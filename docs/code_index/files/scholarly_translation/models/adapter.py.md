@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/models/adapter.py](../../../../../scholarly_translation/models/adapter.py)
 - Kind: python
-- Lines: 739
+- Lines: 749
 
 ## Module docstring
 
@@ -17,16 +17,16 @@
 
 ### External (third-party)
 
-- `anthropic` (lines 531)
-- `openai` (lines 342, 652)
+- `anthropic` (lines 541)
+- `openai` (lines 347, 662)
 
 ### Standard library
 
 - `__future__` (lines 8)
-- `base64` (lines 283, 287)
+- `base64` (lines 288, 292)
 - `dataclasses` (lines 12)
-- `hashlib` (lines 273)
-- `os` (lines 333, 523, 644)
+- `hashlib` (lines 278)
+- `os` (lines 338, 533, 654)
 - `re` (lines 10)
 - `time` (lines 11)
 - `typing` (lines 13)
@@ -145,32 +145,32 @@
 - **function `_failure_kind`** [L209-215]: `def _failure_kind(exc)` - The exception class (and its cause's) for the error text, e.g.
 - **function `_retry_delay`** [L218-224]: `def _retry_delay(exc, default)`
 - **function `_with_rejection_retry`** [L227-243]: `def _with_rejection_retry(call, start, wall_seconds, sleep)` - Run ``call(progress)``; repeat it only after an explicit unprocessed rejection
-- **class `CacheablePrompt(str)`** [L246-261] - A plain `str` (same text, same hashing/equality/identity everywhere)
-- **method `CacheablePrompt.__new__`** [L257-261]: `def __new__(cls, stable_prefix: str, suffix: str)`
-- **class `ImagePrompt(str)`** [L267-288] - A text prompt plus one image (PNG/JPEG bytes). The string value is the
-- **method `ImagePrompt.__new__`** [L272-280]: `def __new__(cls, text: str, image_bytes: bytes, media_type: str = 'image/png')`
-- **method `ImagePrompt.data_url`** [L282-284]: `def data_url(self)`
-- **method `ImagePrompt.base64_data`** [L286-288]: `def base64_data(self)`
-- **class `MockTextGenerationAdapter(TextGenerationAdapter)`** [L291-303] - No network, no secret needed. Conspicuous non-Hebrew placeholder, never a real translation.
-- **method `MockTextGenerationAdapter.generate`** [L294-303]: `def generate(self, prompt_text: str, model: str) -> TextGenerationResult`
-- **class `OpenAITextGenerationAdapter(TextGenerationAdapter)`** [L306-454] - Real calls only via the official OpenAI Python SDK, imported lazily.
-- **method `OpenAITextGenerationAdapter.__init__`** [L315-330]: `def __init__(self, client=None, provider_definition=None, max_output_tokens=None, reasoning=None, timeout=None, api_key=None, max_wall_seconds=3600) -> None`
-- **method `OpenAITextGenerationAdapter._build_client`** [L332-350]: `def _build_client(self)`
-- **method `OpenAITextGenerationAdapter._reasoning_effort`** [L352-359]: `def _reasoning_effort(self, model)`
-- **method `OpenAITextGenerationAdapter.generate`** [L361-454]: `def generate(self, prompt_text: str, model: str) -> TextGenerationResult`
-- **function `_anthropic_text`** [L457-463]: `def _anthropic_text(response)`
-- **function `_anthropic_usage`** [L466-505]: `def _anthropic_usage(response)` - Normalize Anthropic usage: `input` is the uncached-plus-cache total
-- **class `AnthropicTextGenerationAdapter(TextGenerationAdapter)`** [L508-605] - Anthropic Messages adapter behind the shared result boundary.
-- **method `AnthropicTextGenerationAdapter.__init__`** [L511-520]: `def __init__(self, client=None, provider_definition=None, max_output_tokens=None, timeout=None, api_key=None, max_wall_seconds=3600)`
-- **method `AnthropicTextGenerationAdapter._build_client`** [L522-539]: `def _build_client(self)`
-- **method `AnthropicTextGenerationAdapter.generate`** [L541-605]: `def generate(self, prompt_text, model)`
-- **function `_chat_text`** [L608-613]: `def _chat_text(response)`
-- **function `_chat_finish_reason`** [L616-620]: `def _chat_finish_reason(response)`
-- **function `_chat_usage`** [L623-629]: `def _chat_usage(response)`
-- **class `OpenAICompatibleTextGenerationAdapter(TextGenerationAdapter)`** [L632-696] - DeepSeek and explicitly configured OpenAI-compatible chat endpoints.
-- **method `OpenAICompatibleTextGenerationAdapter.__init__`** [L635-641]: `def __init__(self, client=None, provider_definition=None, max_output_tokens=None, timeout=None, api_key=None)`
-- **method `OpenAICompatibleTextGenerationAdapter._build_client`** [L643-658]: `def _build_client(self)`
-- **method `OpenAICompatibleTextGenerationAdapter.generate`** [L660-696]: `def generate(self, prompt_text, model)`
-- **function `_default_provider`** [L699-705]: `def _default_provider(provider)`
-- **function `build_translation_adapter`** [L708-739]: `def build_translation_adapter(provider: str, model: str, client=None, provider_definition=None, max_output_tokens=None, reasoning=None, timeout=None, api_key=None) -> TextGenerationAdapter` - Build exactly the configured adapter; never substitutes a fallback.
+- **class `CacheablePrompt(str)`** [L246-266] - A plain `str` (same text, same hashing/equality/identity everywhere)
+- **method `CacheablePrompt.__new__`** [L261-266]: `def __new__(cls, stable_prefix: str, suffix: str, answer_keys=None)`
+- **class `ImagePrompt(str)`** [L272-293] - A text prompt plus one image (PNG/JPEG bytes). The string value is the
+- **method `ImagePrompt.__new__`** [L277-285]: `def __new__(cls, text: str, image_bytes: bytes, media_type: str = 'image/png')`
+- **method `ImagePrompt.data_url`** [L287-289]: `def data_url(self)`
+- **method `ImagePrompt.base64_data`** [L291-293]: `def base64_data(self)`
+- **class `MockTextGenerationAdapter(TextGenerationAdapter)`** [L296-308] - No network, no secret needed. Conspicuous non-Hebrew placeholder, never a real translation.
+- **method `MockTextGenerationAdapter.generate`** [L299-308]: `def generate(self, prompt_text: str, model: str) -> TextGenerationResult`
+- **class `OpenAITextGenerationAdapter(TextGenerationAdapter)`** [L311-464] - Real calls only via the official OpenAI Python SDK, imported lazily.
+- **method `OpenAITextGenerationAdapter.__init__`** [L320-335]: `def __init__(self, client=None, provider_definition=None, max_output_tokens=None, reasoning=None, timeout=None, api_key=None, max_wall_seconds=3600) -> None`
+- **method `OpenAITextGenerationAdapter._build_client`** [L337-355]: `def _build_client(self)`
+- **method `OpenAITextGenerationAdapter._reasoning_effort`** [L357-364]: `def _reasoning_effort(self, model)`
+- **method `OpenAITextGenerationAdapter.generate`** [L366-464]: `def generate(self, prompt_text: str, model: str) -> TextGenerationResult`
+- **function `_anthropic_text`** [L467-473]: `def _anthropic_text(response)`
+- **function `_anthropic_usage`** [L476-515]: `def _anthropic_usage(response)` - Normalize Anthropic usage: `input` is the uncached-plus-cache total
+- **class `AnthropicTextGenerationAdapter(TextGenerationAdapter)`** [L518-615] - Anthropic Messages adapter behind the shared result boundary.
+- **method `AnthropicTextGenerationAdapter.__init__`** [L521-530]: `def __init__(self, client=None, provider_definition=None, max_output_tokens=None, timeout=None, api_key=None, max_wall_seconds=3600)`
+- **method `AnthropicTextGenerationAdapter._build_client`** [L532-549]: `def _build_client(self)`
+- **method `AnthropicTextGenerationAdapter.generate`** [L551-615]: `def generate(self, prompt_text, model)`
+- **function `_chat_text`** [L618-623]: `def _chat_text(response)`
+- **function `_chat_finish_reason`** [L626-630]: `def _chat_finish_reason(response)`
+- **function `_chat_usage`** [L633-639]: `def _chat_usage(response)`
+- **class `OpenAICompatibleTextGenerationAdapter(TextGenerationAdapter)`** [L642-706] - DeepSeek and explicitly configured OpenAI-compatible chat endpoints.
+- **method `OpenAICompatibleTextGenerationAdapter.__init__`** [L645-651]: `def __init__(self, client=None, provider_definition=None, max_output_tokens=None, timeout=None, api_key=None)`
+- **method `OpenAICompatibleTextGenerationAdapter._build_client`** [L653-668]: `def _build_client(self)`
+- **method `OpenAICompatibleTextGenerationAdapter.generate`** [L670-706]: `def generate(self, prompt_text, model)`
+- **function `_default_provider`** [L709-715]: `def _default_provider(provider)`
+- **function `build_translation_adapter`** [L718-749]: `def build_translation_adapter(provider: str, model: str, client=None, provider_definition=None, max_output_tokens=None, reasoning=None, timeout=None, api_key=None) -> TextGenerationAdapter` - Build exactly the configured adapter; never substitutes a fallback.
 
