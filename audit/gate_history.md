@@ -797,3 +797,6 @@ Merge: 12 paragraphs, tags equal; the epithet 17 of 17 places in the saved job a
 
 ## 2026-12-31T19:17:24Z | Corrections keep the text's quotation marks and lose no words | software acceptance PASS
 Whole suite in 16 parts: all passed. Replay: 549 corrections, 0 left for a model; 545 ordinary corrections, 1 differs.
+
+## 2026-12-31T20:29:55Z | Quotation marks lost in a model's correction are put back | software acceptance PASS
+Whole suite in 16 parts: all passed. Replay on 1,147 saved corrections: one changes outside the Gagner trial, rightly.

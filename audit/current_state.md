@@ -5,7 +5,7 @@ Paid: 0.2389 USD of the approved 0.50, 0.8642 USD of the approved 1.10, and 0.81
 Not tested with a real model: the new sentence on pointing names, a whole book with the check. Known: about one automatic correction in eleven was poor; words that a model drops in a correction are put back when every remark is located (point 11); the saved job of Gagner still lacks the 13 paragraphs that only its complete EPUB has.
 Uncommitted: only the untracked comic PDF (do not commit).
 User decisions: release 1.0.3 only on the user's word; whether to check the chapters after XIII.
-Next action: on the user's yes, close the known gap of chapter XIII (a closing quotation mark lost in a correction by Luna), then chapter XIV. Test runs put their temp folder on X:\tmp\scholarly-translation (C: is nearly full).
+Next action: finish chapter XIV of Gagner (groups 32-35 approved at about 1 USD; group 36 only on the user's yes). Test runs put their temp folder on X:\tmp\scholarly-translation (C: is nearly full).
 
 ---
 # Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31)

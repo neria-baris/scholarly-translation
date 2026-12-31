@@ -62,5 +62,8 @@ passed the recheck and the omission check (it looks for whole paragraphs or a mu
 **Chapter XIII of the same book** (user, same day, without a ceiling): 15 units, 0.8110 USD. 399 remarks, 387 corrected and 12 held;
 six units still went to Luna for a few remarks each. Found on reading: about 30 places rewritten by hand; the nickname "Rempailleur"
 was a different word in different units and is now one word in the whole book (also in the name table).
-Known gap: where a remark spans a speech and the words after it ("...?" asked X) in the dash style, Luna wrote the paragraph in that style
-and the closing quotation mark was lost (two paragraphs, restored by hand); no check of the program reports it.
+Where a remark spans a speech and the words after it ("...?" asked X) in the dash style, Luna wrote the paragraph in that style and the
+closing quotation mark was lost (two paragraphs, restored by hand). Fixed the same day (`_keep_quotes`, inside `_keep_words`): marks that
+a model's correction left out beside words that stayed or were replaced are put back, for every correction by a model. Not put back:
+beside deleted words, or where the other punctuation at that place changed too. Replayed on 1,147 saved corrections: the lost marks of
+the Gagner units come back; outside that trial one correction changes, by the missing marks of a title.

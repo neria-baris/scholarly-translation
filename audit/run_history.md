@@ -1387,3 +1387,6 @@ Paid: 0.0677 USD (GPT-6.2 Sol, Luna), 0.8642 of the approved 1.10 for the rest o
 
 ## 2026-12-31T19:17:24Z | Corrections keep the text's quotation marks and lose no words
 A remark that differs in quotation marks no longer goes to a model; words a model left out of its correction are put back. No paid call.
+
+## 2026-12-31T20:29:55Z | Quotation marks lost in a model's correction are put back
+_keep_quotes: marks that a correction by a model left out beside words that stayed or were replaced return without a call.

@@ -155,6 +155,14 @@ class AnchorTests(unittest.TestCase):
                             (before.replace('שלח', 'שיגר'), 'שילח')):
             self.assertEqual(keep(after, span), after)
 
+    def test_quotation_marks_that_a_model_left_out_of_its_correction_are_put_back(self):
+        before = '\u05f4השמירה מאורגנת?\u05f4 שאל דן.\n\n\u05f4לא,\u05f4 ענתה. \u05f4הרי זו נקודת המפנה. תשקול?\u05f4\n\nהוא הלך.'
+        self.assertEqual(pipeline._keep_quotes(before, '— השמירה מאורגנת היטב? שאל דן.\n\n— לא, ענתה. האין זו נקודת המפנה. תשקול?\n\nהוא הלך.'),
+                         before.replace('מאורגנת', 'מאורגנת היטב').replace('הרי', 'האין'))
+        for after in (before.replace(',\u05f4 ענתה. \u05f4הרי', ' הרי'),               # the words between them were taken out
+                      before.replace('לא,\u05f4', 'לא!\u05f4'), before + ' \u05f4כן.\u05f4'):
+            self.assertEqual(pipeline._keep_quotes(before, after), after)
+
     def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self):
         table = {'entries': [{'source': "L'autoursier", 'aliases': [], 'hebrew': 'צייד העקבים', 'kind': 'title', 'origin': 'prepass'}]}
         remark = lambda source, span, new: {'source_span': source, 'translation_span': span, 'suggested_correction': new}

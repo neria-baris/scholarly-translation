@@ -153,11 +153,41 @@ def _correction_version(record, reason, issues):
     return {'text': record['target_text'], 'reason': reason,
             'severity': max((i['severity'] for i in issues), key=_SEVERITY_RANK.__getitem__)}
 
+def _keep_quotes(before, after):
+    """``after`` with the quotation marks put back that a model's correction of ``before`` left out beside
+    words that stayed or were replaced (it may write speech with a dash). Marks beside deleted words are not."""
+    # shortcut: where the other punctuation at that place changed as well, the lost mark is not put back.
+    quote = '[\u05f4"\u201c\u201d\u201e\u00ab\u00bb]'
+    marks, bare = lambda text: len(re.findall(quote, text)), lambda text: re.sub(quote + r'|[\u2014\u2013]\s*', '', text)
+    if marks(after) >= marks(before):
+        return after
+    a, b = (list(re.finditer(r'\w+', text)) for text in (before, after))
+    gap = lambda text, words, i: (words[i - 1].end() if i else 0, words[i].start() if i < len(words) else len(text))
+    same, kept = {-1: -1, len(a): len(b)}, {-1, len(a)}
+    for tag, i, end, j, _ in SequenceMatcher(None, [m.group() for m in a], [m.group() for m in b], autojunk=False).get_opcodes():
+        if tag == 'equal':
+            same.update(zip(range(i, end), range(j, j + end - i)))
+        if tag != 'delete':
+            kept.update(range(i, end))
+    places = {}
+    for i in range(len(a) + 1):         # the gap before word i
+        old = before[slice(*gap(before, a, i))]
+        if marks(old) and {i - 1, i} <= kept:
+            for j in {same.get(i), same.get(i - 1, -2) + 1} - {None, -1}:
+                start, end = gap(after, b, j)
+                if marks(after[start:end]) < marks(old) and bare(after[start:end]) == bare(old):
+                    places[start, end] = old
+                    break
+    for (start, end), old in sorted(places.items(), reverse=True):
+        after = after[:start] + old + after[end:]
+    return after
+
 def _keep_words(before, after, issues):
     """A model's correction ``after`` of ``before``, with the words put back that it left out although no
     issue quotes them: it writes the whole unit anew, and may skip a few words on the way. One word next
     to a quoted place may go with it ("\u05d0\u05ea"), and a word that only moved is not lost."""
     # shortcut: words left out inside or beside words that also changed are not told apart; only the recheck sees them.
+    after = _keep_quotes(before, after)
     spans = [i.get('translation_span') for i in issues]
     if any(not span or span not in before for span in spans):
         return after        # what an unlocated issue asked for is not known
