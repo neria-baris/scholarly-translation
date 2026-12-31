@@ -6022,9 +6022,9 @@
   },
   "audit/contracts/meaning_review.md": {
    "kind": "markdown",
-   "lines": 77,
+   "lines": 84,
    "purpose": "MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book",
-   "sha256": "a713db4a309e1f355d3b1a982b040c9696feaa7fc87dae4a059619ae9179ed53"
+   "sha256": "9ae18918ff3f2a0e933b4894b048b6181bf6a446497d024aa05cb7c19a6a3ae0"
   },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
@@ -6276,7 +6276,7 @@
    "kind": "markdown",
    "lines": 276,
    "purpose": "Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "5031dd44de9fc58bb0c082be94eead38f87be34135e940a89deaafaf092135b1"
+   "sha256": "306571975ff0970e68cd60387dc036285293475f6a0e61d20b1bcfb2e3c0b9b3"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6298,9 +6298,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 808,
+   "lines": 811,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "464ceeb76979099016ae7061aad40906a7a3507e9eae623ad7efabcb5fc2ce1f"
+   "sha256": "bbbcd3c016c9a204d7f84535296d6c7b2b16d0de77c33b0d7243edeb914904b0"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6340,9 +6340,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1398,
+   "lines": 1401,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "0b05521326548f35d3001b157cec9460656df25b81413426b01e4e403502094f"
+   "sha256": "8e701e16af6711eb7df08d6f7943bd46b39d4d1fcf3a0fb06c88ed0b22801f71"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -101806,5 +101806,5 @@
    "invokes": []
   }
  },
- "sources_digest": "a9158354d52b586850740cea04878453988ac05dfd3aa217dd23a1c95a20e4c7"
+ "sources_digest": "70dd8a67cd6e9b36e8c14dd491e79e408f99cb2c07b9751aa4bfd3756196e6dc"
 }
