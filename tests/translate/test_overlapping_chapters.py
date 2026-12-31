@@ -157,7 +157,7 @@ class OverlappingChaptersTests(unittest.TestCase):
         glossary, units = new_store(), self.structure['units']
         groups = pipeline._job_chapter_groups({}, self.structure, glossary, units, self.config, 'checked', 'literary')
         plans = [pipeline.plan_chapter(self.structure, glossary, [u['unit_id'] for u in group], self.config,
-                                       'checked', 'literary', keeper=True) for group in groups]
+                                       'checked', 'literary', keeper=True, by_paragraphs=True) for group in groups]
         least = pipeline.needed_budget(plans)
         # Every call at its worst is not what a job needs.
         self.assertLess(least, sum(p['conservative_total_ceiling_usd'] for p in plans) / 3)

@@ -1363,3 +1363,6 @@ A long unit translated much too short or too long is asked for once more; EPUB b
 
 ## 2026-12-31T14:29:39Z | Notes of the Gagner la guerre run: missing paragraphs, refused answers, Hebrew contents
 Luna: 0.0027 + 0.0367 USD, approved by the user
+
+## 2026-12-31T16:14:46Z | PARAGRAPH-FORM and SHORT-NAMES
+The first request of a new EPUB is a form with a field for every paragraph; an omission only the recheck reports is corrected once more; a review remark that lengthens a short name is not sent. 87 segments of the second Jade City translation corrected without a model. Paid: 0.1298 USD (Luna, form comparison) and 0.6599 USD (Luna and Sol, reviewer comparison), both approved by the user.

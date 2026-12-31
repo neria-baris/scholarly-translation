@@ -203,6 +203,16 @@ def _run_term_corrections(job, structure, configuration, store, journal, hard, m
         _parallel(job['job_id'], [task(uid, records[uid]) for uid in row['unit_ids']], store, journal)
     job.pop('term_corrections', None)
 
+_OMISSION_RE = re.compile(r'\bomit|\bomission|left out|leaves out|\u05d4\u05e9\u05de\u05d8|\u05d4\u05e9\u05de\u05d9\u05d8|\u05d4\u05d5\u05e9\u05de\u05d8|\u05de\u05e9\u05de\u05d9\u05d8', re.I)
+
+def _omissions(record):
+    """What only the recheck reported as left out. It is corrected once more; other issues it reports stay notes."""
+    recheck = record.get('recheck') or {}
+    if record.get('human_edited') or record.get('omission_sent') or recheck.get('status') != 'completed':
+        return []
+    return [i for i in recheck.get('issues') or [] if i['severity'] in _MATERIAL_SEVERITIES
+            and _OMISSION_RE.search(i.get('problem') or '')]
+
 def _sent_issue_keys(record, located):
     if 'applied_issues' in record:
         return set(record['applied_issues'])
@@ -233,7 +243,9 @@ def _chapter_issue_plan(job, key, records, chapter):
                 exceptions.append({'type': 'qa_note_retained', 'chapter': chapter, 'issue': issue})
                 continue
             affected = reviewed or _issue_unit(issue, frozen)
-            if affected:
+            if affected and nt.lengthens_name(job.get('name_table'), issue, affected['source_text'], affected['target_text']):
+                exceptions.append({'type': 'qa_note_retained', 'chapter': chapter, 'issue': issue})
+            elif affected:
                 located[affected['unit_id']].append(issue)
             else:
                 exceptions.append({'type': 'ambiguous_qa_location', 'chapter': chapter, 'issue': issue})
@@ -444,7 +456,7 @@ def _prefix(structure, glossary, ids, profile, _resolver=None):
             + json.dumps(list(terms.values()), ensure_ascii=False, sort_keys=True)
             + _PREFIX_MID + '\n'.join(resolver.line(uid) for uid in ids) + '\n\n')
 
-def _batch_suffix(unit_ids, document_state):
+def _batch_suffix(unit_ids, document_state, form=False):
     # ``document_state`` is a document_state dict (legacy jobs) or, for book-notebook
     # jobs, an already rendered context string (notebook excerpt + previous passage).
     if isinstance(document_state, str):
@@ -452,9 +464,11 @@ def _batch_suffix(unit_ids, document_state):
     else:
         state = document_state_module.render_persistent_state_text(document_state) if document_state else ''
         head = 'PERSISTENT_DOCUMENT_STATE (provisional):\n' + state
-    return (head + '\nTARGET_UNIT_IDS (translate exactly these ids, in exactly this order, each exactly once): '
-            + json.dumps(list(unit_ids)) + '\nTranslate exactly these units in this order, each exactly once. '
-            + localize('Respond ONLY with a JSON array of objects with unit_id, translation (nonempty {{T:TARGET}}), '
+    head += ('\nTARGET_UNIT_IDS (translate exactly these ids, in exactly this order, each exactly once): '
+             + json.dumps(list(unit_ids)) + '\nTranslate exactly these units in this order, each exactly once. ')
+    if form:
+        return head
+    return (head + localize('Respond ONLY with a JSON array of objects with unit_id, translation (nonempty {{T:TARGET}}), '
             'and translation_note (nonempty string or null). No missing or extra ids, commentary or markdown.'))
 
 NOTE_MARK_RULE = (' [^n] is a footnote mark: copy each one exactly once, right after the {{T:TARGET}} word or '
@@ -463,20 +477,25 @@ NOTE_MARK_RULE = (' [^n] is a footnote mark: copy each one exactly once, right a
 SPLIT_UNIT_RULE = (' A unit may begin or end mid-sentence where the source breaks at a page: translate only '
                    "that unit's own words, so the units read as one text when joined in order. Never repeat "
                    'or complete content that belongs to a neighbouring unit.')
-PARAGRAPH_RULE = (' An earlier answer left out paragraphs of these units or went on into the text after them, so each '
-                  'id here is one paragraph, "unit_id#number", listed under TARGET_PARAGRAPHS. Translate every one of '
-                  'them, whole, under its own id, so that they read as one text in order; keep the line breaks inside '
-                  'a paragraph, and never join paragraphs or move words between them.\nTARGET_PARAGRAPHS:\n')
+PARAGRAPH_RULE = ('The units are listed paragraph by paragraph under TARGET_PARAGRAPHS; the key "2.5" is paragraph 5 of the '
+                  'second unit. Respond ONLY with one JSON object that has exactly these keys, in this order, each with '
+                  'the whole {{T:TARGET}} translation of its paragraph as a nonempty string; no commentary or markdown. '
+                  'The paragraphs of a unit must read as one text in order. Keep the line breaks inside a paragraph, and '
+                  'never join paragraphs or move words between them.')
+PARAGRAPHS_AGAIN_RULE = (' An earlier answer left out part of these units or went on into the text after them: translate '
+                         'every paragraph whole.')
 NOTE_UNIT_RULE = (' A unit that starts with a note number is a footnote: keep that number first, then the '
                   'translated note.')
 
 def build_batch_translation_prompt(structure, glossary, unit_ids, profile_id, document_state=None, source_unit_ids=None,
-                                   _resolver=None, _prefix_text=None, paragraphs=None):
-    """``paragraphs`` ({"unit_id#n": text}) asks for the units paragraph by paragraph."""
+                                   _resolver=None, _prefix_text=None, paragraphs=None, again=False):
+    """``paragraphs`` (see ``_paragraphs_of``) asks for the units paragraph by paragraph."""
     prefix = _prefix_text if _prefix_text is not None else _prefix(
         structure, glossary, list(source_unit_ids or unit_ids), profile_id, _resolver)
-    suffix = _batch_suffix(paragraphs or unit_ids, document_state)
-    if len(unit_ids) > 1 and not paragraphs:
+    suffix = _batch_suffix(unit_ids, document_state, form=paragraphs is not None)
+    if paragraphs:
+        suffix += localize(PARAGRAPH_RULE) + (PARAGRAPHS_AGAIN_RULE if again else '')
+    if len(unit_ids) > 1:
         suffix += SPLIT_UNIT_RULE
     wanted = set(unit_ids)
     if any(MATH_OPEN in u['text'] for u in structure['units'] if u['unit_id'] in wanted):
@@ -488,9 +507,9 @@ def build_batch_translation_prompt(structure, glossary, unit_ids, profile_id, do
     if any(uid in notes['notes'] for uid in wanted):
         suffix += NOTE_UNIT_RULE
     if paragraphs:
-        suffix += PARAGRAPH_RULE + '\n'.join(json.dumps({'unit_id': pid, 'source_text': text}, ensure_ascii=False)
-                                             for pid, text in paragraphs.items())
-    return CacheablePrompt(prefix, suffix)
+        suffix += '\nTARGET_PARAGRAPHS:\n' + '\n'.join(json.dumps({key: text}, ensure_ascii=False)
+                                                       for key, text in paragraphs.items())
+    return CacheablePrompt(prefix, suffix, list(paragraphs) if paragraphs else None)
 
 def _envelope_tokens(unit_id):
     return _ub(json.dumps({'unit_id': unit_id, 'translation': '', 'translation_note': None}))
@@ -498,6 +517,11 @@ def _envelope_tokens(unit_id):
 def _translation_cap(units):
     return estimate_output_token_cap(sum(len(u['text']) for u in units)) + sum(
         _envelope_tokens(u['unit_id']) for u in units) + 64
+
+MAX_ANSWER_KEYS = 4000   # OpenAI takes a schema of up to 5,000 properties
+
+def _paragraphs_cap(parts):
+    return _translation_cap([{'unit_id': key, 'text': text} for key, text in parts.items()])
 
 def _review_cap(selection, count=1):
     # Bounded structured findings, not a translation-length output allowance.
@@ -1358,6 +1382,9 @@ def _run_cross_window(job, groups, structure, glossary, configuration, profile, 
                 _exception_once(job, {'type': 'cross_qa_unlocated', 'window': key, 'issue': issue, 'reason': reason})
                 continue
             for record in located:
+                if nt.lengthens_name(job.get('name_table'), issue, record['source_text'], record['target_text']):
+                    _exception_once(job, {'type': 'cross_qa_note_retained', 'window': key, 'issue': issue})
+                    continue
                 item = dict(issue, apply_to='every occurrence of span in this unit') if len(located) > 1 else dict(issue)
                 if item not in issues_by_id.setdefault(record['unit_id'], []):
                     issues_by_id[record['unit_id']].append(item)
@@ -1474,7 +1501,7 @@ def enable_cross_review(job):
     return {'windows': count}
 
 def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_id,
-                 document_state=None, keeper=False):
+                 document_state=None, keeper=False, by_paragraphs=False):
     roles = _resolve_required_roles(configuration, quality)
     if keeper:
         # Book-notebook jobs: the translation context is a rendered string; previews
@@ -1534,9 +1561,18 @@ def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_
     batch_plans = []
     for group in batches:
         prompt, cap = translation_prompt(group, full_reading), _translation_cap(group)
+        parts = _asked_by_paragraphs(structure, group) if by_paragraphs else None
+        if parts:
+            form = build_batch_translation_prompt(structure, glossary, [u['unit_id'] for u in group], profile_id,
+                document_state, ids if full_reading else None, _resolver=resolver, paragraphs=parts)
+            if _fits(form, translator, _paragraphs_cap(parts)):
+                prompt, cap = form, _paragraphs_cap(parts)
+            else:
+                parts = None
         q = add('translator', prompt, cap)
         batch_plans.append({'unit_ids': [u['unit_id'] for u in group],
             'source_unit_ids': ids if full_reading else [u['unit_id'] for u in group],
+            **({'by_paragraphs': True} if parts else {}),
             'call_output_cap': cap, 'input_tokens_upper_bound': q['input'],
             'input_token_count_method': q['count']['method'], 'exact': q['count']['exact'],
             'expected_cost_usd': q['expected'], 'conservative_cost_usd': q['ceiling']})
@@ -1647,6 +1683,7 @@ def _passthrough_plan(structure, glossary, configuration, quality, profile_id, k
 def estimate_preview(*args, **kwargs):
     # New automation jobs always run the book-notebook keeper after each chapter.
     kwargs.setdefault('keeper', True)
+    kwargs.setdefault('by_paragraphs', True)
     return plan_chapter(*args, **kwargs)
 
 # --- LONG-DOCS layer 3: chapter size safety ----------------------------------
@@ -2310,54 +2347,74 @@ def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal,
     journal.mark_completed(identity)
     return parsed, replay
 
-def _units_of_paragraphs(raw_text, paragraphs):
-    """The answer to a request by paragraphs as an answer by units, or an error unless every paragraph
-    is there once, in order, and has a text."""
+def _paragraphs_of(texts):
+    """{"2.5": the text of paragraph 5 of the second unit}, for the texts of units in order."""
+    return {f'{n}.{m}': text for n, unit in enumerate(texts, 1) for m, text in enumerate(paragraphs(unit), 1)}
+
+def _asked_by_paragraphs(structure, units):
+    """The paragraphs of a first request, or None where it stays by units: outside EPUB, where no unit has
+    more than one, and where the lines of the file are not its paragraphs (a scan saved as EPUB)."""
+    if not any((r.get('selected') or {}).get('origin') == 'digital-text' for r in structure.get('readings', [])):
+        return None
+    texts = [article_layout.marked_text(structure, u) for u in units]
+    parts = _paragraphs_of(texts)
+    lines = sum(bool(line.strip()) for text in texts for line in text.splitlines())
+    return parts if len(units) < len(parts) <= MAX_ANSWER_KEYS and len(parts) >= 0.8 * lines else None
+
+BLANK_PARAGRAPH_NOTE = 'A paragraph of this unit came back without a text.'
+
+def _units_of_paragraphs(raw_text, keys, unit_ids):
+    """The answer to a request by paragraphs as an answer by units, or an error where a key is unknown,
+    repeated or out of order. A unit with a paragraph without a text gets a note, by which the caller asks
+    for it once more. An answer by units, from a provider that is not held to the keys, passes to the checks
+    of such an answer."""
+    text = re.sub(r'^\s*```\w*|```\s*$', '', raw_text or '').strip()
+    if text.startswith('['):
+        return text
     try:
-        items, _ = _json_items(raw_text or '')
+        items = json.loads(_HEBREW_QUOTE_RE.sub(r'\\"', text), object_pairs_hook=list)
     except ValueError:
         raise ChapterPipelineError('translation response was not valid JSON (possibly truncated)') from None
-    _require(isinstance(items, list) and all(isinstance(item, dict) for item in items)
-             and [item.get('unit_id') for item in items] == list(paragraphs)
-             and all(isinstance(item.get('translation'), str) and item['translation'].strip() for item in items),
-             'translation response does not hold every paragraph once, in order')
-    units = {}
-    for item in items:
-        unit = units.setdefault(item['unit_id'].rpartition('#')[0], ([], []))
-        unit[0].append(item['translation'].strip())
-        unit[1].extend([item['translation_note']] if isinstance(item.get('translation_note'), str) else [])
-    return json.dumps([{'unit_id': uid, 'translation': '\n'.join(texts), 'translation_note': ' '.join(notes) or None}
-                       for uid, (texts, notes) in units.items()], ensure_ascii=False)
+    _require(isinstance(items, list) and all(isinstance(item, tuple) for item in items)
+             and [key for key, _ in items] == [key for key in keys if key in dict(items)]
+             and all(isinstance(value, str) for _, value in items),
+             'translation response does not hold the paragraphs once each, in order')
+    units = {uid: [] for uid in unit_ids}
+    for key in keys:
+        units[unit_ids[int(key.partition('.')[0]) - 1]].append(dict(items).get(key, '').strip())
+    return json.dumps([{'unit_id': uid, 'translation': '\n'.join(filter(None, texts)),
+                        'translation_note': None if all(texts) else BLANK_PARAGRAPH_NOTE}
+                       for uid, texts in units.items()], ensure_ascii=False)
 
 def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration,
         store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0,
-        document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None):
-    prompt = build_batch_translation_prompt(structure, glossary, unit_ids, profile_id,
-                                           document_state, source_unit_ids)
+        document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None, by_paragraphs=False):
     units = _units_by_id(structure)
     sources = {uid: article_layout.marked_text(structure, units[uid]) for uid in unit_ids}
-    def call(ids, prompt, cap, paragraphs=None):
+    def call(ids, cap, parts=None, again=False):
+        prompt = build_batch_translation_prompt(structure, glossary, ids, profile_id, document_state,
+                                                source_unit_ids or unit_ids, paragraphs=parts, again=again)
+        if again and not _fits(prompt, configuration.resolve('translator')[0], cap):
+            return None, False
         return _controlled(job_id, 'translator', 'chapter-translate', prompt, configuration, cap,
             store, journal, hard_list_usd, max_calls, shared_output_cap,
             lambda result: parse_batch_translation_response(
-                _units_of_paragraphs(result.text, paragraphs) if paragraphs else result.text, ids,
+                _units_of_paragraphs(result.text, parts, ids) if parts else result.text, ids,
                 {uid: sources[uid] for uid in ids}, on_format_repair, set(source_unit_ids or ()) | set(unit_ids)),
             {'ids': list(ids), 'source': fingerprint(structure), 'glossary': fingerprint(glossary), 'profile': profile_id},
             adapter_factory, qa_tail_usd)
-    translations, replay = call(unit_ids, prompt, call_output_cap)
+    translations, replay = call(unit_ids, call_output_cap, _paragraphs_of(sources.values()) if by_paragraphs else None)
     def error(uid, answer):
         return length_error(sources[uid], answer[uid]['translation'], units[uid]['language'])
     wrong = [uid for uid in unit_ids if error(uid, translations)
+             or translations[uid]['translation_note'] == BLANK_PARAGRAPH_NOTE
              or lost_paragraphs(sources[uid], translations[uid]['translation'])]
     if wrong:
         # The model left out part of a unit, or went on into the next one: once more, for these units only,
-        # with an id for every paragraph. Asked for as a whole again, it may leave out the same part.
-        parts = {f'{uid}#{n}': text for uid in wrong for n, text in enumerate(paragraphs(sources[uid]), 1)}
-        again = build_batch_translation_prompt(structure, glossary, wrong, profile_id, document_state,
-                                               source_unit_ids or unit_ids, paragraphs=parts)
-        cap = min(shared_output_cap, _translation_cap([{'unit_id': pid, 'text': text} for pid, text in parts.items()]))
-        if _fits(again, configuration.resolve('translator')[0], cap):
-            second, _ = call(wrong, again, cap, parts)
+        # with a key for every paragraph. Asked for as a whole again, it may leave out the same part.
+        parts = _paragraphs_of([sources[uid] for uid in wrong])
+        second, _ = call(wrong, min(shared_output_cap, _paragraphs_cap(parts)), parts, again=True)
+        if second:
             translations = {**translations, **{uid: second[uid] for uid in wrong
                                                if error(uid, second) <= error(uid, translations)}}
     return translations, replay
@@ -2432,7 +2489,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
     if not job.get('chapter_plans'):
         notebook_job = True   # every newly planned automation job uses the book notebook
         plans = [plan_chapter(structure, glossary, [u['unit_id'] for u in group], configuration,
-                             quality, profile, keeper=notebook_job) for group in groups]
+                             quality, profile, keeper=notebook_job, by_paragraphs=True) for group in groups]
         job['needed_budget_usd'] = needed_budget(plans)     # offered when the budget is too small
         _require(job['needed_budget_usd'] <= hard,
                  'planned translation, QA, correction and recheck exceed the document budget')
@@ -2447,7 +2504,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
         job['name_table'] = nt.new_table()
         job['cross_qa'] = {'windows': {}}
         job['glossary'] = glossary
-        job['clean_text'] = True
+        job['clean_text'] = job['by_paragraphs'] = True
         _seed_user_terms(job, structure)
         persist(job)
     notebook_mode = is_notebook_job(job)
@@ -2459,7 +2516,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                for p in job['chapter_plans']):
             job['chapter_plans'] = [plan_chapter(
                 structure, glossary, [u['unit_id'] for u in group], configuration,
-                quality, profile, keeper=notebook_mode) for group in groups]
+                quality, profile, keeper=notebook_mode, by_paragraphs=bool(job.get('by_paragraphs'))) for group in groups]
             persist(job)
     job.setdefault('format_repairs', 0)   # a worker counts here while the job may be being written
     def format_repaired():
@@ -2527,7 +2584,8 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                     persist(job)
                 state = job['chapter_states'][key]
                 state_version = state['revision']
-            plan = plan_chapter(structure, glossary, ids, configuration, quality, profile, state, keeper=notebook_mode)
+            plan = plan_chapter(structure, glossary, ids, configuration, quality, profile, state, keeper=notebook_mode,
+                                by_paragraphs=bool(job.get('by_paragraphs')))
             in_work[key] = (ids, plan)
             # What the other unfinished chapters may still need.
             def future():
@@ -2546,13 +2604,15 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 batch_state = _later_batch_context(state, [existing[uid] for uid in before if uid in existing],
                                                    configuration.resolve('translator')[0])
                 if batch_state is not state and not _fits(build_batch_translation_prompt(
-                        structure, glossary, batch['unit_ids'], profile, batch_state, batch['source_unit_ids']),
+                        structure, glossary, batch['unit_ids'], profile, batch_state, batch['source_unit_ids'],
+                        paragraphs=_asked_by_paragraphs(structure, [_units_by_id(structure)[uid] for uid in batch['unit_ids']])
+                        if batch.get('by_paragraphs') else None),
                         configuration.resolve('translator')[0], batch['call_output_cap']):
                     batch_state = state
                 translations, replay = dispatch_batch_translation(job_id, structure, glossary, batch['unit_ids'], profile,
                     configuration, store, journal, hard, max_calls, batch['call_output_cap'], shared_cap,
                     future() + planned_cost(plan) - PLAN_MARGIN * done_translation, batch_state, adapter_factory, batch['source_unit_ids'],
-                    format_repaired)
+                    format_repaired, batch.get('by_paragraphs', False))
                 job['local_replays'] = job.get('local_replays', 0) + int(replay)
                 by_id = _units_by_id(structure)
                 for uid in batch['unit_ids']:
@@ -2718,20 +2778,36 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                                                             record['source_language'], job, structure, glossary, uid)
                         record['correction_done'], record['correction_pending_recheck'] = True, True
                         record['applied_issues'] = applied
+                        if record.get('recheck'):
+                            record['omission_sent'] = True
                         job['revision'] += 1
                         save()
                     return call, apply
-                held = tail(['correct:'+row[0]['unit_id'] for row in corrections])
-                _parallel(job_id, [correction_task(*row, held) for row in corrections], store, journal)
+                def correct(corrections):
+                    held = tail(['correct:'+row[0]['unit_id'] for row in corrections])
+                    _parallel(job_id, [correction_task(*row, held) for row in corrections], store, journal)
                 def keep_recheck(group, result):
                     record = group[0]
                     record['recheck'], record['correction_pending_recheck'] = result, False
                     record['unresolved'] = result['status'] != 'completed' or result.get('verdict') != 'PASS'
                     _undo_worse_correction(job, record, result, structure, glossary)
-                corrected = [r for r in records if r.get('correction_pending_recheck')]
-                held = tail(['recheck:'+r['unit_id'] for r in corrected])
-                _parallel(job_id, [review_task('semantic_reviewer', [r], 'recheck:'+r['unit_id'], held, unit_notebook(r),
-                                               keep_recheck, 'focused-recheck') for r in corrected], store, journal)
+                def recheck():
+                    corrected = [r for r in records if r.get('correction_pending_recheck')]
+                    held = tail(['recheck:'+r['unit_id'] for r in corrected])
+                    _parallel(job_id, [review_task('semantic_reviewer', [r], 'recheck:'+r['unit_id'], held, unit_notebook(r),
+                                                   keep_recheck, 'focused-recheck') for r in corrected], store, journal)
+                correct(corrections)
+                recheck()
+                omitted = []
+                for record in records:
+                    material = _omissions(record)
+                    cap = _translation_cap([_units_by_id(structure)[record['unit_id']]]) if material else 0
+                    if material and len(json.dumps(material, ensure_ascii=False)) <= _correction_issue_limit(
+                            record, configuration.resolve('translator')[0], cap):
+                        omitted.append((record, material, record.get('applied_issues', []), cap))
+                if omitted:
+                    correct(omitted)
+                    recheck()
                 # Only grounded/nonconflicting source-backed provisional state.
                 for qa_index, qa_group in enumerate(qa_groups):
                     result = entries[key+':'+str(qa_index)]

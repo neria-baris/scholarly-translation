@@ -61,7 +61,7 @@ class ParallelCallTests(unittest.TestCase):
         sources = {'a': 'word ' * 400, 'b': 'word ' * 400, 'c': 'word ' * 400, 'short': 'a title'}
         full = ('מילה ' * 320).strip()
 
-        def run(job, first, second, sources=sources):
+        def run(job, first, second, sources=sources, by_paragraphs=False):
             structure = {'units': [{'unit_id': uid, 'text': text, 'language': 'en'} for uid, text in sources.items()]}
             answers, asked = [first, second], []
 
@@ -69,19 +69,22 @@ class ParallelCallTests(unittest.TestCase):
                 ids = json.loads(prompt[1:prompt.index(']') + 1])
                 asked.append(ids)
                 texts = answers.pop(0)
+                if prompt.answer_keys:
+                    return TextGenerationResult('completed', json.dumps(texts), {'input': 10, 'output': 10}, model, 0)
                 return TextGenerationResult('completed', json.dumps([{'unit_id': uid, 'translation': texts[uid],
                     'translation_note': None} for uid in ids]), {'input': 10, 'output': 10}, model, 0)
-            with unittest.mock.patch.object(pipeline, 'build_batch_translation_prompt', lambda s, g, ids, *rest, paragraphs=None:
-                                            pipeline.CacheablePrompt('p', json.dumps(list(paragraphs or ids)))), \
+            with unittest.mock.patch.object(pipeline, 'build_batch_translation_prompt', lambda s, g, ids, *rest, paragraphs=None, again=False:
+                                            pipeline.CacheablePrompt('p', json.dumps(list(paragraphs or ids)), paragraphs)), \
                  unittest.mock.patch.object(pipeline.article_layout, 'marked_text', lambda s, unit: unit['text']):
                 for _ in range(2):              # the second time reads the saved answers
                     result, _ = pipeline.dispatch_batch_translation(job, structure, {}, list(sources), 'literary',
-                        configuration(), self.store, self.journal, 5.0, 500, 4096, 4096, adapter_factory=self.factory(answer))
+                        configuration(), self.store, self.journal, 5.0, 500, 4096, 4096, adapter_factory=self.factory(answer),
+                        by_paragraphs=by_paragraphs)
             return asked, {uid: item['translation'] for uid, item in result.items()}
         everything = list(sources)
         first = {'a': full[:300], 'b': full, 'c': full * 2, 'short': 'שם'}
-        asked, result = run('one', first, {'a#1': full, 'c#1': full[:100]})
-        self.assertEqual(asked, [everything, ['a#1', 'c#1']])
+        asked, result = run('one', first, {'1.1': full, '2.1': full[:100]})
+        self.assertEqual(asked, [everything, ['1.1', '2.1']])
         self.assertEqual(result, {'a': full, 'b': full, 'c': full * 2, 'short': 'שם'})     # c: the first was nearer
         good = dict(first, a=full, c=full)
         self.assertEqual(run('two', good, None), ([everything], good))
@@ -91,9 +94,15 @@ class ParallelCallTests(unittest.TestCase):
         lines = ['מילה ' * 35 + 'וכך\nהלאה %d.' % n for n in range(10)]
         cut = '\n'.join(lines[:4] + lines[6:])
         self.assertEqual(pipeline.length_error(source['d'], cut, 'en'), 0)
-        asked, result = run('three', {'d': cut}, {'d#%d' % (n + 1): line for n, line in enumerate(lines)}, source)
-        self.assertEqual(asked, [['d'], ['d#%d' % n for n in range(1, 11)]])
+        asked, result = run('three', {'d': cut}, {'1.%d' % (n + 1): line for n, line in enumerate(lines)}, source)
+        self.assertEqual(asked, [['d'], ['1.%d' % n for n in range(1, 11)]])
         self.assertEqual(result, {'d': '\n'.join(lines)})
+
+        # First asked by paragraphs: a field left blank, even in a short unit, sends only that unit again.
+        asked, result = run('four', {'1.1': 'כותרת.', '2.1': 'אחת.', '2.2': ''}, {'1.1': 'אחת.', '1.2': 'שתיים.'},
+                            {'e': 'A title.', 'f': 'One.\nTwo.'}, by_paragraphs=True)
+        self.assertEqual(asked, [['1.1', '2.1', '2.2'], ['1.1', '1.2']])
+        self.assertEqual(result, {'e': 'כותרת.', 'f': 'אחת.\nשתיים.'})
 
     def test_the_end_of_a_run_names_the_units_that_may_lack_text(self):
         source, target = '\n'.join(['word ' * 40 + 'end.'] * 10), '\n'.join(['מילה ' * 33 + 'סוף.'] * 10)
@@ -110,18 +119,30 @@ class ParallelCallTests(unittest.TestCase):
         pipeline._note_missing_text(job)                       # completed since: the note goes
         self.assertEqual(job['review_notes'], ['אחר'])
 
-    def test_an_answer_by_paragraphs_holds_each_once(self):
-        def answer(*items):
-            return json.dumps([{'unit_id': pid, 'translation': text} for pid, text in items])
-        read = pipeline._units_of_paragraphs
-        parts = dict.fromkeys(('a#1', 'a#2', 'b#1'))
-        self.assertEqual(json.loads(read(answer(('a#1', 'א'), ('a#2', 'ב'), ('b#1', 'ג')), parts)), [
-            {'unit_id': 'a', 'translation': 'א\nב', 'translation_note': None},
+    def test_an_answer_by_paragraphs_becomes_one_by_units(self):
+        keys = pipeline._paragraphs_of(['one.\ntwo.', 'three.'])
+        self.assertEqual(keys, {'1.1': 'one.', '1.2': 'two.', '2.1': 'three.'})
+        def read(raw):
+            return json.loads(pipeline._units_of_paragraphs(raw, keys, ['a', 'b']))
+        self.assertEqual(read('{"1.1": "א", "1.2": "המש"קים", "2.1": "ג"}'), [
+            {'unit_id': 'a', 'translation': 'א\nהמש"קים', 'translation_note': None},
             {'unit_id': 'b', 'translation': 'ג', 'translation_note': None}])
-        for wrong in (answer(('a#1', 'א'), ('b#1', 'ג')), answer(('a#1', 'א'), ('a#2', ' '), ('b#1', 'ג')),
-                      answer(('a#1', 'א'), ('a#2', 'ב'), ('b#1', 'ג'), ('b#1', 'ד')), '[{"unit_id": "a#1"'):
+        for short in ('{"1.1": "א", "2.1": "ג"}', '{"1.1": "א", "1.2": " ", "2.1": "ג"}'):     # asked for again
+            self.assertEqual([item['translation'] for item in read(short)], ['א', 'ג'])
+        for wrong in ('{"1.1": "א", "1.2": "ב"', '{"1.1": "א", "3.1": "ב", "2.1": "ג"}',
+                      '{"1.1": "א", "1.2": "ב", "1.2": "ב", "2.1": "ג"}', '{"1.2": "ב", "1.1": "א", "2.1": "ג"}'):
             with self.assertRaises(pipeline.ChapterPipelineError):
-                read(wrong, parts)
+                read(wrong)
+
+    def test_only_an_epub_whose_lines_are_paragraphs_is_first_asked_by_paragraphs(self):
+        epub = {'readings': [{'selected': {'origin': 'digital-text'}}]}
+        def asked(structure, *texts):
+            with unittest.mock.patch.object(pipeline.article_layout, 'marked_text', lambda s, unit: unit['text']):
+                return pipeline._asked_by_paragraphs(structure, [{'text': text} for text in texts])
+        self.assertEqual(list(asked(epub, 'A title', 'One.\nTwo.')), ['1.1', '2.1', '2.2'])
+        self.assertIsNone(asked(epub, 'A title', 'One.'))                               # nothing to leave out
+        self.assertIsNone(asked(epub, 'a line that\nis cut by\nthe page.\nTwo.'))      # lines of a scan
+        self.assertIsNone(asked({'readings': [{'selected': {'origin': 'digital'}}]}, 'One.\nTwo.'))
 
     def test_runs_together_and_applies_in_order(self):
         prompts = ['prompt %d' % i for i in range(40)]

@@ -177,6 +177,22 @@ class NamesCrossQATests(unittest.TestCase):
         corrected = len(self.chapter_units(job, 8)) + len(self.chapter_units(job, 9))
         self.assertEqual(len(self.prompts('correct')), corrected)
 
+    def test_no_review_makes_a_short_name_the_full_one(self):
+        full = 'קאול שיי'
+        names = json.dumps({'names': [{'source': 'Kaul Shae', 'aliases': ['Shae'], 'hebrew': full,
+                                       'kind': 'character', 'gender': 'female'}]}, ensure_ascii=False)
+        job = self.job()
+        with unittest.mock.patch(__name__ + '.RIGHT', full):
+            self.execute(job, self.factory(names))
+        self.assertNotIn('correct', self.kinds())
+        self.assertFalse(any(full in u['target_text'] for u in job['units']))
+        record = next(u for u in job['units'] if 'Shae' in u['source_text'])
+        record['review'] = {'status': 'completed', 'verdict': 'REVISE', 'issues': [
+            {'severity': 'MAJOR', 'source_span': 'Shae', 'translation_span': WRONG, 'problem': 'p', 'suggested_correction': full}]}
+        plan, notes = pipeline._chapter_issue_plan(dict(job, automation_qa={}), '0', [record], 0)
+        self.assertEqual(plan[record['unit_id']][0], [])
+        self.assertIn('qa_note_retained', [n['type'] for n in notes])
+
     def test_resume_does_not_repeat_completed_windows(self):
         job = self.job()
         self.execute(job, self.factory())

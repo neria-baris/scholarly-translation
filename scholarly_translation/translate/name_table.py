@@ -507,6 +507,22 @@ def _occurs(form, text, ignore_case=False):
     return False
 
 
+def lengthens_name(table, issue, source, target):
+    """The correction of ``issue`` adds a full name although the text already has it as often as the
+    source: the source has only a first name, a surname or a nickname there."""
+    correction = _nfc(plain_form(issue.get("suggested_correction") or issue.get("correction") or ""))
+    span = _nfc(plain_form(issue.get("translation_span") or issue.get("span") or ""))
+    source, target = _search_text(source, False), _nfc(plain_form(target))
+    for e in (table or {}).get("entries", []):
+        full = _nfc(plain_form(e["hebrew"]))
+        if e["kind"] == "term" or " " not in full or correction.count(full) <= span.count(full):
+            continue
+        forms = {_nfc(e["source"])} | {_nfc(a) for a in e["aliases"] if len(a.split()) >= len(full.split())}
+        if target.count(full) >= sum(source.count(form) for form in forms):
+            return True
+    return False
+
+
 def _line(e, hebrew):
     also = f" (also: {', '.join(e['aliases'])})" if e["aliases"] else ""
     note = f" — {e['note']}" if e["note"] else ""

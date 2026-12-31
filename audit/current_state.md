@@ -1,3 +1,11 @@
+# Current state - PARAGRAPH-FORM and SHORT-NAMES done, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/paragraph_form.md. The first request of a new EPUB is a form with a required field for every paragraph (strict schema at OpenAI); an omission that only the recheck reports is corrected once more. A review remark that lengthens a short name is not sent. Names in the second Jade City translation corrected. Both library translations of Jade City are complete.
+Paid: 0.1298 USD (Luna) for the form comparison; 0.6599 USD (Luna, Sol) for the reviewer comparison, audit/contracts/reviewer_comparison.md: Sol found 7 of 11 known errors, Luna 2.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 only on the user's word.
+Next action: the user decides whether to try correcting by the remarks of Sol, before a stronger reviewer is offered in the app. The next new EPUB translated by the user is the first whole book by the form: check its end note and its units with fewer paragraphs.
+
+---
 # Current state - GW-NOTES done, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/manga_and_french_article.md, fourth part. The notes of the Gagner la guerre run are checked and the faults of the program fixed: paragraph-by-paragraph second request, automatic resend of a refused answer, Hebrew table of contents, clearer errors, and at the end of a run a note of the segments where text may be missing. The new book and Jade City have complete copies (ignored by Git).
 Paid (Luna): 0.0027 USD (Jade City, together 0.0201 of 0.20) and 0.0367 USD of the approved 0.10 (Gagner la guerre 0.0260, second Jade City translation 0.0107).

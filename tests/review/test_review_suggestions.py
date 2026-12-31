@@ -120,6 +120,25 @@ class ReviewSuggestionTests(unittest.TestCase):
         self.assertNotIn('correct', self.calls)
         self.assertTrue(job['review_notes'][-1].startswith(pipeline.MISSING_TEXT_NOTE.split('%s')[0]))
 
+    def test_an_omission_only_the_recheck_reports_is_corrected_once_more(self):
+        omission = (WHALE_REVIEW.partition('2. ')[0].replace('correction: איפה', 'correction: לאן נעלם')
+                    .replace('היכן', 'איפה').replace('register', 'The second sentence is omitted.'))
+        plain = self.factory
+        def factory(role, descriptor):
+            adapter = plain(role, descriptor)
+            def generate(prompt, model):
+                result = adapter.generate(prompt, model)
+                target = re.search(r'TARGET_UNIT_IDS: (\[[^\n]*\])', str(prompt)) if role == 'semantic_reviewer' else None
+                if target and target.group(1) == json.dumps([self.whale_id]) and (CORRECTED in prompt or CALM in prompt):
+                    return TextGenerationResult('completed', omission, {'input': 100, 'output': 10}, model, 0)
+                return result
+            return SimpleNamespace(generate=generate)
+        self.factory = factory
+        job = self.job()
+        self.execute(job)
+        self.assertEqual([s for uid, s in self.sent if uid == self.whale_id], [['MAJOR', 'MINOR'], ['MAJOR']])
+        self.assertTrue(self.unit(job, self.whale_id)['omission_sent'])      # reported again: not a third time
+
     def test_minor_consistency_stays_a_retained_note(self):
         self.qa_category = 'consistency'
         job = self.job()

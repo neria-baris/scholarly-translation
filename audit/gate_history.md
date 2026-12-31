@@ -773,3 +773,6 @@ Whole suite in a clean worktree: 1911 tests, 0 failures, 0 errors, after ten tes
 
 ## 2026-12-31T14:29:39Z | Notes of the Gagner la guerre run: missing paragraphs, refused answers, Hebrew contents | software acceptance PASS
 whole suite in 16 parts, no failure
+
+## 2026-12-31T16:14:46Z | PARAGRAPH-FORM and SHORT-NAMES | software acceptance PASS
+1,922 tests in 16 parts: 5 tests failed on time limits or dropped local connections while the computer was fully loaded; all 5 passed when run again on their own (two with their whole files). Contracts: audit/contracts/paragraph_form.md, audit/contracts/reviewer_comparison.md.

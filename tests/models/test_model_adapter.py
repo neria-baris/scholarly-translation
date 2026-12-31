@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 
-from scholarly_translation.models.adapter import OpenAITextGenerationAdapter, compute_estimate
+from scholarly_translation.models.adapter import CacheablePrompt, OpenAITextGenerationAdapter, compute_estimate
 
 
 class PricingEstimateTests(unittest.TestCase):
@@ -51,6 +51,19 @@ class OpenAIAdapterFakeClientTests(unittest.TestCase):
     def generate(self, **response):
         client = SimpleNamespace(responses=SimpleNamespace(create=lambda **kwargs: SimpleNamespace(**response)))
         return OpenAITextGenerationAdapter(client=client).generate("prompt", "gpt-6-luna")
+
+    def test_the_keys_of_an_answer_are_required_by_a_strict_schema(self):
+        calls = []
+        client = SimpleNamespace(responses=SimpleNamespace(create=lambda **kwargs: calls.append(kwargs) or SimpleNamespace(
+            status="completed", output_text="{}", usage=None, model=kwargs["model"])))
+        for keys in (["1.1", "1.2"], None):
+            OpenAITextGenerationAdapter(client=client, max_output_tokens=100).generate(
+                CacheablePrompt("book", "request", keys), "gpt-6-luna")
+        form = calls[0]["text"]["format"]
+        self.assertTrue(form["strict"])
+        self.assertEqual((form["schema"]["required"], list(form["schema"]["properties"]),
+                          form["schema"]["additionalProperties"]), (["1.1", "1.2"], ["1.1", "1.2"], False))
+        self.assertNotIn("text", calls[1])
 
     def test_successful_call_reports_text_and_usage(self):
         result = self.generate(status="completed", output_text="hello world", usage=make_usage())

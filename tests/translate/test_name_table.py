@@ -185,6 +185,17 @@ class MergeTests(unittest.TestCase):
         self.assertIn("never expand it to the full name", nt.render_names(merged(SHAE)))
         self.assertIn("alias = form", nt.build_source_pass_prompt([{"index": 0, "source": "x"}], "", [], "literary", "en"))
 
+    def test_an_issue_that_lengthens_a_short_name_is_recognised(self):
+        table = merged({"source": "Kaul Shae", "aliases": ["Shae"], "hebrew": "קאול שיי", "kind": "character", "gender": "female"},
+                       {"source": "red tide", "aliases": [], "hebrew": "גאות אדומה", "kind": "term", "gender": "none"})
+        def lengthens(source, target, span, correction):
+            return nt.lengthens_name(table, {"translation_span": span, "suggested_correction": correction}, source, target)
+        self.assertTrue(lengthens("Shae left.", "שיי עזבה.", "שיי", "קאול שיי"))
+        self.assertTrue(lengthens("Kaul Shae sat. Shae left.", "קאול שיי ישבה. שיי עזבה.", "שיי עזבה", "קאול שיי עזבה"))
+        self.assertFalse(lengthens("Kaul Shae left.", "שיי עזבה.", "שיי", "קאול שיי"))        # the source is full too
+        self.assertFalse(lengthens("Shae left.", "שי עזבה.", "שי", "שיי"))                     # spelling
+        self.assertFalse(lengthens("Red tide.", "גל אדום.", "גל אדום", "גאות אדומה"))           # a term, not a name
+
     def test_identical_hebrew_conflict_added(self):
         t = merged(WEN)
         new, rep = nt.merge_names(t, [dict(WOON, hebrew="ון")], 1, "keeper")

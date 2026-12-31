@@ -252,12 +252,17 @@ class CacheablePrompt(str):
     this instead of a plain string; any adapter that does not know about it
     (mock, or an adapter that receives `str(prompt)`) sees exactly the same
     full prompt text with no behavior change.
+
+    ``answer_keys``: the answer is one JSON object with a text under each of these keys. OpenAI is
+    held to it by a strict schema, so that no key can be left out; the text of the prompt asks for
+    the same, for the other providers.
     """
 
-    def __new__(cls, stable_prefix: str, suffix: str):
+    def __new__(cls, stable_prefix: str, suffix: str, answer_keys=None):
         self = str.__new__(cls, stable_prefix + suffix)
         self.stable_prefix = stable_prefix
         self.suffix = suffix
+        self.answer_keys = answer_keys
         return self
 
 
@@ -403,6 +408,11 @@ class OpenAITextGenerationAdapter(TextGenerationAdapter):
                 payload["input"] = str(prompt_text)
             if reasoning_effort is not None:
                 payload['reasoning'] = {'effort': reasoning_effort}
+            keys = getattr(prompt_text, 'answer_keys', None)
+            if keys and model_catalog.resolve('openai', model) is not None:
+                payload['text'] = {'format': {'type': 'json_schema', 'name': 'paragraphs', 'strict': True, 'schema': {
+                    'type': 'object', 'properties': {key: {'type': 'string'} for key in keys},
+                    'required': list(keys), 'additionalProperties': False}}}
 
             def attempt(progress):
                 if self._max_output_tokens > 8192 and callable(getattr(client.responses, 'stream', None)):
