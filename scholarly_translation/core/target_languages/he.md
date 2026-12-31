@@ -38,7 +38,7 @@ In Hebrew in particular: drop subject pronouns the verb marks; prefer a possessi
 ## QA_CATEGORY_NOTE
 
 ## KEEPER_NAME_FORMS
-- "hebrew" is the form this chapter's translation uses, unless it would collide with another name. Every Hebrew form must stay distinct from every other name, also under the Hebrew prefixes ו ה ב כ ל מ ש; a word starting with ו doubles it after a prefix (ון + ל = לוון, which equals ל + וון). Write Hebrew forms and renderings without niqqud, as the running text writes them; use niqqud only when two names would otherwise be written alike, and only the marks that tell them apart.
+- "hebrew" is the form this chapter's translation uses, unless it would collide with another name. Every Hebrew form must stay distinct from every other name, also under the Hebrew prefixes ו ה ב כ ל מ ש; a word starting with ו doubles it after a prefix (ון + ל = לוון, which equals ל + וון). Write Hebrew forms and renderings without niqqud, as the running text writes them; use niqqud only when two names would otherwise be written alike, or when the name is also an ordinary Hebrew word, and only the marks that tell them apart; a form that NAMES gives with niqqud keeps it.
 
 ## KEEPER_FIELD_NOTE
 
@@ -46,13 +46,13 @@ In Hebrew in particular: drop subject pronouns the verb marks; prefer a possessi
 - DISTINCTNESS: every Hebrew form must differ from every Hebrew form in NAMES_SO_FAR and from every other form you list, also after the Hebrew prefixes ו ה ב כ ל מ ש are attached. A word starting with ו doubles that letter after a prefix: ון + ל gives לוון, identical to ל + וון, so Wen and Woon must not be ון and וון.
 
 ## NAMES_NIQQUD
-- NIQQUD: write each Hebrew form without niqqud, exactly as it will appear in the running Hebrew text (plain spelling with matres lectionis, for example אדם בוריאס, not אָדָם בּוֹרֵיאַס). Add niqqud only when two names would otherwise be written alike or misread as each other, and then only the marks that tell them apart (for example שֵׁאי against שיי).
+- NIQQUD: write each Hebrew form without niqqud, exactly as it will appear in the running Hebrew text (plain spelling with matres lectionis, for example אדם בוריאס, not אָדָם בּוֹרֵיאַס). Add niqqud in two cases only: when two names would otherwise be written alike or misread as each other, the marks that tell them apart (for example שֵׁאי against שיי); and when a name of one word is, without niqqud, also an ordinary Hebrew word, the marks of the name's own sound (Zé: זֵה, not זה; Mozer: מוֹזֶר, not מוזר), with "also an ordinary word" in its "note".
 
 ## NAMES_FIELD_LINE
 - "hebrew" holds only the Hebrew name itself (no Latin letters, no explanation). "note" is optional and short (<= 300 characters).
 
 ## NAMES_HEADER
-NAMES (binding Hebrew forms for this book; use exactly these spellings, Hebrew prefixes attach as usual and terms inflect as Hebrew grammar requires; two different names never share a Hebrew form. When the source uses only part of a name, a nickname or another listed form, use the corresponding short Hebrew form, spelled as here or as its note gives it; never expand it to the full name):
+NAMES (binding Hebrew forms for this book; use exactly these spellings, Hebrew prefixes attach as usual and terms inflect as Hebrew grammar requires; two different names never share a Hebrew form; a form given here with niqqud is written with it every time, so that it is not read as an ordinary word. When the source uses only part of a name, a nickname or another listed form, use the corresponding short Hebrew form, spelled as here or as its note gives it; never expand it to the full name):
 
 ## NT_SCH_BASE
 Give the base Hebrew form (singular, not in construct state); it inflects as Hebrew grammar requires.

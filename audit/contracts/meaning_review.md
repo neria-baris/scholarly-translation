@@ -24,3 +24,9 @@ User decision 2026-12-31: build it, off by default. Evidence: audit/contracts/re
    the suggestion is written in the notes of the book. A simulation on both books showed why: a name is replaced as plain text, so
    "Zé" would have taken 104 ordinary "זה" with it, and "Mozer" the word "מוזר". A remark that would write a bound name differently in
    one unit only (its full, first or last form) is held back as a note.
+10. **Names that are also ordinary words** (user, same day: exclude them, and point them so that nothing collides). The table points
+    such a name by its own sound (Zé: זֵה) and marks it "also an ordinary word"; it is then shown, and written, with the points.
+    `term_correction` finds such a form without a dictionary: it stands in at least three units, and more than 4%, of those whose
+    source lacks the name. It is then never replaced as text: the translator corrects it unit by unit (the price is shown first), and
+    within a longer name (Di Nebbé) only the ordinary word is left alone. In three books this finds זה, מת, שמש, מוזר, דק, קיר, ארץ and 10
+    more of 751 names; two or three of them (Ciudalia, Kekon) are real names, corrected rightly but not for free.

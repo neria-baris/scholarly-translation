@@ -55,6 +55,28 @@ class NameTests(unittest.TestCase):
         tc.apply_correction(job, plan)
         self.assertEqual(job['units'][0]['target_text'], 'סנלן פגש את מריה סנלן.')
 
+    def test_a_name_that_is_also_an_ordinary_word_is_never_replaced_as_text(self):
+        ze = {'source': 'Zé', 'aliases': [], 'hebrew': 'זה', 'kind': 'character'}
+        nebbe = {'source': 'Di Nebbé', 'aliases': ['Nebbé'], 'hebrew': 'די נבה', 'kind': 'character'}
+        plain = [unit('p%d' % i, 'It was enough.', 'זה היה די והותר.') for i in range(3)]
+        job = book([unit('a', 'Zé ran. It was late.', 'זה רץ. זה היה מאוחר.'),
+                    unit('b', 'Di Nebbé had enough.', 'לדי נבה היה די.')] + plain, [ze, nebbe],
+                   ['{"op": "add", "tags": ["character"], "title": "זה", "note": "זה איש מהיר", "match_terms": ["Zé"]}'])
+        plan = tc.plan_correction(job, 'Zé', 'זֵה')
+        self.assertEqual((plan['mode'], [c['unit_id'] for c in plan['changes']]), ('model', ['a']))
+        self.assertIn('also an ordinary word', tc.correction_issue(plan)['problem'])
+        before = [r['target_text'] for r in job['units']]
+        tc.apply_correction(job, plan)
+        self.assertEqual([r['target_text'] for r in job['units']], before)      # the translator does it, unit by unit
+        entry = job['book_notebook']['entries'][0]
+        self.assertEqual((entry['title'], entry['note'], entry['origin']), ('זֵה', 'זה איש מהיר', 'model'))
+        self.assertIn('→ זֵה [', nt.render_names(job['name_table']))             # shown with its vowel points
+        # In a longer name only the ordinary word is left alone.
+        plan = tc.plan_correction(job, 'Di Nebbé', 'דה נבא')
+        self.assertEqual((plan['mode'], plan['ordinary']), ('text', ['די']))
+        tc.apply_correction(job, plan)
+        self.assertEqual(job['units'][1]['target_text'], 'לדה נבא היה די.')
+
     def test_preview_changes_nothing_and_apply_keeps_the_earlier_text(self):
         job = book([unit('a', 'Senlin ran.', 'סנלין רץ.'), unit('b', 'The sea.', 'סנלין'),
                     unit('c', 'Senlin sat.', 'סנלין ישב.', human_edited=True)], [SENLIN],

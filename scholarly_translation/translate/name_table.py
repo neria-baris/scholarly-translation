@@ -570,12 +570,17 @@ def _alike_key(hebrew):
     return "ו" + plain if plain.startswith("ו") and not plain.startswith("וו") else plain
 
 
+ORDINARY_WORD = "also an ordinary word"      # asked for in the note by NAMES_NIQQUD (he.md)
+
+
 def _shown_forms(entries):
-    """Plain forms, except where two different stored forms would read alike without niqqud."""
+    """Plain forms, except where two different stored forms would read alike without niqqud, a form that
+    the table's builder marked as an ordinary word too (Zé, זֵה and not "זה"), and one the user set."""
     stored_by_key = {}
     for e in entries:
         stored_by_key.setdefault(_alike_key(e["hebrew"]), set()).add(_nfc(e["hebrew"]))
     return [_nfc(e["hebrew"]) if len(stored_by_key[_alike_key(e["hebrew"])]) > 1
+            or ORDINARY_WORD in e["note"] or e["origin"] == "human"
             else _nfc(plain_form(e["hebrew"])) for e in entries]
 
 

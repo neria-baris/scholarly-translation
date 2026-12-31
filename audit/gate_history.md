@@ -782,3 +782,6 @@ Whole suite in 16 parts: all passed but two. test_800k_char_50_chapter_preview_i
 
 ## 2026-12-31T17:22:21Z | MEANING-REVIEW: names of people and places are never changed | software acceptance PASS
 Whole suite in 16 parts: all passed. Simulation on two books: replacing Zé as plain text would have changed 104 ordinary words. Of 474 real remarks, 12 touch a bound name or term and none of them is applied in one unit any more.
+
+## 2026-12-31T17:36:04Z | Names that are also ordinary words | software acceptance PASS
+Whole suite in 16 parts: all passed. The rule was run on 751 names of three books and found 17.

@@ -255,6 +255,14 @@ class RenderTests(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(nt.render_names(nt.new_table()), "")
 
+    def test_a_name_that_is_also_an_ordinary_word_is_shown_pointed(self):
+        table, _ = nt.merge_names(nt.new_table(), [
+            {"source": "Zé", "hebrew": "זֵה", "kind": "character", "note": "also an ordinary word"},
+            {"source": "Shae", "hebrew": "שֵׁאי", "kind": "character"}], 0, "prepass")
+        shown = nt.render_names(table)
+        self.assertIn("Zé → זֵה [", shown)
+        self.assertIn("Shae → שאי [", shown)
+
     def test_line_format(self):
         out = nt.render_names(merged(SHAE, WEN))
         lines = out.split("\n")

@@ -70,8 +70,19 @@ def _replacer(old, new, others):
     return replace
 
 
+def _ordinary_words(job, forms, old):
+    """The rendering, and those of its words, that are also ordinary words of the language (Zé, "זה"): they
+    stand in at least three units, and in more than 4%, of those whose source lacks the name."""
+    # shortcut: needs units without the name; a short text, or a name in every unit, is not caught.
+    texts = [r.get("target_text") or "" for r in job.get("units", [])
+             if not any(nt._occurs(form, r["source_text"]) for form in forms)]
+    plain = nt.plain_form(old)
+    hits = {word: sum(bool(_pattern(word).search(text)) for text in texts) for word in {plain, *plain.split()}}
+    return sorted(word for word, n in hits.items() if n >= 3 and n > 0.04 * len(texts))
+
+
 def _names_replacer(job, plan):
-    others = {word for e in job["name_table"]["entries"] if nt._key(e["source"]) != nt._key(plan["source"])
+    others = set(plan["ordinary"]) | {word for e in job["name_table"]["entries"] if nt._key(e["source"]) != nt._key(plan["source"])
               for word in nt.plain_form(e["hebrew"]).split()}
     return _replacer(plan["old"], plan["target"], others)
 
@@ -118,10 +129,14 @@ def plan_correction(job, source, target):
     if nt._nfc(old) == nt._nfc(target):
         raise TermCorrectionError("זה כבר התרגום המחייב.")
     plan = {"source": source, "forms": [f for f in forms if len(f) <= user_glossary.MAX_SOURCE], "old": old,
-            "target": target, "kind": kind, "mode": "text" if old and kind in TEXT_KINDS else "model",
+            "target": target, "kind": kind, "mode": "model", "ordinary": [],
             "changes": [], "edited_by_hand": [],
             "same_as": next((e["source"] for e in job["name_table"]["entries"] if nt._key(e["source"]) != nt._key(source)
                              and nt.plain_form(e["hebrew"]) == nt.plain_form(target)), None)}
+    if old and kind in TEXT_KINDS:
+        plan["ordinary"] = _ordinary_words(job, [source, *forms], old)
+        if nt.plain_form(old) not in plan["ordinary"]:      # else only the translator can tell the name from the word
+            plan["mode"] = "text"
     replace = _names_replacer(job, plan) if plan["mode"] == "text" else None
     plan["shared"] = _shared_words(job, plan) if replace else {"words": [], "sources": []}
     for index, record in enumerate(job.get("units", [])):
@@ -137,7 +152,8 @@ def plan_correction(job, source, target):
             start, end, value = found[0]
             before, after = text[max(0, start - _SNIPPET):start], text[end:end + _SNIPPET]
             change.update(count=len(found), before=before + text[start:end] + after, after=before + value + after)
-        elif pipeline.nt.plain_form(target) in nt.plain_form(text):
+        elif (nt._nfc(target) in nt._nfc(text) if nt.plain_form(target) == nt.plain_form(old)     # vowel points added
+              else nt.plain_form(target) in nt.plain_form(text)):
             continue
         plan["edited_by_hand" if record.get("human_edited") else "changes"].append(change)
     return plan
@@ -147,8 +163,10 @@ def correction_issue(plan):
     """What the translator is asked to do in one unit (sent like a review issue)."""
     return {"severity": "MAJOR", "source_span": plan["source"], "translation_span": plan["old"],
             "problem": 'The user set the binding rendering of "%s"%s. Use it wherever this unit renders that term, '
-                       "inflected and with every agreeing word adjusted as the grammar requires. Change nothing else."
-                       % (plan["source"], " (also: %s)" % ", ".join(plan["forms"]) if plan["forms"] else ""),
+                       "inflected and with every agreeing word adjusted as the grammar requires. Change nothing else.%s"
+                       % (plan["source"], " (also: %s)" % ", ".join(plan["forms"]) if plan["forms"] else "",
+                          ' "%s" is also an ordinary word: where it is not the name, leave it.' % plan["old"]
+                          if plan["ordinary"] else ""),
             "suggested_correction": plan["target"]}
 
 
@@ -181,8 +199,13 @@ def apply_correction(job, plan):
     else:
         # Human entries hide the model's entries for the same words: right for a term, but a
         # character's entries also hold voice and gender, so names only have their form replaced.
-        job["book_notebook"], _ = bn.add_user_terms(job["book_notebook"], [
-            {"source": source, "forms": plan["forms"], "target": target, "note": ""}])
+        if plan["kind"] in TEXT_KINDS:
+            old = nt.plain_form(plan["old"])
+            _correct_notebook(job["book_notebook"], [source, *plan["forms"]],
+                              lambda text: (target if nt.plain_form(text) == old else text, []))
+        else:
+            job["book_notebook"], _ = bn.add_user_terms(job["book_notebook"], [
+                {"source": source, "forms": plan["forms"], "target": target, "note": ""}])
         queue = [row for row in job.get("term_corrections", []) if nt._key(row["source"]) != nt._key(source)]
         if plan["changes"]:
             queue.append({"source": source, "issue": correction_issue(plan),

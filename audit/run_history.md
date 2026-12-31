@@ -1372,3 +1372,6 @@ Optional check by GPT-6.2 Sol (off by default), corrections in place by exact sp
 
 ## 2026-12-31T17:22:21Z | MEANING-REVIEW: names of people and places are never changed
 The meaning check only suggests another form for a person's, place's or organization's name; titles and terms are still corrected in the whole book. No paid call.
+
+## 2026-12-31T17:36:04Z | Names that are also ordinary words
+A name such as Zé (written like the word for this) is pointed in the name table, and correcting it never replaces the ordinary word: the translator corrects it unit by unit. No paid call for the code.
