@@ -8206,9 +8206,9 @@
   },
   "tests/comics/test_comic_logic.py": {
    "kind": "python",
-   "lines": 409,
+   "lines": 410,
    "purpose": "COMICS-LOGIC (audit/contracts/comics_screen.md): one test per defect found on real pages, and",
-   "sha256": "7064a5f314ad5c55863ac79b7124259f4bd3876872a0059787b104ead65a6555"
+   "sha256": "ba62233630c69818b20b5902511d659ad931e9ab80a218dad9eb65f0d4d9ee1d"
   },
   "tests/comics/test_comic_model.py": {
    "kind": "python",
@@ -49186,7 +49186,7 @@
      ],
      "decorators": [],
      "doc": "Defects found on real Japanese pages: lettering in columns, strokes of very uneven size.",
-     "end": 245,
+     "end": 246,
      "kind": "class",
      "name": "MangaTests",
      "qual": "MangaTests",
@@ -49245,7 +49245,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 227,
+     "end": 228,
      "kind": "test",
      "name": "test_the_column_goes_on_past_a_letter_of_small_strokes",
      "qual": "MangaTests.test_the_column_goes_on_past_a_letter_of_small_strokes",
@@ -49255,12 +49255,12 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 245,
+     "end": 246,
      "kind": "test",
      "name": "test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays",
      "qual": "MangaTests.test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays",
      "sig": "def test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays(self)",
-     "start": 229
+     "start": 230
     },
     {
      "bases": [
@@ -49268,71 +49268,71 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 283,
+     "end": 284,
      "kind": "class",
      "name": "RenderTests",
      "qual": "RenderTests",
-     "start": 248
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 254,
-     "kind": "method",
-     "name": "page",
-     "qual": "RenderTests.page",
-     "sig": "def page(self)",
      "start": 249
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 258,
+     "end": 255,
+     "kind": "method",
+     "name": "page",
+     "qual": "RenderTests.page",
+     "sig": "def page(self)",
+     "start": 250
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 259,
      "kind": "method",
      "name": "render",
      "qual": "RenderTests.render",
      "sig": "def render(self, item, editor=None)",
-     "start": 256
+     "start": 257
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 266,
+     "end": 267,
      "kind": "test",
      "name": "test_a_sound_effect_whose_edit_failed_is_readable",
      "qual": "RenderTests.test_a_sound_effect_whose_edit_failed_is_readable",
      "sig": "def test_a_sound_effect_whose_edit_failed_is_readable(self)",
-     "start": 260
+     "start": 261
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 270,
+     "end": 271,
      "kind": "test",
      "name": "test_lettering_left_as_drawn_is_readable_on_a_mirrored_page",
      "qual": "RenderTests.test_lettering_left_as_drawn_is_readable_on_a_mirrored_page",
      "sig": "def test_lettering_left_as_drawn_is_readable_on_a_mirrored_page(self)",
-     "start": 268
+     "start": 269
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 276,
+     "end": 277,
      "kind": "test",
      "name": "test_no_patch_where_it_would_show",
      "qual": "RenderTests.test_no_patch_where_it_would_show",
      "sig": "def test_no_patch_where_it_would_show(self)",
-     "start": 272
+     "start": 273
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 283,
+     "end": 284,
      "kind": "test",
      "name": "test_a_japanese_footnote_gives_the_meaning",
      "qual": "RenderTests.test_a_japanese_footnote_gives_the_meaning",
      "sig": "def test_a_japanese_footnote_gives_the_meaning(self)",
-     "start": 278
+     "start": 279
     },
     {
      "bases": [
@@ -49340,21 +49340,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 304,
+     "end": 305,
      "kind": "class",
      "name": "ShortenTests",
      "qual": "ShortenTests",
-     "start": 286
+     "start": 287
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 304,
+     "end": 305,
      "kind": "test",
      "name": "test_a_rewrite_that_loses_the_line_is_refused",
      "qual": "ShortenTests.test_a_rewrite_that_loses_the_line_is_refused",
      "sig": "def test_a_rewrite_that_loses_the_line_is_refused(self)",
-     "start": 288
+     "start": 289
     },
     {
      "bases": [
@@ -49362,101 +49362,101 @@
      ],
      "decorators": [],
      "doc": "Four pages; a finished page is saved and never made (or paid for) again.",
-     "end": 396,
+     "end": 397,
      "kind": "class",
      "name": "IncrementalTests",
      "qual": "IncrementalTests",
-     "start": 307
+     "start": 308
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 313,
+     "end": 314,
      "kind": "method",
      "name": "setUp",
      "qual": "IncrementalTests.setUp",
      "sig": "def setUp(self)",
-     "start": 310
+     "start": 311
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 318,
+     "end": 319,
      "kind": "method",
      "name": "go",
      "qual": "IncrementalTests.go",
      "sig": "def go(self, model, budget_usd=5.0, **extra)",
-     "start": 315
+     "start": 316
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 335,
+     "end": 336,
      "kind": "test",
      "name": "test_one_failed_page_is_repeated_alone",
      "qual": "IncrementalTests.test_one_failed_page_is_repeated_alone",
      "sig": "def test_one_failed_page_is_repeated_alone(self)",
-     "start": 320
+     "start": 321
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 345,
+     "end": 346,
      "kind": "test",
      "name": "test_pause_and_resume_repeat_no_call",
      "qual": "IncrementalTests.test_pause_and_resume_repeat_no_call",
      "sig": "def test_pause_and_resume_repeat_no_call(self)",
-     "start": 337
+     "start": 338
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 353,
+     "end": 354,
      "kind": "test",
      "name": "test_stop_while_the_next_page_is_read_pays_for_it_once",
      "qual": "IncrementalTests.test_stop_while_the_next_page_is_read_pays_for_it_once",
      "sig": "def test_stop_while_the_next_page_is_read_pays_for_it_once(self)",
-     "start": 347
+     "start": 348
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 370,
+     "end": 371,
      "kind": "test",
      "name": "test_the_next_page_is_read_while_this_one_is_translated",
      "qual": "IncrementalTests.test_the_next_page_is_read_while_this_one_is_translated",
      "sig": "def test_the_next_page_is_read_while_this_one_is_translated(self)",
-     "start": 355
+     "start": 356
     },
     {
      "decorators": [],
      "doc": "A translation that raises while the next page is read must not declare that call lost.",
-     "end": 389,
+     "end": 390,
      "kind": "test",
      "name": "test_a_failure_does_not_drop_the_call_of_the_page_being_read",
      "qual": "IncrementalTests.test_a_failure_does_not_drop_the_call_of_the_page_being_read",
      "sig": "def test_a_failure_does_not_drop_the_call_of_the_page_being_read(self)",
-     "start": 372
+     "start": 373
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 396,
+     "end": 397,
      "kind": "test",
      "name": "test_the_budget_ends_the_run_and_a_higher_one_goes_on",
      "qual": "IncrementalTests.test_the_budget_ends_the_run_and_a_higher_one_goes_on",
      "sig": "def test_the_budget_ends_the_run_and_a_higher_one_goes_on(self)",
-     "start": 391
+     "start": 392
     },
     {
      "decorators": [],
      "doc": "The classes built on ConfiguredTests add tests; those they inherit run in its own module.",
-     "end": 405,
+     "end": 406,
      "kind": "function",
      "name": "load_tests",
      "qual": "load_tests",
      "sig": "def load_tests(loader, tests, pattern)",
-     "start": 399
+     "start": 400
     }
    ],
    "syspath": []
@@ -100460,5 +100460,5 @@
    "invokes": []
   }
  },
- "sources_digest": "faaf2784b4a4ed8162dd31b4783f7d70784971792eb2a38931d7548dc8754722"
+ "sources_digest": "7a970c0d72e5871dcded4836d6050acf4a840ad78dcb049c3cb15f1223bfcbc2"
 }

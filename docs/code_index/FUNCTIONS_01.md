@@ -1588,7 +1588,7 @@
 | `GlossaryProposalAndReviewTests` | class | `GlossaryProposalAndReviewTests` | [tests/translate/test_terminology.py:52](../../tests/translate/test_terminology.py#L52) |  |
 | `glyph_label` | method | `_Analysis.glyph_label` | [scholarly_translation/comics/detect.py:189](../../scholarly_translation/comics/detect.py#L189) | Light region around a glyph (majority of samples on a ring 3 px outside its box). |
 | `GlyphSubstituteTests` | class | `GlyphSubstituteTests` | [tests/export/test_pdf_typography.py:60](../../tests/export/test_pdf_typography.py#L60) |  |
-| `go` | method | `IncrementalTests.go` | [tests/comics/test_comic_logic.py:315](../../tests/comics/test_comic_logic.py#L315) |  |
+| `go` | method | `IncrementalTests.go` | [tests/comics/test_comic_logic.py:316](../../tests/comics/test_comic_logic.py#L316) |  |
 | `good` | method | `ParallelCallTests.good` | [tests/translate/test_parallel_calls.py:56](../../tests/translate/test_parallel_calls.py#L56) |  |
 | `GoogleAccount` | class | `GoogleAccount` | [scholarly_translation/account/google_auth.py:138](../../scholarly_translation/account/google_auth.py#L138) |  |
 | `GoogleClientConfig` | class | `GoogleClientConfig` | [scholarly_translation/account/google_auth.py:58](../../scholarly_translation/account/google_auth.py#L58) |  |
@@ -1620,7 +1620,7 @@
 | `import_translation_job` | function | `import_translation_job` | [scholarly_translation/learning/importer.py:182](../../scholarly_translation/learning/importer.py#L182) | Import a server-resolved, completed Hebrew translation job snapshot |
 | `ImportHebrewEpubTests` | class | `ImportHebrewEpubTests` | [tests/learning/test_learning_import.py:68](../../tests/learning/test_learning_import.py#L68) |  |
 | `ImportTranslationJobTests` | class | `ImportTranslationJobTests` | [tests/learning/test_learning_import.py:132](../../tests/learning/test_learning_import.py#L132) |  |
-| `IncrementalTests` | class | `IncrementalTests` | [tests/comics/test_comic_logic.py:307](../../tests/comics/test_comic_logic.py#L307) | Four pages; a finished page is saved and never made (or paid for) again. |
+| `IncrementalTests` | class | `IncrementalTests` | [tests/comics/test_comic_logic.py:308](../../tests/comics/test_comic_logic.py#L308) | Four pages; a finished page is saved and never made (or paid for) again. |
 | `IndentedQuotationTests` | class | `IndentedQuotationTests` | [tests/core/test_indented_quotes.py:24](../../tests/core/test_indented_quotes.py#L24) |  |
 | `ink` | function | `ink` | [tests/comics/test_comic_logic.py:44](../../tests/comics/test_comic_logic.py#L44) |  |
 | `InProgressHttpTests` | class | `InProgressHttpTests` | [tests/ui/test_job_blocks_http.py:20](../../tests/ui/test_job_blocks_http.py#L20) |  |
@@ -1771,7 +1771,7 @@
 | `load_epub` | function | `load_epub` | [scholarly_translation/learning/assets.py:38](../../scholarly_translation/learning/assets.py#L38) |  |
 | `load_model_configuration` | function | `load_model_configuration` | [scholarly_translation/models/config.py:238](../../scholarly_translation/models/config.py#L238) |  |
 | `load_status` | function | `load_status` | [scholarly_translation/update/updater.py:119](../../scholarly_translation/update/updater.py#L119) |  |
-| `load_tests` | function | `load_tests` | [tests/comics/test_comic_logic.py:399](../../tests/comics/test_comic_logic.py#L399) | The classes built on ConfiguredTests add tests; those they inherit run in its own module. |
+| `load_tests` | function | `load_tests` | [tests/comics/test_comic_logic.py:400](../../tests/comics/test_comic_logic.py#L400) | The classes built on ConfiguredTests add tests; those they inherit run in its own module. |
 | `load_verified_manifest` | function | `load_verified_manifest` | [scholarly_translation/update/manifest.py:222](../../scholarly_translation/update/manifest.py#L222) |  |
 | `local_completed` | method | `DriveLibrary.local_completed` | [scholarly_translation/account/drive_library.py:312](../../scholarly_translation/account/drive_library.py#L312) |  |
 | `local_request` | function | `local_request` | [scholarly_translation/comics/edit.py:545](../../scholarly_translation/comics/edit.py#L545) | ``(box, crop_png, prompt, size)``: the lettering with a narrow margin, nothing more. |
@@ -1953,7 +1953,7 @@
 | `PackTests` | class | `PackTests` | [tests/core/test_target_languages.py:58](../../tests/core/test_target_languages.py#L58) |  |
 | `Page` | class | `Page` | [scholarly_translation/core/records.py:126](../../scholarly_translation/core/records.py#L126) |  |
 | `page` | method | `ComicJobs.page` | [scholarly_translation/comics/service.py:280](../../scholarly_translation/comics/service.py#L280) | The texts of a finished page and the marks a person should look at. |
-| `page` | method | `RenderTests.page` | [tests/comics/test_comic_logic.py:249](../../tests/comics/test_comic_logic.py#L249) |  |
+| `page` | method | `RenderTests.page` | [tests/comics/test_comic_logic.py:250](../../tests/comics/test_comic_logic.py#L250) |  |
 | `page` | method | `SignEditTests.page` | [tests/comics/test_comic_edit.py:51](../../tests/comics/test_comic_edit.py#L51) |  |
 | `page` | function | `page` | [tests/comics/test_comic_review.py:24](../../tests/comics/test_comic_review.py#L24) |  |
 | `page_estimates` | function | `page_estimates` | [scholarly_translation/comics/service.py:44](../../scholarly_translation/comics/service.py#L44) | ``{model: {"own": usd, "sol": usd}}``: the list price of a page, by who reads it. |
@@ -2167,7 +2167,7 @@
 | `RememberKeysHTTPTests` | class | `RememberKeysHTTPTests` | [tests/models/test_key_store.py:46](../../tests/models/test_key_store.py#L46) |  |
 | `RemoteBook` | class | `RemoteBook` | [scholarly_translation/account/drive_library.py:76](../../scholarly_translation/account/drive_library.py#L76) |  |
 | `rename_book` | method | `LearningService.rename_book` | [scholarly_translation/learning/service.py:174](../../scholarly_translation/learning/service.py#L174) |  |
-| `render` | method | `RenderTests.render` | [tests/comics/test_comic_logic.py:256](../../tests/comics/test_comic_logic.py#L256) |  |
+| `render` | method | `RenderTests.render` | [tests/comics/test_comic_logic.py:257](../../tests/comics/test_comic_logic.py#L257) |  |
 | `render_chunk` | function | `render_chunk` | [scholarly_translation/learning/render.py:15](../../scholarly_translation/learning/render.py#L15) | Returns one escaped HTML fragment string for the chunk's source units. |
 | `render_download` | function | `render_download` | [scholarly_translation/translate/document_draft.py:421](../../scholarly_translation/translate/document_draft.py#L421) | Rebuild the translated document in the job's target language (see ``_render_download``). |
 | `render_entries_for_text` | function | `render_entries_for_text` | [scholarly_translation/translate/book_notebook.py:661](../../scholarly_translation/translate/book_notebook.py#L661) | Only the pinned entries and the entries whose match terms occur in ``text`` |
@@ -2182,7 +2182,7 @@
 | `render_review` | function | `render_review` | [scholarly_translation/comics/pipeline.py:1337](../../scholarly_translation/comics/pipeline.py#L1337) | Side-by-side review page (relative links, escaped text). |
 | `RenderChunkTests` | class | `RenderChunkTests` | [tests/learning/test_learning_render.py:27](../../tests/learning/test_learning_render.py#L27) |  |
 | `RenderDownloadHtmlTests` | class | `RenderDownloadHtmlTests` | [tests/export/test_library_html.py:127](../../tests/export/test_library_html.py#L127) |  |
-| `RenderTests` | class | `RenderTests` | [tests/comics/test_comic_logic.py:248](../../tests/comics/test_comic_logic.py#L248) |  |
+| `RenderTests` | class | `RenderTests` | [tests/comics/test_comic_logic.py:249](../../tests/comics/test_comic_logic.py#L249) |  |
 | `RenderTests` | class | `RenderTests` | [tests/translate/test_name_table.py:243](../../tests/translate/test_name_table.py#L243) |  |
 | `reopen_failed_received` | method | `WorkJournal.reopen_failed_received` | [scholarly_translation/core/work_journal.py:249](../../scholarly_translation/core/work_journal.py#L249) | A failed step whose provider response was preserved returns to |
 | `reorder_bidi_line` | function | `reorder_bidi_line` | [scholarly_translation/export/common.py:377](../../scholarly_translation/export/common.py#L377) | Return a left-to-right-drawable "visual order" rendering of one |
@@ -2367,7 +2367,7 @@
 | `setUp` | method | `FrontmatterTests.setUp` | [tests/learning/test_learning_frontmatter.py:17](../../tests/learning/test_learning_frontmatter.py#L17) |  |
 | `setUp` | method | `GlossaryHTTPTests.setUp` | [tests/translate/test_user_terms.py:137](../../tests/translate/test_user_terms.py#L137) |  |
 | `setUp` | method | `GlossaryProposalAndReviewTests.setUp` | [tests/translate/test_terminology.py:53](../../tests/translate/test_terminology.py#L53) |  |
-| `setUp` | method | `IncrementalTests.setUp` | [tests/comics/test_comic_logic.py:310](../../tests/comics/test_comic_logic.py#L310) |  |
+| `setUp` | method | `IncrementalTests.setUp` | [tests/comics/test_comic_logic.py:311](../../tests/comics/test_comic_logic.py#L311) |  |
 | `setUp` | method | `InstallScriptTests.setUp` | [tests/ui/test_installer_scripts.py:55](../../tests/ui/test_installer_scripts.py#L55) |  |
 | `setUp` | method | `InstallUpdateTests.setUp` | [tests/update/test_launcher_scripts.py:72](../../tests/update/test_launcher_scripts.py#L72) |  |
 | `setUp` | method | `JobBlocksTests.setUp` | [tests/translate/test_job_blocks.py:27](../../tests/translate/test_job_blocks.py#L27) |  |
@@ -2480,7 +2480,7 @@
 | `sha256_file` | function | `sha256_file` | [scholarly_translation/update/updater.py:94](../../scholarly_translation/update/updater.py#L94) |  |
 | `ShelfTests` | class | `ShelfTests` | [tests/ui/test_ui_redesign.py:68](../../tests/ui/test_ui_redesign.py#L68) | Stage 2: the shelf is built from the rendered list items and keeps their handlers. |
 | `shorten_prompt` | function | `shorten_prompt` | [scholarly_translation/comics/model.py:524](../../scholarly_translation/comics/model.py#L524) | Vision prompt asking for shorter translations of the ``overflowing`` regions. |
-| `ShortenTests` | class | `ShortenTests` | [tests/comics/test_comic_logic.py:286](../../tests/comics/test_comic_logic.py#L286) |  |
+| `ShortenTests` | class | `ShortenTests` | [tests/comics/test_comic_logic.py:287](../../tests/comics/test_comic_logic.py#L287) |  |
 | `ShortenTests` | class | `ShortenTests` | [tests/comics/test_comic_model.py:338](../../tests/comics/test_comic_model.py#L338) |  |
 | `should_mirror` | function | `should_mirror` | [scholarly_translation/comics/pipeline.py:737](../../scholarly_translation/comics/pipeline.py#L737) | ``auto``: mirror the page when a left-to-right comic is translated into a right-to-left |
 | `sign_file` | function | `sign_file` | [scripts/release/sign_manifest.py:54](../../scripts/release/sign_manifest.py#L54) | Write ``<manifest>.sig`` (base64 Ed25519 signature of the exact bytes). |
@@ -2658,10 +2658,10 @@
 | `test_a_failed_page_is_downloaded_as_in_the_source` | test | `ServiceTests.test_a_failed_page_is_downloaded_as_in_the_source` | [tests/comics/test_comic_service.py:101](../../tests/comics/test_comic_service.py#L101) |  |
 | `test_a_failed_page_is_read_again_by_the_next_run` | test | `UnitTests.test_a_failed_page_is_read_again_by_the_next_run` | [tests/sources/test_scanned_ocr.py:122](../../tests/sources/test_scanned_ocr.py#L122) |  |
 | `test_a_failing_update_is_rolled_back_with_its_packages` | test | `LauncherRunTests.test_a_failing_update_is_rolled_back_with_its_packages` | [tests/update/test_launcher_run.py:113](../../tests/update/test_launcher_run.py#L113) |  |
-| `test_a_failure_does_not_drop_the_call_of_the_page_being_read` | test | `IncrementalTests.test_a_failure_does_not_drop_the_call_of_the_page_being_read` | [tests/comics/test_comic_logic.py:372](../../tests/comics/test_comic_logic.py#L372) | A translation that raises while the next page is read must not declare that call lost. |
+| `test_a_failure_does_not_drop_the_call_of_the_page_being_read` | test | `IncrementalTests.test_a_failure_does_not_drop_the_call_of_the_page_being_read` | [tests/comics/test_comic_logic.py:373](../../tests/comics/test_comic_logic.py#L373) | A translation that raises while the next page is read must not declare that call lost. |
 | `test_a_finding_without_a_place_in_the_source_is_a_flag_too` | test | `TriggerTests.test_a_finding_without_a_place_in_the_source_is_a_flag_too` | [tests/review/test_semantic_review.py:32](../../tests/review/test_semantic_review.py#L32) |  |
 | `test_a_glyph_the_font_lacks_is_written_out` | test | `BalloonTests.test_a_glyph_the_font_lacks_is_written_out` | [tests/comics/test_comic_logic.py:120](../../tests/comics/test_comic_logic.py#L120) |  |
-| `test_a_japanese_footnote_gives_the_meaning` | test | `RenderTests.test_a_japanese_footnote_gives_the_meaning` | [tests/comics/test_comic_logic.py:278](../../tests/comics/test_comic_logic.py#L278) |  |
+| `test_a_japanese_footnote_gives_the_meaning` | test | `RenderTests.test_a_japanese_footnote_gives_the_meaning` | [tests/comics/test_comic_logic.py:279](../../tests/comics/test_comic_logic.py#L279) |  |
 | `test_a_job_dearer_than_planned_stops_inside_its_budget_and_goes_on_after_a_raise` | test | `OverlappingChaptersTests.test_a_job_dearer_than_planned_stops_inside_its_budget_and_goes_on_after_a_raise` | [tests/translate/test_overlapping_chapters.py:181](../../tests/translate/test_overlapping_chapters.py#L181) |  |
 | `test_a_job_saved_with_the_old_walk_still_exports` | test | `BlockWalkTests.test_a_job_saved_with_the_old_walk_still_exports` | [tests/export/test_export_epub.py:447](../../tests/export/test_export_epub.py#L447) |  |
 | `test_a_kanji_given_back_untranslated_stays_as_drawn` | test | `BalloonTests.test_a_kanji_given_back_untranslated_stays_as_drawn` | [tests/comics/test_comic_logic.py:112](../../tests/comics/test_comic_logic.py#L112) |  |
@@ -2679,14 +2679,14 @@
 | `test_a_preparation_note_shared_by_passages_is_written_once` | test | `LearningExportTests.test_a_preparation_note_shared_by_passages_is_written_once` | [tests/learning/test_learning_export.py:174](../../tests/learning/test_learning_export.py#L174) |  |
 | `test_a_program_closed_in_the_middle_leaves_a_paused_comic` | test | `ServiceTests.test_a_program_closed_in_the_middle_leaves_a_paused_comic` | [tests/comics/test_comic_service.py:143](../../tests/comics/test_comic_service.py#L143) |  |
 | `test_a_refused_key_or_an_empty_account_stops_at_once` | test | `RejectionRetryTests.test_a_refused_key_or_an_empty_account_stops_at_once` | [tests/translate/test_rejection_retry.py:80](../../tests/translate/test_rejection_retry.py#L80) |  |
-| `test_a_rewrite_that_loses_the_line_is_refused` | test | `ShortenTests.test_a_rewrite_that_loses_the_line_is_refused` | [tests/comics/test_comic_logic.py:288](../../tests/comics/test_comic_logic.py#L288) |  |
+| `test_a_rewrite_that_loses_the_line_is_refused` | test | `ShortenTests.test_a_rewrite_that_loses_the_line_is_refused` | [tests/comics/test_comic_logic.py:289](../../tests/comics/test_comic_logic.py#L289) |  |
 | `test_a_screentone_page_is_read_in_seconds` | test | `DetectionTests.test_a_screentone_page_is_read_in_seconds` | [tests/comics/test_comic_logic.py:125](../../tests/comics/test_comic_logic.py#L125) |  |
 | `test_a_second_window_during_a_trial_does_not_roll_it_back` | test | `LauncherRunTests.test_a_second_window_during_a_trial_does_not_roll_it_back` | [tests/update/test_launcher_run.py:128](../../tests/update/test_launcher_run.py#L128) |  |
 | `test_a_shorter_text_that_only_cuts_a_word_is_not_used` | test | `BalloonTests.test_a_shorter_text_that_only_cuts_a_word_is_not_used` | [tests/comics/test_comic_logic.py:107](../../tests/comics/test_comic_logic.py#L107) |  |
 | `test_a_sign_skips_local_regeneration` | test | `SignRouteTests.test_a_sign_skips_local_regeneration` | [tests/comics/test_comic_edit.py:199](../../tests/comics/test_comic_edit.py#L199) |  |
 | `test_a_small_balloon_inside_a_captions_box_keeps_its_words` | test | `RegionTests.test_a_small_balloon_inside_a_captions_box_keeps_its_words` | [tests/comics/test_comic_logic.py:147](../../tests/comics/test_comic_logic.py#L147) |  |
 | `test_a_small_budget_leaves_out_the_room_for_reasoning` | test | `ConfiguredTests.test_a_small_budget_leaves_out_the_room_for_reasoning` | [tests/comics/test_comic_pipeline.py:510](../../tests/comics/test_comic_pipeline.py#L510) |  |
-| `test_a_sound_effect_whose_edit_failed_is_readable` | test | `RenderTests.test_a_sound_effect_whose_edit_failed_is_readable` | [tests/comics/test_comic_logic.py:260](../../tests/comics/test_comic_logic.py#L260) |  |
+| `test_a_sound_effect_whose_edit_failed_is_readable` | test | `RenderTests.test_a_sound_effect_whose_edit_failed_is_readable` | [tests/comics/test_comic_logic.py:261](../../tests/comics/test_comic_logic.py#L261) |  |
 | `test_a_staged_update_waits_while_automatic_updates_are_off` | test | `UpdateDisabledTests.test_a_staged_update_waits_while_automatic_updates_are_off` | [tests/update/test_updater.py:211](../../tests/update/test_updater.py#L211) |  |
 | `test_a_tall_letter_in_the_next_column_belongs_to_the_text` | test | `MangaTests.test_a_tall_letter_in_the_next_column_belongs_to_the_text` | [tests/comics/test_comic_logic.py:210](../../tests/comics/test_comic_logic.py#L210) |  |
 | `test_a_taller_line_inside_a_note_does_not_end_the_notes` | test | `OcrShapeTests.test_a_taller_line_inside_a_note_does_not_end_the_notes` | [tests/translate/test_article_notes.py:155](../../tests/translate/test_article_notes.py#L155) |  |
@@ -3089,7 +3089,7 @@
 | `test_document_state_appears_as_its_own_labelled_layer` | test | `TranslationIntegrationTests.test_document_state_appears_as_its_own_labelled_layer` | [tests/core/test_document_state.py:262](../../tests/core/test_document_state.py#L262) |  |
 | `test_document_state_must_belong_to_the_same_document` | test | `TranslationIntegrationTests.test_document_state_must_belong_to_the_same_document` | [tests/core/test_document_state.py:279](../../tests/core/test_document_state.py#L279) |  |
 | `test_documents_wait_in_line_and_start_by_themselves` | test | `DocumentDraftTests.test_documents_wait_in_line_and_start_by_themselves` | [tests/translate/test_document_draft.py:246](../../tests/translate/test_document_draft.py#L246) |  |
-| `test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays` | test | `MangaTests.test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays` | [tests/comics/test_comic_logic.py:229](../../tests/comics/test_comic_logic.py#L229) |  |
+| `test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays` | test | `MangaTests.test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays` | [tests/comics/test_comic_logic.py:230](../../tests/comics/test_comic_logic.py#L230) |  |
 | `test_dots_do_not_hide_the_letters` | test | `DetectionTests.test_dots_do_not_hide_the_letters` | [tests/comics/test_comic_logic.py:135](../../tests/comics/test_comic_logic.py#L135) |  |
 | `test_double_scale_page` | test | `ComicDetectTests.test_double_scale_page` | [tests/comics/test_comic_detect.py:71](../../tests/comics/test_comic_detect.py#L71) |  |
 | `test_doubtful_source_is_reread_and_retranslated` | test | `ConfiguredTests.test_doubtful_source_is_reread_and_retranslated` | [tests/comics/test_comic_pipeline.py:342](../../tests/comics/test_comic_pipeline.py#L342) |  |
@@ -3495,7 +3495,7 @@
 | `test_legacy_unstructured_mock_output_keeps_null_note` | test | `TranslationProfileTests.test_legacy_unstructured_mock_output_keeps_null_note` | [tests/translate/test_translation.py:665](../../tests/translate/test_translation.py#L665) |  |
 | `test_length_ratio` | test | `OutputCheckTests.test_length_ratio` | [tests/core/test_target_languages.py:191](../../tests/core/test_target_languages.py#L191) |  |
 | `test_lettering_erased_even_without_a_translation` | test | `TypesetTests.test_lettering_erased_even_without_a_translation` | [tests/comics/test_comic_typeset.py:158](../../tests/comics/test_comic_typeset.py#L158) |  |
-| `test_lettering_left_as_drawn_is_readable_on_a_mirrored_page` | test | `RenderTests.test_lettering_left_as_drawn_is_readable_on_a_mirrored_page` | [tests/comics/test_comic_logic.py:268](../../tests/comics/test_comic_logic.py#L268) |  |
+| `test_lettering_left_as_drawn_is_readable_on_a_mirrored_page` | test | `RenderTests.test_lettering_left_as_drawn_is_readable_on_a_mirrored_page` | [tests/comics/test_comic_logic.py:269](../../tests/comics/test_comic_logic.py#L269) |  |
 | `test_levels_preserve_answer_space_and_increase_total` | test | `ReasoningCapTests.test_levels_preserve_answer_space_and_increase_total` | [tests/budget/test_reasoning_caps.py:34](../../tests/budget/test_reasoning_caps.py#L34) |  |
 | `test_library_caps_at_200` | test | `LibraryHttpTests.test_library_caps_at_200` | [tests/export/test_library_html.py:249](../../tests/export/test_library_html.py#L249) |  |
 | `test_library_lists_completed_jobs_only_and_skips_corrupt` | test | `LibraryHttpTests.test_library_lists_completed_jobs_only_and_skips_corrupt` | [tests/export/test_library_html.py:210](../../tests/export/test_library_html.py#L210) |  |
@@ -3697,7 +3697,7 @@
 | `test_no_fallback_adapter_raises` | test | `PlanFirstTests.test_no_fallback_adapter_raises` | [tests/models/test_chatgpt_plan.py:373](../../tests/models/test_chatgpt_plan.py#L373) |  |
 | `test_no_items_introduced_yields_empty_recap` | test | `BuildChapterRecapTests.test_no_items_introduced_yields_empty_recap` | [tests/learning/test_learning_generation.py:286](../../tests/learning/test_learning_generation.py#L286) |  |
 | `test_no_new_external_resources` | test | `LibraryUiStaticTests.test_no_new_external_resources` | [tests/ui/test_library_ui.py:117](../../tests/ui/test_library_ui.py#L117) |  |
-| `test_no_patch_where_it_would_show` | test | `RenderTests.test_no_patch_where_it_would_show` | [tests/comics/test_comic_logic.py:272](../../tests/comics/test_comic_logic.py#L272) |  |
+| `test_no_patch_where_it_would_show` | test | `RenderTests.test_no_patch_where_it_would_show` | [tests/comics/test_comic_logic.py:273](../../tests/comics/test_comic_logic.py#L273) |  |
 | `test_no_python39_candidate` | test | `RunUiScriptTests.test_no_python39_candidate` | [tests/ui/test_installer_scripts.py:145](../../tests/ui/test_installer_scripts.py#L145) |  |
 | `test_no_remote_resources` | test | `RedesignStaticTests.test_no_remote_resources` | [tests/ui/test_ui_redesign.py:50](../../tests/ui/test_ui_redesign.py#L50) |  |
 | `test_no_room_beside_the_others_finishes_one_chapter_alone` | test | `OverlappingChaptersTests.test_no_room_beside_the_others_finishes_one_chapter_alone` | [tests/translate/test_overlapping_chapters.py:205](../../tests/translate/test_overlapping_chapters.py#L205) |  |
