@@ -69,9 +69,16 @@ beside deleted words, or where the other punctuation at that place changed too. 
 the Gagner units come back; outside that trial one correction changes, by the missing marks of a title.
 
 **Chapter XIV of the same book, units 195-214** (user, same day; about 1 USD stated): 20 units, 1.0608 USD. 556 remarks, 545 corrected
-and 11 held. About 45 places rewritten by hand after reading every correction in its sentence. Two passages of a paragraph each that
+and 11 held. 37 places rewritten by hand after reading every correction in its sentence. Two passages of a paragraph each that
 the saved job lacked are now in it, in the wording the complete EPUB already had. Units 215-219 (group 36, about 0.28 USD) are not
 reviewed. The chapter is 273 thousand characters, so the whole of it costs about 1.4 USD.
 Two faults of the program found on the way: an answer with an extra field `approval_status: "unapproved"` was refused as a whole (now
 dropped, like a boolean `approved`), and one closing quotation mark was lost beside deleted words; `_keep_quotes` now puts back a
 single missing mark there too, since words that go with their marks take a pair. Replayed on 1,302 saved corrections: only that one changes.
+
+**The end of chapter XIV, units 215-219** (user, same day; about 0.30 USD stated): 0.3179 USD. 180 remarks, 179 placed; 13 places
+rewritten by hand, and the 14 speeches of unit 218 that opened with a dash now open with a quotation mark like the rest of the book.
+Chapter XIV is complete. The run kept its ceiling of 0.60 USD: the requests went one at a time, with a shorter limit on the answer.
+Estimates at this price: chapter XV, the last one (units 223-227, 55 thousand characters), about 0.32 USD; the Alticcio chapter of
+La Horde du Contrevent (units 103-106, 45 thousand characters, palindromes and word games), about 0.27 USD. Neither was run.
+Known: speeches in units 38, 60-67 and 153 still open with a dash (134 paragraphs).

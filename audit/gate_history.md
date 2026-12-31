@@ -806,3 +806,6 @@ Whole suite in 16 parts: all passed; the preserved answer was accepted without a
 
 ## 2026-12-31T20:46:27Z | A single lost quotation mark beside deleted words is put back; chapter XIV of Gagner reviewed | software acceptance PASS
 Whole suite in 16 parts: all passed. Replay on 1,302 saved corrections: one changes, rightly. EPUB: valid XML, same paragraph counts, two files changed.
+
+## 2026-12-31T20:56:45Z | Chapter XIV of Gagner complete | software acceptance PASS
+EPUB: valid XML, same paragraph count, one file changed; saved book and EPUB agree on these units.
