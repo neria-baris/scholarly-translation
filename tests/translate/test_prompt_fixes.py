@@ -27,7 +27,7 @@ class TranslationPrefixTests(unittest.TestCase):
         record = {"unit_id": "u1", "source_text": SOURCE, "target_text": HEBREW}
         prompt = pipeline._correction_prompt(record, [])
         self.assertTrue(prompt.startswith("Correct ONLY the supplied Hebrew unit"))
-        for needle in ("keep the rest of current_hebrew character for character",
+        for needle in ("Keep the rest of current_hebrew character for character",
                        "keep every name and term form unless an issue concerns it", "no dash (— or –)"):
             self.assertIn(needle, prompt)
 
