@@ -6,7 +6,7 @@
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 575,
-  "functions and methods (incl. tests)": 4211,
+  "functions and methods (incl. tests)": 4214,
   "import cycles (strongly connected components)": 4,
   "import statements, external": 157,
   "import statements, internal ambiguous": 40,
@@ -6022,9 +6022,9 @@
   },
   "audit/contracts/meaning_review.md": {
    "kind": "markdown",
-   "lines": 26,
+   "lines": 32,
    "purpose": "MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book",
-   "sha256": "2dda04f74996ac2273e89e1d392f47fcb99350e048ab4a48059fc8aebfe48c43"
+   "sha256": "1015347926548aacadd1782d14c3e22c43d50ba2bac3acd4a01938429698e73e"
   },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
@@ -6298,9 +6298,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 784,
+   "lines": 787,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "2a1d0d17b0d5cd73d87a34ced64e2f72acbf4c9e2999fe53001b17c9be0dc709"
+   "sha256": "499cc719b1a62b887dfc4bd50c2d90cc0cf49fb6acc1084082e3015582ab7880"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6340,9 +6340,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1374,
+   "lines": 1377,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "f0c5d7063e23c630a60482a815643ff853d93a73ffd302e91426deb8dbfa65f2"
+   "sha256": "feedc04cb3d9b2acacd78dd9cd191d5ca6e4028517aa6542b89ed544a5cf53ca"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -7374,7 +7374,7 @@
    "kind": "markdown",
    "lines": 95,
    "purpose": "Target-language pack: Hebrew",
-   "sha256": "bc5bfee1589144eb046d3fea50f3df1988aefbc387417d82d73660ad1eb6de55"
+   "sha256": "db054412f0c792701a1913f9085f83424ef6c43cd5d4cf40e50defd675c73c38"
   },
   "scholarly_translation/core/typography.py": {
    "kind": "python",
@@ -7876,15 +7876,15 @@
   },
   "scholarly_translation/translate/name_table.py": {
    "kind": "python",
-   "lines": 620,
+   "lines": 625,
    "purpose": "Book name table (``name-table@1``): one binding Hebrew form per name.",
-   "sha256": "6d9af3af0f0804f40d7824866afa0bea112c39b922619254d51e7e05e0224297"
+   "sha256": "595a05a4d1cc15a979a5b4517c3796c6e4fd30312831ba5636952e65d6e60a53"
   },
   "scholarly_translation/translate/term_correction.py": {
    "kind": "python",
-   "lines": 219,
+   "lines": 242,
    "purpose": "Correct one name or term inside a book that is being, or was, translated (TRANSLATION-LOGIC D).",
-   "sha256": "48268dc2053b5a78f92762fb3af79951962bfd46df1e42245db981563581e15f"
+   "sha256": "cacc64728ba4395ffd10d97b2f43fe2e363ab2f8bf00f14cb41acdf80dfad392"
   },
   "scholarly_translation/translate/translation.py": {
    "kind": "python",
@@ -8818,9 +8818,9 @@
   },
   "tests/translate/test_name_table.py": {
    "kind": "python",
-   "lines": 397,
+   "lines": 405,
    "purpose": "",
-   "sha256": "788ecba6fa519c9f38c75b92e9a9a6a2c72f53e4071879ab2e3f1133e8718c37"
+   "sha256": "412dc7a794fabf5888c58a103319e2958b586faa2d1c6dfce14a035a195cfdb8"
   },
   "tests/translate/test_names_crossqa_integration.py": {
    "kind": "python",
@@ -8872,9 +8872,9 @@
   },
   "tests/translate/test_term_correction.py": {
    "kind": "python",
-   "lines": 122,
+   "lines": 144,
    "purpose": "TRANSLATION-LOGIC D: correcting a name or a term inside a book (pure part, offline).",
-   "sha256": "cde46188be2946adb9ce838a2f833271ae937b0c08ba6e6ca8160900c7a331d4"
+   "sha256": "5c1c20dfe8788118cc08579f0457eb65715bebc0948eb44c175454e1d8367462"
   },
   "tests/translate/test_terminology.py": {
    "kind": "python",
@@ -38747,6 +38747,7 @@
     "MAX_SOURCE",
     "MAX_WARNINGS",
     "MAX_WARNING_LEN",
+    "ORDINARY_WORD",
     "ORIGINS",
     "SCHEMA",
     "STATUSES",
@@ -39249,43 +39250,43 @@
     },
     {
      "decorators": [],
-     "doc": "Plain forms, except where two different stored forms would read alike without niqqud.",
-     "end": 579,
+     "doc": "Plain forms, except where two different stored forms would read alike without niqqud, a form that",
+     "end": 584,
      "kind": "function",
      "name": "_shown_forms",
      "qual": "_shown_forms",
      "sig": "def _shown_forms(entries)",
-     "start": 573
+     "start": 576
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 603,
+     "end": 608,
      "kind": "function",
      "name": "render_names",
      "qual": "render_names",
      "sig": "def render_names(table, text=None, token_budget=None, count_tokens=None)",
-     "start": 582
+     "start": 587
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 607,
+     "end": 612,
      "kind": "function",
      "name": "_cell",
      "qual": "_cell",
      "sig": "def _cell(value)",
-     "start": 606
+     "start": 611
     },
     {
      "decorators": [],
      "doc": "The table as a Markdown section for the notebook download; \"\" when it has no entries.",
-     "end": 620,
+     "end": 625,
      "kind": "function",
      "name": "render_markdown",
      "qual": "render_markdown",
      "sig": "def render_markdown(table)",
-     "start": 610
+     "start": 615
     }
    ],
    "syspath": []
@@ -39454,93 +39455,103 @@
     },
     {
      "decorators": [],
-     "doc": "",
-     "end": 76,
+     "doc": "The rendering, and those of its words, that are also ordinary words of the language (Zé, \"זה\"): they",
+     "end": 81,
      "kind": "function",
-     "name": "_names_replacer",
-     "qual": "_names_replacer",
-     "sig": "def _names_replacer(job, plan)",
+     "name": "_ordinary_words",
+     "qual": "_ordinary_words",
+     "sig": "def _ordinary_words(job, forms, old)",
      "start": 73
     },
     {
      "decorators": [],
-     "doc": "``{\"words\", \"sources\"}``: changed words that other names hold too (a family's surname), so",
+     "doc": "",
      "end": 87,
+     "kind": "function",
+     "name": "_names_replacer",
+     "qual": "_names_replacer",
+     "sig": "def _names_replacer(job, plan)",
+     "start": 84
+    },
+    {
+     "decorators": [],
+     "doc": "``{\"words\", \"sources\"}``: changed words that other names hold too (a family's surname), so",
+     "end": 98,
      "kind": "function",
      "name": "_shared_words",
      "qual": "_shared_words",
      "sig": "def _shared_words(job, plan)",
-     "start": 79
-    },
-    {
-     "decorators": [],
-     "doc": "``(old rendering, other source forms, kind)`` of a name or term of this book.",
-     "end": 103,
-     "kind": "function",
-     "name": "_find",
-     "qual": "_find",
-     "sig": "def _find(job, source)",
      "start": 90
     },
     {
      "decorators": [],
+     "doc": "``(old rendering, other source forms, kind)`` of a name or term of this book.",
+     "end": 114,
+     "kind": "function",
+     "name": "_find",
+     "qual": "_find",
+     "sig": "def _find(job, source)",
+     "start": 101
+    },
+    {
+     "decorators": [],
      "doc": "What correcting ``source`` to ``target`` would change; raises TermCorrectionError.",
-     "end": 143,
+     "end": 159,
      "kind": "function",
      "name": "plan_correction",
      "qual": "plan_correction",
      "sig": "def plan_correction(job, source, target)",
-     "start": 106
+     "start": 117
     },
     {
      "decorators": [],
      "doc": "What the translator is asked to do in one unit (sent like a review issue).",
-     "end": 152,
+     "end": 170,
      "kind": "function",
      "name": "correction_issue",
      "qual": "correction_issue",
      "sig": "def correction_issue(plan)",
-     "start": 146
+     "start": 162
     },
     {
      "decorators": [],
      "doc": "``{\"expected_usd\", \"ceiling_usd\"}`` of the model calls the plan needs.",
-     "end": 162,
+     "end": 180,
      "kind": "function",
      "name": "estimate",
      "qual": "estimate",
      "sig": "def estimate(job, plan, configuration)",
-     "start": 155
+     "start": 173
     },
     {
      "decorators": [],
      "doc": "Carry out ``plan`` (made from this very job). Sends nothing.",
-     "end": 192,
+     "end": 215,
      "kind": "function",
      "name": "apply_correction",
      "qual": "apply_correction",
      "sig": "def apply_correction(job, plan)",
-     "start": 165
+     "start": 183
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 204,
+     "end": 227,
      "kind": "function",
      "name": "_correct_notebook",
      "qual": "_correct_notebook",
      "sig": "def _correct_notebook(notebook, forms, replace)",
-     "start": 195
+     "start": 218
     },
     {
      "decorators": [],
      "doc": "Prompts are saved when a chapter starts. A chapter with no unit yet, or not yet reviewed, gets",
-     "end": 219,
+     "end": 242,
      "kind": "function",
      "name": "_refresh_pending_contexts",
      "qual": "_refresh_pending_contexts",
      "sig": "def _refresh_pending_contexts(job)",
-     "start": 207
+     "start": 230
     }
    ],
    "syspath": []
@@ -84218,7 +84229,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 308,
+     "end": 316,
      "kind": "class",
      "name": "RenderTests",
      "qual": "RenderTests",
@@ -84237,11 +84248,11 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 263,
+     "end": 264,
      "kind": "test",
-     "name": "test_line_format",
-     "qual": "RenderTests.test_line_format",
-     "sig": "def test_line_format(self)",
+     "name": "test_a_name_that_is_also_an_ordinary_word_is_shown_pointed",
+     "qual": "RenderTests.test_a_name_that_is_also_an_ordinary_word_is_shown_pointed",
+     "sig": "def test_a_name_that_is_also_an_ordinary_word_is_shown_pointed(self)",
      "start": 258
     },
     {
@@ -84249,50 +84260,60 @@
      "doc": "",
      "end": 271,
      "kind": "test",
-     "name": "test_text_filter_whole_word_case_sensitive",
-     "qual": "RenderTests.test_text_filter_whole_word_case_sensitive",
-     "sig": "def test_text_filter_whole_word_case_sensitive(self)",
-     "start": 265
+     "name": "test_line_format",
+     "qual": "RenderTests.test_line_format",
+     "sig": "def test_line_format(self)",
+     "start": 266
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 286,
+     "end": 279,
      "kind": "test",
-     "name": "test_text_filter_cjk",
-     "qual": "RenderTests.test_text_filter_cjk",
-     "sig": "def test_text_filter_cjk(self)",
+     "name": "test_text_filter_whole_word_case_sensitive",
+     "qual": "RenderTests.test_text_filter_whole_word_case_sensitive",
+     "sig": "def test_text_filter_whole_word_case_sensitive(self)",
      "start": 273
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 295,
+     "end": 294,
+     "kind": "test",
+     "name": "test_text_filter_cjk",
+     "qual": "RenderTests.test_text_filter_cjk",
+     "sig": "def test_text_filter_cjk(self)",
+     "start": 281
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 303,
      "kind": "test",
      "name": "test_markdown",
      "qual": "RenderTests.test_markdown",
      "sig": "def test_markdown(self)",
-     "start": 288
+     "start": 296
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 304,
+     "end": 312,
      "kind": "test",
      "name": "test_budget_truncation",
      "qual": "RenderTests.test_budget_truncation",
      "sig": "def test_budget_truncation(self)",
-     "start": 297
+     "start": 305
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 308,
+     "end": 316,
      "kind": "test",
      "name": "test_invalid_table",
      "qual": "RenderTests.test_invalid_table",
      "sig": "def test_invalid_table(self)",
-     "start": 306
+     "start": 314
     },
     {
      "bases": [
@@ -84300,61 +84321,61 @@
      ],
      "decorators": [],
      "doc": "EXPORT-NIQQUD: prose is unvocalized, so NAMES shows plain forms except where they collide.",
-     "end": 344,
+     "end": 352,
      "kind": "class",
      "name": "NiqqudTests",
      "qual": "NiqqudTests",
-     "start": 311
+     "start": 319
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 317,
+     "end": 325,
      "kind": "test",
      "name": "test_plain_form",
      "qual": "NiqqudTests.test_plain_form",
      "sig": "def test_plain_form(self)",
-     "start": 314
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 324,
-     "kind": "test",
-     "name": "test_vocalized_form_rendered_plain",
-     "qual": "NiqqudTests.test_vocalized_form_rendered_plain",
-     "sig": "def test_vocalized_form_rendered_plain(self)",
-     "start": 319
+     "start": 322
     },
     {
      "decorators": [],
      "doc": "",
      "end": 332,
      "kind": "test",
-     "name": "test_niqqud_kept_where_plain_forms_collide",
-     "qual": "NiqqudTests.test_niqqud_kept_where_plain_forms_collide",
-     "sig": "def test_niqqud_kept_where_plain_forms_collide(self)",
-     "start": 326
+     "name": "test_vocalized_form_rendered_plain",
+     "qual": "NiqqudTests.test_vocalized_form_rendered_plain",
+     "sig": "def test_vocalized_form_rendered_plain(self)",
+     "start": 327
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 339,
+     "end": 340,
      "kind": "test",
-     "name": "test_vav_doubling_counts_as_collision",
-     "qual": "NiqqudTests.test_vav_doubling_counts_as_collision",
-     "sig": "def test_vav_doubling_counts_as_collision(self)",
+     "name": "test_niqqud_kept_where_plain_forms_collide",
+     "qual": "NiqqudTests.test_niqqud_kept_where_plain_forms_collide",
+     "sig": "def test_niqqud_kept_where_plain_forms_collide(self)",
      "start": 334
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 344,
+     "end": 347,
+     "kind": "test",
+     "name": "test_vav_doubling_counts_as_collision",
+     "qual": "NiqqudTests.test_vav_doubling_counts_as_collision",
+     "sig": "def test_vav_doubling_counts_as_collision(self)",
+     "start": 342
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 352,
      "kind": "test",
      "name": "test_stored_table_unchanged",
      "qual": "NiqqudTests.test_stored_table_unchanged",
      "sig": "def test_stored_table_unchanged(self)",
-     "start": 341
+     "start": 349
     },
     {
      "bases": [
@@ -84362,71 +84383,71 @@
      ],
      "decorators": [],
      "doc": "BOOK-VOICE: the first source-pass step also asks for register and key words.",
-     "end": 393,
+     "end": 401,
      "kind": "class",
      "name": "VoiceTests",
      "qual": "VoiceTests",
-     "start": 347
+     "start": 355
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 352,
+     "end": 360,
      "kind": "method",
      "name": "prompt",
      "qual": "VoiceTests.prompt",
      "sig": "def prompt(self, profile='literary', ask_voice=False)",
-     "start": 350
+     "start": 358
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 364,
+     "end": 372,
      "kind": "test",
      "name": "test_only_first_step_asks",
      "qual": "VoiceTests.test_only_first_step_asks",
      "sig": "def test_only_first_step_asks(self)",
-     "start": 354
+     "start": 362
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 376,
+     "end": 384,
      "kind": "test",
      "name": "test_parse_voice",
      "qual": "VoiceTests.test_parse_voice",
      "sig": "def test_parse_voice(self)",
-     "start": 366
+     "start": 374
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 381,
+     "end": 389,
      "kind": "test",
      "name": "test_parse_voice_absent_or_broken",
      "qual": "VoiceTests.test_parse_voice_absent_or_broken",
      "sig": "def test_parse_voice_absent_or_broken(self)",
-     "start": 378
+     "start": 386
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 388,
+     "end": 396,
      "kind": "test",
      "name": "test_parse_voice_bounds",
      "qual": "VoiceTests.test_parse_voice_bounds",
      "sig": "def test_parse_voice_bounds(self)",
-     "start": 383
+     "start": 391
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 393,
+     "end": 401,
      "kind": "test",
      "name": "test_names_parsing_unchanged_by_voice",
      "qual": "VoiceTests.test_names_parsing_unchanged_by_voice",
      "sig": "def test_names_parsing_unchanged_by_voice(self)",
-     "start": 390
+     "start": 398
     }
    ],
    "syspath": []
@@ -88194,7 +88215,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 101,
+     "end": 123,
      "kind": "class",
      "name": "NameTests",
      "qual": "NameTests",
@@ -88243,42 +88264,52 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 80,
+     "end": 78,
      "kind": "test",
-     "name": "test_preview_changes_nothing_and_apply_keeps_the_earlier_text",
-     "qual": "NameTests.test_preview_changes_nothing_and_apply_keeps_the_earlier_text",
-     "sig": "def test_preview_changes_nothing_and_apply_keeps_the_earlier_text(self)",
+     "name": "test_a_name_that_is_also_an_ordinary_word_is_never_replaced_as_text",
+     "qual": "NameTests.test_a_name_that_is_also_an_ordinary_word_is_never_replaced_as_text",
+     "sig": "def test_a_name_that_is_also_an_ordinary_word_is_never_replaced_as_text(self)",
      "start": 58
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 85,
+     "end": 102,
+     "kind": "test",
+     "name": "test_preview_changes_nothing_and_apply_keeps_the_earlier_text",
+     "qual": "NameTests.test_preview_changes_nothing_and_apply_keeps_the_earlier_text",
+     "sig": "def test_preview_changes_nothing_and_apply_keeps_the_earlier_text(self)",
+     "start": 80
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 107,
      "kind": "test",
      "name": "test_review_of_a_unit_corrected_before_it_reads_the_new_text",
      "qual": "NameTests.test_review_of_a_unit_corrected_before_it_reads_the_new_text",
      "sig": "def test_review_of_a_unit_corrected_before_it_reads_the_new_text(self)",
-     "start": 82
+     "start": 104
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 92,
+     "end": 114,
      "kind": "test",
      "name": "test_chapters_not_started_get_the_corrected_form",
      "qual": "NameTests.test_chapters_not_started_get_the_corrected_form",
      "sig": "def test_chapters_not_started_get_the_corrected_form(self)",
-     "start": 87
+     "start": 109
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 101,
+     "end": 123,
      "kind": "test",
      "name": "test_refusals",
      "qual": "NameTests.test_refusals",
      "sig": "def test_refusals(self)",
-     "start": 94
+     "start": 116
     },
     {
      "bases": [
@@ -88286,21 +88317,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 118,
+     "end": 140,
      "kind": "class",
      "name": "TermTests",
      "qual": "TermTests",
-     "start": 104
+     "start": 126
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 118,
+     "end": 140,
      "kind": "test",
      "name": "test_term_is_queued_for_the_model_not_replaced",
      "qual": "TermTests.test_term_is_queued_for_the_model_not_replaced",
      "sig": "def test_term_is_queued_for_the_model_not_replaced(self)",
-     "start": 105
+     "start": 127
     }
    ],
    "syspath": []
@@ -101710,5 +101741,5 @@
    "invokes": []
   }
  },
- "sources_digest": "d1de073cf989fca5be3aa6817c6d71a50e140ca658d9c377cdc12568eec83eea"
+ "sources_digest": "25adca952a63f9c36c9a3c0d88e3cad713a5d3ef255f60458a58a25181cb5ab5"
 }

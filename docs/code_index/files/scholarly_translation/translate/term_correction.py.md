@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/term_correction.py](../../../../../scholarly_translation/translate/term_correction.py)
 - Kind: python
-- Lines: 219
+- Lines: 242
 
 ## Module docstring
 
@@ -64,13 +64,14 @@
 - **class `TermCorrectionError(ValueError)`** [L25-26] - The correction cannot be made; the (Hebrew) message is shown to the user.
 - **function `_pattern`** [L29-40]: `def _pattern(form)` - ``form`` as a whole word, with or without niqqud; Hebrew prefix letters may stand before it.
 - **function `_replacer`** [L43-70]: `def _replacer(old, new, others)` - ``text -> (new text, [(start, end, replacement)])``. The full form first; when old and new have
-- **function `_names_replacer`** [L73-76]: `def _names_replacer(job, plan)`
-- **function `_shared_words`** [L79-87]: `def _shared_words(job, plan)` - ``{"words", "sources"}``: changed words that other names hold too (a family's surname), so
-- **function `_find`** [L90-103]: `def _find(job, source)` - ``(old rendering, other source forms, kind)`` of a name or term of this book.
-- **function `plan_correction`** [L106-143]: `def plan_correction(job, source, target)` - What correcting ``source`` to ``target`` would change; raises TermCorrectionError.
-- **function `correction_issue`** [L146-152]: `def correction_issue(plan)` - What the translator is asked to do in one unit (sent like a review issue).
-- **function `estimate`** [L155-162]: `def estimate(job, plan, configuration)` - ``{"expected_usd", "ceiling_usd"}`` of the model calls the plan needs.
-- **function `apply_correction`** [L165-192]: `def apply_correction(job, plan)` - Carry out ``plan`` (made from this very job). Sends nothing.
-- **function `_correct_notebook`** [L195-204]: `def _correct_notebook(notebook, forms, replace)`
-- **function `_refresh_pending_contexts`** [L207-219]: `def _refresh_pending_contexts(job)` - Prompts are saved when a chapter starts. A chapter with no unit yet, or not yet reviewed, gets
+- **function `_ordinary_words`** [L73-81]: `def _ordinary_words(job, forms, old)` - The rendering, and those of its words, that are also ordinary words of the language (Zé, "זה"): they
+- **function `_names_replacer`** [L84-87]: `def _names_replacer(job, plan)`
+- **function `_shared_words`** [L90-98]: `def _shared_words(job, plan)` - ``{"words", "sources"}``: changed words that other names hold too (a family's surname), so
+- **function `_find`** [L101-114]: `def _find(job, source)` - ``(old rendering, other source forms, kind)`` of a name or term of this book.
+- **function `plan_correction`** [L117-159]: `def plan_correction(job, source, target)` - What correcting ``source`` to ``target`` would change; raises TermCorrectionError.
+- **function `correction_issue`** [L162-170]: `def correction_issue(plan)` - What the translator is asked to do in one unit (sent like a review issue).
+- **function `estimate`** [L173-180]: `def estimate(job, plan, configuration)` - ``{"expected_usd", "ceiling_usd"}`` of the model calls the plan needs.
+- **function `apply_correction`** [L183-215]: `def apply_correction(job, plan)` - Carry out ``plan`` (made from this very job). Sends nothing.
+- **function `_correct_notebook`** [L218-227]: `def _correct_notebook(notebook, forms, replace)`
+- **function `_refresh_pending_contexts`** [L230-242]: `def _refresh_pending_contexts(job)` - Prompts are saved when a chapter starts. A chapter with no unit yet, or not yet reviewed, gets
 

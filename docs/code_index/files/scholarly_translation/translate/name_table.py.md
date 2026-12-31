@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/name_table.py](../../../../../scholarly_translation/translate/name_table.py)
 - Kind: python
-- Lines: 620
+- Lines: 625
 
 ## Module docstring
 
@@ -90,6 +90,7 @@
 - `MAX_SOURCE`
 - `MAX_WARNINGS`
 - `MAX_WARNING_LEN`
+- `ORDINARY_WORD`
 - `ORIGINS`
 - `SCHEMA`
 - `STATUSES`
@@ -137,8 +138,8 @@
 - **function `alters_name`** [L546-558]: `def alters_name(table, issue)` - The correction drops a word of a bound name that both of its spans hold, so this one unit would
 - **function `_line`** [L561-564]: `def _line(e, hebrew)`
 - **function `_alike_key`** [L567-570]: `def _alike_key(hebrew)`
-- **function `_shown_forms`** [L573-579]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
-- **function `render_names`** [L582-603]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
-- **function `_cell`** [L606-607]: `def _cell(value)`
-- **function `render_markdown`** [L610-620]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
+- **function `_shown_forms`** [L576-584]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud, a form that
+- **function `render_names`** [L587-608]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
+- **function `_cell`** [L611-612]: `def _cell(value)`
+- **function `render_markdown`** [L615-625]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
 

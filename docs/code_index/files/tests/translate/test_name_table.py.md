@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_name_table.py](../../../../../tests/translate/test_name_table.py)
 - Kind: python
-- Lines: 397
+- Lines: 405
 
 ## Module docstring
 
@@ -87,25 +87,26 @@
 - **test `OccursTests.test_other_accent_characters_and_a_later_whole_word`** [L237-243]: `def test_other_accent_characters_and_a_later_whole_word(self)`
 - **class `LongTitleTests(unittest.TestCase)`** [L246-251]
 - **test `LongTitleTests.test_a_long_title_is_not_cut`** [L247-251]: `def test_a_long_title_is_not_cut(self)`
-- **class `RenderTests(unittest.TestCase)`** [L254-308]
+- **class `RenderTests(unittest.TestCase)`** [L254-316]
 - **test `RenderTests.test_empty`** [L255-256]: `def test_empty(self)`
-- **test `RenderTests.test_line_format`** [L258-263]: `def test_line_format(self)`
-- **test `RenderTests.test_text_filter_whole_word_case_sensitive`** [L265-271]: `def test_text_filter_whole_word_case_sensitive(self)`
-- **test `RenderTests.test_text_filter_cjk`** [L273-286]: `def test_text_filter_cjk(self)`
-- **test `RenderTests.test_markdown`** [L288-295]: `def test_markdown(self)`
-- **test `RenderTests.test_budget_truncation`** [L297-304]: `def test_budget_truncation(self)`
-- **test `RenderTests.test_invalid_table`** [L306-308]: `def test_invalid_table(self)`
-- **class `NiqqudTests(unittest.TestCase)`** [L311-344] - EXPORT-NIQQUD: prose is unvocalized, so NAMES shows plain forms except where they collide.
-- **test `NiqqudTests.test_plain_form`** [L314-317]: `def test_plain_form(self)`
-- **test `NiqqudTests.test_vocalized_form_rendered_plain`** [L319-324]: `def test_vocalized_form_rendered_plain(self)`
-- **test `NiqqudTests.test_niqqud_kept_where_plain_forms_collide`** [L326-332]: `def test_niqqud_kept_where_plain_forms_collide(self)`
-- **test `NiqqudTests.test_vav_doubling_counts_as_collision`** [L334-339]: `def test_vav_doubling_counts_as_collision(self)`
-- **test `NiqqudTests.test_stored_table_unchanged`** [L341-344]: `def test_stored_table_unchanged(self)`
-- **class `VoiceTests(unittest.TestCase)`** [L347-393] - BOOK-VOICE: the first source-pass step also asks for register and key words.
-- **method `VoiceTests.prompt`** [L350-352]: `def prompt(self, profile='literary', ask_voice=False)`
-- **test `VoiceTests.test_only_first_step_asks`** [L354-364]: `def test_only_first_step_asks(self)`
-- **test `VoiceTests.test_parse_voice`** [L366-376]: `def test_parse_voice(self)`
-- **test `VoiceTests.test_parse_voice_absent_or_broken`** [L378-381]: `def test_parse_voice_absent_or_broken(self)`
-- **test `VoiceTests.test_parse_voice_bounds`** [L383-388]: `def test_parse_voice_bounds(self)`
-- **test `VoiceTests.test_names_parsing_unchanged_by_voice`** [L390-393]: `def test_names_parsing_unchanged_by_voice(self)`
+- **test `RenderTests.test_a_name_that_is_also_an_ordinary_word_is_shown_pointed`** [L258-264]: `def test_a_name_that_is_also_an_ordinary_word_is_shown_pointed(self)`
+- **test `RenderTests.test_line_format`** [L266-271]: `def test_line_format(self)`
+- **test `RenderTests.test_text_filter_whole_word_case_sensitive`** [L273-279]: `def test_text_filter_whole_word_case_sensitive(self)`
+- **test `RenderTests.test_text_filter_cjk`** [L281-294]: `def test_text_filter_cjk(self)`
+- **test `RenderTests.test_markdown`** [L296-303]: `def test_markdown(self)`
+- **test `RenderTests.test_budget_truncation`** [L305-312]: `def test_budget_truncation(self)`
+- **test `RenderTests.test_invalid_table`** [L314-316]: `def test_invalid_table(self)`
+- **class `NiqqudTests(unittest.TestCase)`** [L319-352] - EXPORT-NIQQUD: prose is unvocalized, so NAMES shows plain forms except where they collide.
+- **test `NiqqudTests.test_plain_form`** [L322-325]: `def test_plain_form(self)`
+- **test `NiqqudTests.test_vocalized_form_rendered_plain`** [L327-332]: `def test_vocalized_form_rendered_plain(self)`
+- **test `NiqqudTests.test_niqqud_kept_where_plain_forms_collide`** [L334-340]: `def test_niqqud_kept_where_plain_forms_collide(self)`
+- **test `NiqqudTests.test_vav_doubling_counts_as_collision`** [L342-347]: `def test_vav_doubling_counts_as_collision(self)`
+- **test `NiqqudTests.test_stored_table_unchanged`** [L349-352]: `def test_stored_table_unchanged(self)`
+- **class `VoiceTests(unittest.TestCase)`** [L355-401] - BOOK-VOICE: the first source-pass step also asks for register and key words.
+- **method `VoiceTests.prompt`** [L358-360]: `def prompt(self, profile='literary', ask_voice=False)`
+- **test `VoiceTests.test_only_first_step_asks`** [L362-372]: `def test_only_first_step_asks(self)`
+- **test `VoiceTests.test_parse_voice`** [L374-384]: `def test_parse_voice(self)`
+- **test `VoiceTests.test_parse_voice_absent_or_broken`** [L386-389]: `def test_parse_voice_absent_or_broken(self)`
+- **test `VoiceTests.test_parse_voice_bounds`** [L391-396]: `def test_parse_voice_bounds(self)`
+- **test `VoiceTests.test_names_parsing_unchanged_by_voice`** [L398-401]: `def test_names_parsing_unchanged_by_voice(self)`
 
