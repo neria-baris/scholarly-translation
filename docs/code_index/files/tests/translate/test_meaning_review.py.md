@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_meaning_review.py](../../../../../tests/translate/test_meaning_review.py)
 - Kind: python
-- Lines: 141
+- Lines: 154
 
 ## Module docstring
 
@@ -58,14 +58,16 @@
 ## Classes and functions
 
 - **function `issue`** [L24-26]: `def issue(source, span, correction, number=1)`
-- **class `MeaningReviewTests(unittest.TestCase)`** [L29-104]
+- **class `MeaningReviewTests(unittest.TestCase)`** [L29-113]
 - **method `MeaningReviewTests.setUpClass`** [L35-41]: `def setUpClass(cls)` decorators: @classmethod
-- **method `MeaningReviewTests.adapters`** [L43-59]: `def adapters(self, reviews)`
-- **test `MeaningReviewTests.test_remarks_are_corrected_in_place_and_a_name_in_the_whole_book`** [L61-83]: `def test_remarks_are_corrected_in_place_and_a_name_in_the_whole_book(self)`
-- **test `MeaningReviewTests.test_a_book_without_the_choice_is_reviewed_as_before`** [L85-89]: `def test_a_book_without_the_choice_is_reviewed_as_before(self)`
-- **test `MeaningReviewTests.test_the_choice_is_saved_and_priced`** [L91-104]: `def test_the_choice_is_saved_and_priced(self)`
-- **class `AnchorTests(unittest.TestCase)`** [L107-137]
-- **method `AnchorTests.corrected`** [L108-115]: `def corrected(self, text, *rows)`
-- **test `AnchorTests.test_only_an_unambiguous_span_is_replaced`** [L117-129]: `def test_only_an_unambiguous_span_is_replaced(self)`
-- **test `AnchorTests.test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence`** [L131-137]: `def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self)`
+- **method `MeaningReviewTests.adapters`** [L43-59]: `def adapters(self, reviews, kind='character')`
+- **method `MeaningReviewTests.reviewed`** [L61-67]: `def reviewed(self, kind)`
+- **test `MeaningReviewTests.test_remarks_are_corrected_in_place_and_a_persons_name_is_only_suggested`** [L69-79]: `def test_remarks_are_corrected_in_place_and_a_persons_name_is_only_suggested(self)`
+- **test `MeaningReviewTests.test_a_title_is_corrected_once_in_the_whole_book`** [L81-92]: `def test_a_title_is_corrected_once_in_the_whole_book(self)`
+- **test `MeaningReviewTests.test_a_book_without_the_choice_is_reviewed_as_before`** [L94-98]: `def test_a_book_without_the_choice_is_reviewed_as_before(self)`
+- **test `MeaningReviewTests.test_the_choice_is_saved_and_priced`** [L100-113]: `def test_the_choice_is_saved_and_priced(self)`
+- **class `AnchorTests(unittest.TestCase)`** [L116-150]
+- **method `AnchorTests.corrected`** [L117-124]: `def corrected(self, text, *rows)`
+- **test `AnchorTests.test_only_an_unambiguous_span_is_replaced`** [L126-138]: `def test_only_an_unambiguous_span_is_replaced(self)`
+- **test `AnchorTests.test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence`** [L140-150]: `def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self)`
 

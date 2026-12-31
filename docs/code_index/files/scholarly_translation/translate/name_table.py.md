@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/name_table.py](../../../../../scholarly_translation/translate/name_table.py)
 - Kind: python
-- Lines: 605
+- Lines: 620
 
 ## Module docstring
 
@@ -134,10 +134,11 @@
 - **function `_occurs`** [L493-507]: `def _occurs(form, text, ignore_case=False)` - ``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no
 - **function `lengthens_name`** [L510-523]: `def lengthens_name(table, issue, source, target)` - The correction of ``issue`` adds a full name although the text already has it as often as the
 - **function `renames`** [L529-543]: `def renames(table, issue)` - ``(entry, new form)`` when ``issue`` gives a name or term of the table another form, else None:
-- **function `_line`** [L546-549]: `def _line(e, hebrew)`
-- **function `_alike_key`** [L552-555]: `def _alike_key(hebrew)`
-- **function `_shown_forms`** [L558-564]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
-- **function `render_names`** [L567-588]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
-- **function `_cell`** [L591-592]: `def _cell(value)`
-- **function `render_markdown`** [L595-605]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
+- **function `alters_name`** [L546-558]: `def alters_name(table, issue)` - The correction drops a word of a bound name that both of its spans hold, so this one unit would
+- **function `_line`** [L561-564]: `def _line(e, hebrew)`
+- **function `_alike_key`** [L567-570]: `def _alike_key(hebrew)`
+- **function `_shown_forms`** [L573-579]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
+- **function `render_names`** [L582-603]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
+- **function `_cell`** [L606-607]: `def _cell(value)`
+- **function `render_markdown`** [L610-620]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
 

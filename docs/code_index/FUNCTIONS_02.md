@@ -2,6 +2,10 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_named_compatible_provider_dispatch` | test | `AdapterDispatchTests.test_named_compatible_provider_dispatch` | [tests/models/test_model_config.py:175](../../tests/models/test_model_config.py#L175) |  |
+| `test_named_openai_provider_can_cache_with_requested_identity` | test | `AdapterDispatchTests.test_named_openai_provider_can_cache_with_requested_identity` | [tests/models/test_model_config.py:231](../../tests/models/test_model_config.py#L231) |  |
+| `test_names_given` | test | `PromptTests.test_names_given` | [tests/review/test_cross_chapter_qa.py:48](../../tests/review/test_cross_chapter_qa.py#L48) |  |
+| `test_names_parsing_unchanged_by_voice` | test | `VoiceTests.test_names_parsing_unchanged_by_voice` | [tests/translate/test_name_table.py:390](../../tests/translate/test_name_table.py#L390) |  |
 | `test_names_table_placeholder` | test | `BookNotebookTests.test_names_table_placeholder` | [tests/translate/test_book_notebook.py:390](../../tests/translate/test_book_notebook.py#L390) |  |
 | `test_names_with_prefix_vav_and_niqqud` | test | `OutputCheckTests.test_names_with_prefix_vav_and_niqqud` | [tests/core/test_target_languages.py:211](../../tests/core/test_target_languages.py#L211) |  |
 | `test_namespaced_compatible_model_settles_and_replays_without_dispatch` | test | `DurableBoundaryRegressionTests.test_namespaced_compatible_model_settles_and_replays_without_dispatch` | [tests/budget/test_runtime_controls.py:550](../../tests/budget/test_runtime_controls.py#L550) |  |
@@ -110,7 +114,7 @@
 | `test_one_lesson_call_per_chapter_reaches_reader_and_export` | test | `LessonServiceTests.test_one_lesson_call_per_chapter_reaches_reader_and_export` | [tests/learning/test_learning_lesson.py:120](../../tests/learning/test_learning_lesson.py#L120) |  |
 | `test_one_text_read_over_two_balloons_is_shared_between_them` | test | `BalloonTests.test_one_text_read_over_two_balloons_is_shared_between_them` | [tests/comics/test_comic_logic.py:75](../../tests/comics/test_comic_logic.py#L75) |  |
 | `test_only_an_epub_whose_lines_are_paragraphs_is_first_asked_by_paragraphs` | test | `ParallelCallTests.test_only_an_epub_whose_lines_are_paragraphs_is_first_asked_by_paragraphs` | [tests/translate/test_parallel_calls.py:137](../../tests/translate/test_parallel_calls.py#L137) |  |
-| `test_only_an_unambiguous_span_is_replaced` | test | `AnchorTests.test_only_an_unambiguous_span_is_replaced` | [tests/translate/test_meaning_review.py:117](../../tests/translate/test_meaning_review.py#L117) |  |
+| `test_only_an_unambiguous_span_is_replaced` | test | `AnchorTests.test_only_an_unambiguous_span_is_replaced` | [tests/translate/test_meaning_review.py:126](../../tests/translate/test_meaning_review.py#L126) |  |
 | `test_only_comic_pages_are_mirrored` | test | `ComicPageTests.test_only_comic_pages_are_mirrored` | [tests/comics/test_comic_pipeline.py:724](../../tests/comics/test_comic_pipeline.py#L724) |  |
 | `test_only_first_step_asks` | test | `VoiceTests.test_only_first_step_asks` | [tests/translate/test_name_table.py:354](../../tests/translate/test_name_table.py#L354) |  |
 | `test_only_headings_are_good_places_to_cut` | test | `HeadingBoundaryTests.test_only_headings_are_good_places_to_cut` | [tests/translate/test_long_docs_planner.py:68](../../tests/translate/test_long_docs_planner.py#L68) |  |
@@ -380,7 +384,7 @@
 | `test_rejects_unknown_unit_id` | test | `ChapterPipelineTests.test_rejects_unknown_unit_id` | [tests/translate/test_chapter_pipeline.py:87](../../tests/translate/test_chapter_pipeline.py#L87) |  |
 | `test_rejects_unsafe_paths` | test | `PathTests.test_rejects_unsafe_paths` | [tests/update/test_manifest.py:57](../../tests/update/test_manifest.py#L57) |  |
 | `test_release_unstarted_frees_slot` | test | `ControlStoreBasicsTests.test_release_unstarted_frees_slot` | [tests/budget/test_runtime_controls.py:115](../../tests/budget/test_runtime_controls.py#L115) |  |
-| `test_remarks_are_corrected_in_place_and_a_name_in_the_whole_book` | test | `MeaningReviewTests.test_remarks_are_corrected_in_place_and_a_name_in_the_whole_book` | [tests/translate/test_meaning_review.py:61](../../tests/translate/test_meaning_review.py#L61) |  |
+| `test_remarks_are_corrected_in_place_and_a_persons_name_is_only_suggested` | test | `MeaningReviewTests.test_remarks_are_corrected_in_place_and_a_persons_name_is_only_suggested` | [tests/translate/test_meaning_review.py:69](../../tests/translate/test_meaning_review.py#L69) |  |
 | `test_remember_saves_and_plain_save_does_not` | test | `RememberKeysHTTPTests.test_remember_saves_and_plain_save_does_not` | [tests/models/test_key_store.py:83](../../tests/models/test_key_store.py#L83) |  |
 | `test_remote_library_error_is_safe` | test | `SignedInTests.test_remote_library_error_is_safe` | [tests/ui/test_account_ui.py:298](../../tests/ui/test_account_ui.py#L298) |  |
 | `test_remote_library_lists_books` | test | `SignedInTests.test_remote_library_lists_books` | [tests/ui/test_account_ui.py:289](../../tests/ui/test_account_ui.py#L289) |  |
@@ -668,7 +672,7 @@
 | `test_the_budget_ends_the_run_and_a_higher_one_goes_on` | test | `IncrementalTests.test_the_budget_ends_the_run_and_a_higher_one_goes_on` | [tests/comics/test_comic_logic.py:392](../../tests/comics/test_comic_logic.py#L392) |  |
 | `test_the_budget_pauses_and_can_only_grow` | test | `ServiceTests.test_the_budget_pauses_and_can_only_grow` | [tests/comics/test_comic_service.py:147](../../tests/comics/test_comic_service.py#L147) |  |
 | `test_the_certificate_and_host_are_always_verified` | test | `TlsContextTests.test_the_certificate_and_host_are_always_verified` | [tests/update/test_app_paths.py:20](../../tests/update/test_app_paths.py#L20) |  |
-| `test_the_choice_is_saved_and_priced` | test | `MeaningReviewTests.test_the_choice_is_saved_and_priced` | [tests/translate/test_meaning_review.py:91](../../tests/translate/test_meaning_review.py#L91) |  |
+| `test_the_choice_is_saved_and_priced` | test | `MeaningReviewTests.test_the_choice_is_saved_and_priced` | [tests/translate/test_meaning_review.py:100](../../tests/translate/test_meaning_review.py#L100) |  |
 | `test_the_choice_is_saved_only_when_made_with_a_configured_model` | test | `OverlapSettingTests.test_the_choice_is_saved_only_when_made_with_a_configured_model` | [tests/translate/test_overlapping_chapters.py:238](../../tests/translate/test_overlapping_chapters.py#L238) |  |
 | `test_the_column_goes_on_past_a_letter_of_small_strokes` | test | `MangaTests.test_the_column_goes_on_past_a_letter_of_small_strokes` | [tests/comics/test_comic_logic.py:221](../../tests/comics/test_comic_logic.py#L221) |  |
 | `test_the_end_of_a_number_is_no_footnote_mark` | test | `TriggerTests.test_the_end_of_a_number_is_no_footnote_mark` | [tests/review/test_semantic_review.py:17](../../tests/review/test_semantic_review.py#L17) |  |
@@ -939,16 +943,16 @@
 | `UnavailableTests` | class | `UnavailableTests` | [tests/ui/test_account_ui.py:151](../../tests/ui/test_account_ui.py#L151) |  |
 | `uncertain_calls` | method | `ControlStore.uncertain_calls` | [scholarly_translation/budget/runtime_controls.py:381](../../scholarly_translation/budget/runtime_controls.py#L381) | Uncertain reservations with their settlement facts: ``known_usd`` is the |
 | `unit` | method | `ReviewSuggestionTests.unit` | [tests/review/test_review_suggestions.py:98](../../tests/review/test_review_suggestions.py#L98) |  |
-| `unit` | method | `_TermResolver.unit` | [scholarly_translation/translate/chapter_pipeline.py:403](../../scholarly_translation/translate/chapter_pipeline.py#L403) |  |
+| `unit` | method | `_TermResolver.unit` | [scholarly_translation/translate/chapter_pipeline.py:404](../../scholarly_translation/translate/chapter_pipeline.py#L404) |  |
 | `unit` | function | `unit` | [tests/translate/test_term_correction.py:11](../../tests/translate/test_term_correction.py#L11) |  |
 | `unit_image` | function | `unit_image` | [scholarly_translation/comics/review.py:106](../../scholarly_translation/comics/review.py#L106) | The unit's pages side by side, each with its unit regions framed and labelled. |
-| `unit_policy_for` | function | `unit_policy_for` | [scholarly_translation/translate/chapter_pipeline.py:1904](../../scholarly_translation/translate/chapter_pipeline.py#L1904) | ``None`` when the default unit size keeps a worst-case unit's output cap |
+| `unit_policy_for` | function | `unit_policy_for` | [scholarly_translation/translate/chapter_pipeline.py:1912](../../scholarly_translation/translate/chapter_pipeline.py#L1912) | ``None`` when the default unit size keeps a worst-case unit's output cap |
 | `unit_with` | method | `_Article.unit_with` | [tests/translate/test_article_notes.py:47](../../tests/translate/test_article_notes.py#L47) |  |
 | `UnitPolicyTests` | class | `UnitPolicyTests` | [tests/translate/test_long_docs_planner.py:369](../../tests/translate/test_long_docs_planner.py#L369) |  |
 | `UnitReviewRequest` | class | `UnitReviewRequest` | [scholarly_translation/review/review_qa.py:198](../../scholarly_translation/review/review_qa.py#L198) |  |
 | `UnitReviewTests` | class | `UnitReviewTests` | [tests/review/test_review_qa.py:40](../../tests/review/test_review_qa.py#L40) |  |
 | `units` | function | `units` | [scholarly_translation/comics/review.py:78](../../scholarly_translation/comics/review.py#L78) | Review units: lists of (page, regions). ``panel`` groups a page's regions by panel. |
-| `units_fit_translator` | function | `units_fit_translator` | [scholarly_translation/translate/chapter_pipeline.py:1927](../../scholarly_translation/translate/chapter_pipeline.py#L1927) | True when every actual unit's worst-case output stays within half the |
+| `units_fit_translator` | function | `units_fit_translator` | [scholarly_translation/translate/chapter_pipeline.py:1935](../../scholarly_translation/translate/chapter_pipeline.py#L1935) | True when every actual unit's worst-case output stays within half the |
 | `UnitTests` | class | `UnitTests` | [tests/comics/test_comic_review.py:66](../../tests/comics/test_comic_review.py#L66) |  |
 | `UnitTests` | class | `UnitTests` | [tests/sources/test_scanned_ocr.py:95](../../tests/sources/test_scanned_ocr.py#L95) |  |
 | `unknown_model_pricing` | function | `unknown_model_pricing` | [scholarly_translation/models/catalog.py:193](../../scholarly_translation/models/catalog.py#L193) | Explicit conservative assumption for a model with no catalogue entry and |
