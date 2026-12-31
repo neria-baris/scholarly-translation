@@ -45,7 +45,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 668, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 698, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 39, import)
 - [tests/translate/test_names_crossqa_integration.py](../../tests/translate/test_names_crossqa_integration.py.md) (line 14, import)
 - [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 19, import)

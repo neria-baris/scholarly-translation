@@ -2,6 +2,7 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_name_table_accepts_target_letters` | test | `ValidatorTests.test_name_table_accepts_target_letters` | [tests/core/test_target_languages.py:167](../../tests/core/test_target_languages.py#L167) |  |
 | `test_name_table_is_built_first_and_reaches_every_role` | test | `NamesCrossQATests.test_name_table_is_built_first_and_reaches_every_role` | [tests/translate/test_names_crossqa_integration.py:134](../../tests/translate/test_names_crossqa_integration.py#L134) |  |
 | `test_name_table_prompt_follows_profile` | test | `ScholarlyParityTests.test_name_table_prompt_follows_profile` | [tests/translate/test_scholarly_math.py:82](../../tests/translate/test_scholarly_math.py#L82) |  |
 | `test_name_table_reads_the_original_book_in_chunks` | test | `NamesCrossQATests.test_name_table_reads_the_original_book_in_chunks` | [tests/translate/test_names_crossqa_integration.py:335](../../tests/translate/test_names_crossqa_integration.py#L335) |  |
@@ -327,6 +328,7 @@
 | `test_quota_overflow_foreign_share_rejected` | test | `ParseResponseTests.test_quota_overflow_foreign_share_rejected` | [tests/learning/test_learning_generation.py:225](../../tests/learning/test_learning_generation.py#L225) |  |
 | `test_quotation_continuing_from_the_previous_page` | test | `IndentedQuotationTests.test_quotation_continuing_from_the_previous_page` | [tests/core/test_indented_quotes.py:54](../../tests/core/test_indented_quotes.py#L54) |  |
 | `test_quotation_is_indented_on_both_sides_and_justified` | test | `LayoutTests.test_quotation_is_indented_on_both_sides_and_justified` | [tests/export/test_pdf_typography.py:100](../../tests/export/test_pdf_typography.py#L100) |  |
+| `test_quotation_marks_that_a_model_left_out_of_its_correction_are_put_back` | test | `AnchorTests.test_quotation_marks_that_a_model_left_out_of_its_correction_are_put_back` | [tests/translate/test_meaning_review.py:158](../../tests/translate/test_meaning_review.py#L158) |  |
 | `test_quoted_span_grounded` | test | `ParseTests.test_quoted_span_grounded` | [tests/review/test_cross_chapter_qa.py:70](../../tests/review/test_cross_chapter_qa.py#L70) |  |
 | `test_quoted_spans_are_grounded_and_stored_unwrapped` | test | `UnitReviewTests.test_quoted_spans_are_grounded_and_stored_unwrapped` | [tests/review/test_review_qa.py:175](../../tests/review/test_review_qa.py#L175) |  |
 | `test_quoted_word_fragment_is_still_located` | test | `LocateTests.test_quoted_word_fragment_is_still_located` | [tests/review/test_cross_chapter_qa.py:125](../../tests/review/test_cross_chapter_qa.py#L125) |  |
@@ -949,16 +951,16 @@
 | `UnavailableTests` | class | `UnavailableTests` | [tests/ui/test_account_ui.py:151](../../tests/ui/test_account_ui.py#L151) |  |
 | `uncertain_calls` | method | `ControlStore.uncertain_calls` | [scholarly_translation/budget/runtime_controls.py:381](../../scholarly_translation/budget/runtime_controls.py#L381) | Uncertain reservations with their settlement facts: ``known_usd`` is the |
 | `unit` | method | `ReviewSuggestionTests.unit` | [tests/review/test_review_suggestions.py:98](../../tests/review/test_review_suggestions.py#L98) |  |
-| `unit` | method | `_TermResolver.unit` | [scholarly_translation/translate/chapter_pipeline.py:428](../../scholarly_translation/translate/chapter_pipeline.py#L428) |  |
+| `unit` | method | `_TermResolver.unit` | [scholarly_translation/translate/chapter_pipeline.py:458](../../scholarly_translation/translate/chapter_pipeline.py#L458) |  |
 | `unit` | function | `unit` | [tests/translate/test_term_correction.py:11](../../tests/translate/test_term_correction.py#L11) |  |
 | `unit_image` | function | `unit_image` | [scholarly_translation/comics/review.py:106](../../scholarly_translation/comics/review.py#L106) | The unit's pages side by side, each with its unit regions framed and labelled. |
-| `unit_policy_for` | function | `unit_policy_for` | [scholarly_translation/translate/chapter_pipeline.py:1950](../../scholarly_translation/translate/chapter_pipeline.py#L1950) | ``None`` when the default unit size keeps a worst-case unit's output cap |
+| `unit_policy_for` | function | `unit_policy_for` | [scholarly_translation/translate/chapter_pipeline.py:1980](../../scholarly_translation/translate/chapter_pipeline.py#L1980) | ``None`` when the default unit size keeps a worst-case unit's output cap |
 | `unit_with` | method | `_Article.unit_with` | [tests/translate/test_article_notes.py:47](../../tests/translate/test_article_notes.py#L47) |  |
 | `UnitPolicyTests` | class | `UnitPolicyTests` | [tests/translate/test_long_docs_planner.py:369](../../tests/translate/test_long_docs_planner.py#L369) |  |
 | `UnitReviewRequest` | class | `UnitReviewRequest` | [scholarly_translation/review/review_qa.py:198](../../scholarly_translation/review/review_qa.py#L198) |  |
 | `UnitReviewTests` | class | `UnitReviewTests` | [tests/review/test_review_qa.py:40](../../tests/review/test_review_qa.py#L40) |  |
 | `units` | function | `units` | [scholarly_translation/comics/review.py:78](../../scholarly_translation/comics/review.py#L78) | Review units: lists of (page, regions). ``panel`` groups a page's regions by panel. |
-| `units_fit_translator` | function | `units_fit_translator` | [scholarly_translation/translate/chapter_pipeline.py:1973](../../scholarly_translation/translate/chapter_pipeline.py#L1973) | True when every actual unit's worst-case output stays within half the |
+| `units_fit_translator` | function | `units_fit_translator` | [scholarly_translation/translate/chapter_pipeline.py:2003](../../scholarly_translation/translate/chapter_pipeline.py#L2003) | True when every actual unit's worst-case output stays within half the |
 | `UnitTests` | class | `UnitTests` | [tests/comics/test_comic_review.py:66](../../tests/comics/test_comic_review.py#L66) |  |
 | `UnitTests` | class | `UnitTests` | [tests/sources/test_scanned_ocr.py:95](../../tests/sources/test_scanned_ocr.py#L95) |  |
 | `unknown_model_pricing` | function | `unknown_model_pricing` | [scholarly_translation/models/catalog.py:193](../../scholarly_translation/models/catalog.py#L193) | Explicit conservative assumption for a model with no catalogue entry and |
