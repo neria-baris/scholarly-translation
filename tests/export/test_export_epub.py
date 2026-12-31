@@ -9,6 +9,7 @@ from xml.etree import ElementTree as ET
 
 from scholarly_translation.sources.epub_extract import extract_epub
 from scholarly_translation.export.common import ExportError
+from scholarly_translation.export import epub
 from scholarly_translation.export.epub import (
     export_epub, export_epub_from_document_structure, extract_epub_structure,
 )
@@ -440,7 +441,7 @@ class BlockWalkTests(unittest.TestCase):
     def test_every_block_is_translated_once_in_place(self):
         _, (chapter,) = self._export(self._epub(self.BODY))
         self.assertEqual(chapter.replace("<span>ITEM</span>", "ITEM"),
-                         "<h1>TITLE\nSECOND</h1><blockquote><p>QUOTE ONE.</p><p>QUOTE TWO.</p></blockquote>"
+                         "<h1>TITLE<br />SECOND</h1><blockquote><p>QUOTE ONE.</p><p>QUOTE TWO.</p></blockquote>"
                          "<div>A DIV PARAGRAPH.</div><ul><li>ITEM<ul><li>INNER</li></ul></li></ul><p>LAST.</p>"
                          "</body></html>")
 
@@ -468,8 +469,24 @@ class BlockWalkTests(unittest.TestCase):
 
     def test_blocks_with_line_breaks_keep_their_own_lines(self):
         result, (chapter,) = self._export(self._epub("<p>a<br/>b</p><p>c</p>"))
-        self.assertIn("<p>A\nB</p><p>C</p>", chapter)
-        self.assertEqual({lim["kind"] for lim in result.limitations}, {"inline_markup_flattened"})
+        self.assertIn("<p>A<br />B</p><p>C</p>", chapter)
+        self.assertEqual({lim["kind"] for lim in result.limitations}, set())
+
+    def test_line_breaks_of_a_verse_and_line_ends_of_the_file(self):
+        for source, translation, expected in (
+                ("one<br/>two<br/><br/>three", "אחת\nשתיים\n\nשלוש", "אחת<br />שתיים<br /><br />שלוש"),
+                ("<i>one</i>\ntwo<br/>three", "אחת\nשתיים\nשלוש", "אחת שתיים<br />שלוש"),
+                ("one", "אחת\n) שתיים", "אחת<br />\u200e)\u200e שתיים"),
+                ('a<br/>note<a href="n">1</a>', "א\nהערה1", 'א<br />הערה<a href="n">1</a>')):
+            with self.subTest(source):
+                _, (chapter,) = self._export(self._epub(f"<p>{source}</p>"), text=lambda _: translation)
+                self.assertEqual(chapter, f"<p>{expected}</p></body></html>")
+
+    def test_signs_of_the_speakers_are_not_turned_round(self):
+        for text, expected in ((") שלום", "<>)<> שלום"), ("¿’ שלום", "<>¿’<> שלום"), ("‘, שלום", "<>‘,<> שלום"),
+                               ("π שלום", "π שלום"), ("— שלום", "— שלום"), ("?! שלום", "?! שלום"), ("(כך) שלום", "(כך) שלום"),
+                               (") ¬ π", "<>) ¬ π<>"), ("∂ ~ ◊", "<>∂ ~ ◊<>"), ("— ?!", "— ?!"), ("Old Town 5", "Old Town 5")):
+            self.assertEqual(epub._hold_signs(text), expected.replace("<>", "\u200e"), text)
 
     def test_links_never_repeat_their_source_words(self):
         cases = (

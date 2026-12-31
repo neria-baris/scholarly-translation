@@ -56,3 +56,23 @@ correction prompt with a real model; a tick box for the reading direction in the
 - Manga window: "read from right to left", ticked by itself for Japanese, fixed at the first start. It sets the order
   of reading and whether pages are mirrored. Checked through the real server with a fake model: ticked English is not
   mirrored, unticked is. A comic begun before goes by its language.
+
+# Third part (2026-12-31)
+User requests: signs of the speakers (omega and others) stand in wrong places in the last French novel; is the help
+up to date with the list of changes, whose wording the user supplied.
+- Cause, `export/epub.py`: a `<br>` of the source became a blank (148 in the novel, 29 left), and where the
+  translation had another number of lines than the source, paragraphs were joined into one. Now the breaks come back
+  where the source has them, and each line stays a line. A sign or row of signs that right-to-left text would turn
+  round is held by U+200E.
+- `core/typography.py`: a sign that opens a paragraph and that the model left out, or wrote with a geresh, comes back
+  when the number of lines is equal (5 units of the novel). Section, number and currency marks are not such signs.
+  Guillemets around a sign or a single foreign word in a Hebrew sentence become Hebrew marks (replaces the rule of the
+  second part); around several foreign words, and in "a « b » c", they stay.
+- The novel: two new files, `..._HE_v2.epub` and `..._HE_Reviewed_v2.epub`, from the saved job; no paid call, nothing
+  written over. Signs that open a line match the source but for a few of x, pi and one other; none is left inside a
+  paragraph; all 540 editorial changes are in. Unit 305 had translated unit 306 a second time (8 lines in French);
+  the repeat is left out of the new files only.
+- Not fixed: units 159 (3 of 12 paragraphs) and 340 (31 of 57) lack part of their text. Needs a paid call. The
+  program flags such a unit but does not ask for it again by itself. The grey ground of a sign is lost.
+- Help, both languages: reading direction, refused key, punctuation, enlarged letters, blank scanned page, what's new;
+  corrected: scans are supported, and the English rule for unknown outcomes was old.

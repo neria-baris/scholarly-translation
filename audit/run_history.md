@@ -1354,3 +1354,6 @@ User request: fix the small defects of the French article and test the comics pr
 
 ## 2026-12-31T11:08:46Z | SCANNED-DROP-CAPS, DIALOGUE-MARKS, READING-DIRECTION (Claude Code)
 Enlarged first letters on scanned pages, quotation marks of dialogue, reading direction in the manga window, sharper correction prompt. Luna, about 0.017 USD in 107 calls of the approved trial. Contract manga_and_french_article.md, second part.
+
+## 2026-12-31T11:38:29Z | SPEAKER-SIGNS and HELP
+EPUB line breaks and speakers' signs keep their place; single foreign words and signs lose guillemets; help and update notes follow the user's wording. Two corrected copies of the French novel, no paid call.

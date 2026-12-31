@@ -764,3 +764,6 @@ French article: drop cap, note 1 and its mark, quotation marks, correction promp
 
 ## 2026-12-31T11:08:46Z | SCANNED-DROP-CAPS, DIALOGUE-MARKS, READING-DIRECTION (Claude Code) | software acceptance PASS
 New tests: DropCapTests (4, real engine), dialogue marks (1), reading direction (2). Whole suite on a clean worktree: 1,904 tests, one failed (it looked for the earlier spelling of the correction prompt; test updated, passes); after the last fix of ocr.py the 403 tests of core, sources, export and review ran again and pass.
+
+## 2026-12-31T11:38:29Z | SPEAKER-SIGNS and HELP | software acceptance PASS
+Whole suite in a clean worktree: 1910 tests, 0 failures, 0 errors. All 540 editorial changes present in the reviewed copy. Known: units 159 and 340 of the novel lack text.

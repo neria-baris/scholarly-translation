@@ -1,3 +1,11 @@
+# Current state - SPEAKER-SIGNS and HELP done, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/manga_and_french_article.md, third part. EPUB keeps the line breaks of the source and the signs that open a paragraph; two corrected copies of the French novel were made (ignored by Git); the update window has the user's wording; the help follows it in both languages.
+No paid call was made. Known: units 159 and 340 of the novel lack part of their text; a unit much too short or too long is flagged but not asked for again.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: translate the two short units again (paid, a few cents) and have the program ask again by itself for such units; release 1.0.3 only on the user's word.
+Next action: on the user's yes, translate units 159 and 340 again and make the copies anew.
+
+---
 # Current state - SCANNED-DROP-CAPS, DIALOGUE-MARKS and READING-DIRECTION done, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/manga_and_french_article.md, second part. Enlarged first letters are read on scanned pages; French quotation marks become Hebrew over several paragraphs and inside one another; the manga window has a tick box for right-to-left reading; the correction prompt was tried with Luna and made sharper.
 Paid (Luna): about 0.017 USD. Not tried with a real model: Japanese comics. Not checked: installer and updater of 1.0.3.

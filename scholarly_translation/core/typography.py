@@ -14,6 +14,7 @@ _OPENING_SINGLE = re.compile(r"(?<![\w׳])['‘](?=\w)")
 _GERSHAYIM = re.compile(f"({_H}{_MARK})[\"“”](?={_H}{_MARK}(?!\\w))")     # before the last letter: בע"מ
 _QUOTED = re.compile(r"[\"“„]([^\"“”„\n]*)[\"”“]")
 _TURNED_GUILLEMETS = re.compile(r"(?<!\S)»\S[^«»]*(?<=\S)«")           # »so« and not « so »
+_OPENING_SIGN = re.compile(r"(?!(?:[–—…-]+|[.?!]+|[\"'“”„‘’«»*•·†‡]|[§¶№&#%$€£¥©+=]+)\s)[^\w\s]{1,3}(?=\s)")
 _DOTS = re.compile(r"(?<!\.)(?:\.\.\.|(?<=\w) ?\. \. \.)(?!\.)")
 _STRAY = re.compile(r"[^\s]*[\u0400-\u052f\u0600-\u06ff][^\s]*")      # Cyrillic, Arabic
 _BROKEN = re.compile(f"[\\w\u0591-\u05c7]*[ךםןףץ]{_MARK}{_H}[\\w\u0591-\u05c7]*")
@@ -21,7 +22,8 @@ _BROKEN = re.compile(f"[\\w\u0591-\u05c7]*[ךםןףץ]{_MARK}{_H}[\\w\u0591-\u05
 
 def _hebrew_guillemets(line):
     """« » as Hebrew quotation marks, one inside another too, and also where a speech goes on in the next
-    paragraph and only one of the two is here. A pair around a foreign word stays."""
+    paragraph and only one of the two is here. A pair around foreign words stays; around a sign or one
+    word in a Hebrew sentence it does not."""
     if _TURNED_GUILLEMETS.search(line):
         line = line.translate({ord("«"): "»", ord("»"): "«"})
     opened, opening, closing = [], set(), set()
@@ -31,7 +33,9 @@ def _hebrew_guillemets(line):
             opened.append(at)
         elif opened:
             start = opened.pop()
-            if re.search(_H, line[start:at]):
+            inside = line[start + 1:at].strip()
+            short = not re.search(r"[^\W\d_].*\s.*[^\W\d_]", inside) and not re.search(r"[A-Za-z0-9]\s*$", line[:start])
+            if re.search(_H, inside) or short and re.search(_H, line):       # not the « of "a « b"
                 opening.add(start)
                 closing.add(at)
         elif not line[:at].strip():                  # » that opens each paragraph of a long speech
@@ -43,12 +47,30 @@ def _hebrew_guillemets(line):
     return re.sub("\1\\s*|\\s*\2", "״", line)
 
 
+def _with_signs(source, text):
+    """A sign that opens a paragraph of the source (a novel's mark of who speaks) and was left out."""
+    lines = text.split("\n")
+    here = [i for i, line in enumerate(lines) if line.strip()]
+    there = [line.strip() for line in source.split("\n") if line.strip()]
+    if len(here) != len(there):
+        return text
+    for i, line in zip(here, there):
+        sign, line = _OPENING_SIGN.match(line), lines[i].strip()
+        if not sign or line.startswith(sign.group()):
+            continue
+        if re.sub("[׳']", "’", line).startswith(sign.group()):      # ¿’ and not ¿׳
+            lines[i] = sign.group() + line[len(sign.group()):]
+        elif not _OPENING_SIGN.match(line) and sign.group() not in line:
+            lines[i] = sign.group() + " " + line
+    return "\n".join(lines)
+
+
 def clean(source, text):
     """``text`` with Hebrew geresh, gershayim and quotation marks, one ellipsis character, and without
     leftover markdown emphasis, soft hyphens or doubled spaces that ``source`` does not have."""
     if not isinstance(text, str) or not target_languages.current().hebrew_prefixes:
         return text
-    text = text.replace("\u00ad", "")
+    text = _with_signs(source, text.replace("\u00ad", ""))
     if "**" not in source:
         text = re.sub(r"\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*", r"\1", text)
     if "  " not in source:

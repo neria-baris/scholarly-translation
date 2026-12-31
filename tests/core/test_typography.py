@@ -20,13 +20,25 @@ class TypographyTests(unittest.TestCase):
                 ('« שלום », אמר.', '״שלום״, אמר.'), ('« אמר לי: « בוא ». ואז הלך. »', '״אמר לי: ״בוא״. ואז הלך.״'),
                 ('« שלום, אמר. מה שלומך?\n» המשך.\nהוא הלך. »', '״שלום, אמר. מה שלומך?\n״המשך.\nהוא הלך.״'),
                 ('סוף. » הוא קם. « ועכשיו? »', 'סוף.״ הוא קם. ״ועכשיו?״'), ('אמר »שלום« והלך.', 'אמר ״שלום״ והלך.'),
-                ('« קראתי את «L’Étranger». »', '״קראתי את «L’Étranger».״'), ('הסדר a « b », כלומר', 'הסדר a « b », כלומר'),
+                ('« קראתי את «L’Étranger». »', '״קראתי את ״L’Étranger״.״'), ('הסדר a « b », כלומר', 'הסדר a « b », כלומר'),
                 ('— בוא, אמר. — לא!', '— בוא, אמר. — לא!'), ('הסימן a « b קטן', 'הסימן a « b קטן')):
             self.assertEqual(typography.clean('source', text), expected)
             self.assertEqual(typography.clean('source', expected), expected)
 
+    def test_guillemets_around_a_sign_or_one_word(self):
+        for text, expected in (("המילה « eau », אמר", "המילה ״eau״, אמר"), ("ב«Pléiade»", "ב״Pléiade״"), ("הסימן «Ω6» כאן", "הסימן ״Ω6״ כאן"),
+                               ("הגל: «! – !».", "הגל: ״! – !״."), ("ראו «Les mots et les choses»", "ראו «Les mots et les choses»"),
+                               ("Voir « eau »", "Voir « eau »")):
+            self.assertEqual(typography.clean("x", text), expected)
+
+    def test_a_sign_that_opens_a_paragraph_is_not_lost(self):
+        self.assertEqual(typography.clean(') Il vient.\n\n— Oui.\n¿’ Non.\n\nπ Bien. (a)', 'הוא בא.\n— כן.\n¿׳ לא.\nπ טוב. (א)'),
+                         ') הוא בא.\n— כן.\n¿’ לא.\nπ טוב. (א)')
+        for source, text in ((') Il vient.', 'הוא בא.\nכן.'), ('« Oui »', '״כן״'), ('* Note', 'הערה'), ('§ 12', 'סעיף 12'), ('?! Non', 'לא')):
+            self.assertEqual(typography.clean(source, text), text)
+
     def test_leaves_what_is_not_a_typing_matter(self):
-        for text in ("הוא אמר 'שלום' והלך", 'הספר "The Tower" יצא', "O'Brien", 'ב«Pléiade»', 'עמ׳ 5–7 — כך', 'ארבע.... נקודות',
+        for text in ("הוא אמר 'שלום' והלך", 'הספר "The Tower" יצא', "O'Brien", 'עמ׳ 5–7 — כך', 'ארבע.... נקודות',
                      'שורה  \n  שורה', '5*3**2'):
             self.assertEqual(typography.clean('source', text), text)
         self.assertEqual(typography.clean('**bold**  x', '**מודגש**  א'), '**מודגש**  א')

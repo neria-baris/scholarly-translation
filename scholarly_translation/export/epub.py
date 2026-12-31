@@ -30,6 +30,7 @@ import copy
 import io
 import itertools
 import re
+import unicodedata
 import zipfile
 from dataclasses import dataclass, field
 from xml.etree import ElementTree as ET
@@ -155,6 +156,45 @@ def _fill(el, text, inserts) -> None:
         last, done = child, end
 
 
+def _line_breaks(el, walk) -> list:
+    """How many ``<br>`` stand between each two text lines of the block; 0 is a line end of the file itself."""
+    marked = copy.deepcopy(el)
+    for br in marked.iter():
+        if _local(br.tag) == "br":
+            br.tail = "\0" + (br.tail or "").lstrip()
+    breaks, count = [], 0
+    for line in _block_text(marked, walk).splitlines():
+        count += line.count("\0")
+        if line.replace("\0", "").strip():
+            breaks.append(count)
+            count = 0
+    return breaks[1:]
+
+
+def _with_breaks(text, breaks) -> str:
+    """``text`` with a line break only where the block has one; where the lines are not those of the
+    block, each stays a line of its own."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) != len(breaks) + 1:
+        return "\n".join(lines)
+    return "".join(line + ("\n" * count or " ") for line, count in zip(lines, breaks + [0])).rstrip()
+
+
+_WORD_RE = re.compile(r"[^\W\d_]{2}|[\u0590-\u08ff]")
+_SIGN_RE = re.compile(r"(?!(?:[–—…-]+|[.?!]+)(?:\s|$))(?=\S*[()\[\]{}<>]|\S\S)[^\w\s]{1,3}(?=\s|$)")
+_LRM = "\u200e"
+
+
+def _hold_signs(line) -> str:
+    """A sign that opens the line (")", "¿’": a novel's mark of who speaks) and a row of signs keep
+    the shape and order of the source; right-to-left text would turn them round."""
+    if " " in line and line[0] not in "–—-" and not _WORD_RE.search(line) and any(
+            unicodedata.category(char)[0] in "LS" for char in line):
+        return _LRM + line + _LRM
+    sign = _SIGN_RE.match(line)
+    return _LRM + sign.group() + _LRM + line[sign.end():] if sign else line
+
+
 def _targets(link) -> list:
     """The elements inside ``link`` that other links may point to, emptied, as inserts for :func:`_fill`."""
     kept = [e for e in link.iter() if e is not link and e.get("id") and _local(e.tag) != "math"]
@@ -182,7 +222,8 @@ def _link_span(el, link, translated_text):
     return hits[index].span() if index < len(hits) == len(pattern.findall(_block_text(el))) else None
 
 
-def _apply_translation_to_element(el, translated_text: str, node: dict, unit_id: str, limitations: list) -> None:
+def _apply_translation_to_element(el, translated_text: str, node: dict, unit_id: str, limitations: list,
+                                  walk: int) -> None:
     """Substitute ``el``'s content with ``translated_text``.
 
     - A block containing any media descendant (img/svg/table/audio/video/
@@ -207,11 +248,16 @@ def _apply_translation_to_element(el, translated_text: str, node: dict, unit_id:
                       "language untouched rather than risk losing the embedded media on substitution",
         })
         return
+    translated_text = _with_breaks(translated_text, _line_breaks(el, walk))
+    if target_languages.current().direction == "rtl":
+        translated_text = "\n".join(map(_hold_signs, translated_text.split("\n")))
     children = list(el)
     links = [child for child in children if _local(child.tag) == _INLINE_LINK_TAG]
     maths = [copy.deepcopy(m) for m in el.iter() if m is not el and _local(m.tag) == "math"]
-    dropped = any(_local(child.tag) not in (_INLINE_LINK_TAG, "math") for child in children)
+    dropped = any(_local(child.tag) not in (_INLINE_LINK_TAG, "math", "br") for child in children)
     text, inserts, moved = translated_text, [], False
+    br = el.tag[:el.tag.rfind("}") + 1] + "br"
+    inserts += [(m.start(), m.end(), ET.Element(br)) for m in re.finditer("\n", text)]
     tokens = list(_MATH_TOKEN_RE.finditer(translated_text))
     for index, math in enumerate(maths):
         inserts.append((*(tokens[index].span() if index < len(tokens) else [len(text)] * 2), math))
@@ -477,7 +523,7 @@ def _split_across_blocks(text, block_texts):
         pos += length
         index = next((i for i, b in enumerate(bounds) if mid <= b), n - 1)
         parts[index].append(line)
-    return [" ".join(p) for p in parts], False
+    return ["\n".join(p) for p in parts], False
 
 
 def _rewrite_package_language(raw: bytes) -> bytes:
@@ -521,7 +567,7 @@ def _rewrite_chapter(raw: bytes, nodes: list, units_by_node_id: dict, translatio
             manifest.append({"unit_id": unit_id, "node_ids": [node["node_id"]], "kind": node["kind"],
                               "rendered": True, "translated": False})
             continue
-        _apply_translation_to_element(el, record["text"], node, unit_id, limitations)
+        _apply_translation_to_element(el, record["text"], node, unit_id, limitations, walk)
         manifest.append({
             "unit_id": unit_id, "node_ids": [node["node_id"]], "kind": node["kind"],
             "rendered": True, "translated": True,
