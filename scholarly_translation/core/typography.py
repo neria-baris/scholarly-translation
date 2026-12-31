@@ -13,10 +13,34 @@ _END_GERESH = re.compile(f"(?<![\\w'’‘])((?:{_H}{_MARK}){{1,4}})['’](?![\\
 _OPENING_SINGLE = re.compile(r"(?<![\w׳])['‘](?=\w)")
 _GERSHAYIM = re.compile(f"({_H}{_MARK})[\"“”](?={_H}{_MARK}(?!\\w))")     # before the last letter: בע"מ
 _QUOTED = re.compile(r"[\"“„]([^\"“”„\n]*)[\"”“]")
-_GUILLEMETS = re.compile(r"«\s*([^«»]*?)\s*»")
+_TURNED_GUILLEMETS = re.compile(r"(?<!\S)»\S[^«»]*(?<=\S)«")           # »so« and not « so »
 _DOTS = re.compile(r"(?<!\.)(?:\.\.\.|(?<=\w) ?\. \. \.)(?!\.)")
 _STRAY = re.compile(r"[^\s]*[\u0400-\u052f\u0600-\u06ff][^\s]*")      # Cyrillic, Arabic
 _BROKEN = re.compile(f"[\\w\u0591-\u05c7]*[ךםןףץ]{_MARK}{_H}[\\w\u0591-\u05c7]*")
+
+
+def _hebrew_guillemets(line):
+    """« » as Hebrew quotation marks, one inside another too, and also where a speech goes on in the next
+    paragraph and only one of the two is here. A pair around a foreign word stays."""
+    if _TURNED_GUILLEMETS.search(line):
+        line = line.translate({ord("«"): "»", ord("»"): "«"})
+    opened, opening, closing = [], set(), set()
+    for mark in re.finditer("[«»]", line):
+        at = mark.start()
+        if mark.group() == "«":
+            opened.append(at)
+        elif opened:
+            start = opened.pop()
+            if re.search(_H, line[start:at]):
+                opening.add(start)
+                closing.add(at)
+        elif not line[:at].strip():                  # » that opens each paragraph of a long speech
+            opened.append(at)
+        elif re.search(f"(?:{_H}{_MARK}|[.,!?…:;״])\\s*$", line[:at]):
+            closing.add(at)
+    opening.update(at for at in opened if re.match(f"\\s*[—–-]?\\s*[״«]?\\s*{_H}", line[at + 1:]))
+    line = "".join("\1" if at in opening else "\2" if at in closing else char for at, char in enumerate(line))
+    return re.sub("\1\\s*|\\s*\2", "״", line)
 
 
 def clean(source, text):
@@ -34,7 +58,8 @@ def clean(source, text):
                      for line in text.split("\n"))
     text = _GERSHAYIM.sub(r"\1״", text)
     text = _QUOTED.sub(lambda m: f"״{m.group(1)}״" if re.search(_H, m.group(1)) else m.group(0), text)
-    text = _GUILLEMETS.sub(lambda m: f"״{m.group(1)}״" if re.search(_H, m.group(1)) else m.group(0), text)
+    if "«" in text or "»" in text:
+        text = "\n".join(_hebrew_guillemets(line) for line in text.split("\n"))
     return _DOTS.sub("…", text)
 
 

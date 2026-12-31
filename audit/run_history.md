@@ -1351,3 +1351,6 @@ Four paid runs with Luna, 0.0666 USD of an approved 0.50: French article (2 page
 
 ## 2026-12-31T07:12:55Z | MANGA and FRENCH-ARTICLE
 User request: fix the small defects of the French article and test the comics program on real Japanese manga. A free volume (Give My Regards to Black Jack 1, SHUHO SATO) was downloaded from the author's page to outputs/comics/source-ja (ignored). Eight pages marked by hand, three run through the whole program with hand-written Hebrew; no model call, no cost. Contract audit/contracts/manga_and_french_article.md.
+
+## 2026-12-31T11:08:46Z | SCANNED-DROP-CAPS, DIALOGUE-MARKS, READING-DIRECTION (Claude Code)
+Enlarged first letters on scanned pages, quotation marks of dialogue, reading direction in the manga window, sharper correction prompt. Luna, about 0.017 USD in 107 calls of the approved trial. Contract manga_and_french_article.md, second part.

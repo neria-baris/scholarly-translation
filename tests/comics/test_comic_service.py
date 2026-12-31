@@ -92,6 +92,17 @@ class ServiceTests(unittest.TestCase):
         self.jobs.delete(job_id)
         self.assertFalse(folder.exists())
 
+    def test_the_reading_direction_is_the_one_chosen_at_the_start(self):
+        with mock.patch.object(pipeline, "run_comic", side_effect=pipeline.run_comic) as run, \
+                mock.patch.object(pipeline.comic_model, "recognition_prompt",
+                                  side_effect=pipeline.comic_model.recognition_prompt) as prompt:
+            manga = self.add()
+            self.refused("invalid_direction", self.start, manga, source_language="en", right_to_left="yes")
+            self.start(manga, source_language="en", right_to_left=True, pages="1")
+            self.assertIn("manga", prompt.side_effect(*prompt.call_args.args).text)
+            self.start(manga, source_language="en", right_to_left=False)         # stays as it was begun
+            self.assertEqual([call.kwargs["right_to_left"] for call in run.call_args_list], [True, True])
+
     def test_a_bad_page_is_named_and_the_others_are_finished(self):
         job_id = self.add(cbz(3, bad=(2,)))
         job = self.start(job_id)

@@ -1,11 +1,14 @@
 import tempfile
 import unittest
 import subprocess
+from types import SimpleNamespace
 from unittest.mock import patch
 from pathlib import Path
 
+from PIL import Image, ImageDraw, ImageFont
+
 from scholarly_translation.sources import scanned_ocr
-from scholarly_translation.sources.ocr import _parse_tsv, _reconstruct_text_and_spans
+from scholarly_translation.sources.ocr import _ocr_page, _parse_tsv, _reconstruct_text_and_spans
 from scholarly_translation.sources.pdf_extract import extract_pdf
 from scholarly_translation.sources.scanned_ocr import ScannedOcrError
 
@@ -18,6 +21,7 @@ from ocr_fixture import (
     write_fake_tesseract,
 )
 
+FONT = Path(scanned_ocr.__file__).resolve().parents[1] / "assets" / "fonts" / "notosans" / "NotoSans-Regular.ttf"
 REAL_TESSERACT_PATH = "C:/Program Files/Tesseract-OCR/tesseract.exe"
 VALID_TSV = (
     "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
@@ -168,6 +172,40 @@ class FakeEngineOutcomeTests(unittest.TestCase):
             bundle = run_ocr_with(tmp_path / "does-not-exist.exe", pdf_path, document, tmp_path / "out")
             page = bundle["pages"][0]
             self.assertEqual(page["error"]["code"], "engine_unavailable")
+
+
+@unittest.skipUnless(scanned_ocr.find_tesseract(), "no Tesseract engine")
+class DropCapTests(unittest.TestCase):
+    """A page whose first paragraph opens with an enlarged letter, read by the real engine."""
+    TEXT = ("man may live a long time in a town and never learn", "the name of the street behind his own house.",
+            "This happened to my uncle, who walked to the harbour", "each morning and returned by the same road.")
+
+    def read(self, letter, first, framed=False):
+        page = Image.new("L", (1700, 1100), 240)
+        draw = ImageDraw.Draw(page)
+        font = ImageFont.truetype(str(FONT), 40)
+        for row, line in enumerate((first + self.TEXT[0][3:],) + self.TEXT[1:]):
+            draw.text((200 if row > 1 else 300, 300 + 58 * row), line, font=font, fill=20)
+        if letter:
+            draw.text((200, 312), letter, font=ImageFont.truetype(str(FONT), 125), fill=20, anchor="lt")
+        if framed:
+            draw.line((210, 280, 210, 410, 1400, 410), fill=20, width=5)
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "page.pdf"
+            page.save(pdf, resolution=200)
+            engine = scanned_ocr.find_tesseract()
+            result = _ocr_page(pdf, SimpleNamespace(page_id="p", page_number=1, width=612, height=396), "eng",
+                               engine, scanned_ocr.tessdata_for("en", engine), 60, Path(tmp), False)
+        self.assertEqual([result["transcription"][w["source_char_start"]:w["source_char_end"]] for w in result["words"]],
+                         [w["text"] for w in result["words"]])
+        return result["transcription"].splitlines()
+
+    def test_the_letter_joins_its_word(self):
+        self.assertEqual(self.read("T", "he man")[:2], ["The man" + self.TEXT[0][3:], self.TEXT[1]])
+        self.assertEqual(self.read("A", "man")[0], "A " + self.TEXT[0])
+
+    def test_no_letter_is_made_of_a_frame(self):
+        self.assertIn(self.TEXT[0], self.read("", "man", framed=True))
 
 
 @unittest.skipUnless(Path(REAL_TESSERACT_PATH).is_file(), "local Tesseract engine not installed")

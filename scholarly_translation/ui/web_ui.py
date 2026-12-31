@@ -359,7 +359,8 @@ def make_handler(token: str, model_config_path: str | None = None, *, learning_s
                     "missing_api_key")
             return service.start(job_id, configuration, _adapter_factory_for(configuration, keys),
                                  source_language=data.get("source_language"), model=data.get("model"),
-                                 reading=data.get("reading"), pages=data.get("pages"), budget_usd=data.get("budget_usd"))
+                                 reading=data.get("reading"), pages=data.get("pages"), budget_usd=data.get("budget_usd"),
+                                 right_to_left=data.get("right_to_left"))
         if path == "/comics/pause":
             return service.pause(job_id)
         if path == "/comics/delete":

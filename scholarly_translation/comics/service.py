@@ -178,15 +178,16 @@ class ComicJobs:
         return build_configuration(job["model"] or model, job["reading"] if job["model"] else reading)
 
     def start(self, job_id, configuration, adapter_factory, *, source_language=None, model=None, reading=None,
-              pages="", budget_usd=None):
+              pages="", budget_usd=None, right_to_left=None):
         """First start, going on after a pause, repeating failed pages, or adding pages. The language,
-        the model and the reader are those of the first start; the budget may only grow. While another
+        the reading direction, the model and the reader are those of the first start; the budget may only grow. While another
         comic is translated this one waits in line."""
         with self._lock:
             job = self._job(job_id)
             require(job["status"] not in ("running", "waiting"), "busy")
             language = job["source_language"] or source_language
             require(language in comic_model.LANGUAGE_NAMES, "invalid_language")
+            require(right_to_left in (None, True, False), "invalid_direction")
             require(type(budget_usd) in (int, float) and math.isfinite(budget_usd) and budget_usd > 0
                     and budget_usd >= (job["budget_usd"] or 0), "invalid_budget")
             pages = str(pages or "").replace(" ", "")
@@ -195,8 +196,10 @@ class ComicJobs:
             except pipeline.ComicPipelineError:
                 raise ComicServiceError("invalid_pages") from None
             before = dict(job)
+            if job["model"]:
+                right_to_left = job.get("right_to_left")        # none in a comic begun before the choice
             try:
-                self._update(job, source_language=language, model=job["model"] or model,
+                self._update(job, source_language=language, right_to_left=right_to_left, model=job["model"] or model,
                              reading=job["reading"] if job["model"] else reading, pages=pages,
                              budget_usd=budget_usd, status="waiting", reason=None, failed={})
             except BaseException:
@@ -235,7 +238,8 @@ class ComicJobs:
             comic = pipeline.run_comic(
                 self._source(job), self._work(job), job["source_language"], TARGET, model="configured",
                 configuration=configuration, budget_usd=job["budget_usd"], pages=job["pages"],
-                adapter_factory=adapter_factory, placement_check=job["reading"] == "own", incremental=True, stop=stop)
+                adapter_factory=adapter_factory, placement_check=job["reading"] == "own", incremental=True, stop=stop,
+                right_to_left=job.get("right_to_left"))
             stop(comic["pages"])
             if comic.get("stopped"):
                 failed.clear()           # the page the budget ended on was not tried to its end

@@ -761,3 +761,6 @@ On 13 finished real jobs the budget needed fell from 6-238 to 1.5-106 times the 
 
 ## 2026-12-31T07:12:55Z | MANGA and FRENCH-ARTICLE | software acceptance PASS
 French article: drop cap, note 1 and its mark, quotation marks, correction prompt; 17 PDFs compared, only the drop-cap page changed. Manga: seven erasing defects fixed, five tests that fail on the earlier code; 47 texts erased clean, 94 with moved boxes leave one dash; Spanish pages lost nothing. Not checked: a real model on Japanese and on the new correction prompt.
+
+## 2026-12-31T11:08:46Z | SCANNED-DROP-CAPS, DIALOGUE-MARKS, READING-DIRECTION (Claude Code) | software acceptance PASS
+New tests: DropCapTests (2, real engine), dialogue marks (1), reading direction (2). Whole suite on a clean worktree: see the commit.

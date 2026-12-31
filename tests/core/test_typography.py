@@ -15,6 +15,16 @@ class TypographyTests(unittest.TestCase):
             self.assertEqual(typography.clean('source', text), expected)
             self.assertEqual(typography.clean('source', expected), expected)
 
+    def test_dialogue_of_a_french_novel(self):
+        for text, expected in (
+                ('« שלום », אמר.', '״שלום״, אמר.'), ('« אמר לי: « בוא ». ואז הלך. »', '״אמר לי: ״בוא״. ואז הלך.״'),
+                ('« שלום, אמר. מה שלומך?\n» המשך.\nהוא הלך. »', '״שלום, אמר. מה שלומך?\n״המשך.\nהוא הלך.״'),
+                ('סוף. » הוא קם. « ועכשיו? »', 'סוף.״ הוא קם. ״ועכשיו?״'), ('אמר »שלום« והלך.', 'אמר ״שלום״ והלך.'),
+                ('« קראתי את «L’Étranger». »', '״קראתי את «L’Étranger».״'), ('הסדר a « b », כלומר', 'הסדר a « b », כלומר'),
+                ('— בוא, אמר. — לא!', '— בוא, אמר. — לא!'), ('הסימן a « b קטן', 'הסימן a « b קטן')):
+            self.assertEqual(typography.clean('source', text), expected)
+            self.assertEqual(typography.clean('source', expected), expected)
+
     def test_leaves_what_is_not_a_typing_matter(self):
         for text in ("הוא אמר 'שלום' והלך", 'הספר "The Tower" יצא', "O'Brien", 'ב«Pléiade»', 'עמ׳ 5–7 — כך', 'ארבע.... נקודות',
                      'שורה  \n  שורה', '5*3**2'):

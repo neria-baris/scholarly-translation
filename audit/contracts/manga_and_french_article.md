@@ -11,8 +11,7 @@ mark glued to a word left as a plain digit, awkward wording), and test the comic
   Note 1 was lost for that reason, and with it the mark "philosophique1".
 - `core/typography.py`: guillemets around Hebrew text become Hebrew quotation marks (new books only).
 - `translate/chapter_pipeline.py`: the correction prompt asks for the agreement that a changed word requires around it
-  (gender, number, one definite article). Not tried with a real model.
-- Not fixed: a drop cap on a scanned page (the page is read by a model).
+  (gender, number, one definite article). Tried with a real model: see the second part.
 
 ## Manga
 Source: volume 1 of "Give My Regards to Black Jack" by SHUHO SATO, free to use and translate, from the author's page
@@ -34,3 +33,24 @@ measurements) a few boxes changed by some pixels, two of them to hold more of th
 ## Not checked
 - How well a model reads and translates Japanese, and how exact its boxes are.
 - Text on dark art, sound effects by an image model, a whole volume of 209 pages.
+
+# Second part (2026-12-31)
+User requests: enlarged first letters on scanned pages; are quotation marks handled in literary mode too; try the
+correction prompt with a real model; a tick box for the reading direction in the manga window.
+- `sources/ocr.py`: Tesseract leaves an enlarged letter out, at times with the line beside it. The letter is found by
+  the lines set in beside it, read by itself, painted over, and the page is read again. Unreadable letter, or a page
+  that then has fewer words: nothing changes. Eight scans (four fonts, two to four lines, the French article): all
+  right, before 0. Single letters: 120 of 120 in four fonts. 36 ordinary pages of three PDFs as scans: only the page
+  with the letter changed. Costs one more reading of that page, about a second. English and French; not Japanese.
+- `core/typography.py`: the clean-up runs for every profile, but it knew only a pair inside one paragraph. Now also
+  speech over several paragraphs, a quotation inside a quotation, and marks turned outwards. A pair around a foreign
+  word stays, and so does a sign between Latin letters.
+- `translate/chapter_pipeline.py`, correction prompt, Luna, 105 calls, 0.013 USD: the earlier wording left "אותם מסות
+  קצרים" and "ה«החוקה החדשה»" wrong each time (2 of 2 each); the new one was right in both, but once in two changed
+  a pronoun of another noun. The last wording says that such a word stays: 0 slips in 32 answers; the one before it
+  had 1 in 32 in the same run, so the gain of the last step is not proven.
+- Literary run with Luna, a scanned page of a story written for the test: 0.0035 USD. Letter, dialogue and quotation
+  marks right; the reviewer had no remark about them.
+- Manga window: "read from right to left", ticked by itself for Japanese, fixed at the first start. It sets the order
+  of reading and whether pages are mirrored. Checked through the real server with a fake model: ticked English is not
+  mirrored, unticked is. A comic begun before goes by its language.

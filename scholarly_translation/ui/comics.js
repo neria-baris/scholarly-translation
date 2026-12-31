@@ -23,6 +23,7 @@ const ERRORS={
   invalid_budget:'הזינו תקציב חיובי, שאינו נמוך מהתקציב הקודם.',
   invalid_pages:'טווח העמודים אינו תקין. לדוגמה: 1-20 או 3,7,10-12.',
   invalid_language:'בחרו את שפת המקור.',
+  invalid_direction:'בחרו את כיוון הקריאה.',
   invalid_model:'המודל שנבחר אינו זמין.',
   no_finished_pages:'עדיין אין עמודים שהסתיימו.',
   not_running:'העבודה כבר אינה רצה.',
@@ -108,6 +109,8 @@ function comicForm(current){
   function field(label,control,hint){const box=el('label','',label);box.append(control);if(hint){const small=el('small','',hint);box.append(small)}node.append(box);return box}
   function select(options){const control=el('select');for(const [value,text] of options){const option=el('option','',text);option.value=value;control.append(option)}return control}
   const language=select([['','בחירה'],...Object.entries(LANGUAGES)]);const languageBox=field('שפת המקור',language);
+  const direction=el('input');direction.type='checkbox';const directionBox=el('label','check wide');
+  directionBox.append(direction,'נקרא מימין לשמאל (מנגה)',el('small','','סמנו גם במנגה שכבר תורגמה לשפה אחרת. קומיקס שאינו מסומן יהפוך לתמונת ראי.'));node.append(directionBox);
   const pages=el('input');pages.type='text';pages.dir='ltr';pages.placeholder='1-20';pages.value=current().pages;
   field('עמודים (ריק = כולם)',pages,`יש בקובץ ${current().page_count} עמודים. כדאי להתחיל בכמה עמודים ולראות שהתוצאה מתאימה.`);
   const model=select(state.models.map(m=>[m.model,modelLabel(m.model)]));model.value='gpt-6-luna';const modelBox=field('מודל',model);
@@ -124,7 +127,7 @@ function comicForm(current){
     return [...chosen].filter(n=>!done.has(n)).length};
   function update(){
     const comic=current(),fixed=started(),left=count();
-    languageBox.hidden=modelBox.hidden=readingBox.hidden=fixed;
+    languageBox.hidden=directionBox.hidden=modelBox.hidden=readingBox.hidden=fixed;
     const chosenModel=fixed?comic.model:model.value,chosenReading=fixed?comic.reading:reading.value;
     const perPage=(state.estimates[chosenModel]||{})[chosenReading]||0,cost=perPage*(left||0);
     estimate.textContent=left===null?'':left?`הערכה: ${dollars(Math.max(.01,cost))} ל־${left===1?'עמוד אחד':left+' עמודים'} (כ־${perPage<.1?(100*perPage).toFixed(1)+' סנט':dollars(perPage)} לעמוד), ובערך דקה עד שתיים לעמוד. לפי מדידות על ספר אחד; העלות בפועל תלויה בכמות הטקסט.`:'כל העמודים שבחרתם כבר תורגמו.';
@@ -136,10 +139,11 @@ function comicForm(current){
     submit.textContent=state.comics.some(other=>other.status==='running')?'הוספה לתור':!fixed?'התחלת התרגום':Object.keys(comic.failed).length?'לנסות שוב את העמודים שלא הצליחו':'המשך התרגום';
     submit.disabled=!keyNote.hidden||left===0;
   }
+  language.addEventListener('change',()=>{direction.checked=language.value==='ja'});
   for(const control of [language,pages,model,reading])control.addEventListener('input',update);
   node.onsubmit=async event=>{
     event.preventDefault();clearError();submit.disabled=true;
-    try{await request('/comics/start',{id:current().id,source_language:language.value,model:model.value,reading:reading.value,pages:pages.value,budget_usd:Number(budget.value)});touched=false;await load()}
+    try{await request('/comics/start',{id:current().id,source_language:language.value,right_to_left:direction.checked,model:model.value,reading:reading.value,pages:pages.value,budget_usd:Number(budget.value)});touched=false;await load()}
     catch(error){showError(error);update()}
   };
   return {node,update};

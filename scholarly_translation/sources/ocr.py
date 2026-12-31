@@ -5,15 +5,19 @@ edits the base Document or its source_text. OCR confidence is not proof of accur
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import math
+import re
+import statistics
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import List, Optional
 
 import pdfplumber
-from PIL import Image
+from PIL import Image, ImageOps
 
 from ..core.records import Document
 
@@ -22,6 +26,7 @@ STAGE_VERSION = 1
 SCHEMA_VERSION = 1
 RENDER_DPI = 200
 LOW_CONFIDENCE_THRESHOLD = 60.0
+DROP_CAP_SIZE = 1.8         # an enlarged first letter: times the height of the words beside it
 
 LANGUAGE_MAP = {"en": "eng", "fr": "fra", "ja": "jpn"}
 
@@ -69,8 +74,8 @@ def _render_page_image(pdf_path: Path, page_number: int, output_dir: Path) -> Pa
     return image_path
 
 
-def _run_tesseract_tsv(tesseract_path, image_path, tess_language, tessdata_dir, timeout):
-    args = [tesseract_path, str(image_path), "stdout", "-l", tess_language]
+def _run_tesseract_tsv(tesseract_path, image_path, tess_language, tessdata_dir, timeout, *options):
+    args = [tesseract_path, str(image_path), "stdout", "-l", tess_language, *options]
     if tessdata_dir:
         args.extend(["--tessdata-dir", str(tessdata_dir)])
     # Explicit renderer selection works with standalone traineddata directories,
@@ -127,6 +132,116 @@ def _parse_tsv(tsv_text: str) -> List[dict]:
             }
         )
     return words
+
+
+def _line_key(word):
+    return word["block_num"], word["par_num"], word["line_num"]
+
+
+def _find_drop_caps(words, image):
+    """``(boxes, line height)`` of the enlarged letters that open a paragraph. The engine leaves such
+    a letter out, and at times the line beside it: they are found by the lines set in beside them,
+    with one tall drawn thing filling the space."""
+    if not words:
+        return [], 0
+    height = statistics.median(w["pixel_bbox"][3] - w["pixel_bbox"][1] for w in words)
+    lines = {}
+    for w in words:
+        if w["pixel_bbox"][3] - w["pixel_bbox"][1] < DROP_CAP_SIZE * height:
+            lines.setdefault(_line_key(w), []).append(w["pixel_bbox"])
+    lines = sorted(([min(b[0] for b in row), min(b[1] for b in row), max(b[2] for b in row), max(b[3] for b in row)]
+                    for row in lines.values()), key=lambda b: b[1])
+    found = []
+    for i, below in enumerate(lines):
+        beside = []                                # the lines right above this one that start further in
+        for line in reversed(lines[:i]):
+            if not 0.8 * height <= line[0] - below[0] <= 12 * height or line[2] < below[0]:
+                break
+            beside.append(line)
+        if not beside:
+            continue
+        above = max([b[3] for b in lines[:i - len(beside)] if b[2] > below[0]], default=0)
+        space = [int(max(0, below[0] - 0.5 * height)), int(above), int(min(b[0] for b in beside) - 2), int(below[1])]
+        if space[2] <= space[0] or space[3] <= space[1]:
+            continue
+        grey = image.crop(space).convert("L")
+        if grey.crop((grey.width - 1, 0, grey.width, grey.height)).getextrema()[0] < 128:
+            continue                                # it goes on to the right: a frame or a rule
+        dark = grey.reduce(3).point(lambda v: 255 if v < 128 else 0)
+        ink = dark.getbbox()
+        if ink is None:
+            continue
+        rows = [dark.crop((0, y, dark.width, y + 1)).getbbox() is not None for y in range(ink[1], ink[3])]
+        if "0" * (len(rows) // 5 + 1) in "".join("01"[row] for row in rows):     # the marks of a list, not one letter
+            continue
+        box = [space[0] + 3 * ink[0], space[1] + 3 * ink[1], space[0] + 3 * ink[2], space[1] + 3 * ink[3]]
+        if DROP_CAP_SIZE * height <= box[3] - box[1] <= 12 * height and box[0] - below[0] <= height:
+            found.append(box)
+    return found, height
+
+
+def _read_drop_caps(words, image_path, read):
+    """``words`` with each enlarged first letter joined to the word it opens. The letter is read by
+    itself and the page once more without it; one that cannot be read changes nothing. ``read(path,
+    *options)`` runs the engine."""
+    with Image.open(image_path) as opened:
+        image = opened.convert("RGB")
+    boxes, height = _find_drop_caps(words, image)
+    letters = []
+    with tempfile.TemporaryDirectory() as folder:
+        for x0, y0, x1, y1 in boxes:
+            frame = (x0 - 6, y0 - 6, x1 + 6, y1 + 6)
+            letter = image.crop(frame).convert("L")
+            paper = letter.histogram().index(max(letter.histogram()))
+            letter = ImageOps.expand(letter.point(lambda v: 255 if v > 0.8 * paper else v), 40, 255)
+            small = letter.resize((max(1, round(letter.width * 88 / letter.height)), 88), Image.LANCZOS)
+            path = Path(folder) / "letter.png"
+            # as a word of its own; else, smaller, as one sign: each reads letters that the other misses
+            for picture, mode in ((letter, "8"), (small, "10")):
+                picture.save(path)
+                seen = read(path, "--psm", mode)
+                if len(seen) == 1 and re.fullmatch(r"[^\W\d_]", seen[0]["text"]) and seen[0]["text"].isupper():
+                    letters.append((seen[0], [x0, y0, x1, y1]))
+                    image.paste((paper,) * 3, frame)
+                    break
+        if not letters:
+            return words
+        path = Path(folder) / "page.png"
+        image.save(path)
+        again = read(path)
+        if len(again) < 0.9 * len(words):
+            return words
+        words = again
+    for seen, box in letters:
+        starts = {}
+        for w in words:
+            starts.setdefault(_line_key(w), w)
+        beside = [w for w in starts.values() if w["pixel_bbox"][1] < box[3]
+                  and w["pixel_bbox"][3] > box[1] and -height <= w["pixel_bbox"][0] - box[2] <= 2 * height]
+        if not beside:
+            continue
+        first = min(beside, key=lambda w: w["pixel_bbox"][1])
+        near = first["pixel_bbox"]
+        first_box = [box[0], min(box[1], near[1]), max(box[2], near[2]), max(box[3], near[3])]
+        if _stands_alone(seen["text"], first["text"], words):
+            words.insert(words.index(first), dict(first, text=seen["text"], confidence=seen["confidence"],
+                                                  pixel_bbox=[float(v) for v in box]))
+        else:
+            first.update(text=seen["text"] + first["text"], pixel_bbox=[float(v) for v in first_box],
+                         confidence=min(seen["confidence"], first["confidence"]))
+    return words
+
+
+def _stands_alone(letter, rest, words):
+    """Whether the letter is a word ("A man") and not the start of one ("A|lthough"). The page tells
+    when it has either form; else what cannot open a word ("lthough", "t") belongs to the letter."""
+    letter, rest = letter.lower(), re.match(r"\w*", rest.lower()).group(0)
+    if letter not in "aioyà" or len(rest) < 2:
+        return False
+    known = {part for w in words for part in re.findall(r"\w+", w["text"].lower())}
+    if letter + rest in known:
+        return False
+    return bool(re.match(r"[^aeiouyàâéèêëîïôûù]?h?r?l?[aeiouyàâéèêëîïôûù]", rest))
 
 
 def _reconstruct_text_and_spans(words, pdf_width, pdf_height, image_width, image_height):
@@ -229,8 +344,14 @@ def _ocr_page(pdf_path, page, tess_language, tesseract_path, tessdata_dir, timeo
         )
 
     tsv_text = (result.stdout or b"").decode("utf-8", errors="replace")
+    def read(path, *options):
+        again = _run_tesseract_tsv(tesseract_path, path, tess_language, tessdata_dir, timeout, *options)
+        return _parse_tsv((again.stdout or b"").decode("utf-8", errors="replace")) if again.returncode == 0 else []
+
     try:
         words = _parse_tsv(tsv_text)
+        with contextlib.suppress(subprocess.TimeoutExpired, OSError):
+            words = _read_drop_caps(words, image_path, read)
     except ValueError:
         return _error_page_result(
             page, image_path, image_hash, image_width, image_height, warnings,

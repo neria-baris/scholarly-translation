@@ -584,6 +584,8 @@ class MirrorTests(unittest.TestCase):
         self.assertFalse(cp.should_mirror("auto", "ja", "he"))      # manga already reads right to left
         self.assertFalse(cp.should_mirror("no", "es", "he"))
         self.assertTrue(cp.should_mirror("yes", "ja", "he"))
+        self.assertFalse(cp.should_mirror("auto", "en", "he", True))     # a manga already translated into English
+        self.assertTrue(cp.should_mirror("auto", "ja", "he", False))
         with self.assertRaises(cp.ComicPipelineError):
             cp.should_mirror("sideways", "es", "he")
 

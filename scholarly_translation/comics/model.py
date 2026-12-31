@@ -118,9 +118,15 @@ def _character_lines(notebook, with_target):
     return "\n".join(lines) or "(none yet)"
 
 
-def recognition_prompt(image, candidates, source_language, notebook):
+def reads_right_to_left(source_language, right_to_left=None):
+    """The comic's reading direction: as the user said, else by its language (a manga that was already
+    translated into English is still read from right to left)."""
+    return source_language in RIGHT_TO_LEFT_SOURCES if right_to_left is None else right_to_left
+
+
+def recognition_prompt(image, candidates, source_language, notebook, right_to_left=None):
     """Vision prompt for the recognition call: the page with numbered candidate marks."""
-    if source_language in RIGHT_TO_LEFT_SOURCES:
+    if reads_right_to_left(source_language, right_to_left):
         direction = "This is a manga: pages and balloons are read from right to left, panels from top to bottom."
         order_rule = "Number entries in manga order: panels right to left then top to bottom, and inside a panel the right/upper balloon first."
     else:

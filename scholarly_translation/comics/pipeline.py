@@ -287,6 +287,7 @@ class _Context:
         self.review_unit, self.recheck = review_unit, recheck
         self.editor = None
         self.placement_check = False
+        self.right_to_left = None        # None: by the source language
         # reading the page (recognition, re-reading, sign location, placement) may use its own model
         self.recognizer_role = RECOGNIZER_ROLE if RECOGNIZER_ROLE in configuration.models else ROLE
         comic_review.parse_scope(review_unit)
@@ -734,7 +735,7 @@ def make_room(regions):
     separate_regions(regions, key="room")
 
 
-def should_mirror(mirror, source_language, target_code):
+def should_mirror(mirror, source_language, target_code, right_to_left=None):
     """``auto``: mirror the page when a left-to-right comic is translated into a right-to-left
     language, so the panel grid is read right to left too (never for manga, already RTL)."""
     if mirror in (True, "yes"):
@@ -743,7 +744,7 @@ def should_mirror(mirror, source_language, target_code):
         return False
     if mirror != "auto":
         raise ComicPipelineError("mirror must be auto, yes or no")
-    return target_languages.load(target_code).rtl and source_language not in comic_model.RIGHT_TO_LEFT_SOURCES
+    return target_languages.load(target_code).rtl and not comic_model.reads_right_to_left(source_language, right_to_left)
 
 
 def _fit_region(stages, region, font, rtl, size, mirror=False):
@@ -957,7 +958,7 @@ def recognise_page(ctx, stages, number, name, image, raw, source_language, targe
                 candidates.append(candidate)
             except records.ComicRecordError:
                 page["warnings"].append("invalid_candidate:%d" % (i + 1))
-        prompt = comic_model.recognition_prompt(image, candidates, source_language, notebook)
+        prompt = comic_model.recognition_prompt(image, candidates, source_language, notebook, ctx.right_to_left)
         parsed = ctx.call(
             RECOGNITION_STAGE, prompt, lambda result: comic_model.parse_recognition(result.text, len(candidates)),
             dict(base_deps, stage=comic_model.RECOGNITION_VERSION, marks=len(candidates)),
@@ -1442,13 +1443,14 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
               pages=None, notebook_path=None, adapter_factory=None, stages=None, progress=None, sleep=None,
               mirror="auto", review=True, configuration=None, review_unit="page", recheck=True,
               edit_art_text=False, edit_budget_usd=1.0, edit_quality="medium", edit_client=None,
-              placement_check=False, incremental=False, stop=None):
+              placement_check=False, incremental=False, stop=None, right_to_left=None):
     """Translate a comic into ``out_dir`` and return the validated comic dict.
 
     ``incremental`` (the application): every finished page is saved with the notebook as it stood
     and is not made again by a later run; the next page is read while the current one is translated;
     the work ends when the budget does; PDF, CBZ and review page are left to the caller.
-    ``stop(pages so far)`` is asked before each page: true ends the run there."""
+    ``stop(pages so far)`` is asked before each page: true ends the run there.
+    ``right_to_left`` is the comic's reading direction when its language does not tell it."""
     if model not in ("mock", "configured"):
         raise ComicPipelineError("model must be mock or configured")
     try:
@@ -1456,7 +1458,7 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
     except target_languages.TargetLanguageError as exc:
         raise ComicPipelineError(str(exc)) from None
     pack = target_languages.load(target_code)
-    mirror = should_mirror(mirror, source_language, target_code)
+    mirror = should_mirror(mirror, source_language, target_code, right_to_left)
     out = Path(out_dir)
     stages = stages or default_stages()
     sleep = sleep or time.sleep
@@ -1493,6 +1495,7 @@ def run_comic(input_path, out_dir, source_language, target_code, model="mock", m
                            review_unit, recheck)
             ctx.shared_cap = _settled_cap(store, comic_id, ctx.shared_cap)
             ctx.placement_check = placement_check
+            ctx.right_to_left = right_to_left
             if edit_art_text:
                 ctx.editor = comic_edit.SignEditor(out / ".state", edit_client or _openai_image_client(),
                                                    edit_budget_usd, edit_quality)

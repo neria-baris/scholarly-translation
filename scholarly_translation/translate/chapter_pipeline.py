@@ -1826,8 +1826,9 @@ def detect_risk_triggers(record, profile=None):
 def _correction_prompt(record, issues):
     return (localize('Correct ONLY the supplied {{T:TARGET}} unit for the grounded material issues. ')
             + ('Change only what the issues '
-            'require, together with what grammar then requires of the words around the change (gender, number, '
-            'and a definite article written once, also before a quoted word), and keep the rest of '
+            'require, together with the words that must agree with what you changed (its adjectives, verbs and '
+            'pronouns in gender and number, and a definite article written once, also before a quoted word); a word '
+            'that refers to someone or something else stays as it is. Keep the rest of '
             'current_hebrew character for character; keep every name and term form '
             'unless an issue concerns it. Preserve all other meaning, numbers, references, footnote marks, formulae '
             'and terminology, and add no dash (— or –) the source lacks. A unit may begin or end mid-sentence where '

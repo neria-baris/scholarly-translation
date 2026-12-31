@@ -1,3 +1,11 @@
+# Current state - SCANNED-DROP-CAPS, DIALOGUE-MARKS and READING-DIRECTION done, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/manga_and_french_article.md, second part. Enlarged first letters are read on scanned pages; French quotation marks become Hebrew over several paragraphs and inside one another; the manga window has a tick box for right-to-left reading; the correction prompt was tried with Luna and made sharper.
+Paid (Luna): about 0.017 USD. Not tried with a real model: Japanese comics. Not checked: installer and updater of 1.0.3.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 (recommended: 1.0.2 stops on a dropped footnote mark); a small Luna run on Japanese pages; replace or forget the refused key saved in the app; whether to merge `thorough` into `checked`; 23 old upload folders.
+Next action: on the user's word, publish 1.0.3 by the recipe of 1.0.2 (run_history).
+
+---
 # Current state - MANGA and FRENCH-ARTICLE done, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/manga_and_french_article.md. French article: drop cap joined to its word, note 1 and its mark recognised, Hebrew quotation marks, a correction prompt that asks for agreement. Manga: a real free Japanese volume, eight pages marked by hand, three run through the whole program with hand-written Hebrew; seven defects of erasing fixed.
 No paid call was made. Not tried with a real model: Japanese comics, the new correction prompt.
