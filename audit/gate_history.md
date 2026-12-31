@@ -785,3 +785,6 @@ Whole suite in 16 parts: all passed. Simulation on two books: replacing Zé as p
 
 ## 2026-12-31T17:36:04Z | Names that are also ordinary words | software acceptance PASS
 Whole suite in 16 parts: all passed. The rule was run on 751 names of three books and found 17.
+
+## 2026-12-31T17:45:05Z | Part of a name in a review remark; a passage of Gagner corrected | software acceptance PASS
+Whole suite in 16 parts: all passed. Merge: only one file of the EPUB changed, tags equal, counts of eight names equal.

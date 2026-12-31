@@ -1,3 +1,12 @@
+# Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/meaning_review.md, point 10 and its last section. A name that is also an ordinary word is pointed in the name table and never replaced as text; a remark that quotes part of a bound name is held too. The start of chapter XII of Gagner la guerre was reviewed by GPT-6.2 Sol, read and merged into the existing translation (ignored by Git; backup in outputs/french-fantasy-queue/backup-before-meaning-review).
+Paid: 0.2389 USD of the approved 0.50.
+Not tested with a real model: the new sentence on pointing names, a whole book with the check. Known: about one automatic correction in twelve was poor, two broke the grammar; the saved job of Gagner still lacks the 13 paragraphs that only its complete EPUB has.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 only on the user's word; whether to check the rest of Gagner.
+Next action: none pending; if the user wants the rest of the book checked, state a ceiling first (about 6.5 USD expected).
+
+---
 # Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/meaning_review.md. An optional check, off by default: GPT-6.2 Sol reviews each unit against the source, unambiguous corrections are put in place without a model, and a wrong title or term is corrected once in the whole book; names of people, places and organizations are never changed, only suggested in the notes of the book. New books translate epithets by meaning. The catalogue has the new Anthropic models, GPT-6.2 Sol and GPT-6.1 Terra.
 Paid: 0.6512 USD (6.2 Sol, audit/contracts/reviewer_comparison.md, third trial): 8 of 11 known errors against 7, 224 remarks against 78.

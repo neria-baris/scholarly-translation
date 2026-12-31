@@ -1375,3 +1375,6 @@ The meaning check only suggests another form for a person's, place's or organiza
 
 ## 2026-12-31T17:36:04Z | Names that are also ordinary words
 A name such as Zé (written like the word for this) is pointed in the name table, and correcting it never replaces the ordinary word: the translator corrects it unit by unit. No paid call for the code.
+
+## 2026-12-31T17:45:05Z | Part of a name in a review remark; a passage of Gagner corrected
+A remark that quotes only part of a bound source name is held as a name. Paid: 0.2389 USD (GPT-6.2 Sol, Luna) for four units, merged into the existing translation after reading.

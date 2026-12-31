@@ -30,3 +30,9 @@ User decision 2026-12-31: build it, off by default. Evidence: audit/contracts/re
     source lacks the name. It is then never replaced as text: the translator corrects it unit by unit (the price is shown first), and
     within a longer name (Di Nebbé) only the ordinary word is left alone. In three books this finds זה, מת, שמש, מוזר, דק, קיר, ארץ and 10
     more of 751 names; two or three of them (Ciudalia, Kekon) are real names, corrected rightly but not for free.
+
+**First passage of a real book** (31.12.2026, start of chapter XII of Gagner la guerre, four units, 0.2389 USD of the approved 0.50):
+Sol 6.2 made 149 remarks; 9 on names or name-like terms were held, 139 put in place without a model and 1 by Luna. Read beside the
+source: about 12 were poor and were rewritten by hand, two of them broke the grammar where they met the rest of the sentence, which
+the recheck did not report. One changed the name of an inn because the remark quoted only part of the source name; `alters_name` now
+holds that too. The four units were merged into the saved job and the complete EPUB (60 paragraphs, all tags and names as before).
