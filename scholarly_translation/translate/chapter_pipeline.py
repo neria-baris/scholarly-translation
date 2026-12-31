@@ -11,6 +11,7 @@ import time
 from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
+from difflib import SequenceMatcher
 from functools import partial
 from pathlib import Path
 from . import book_notebook as bn
@@ -152,6 +153,28 @@ def _correction_version(record, reason, issues):
     return {'text': record['target_text'], 'reason': reason,
             'severity': max((i['severity'] for i in issues), key=_SEVERITY_RANK.__getitem__)}
 
+def _keep_words(before, after, issues):
+    """A model's correction ``after`` of ``before``, with the words put back that it left out although no
+    issue quotes them: it writes the whole unit anew, and may skip a few words on the way. One word next
+    to a quoted place may go with it ("\u05d0\u05ea"), and a word that only moved is not lost."""
+    # shortcut: words left out inside or beside words that also changed are not told apart; only the recheck sees them.
+    spans = [i.get('translation_span') for i in issues]
+    if any(not span or span not in before for span in spans):
+        return after        # what an unlocated issue asked for is not known
+    asked = [(m.start(), m.end()) for span in spans for m in re.finditer(re.escape(span), before)]
+    quoted = lambda word: any(start < word.end() and word.start() < end for start, end in asked)
+    a, b = (list(re.finditer(r'\w+', text)) for text in (before, after))
+    old, new = ([m.group() for m in words] for words in (a, b))
+    lost = Counter(old) - Counter(new)
+    for tag, i, end, j, _ in reversed(SequenceMatcher(None, old, new, autojunk=False).get_opcodes()):
+        if (tag != 'delete' or not any(lost[w] and len(w) > 1 for w in old[i:end]) or any(map(quoted, a[i:end]))
+                or end - i == 1 and any(map(quoted, a[max(i - 1, 0):end + 1]))):
+            continue
+        after = (after[:b[j - 1].end() if j else 0]
+                 + before[a[i - 1].end() if i else 0:a[end].start() if end < len(a) else len(before)]
+                 + after[b[j].start() if j < len(b) else len(after):])
+    return after
+
 def _undo_worse_correction(job, record, recheck, structure, glossary):
     """Bring back the text before the last correction when the recheck finds, in words that
     correction introduced, an issue graver than everything it fixed. An equal one is no reason:
@@ -195,7 +218,8 @@ def _run_term_corrections(job, structure, configuration, store, journal, hard, m
                     {'unit_id': uid, 'term': row['source']}, adapter_factory, tail)
             def apply(result):
                 job['local_replays'] = job.get('local_replays', 0) + int(result[1])
-                set_corrected_term(job, record, result[0][uid]['translation'])
+                set_corrected_term(job, record, _keep_words(record['target_text'],
+                    _clean(job, record['source_text'], result[0][uid]['translation']), [row['issue']]))
                 job['revision'] += 1
                 row['unit_ids'].remove(uid)
                 save()
@@ -588,15 +612,28 @@ def _meaning_quote(selection, definition, prompt, cap, record, first):
 def _apply_anchored(job, record, issues, sent, structure, glossary):
     """Replace each span of the meaning review in place, without a model, where it stands exactly once, as
     whole words and apart from the others. Returns ``(issues left for the translator, keys sent)``."""
-    marks = lambda value: len(re.findall('[\u05f4"\u201c\u201d\u201e\u00ab\u00bb]', value))
+    quotes = '[\u05f4"\u201c\u201d\u201e\u00ab\u00bb]'
+    marks, words = lambda value: len(re.findall(quotes, value)), lambda value: re.findall(r'\w+', value)
+    opening, closing = re.compile(r'(?:%s|[\u2014\u2013]\s+)*' % quotes), re.compile(quotes + '*$')
+    def as_in_text(issue):
+        """A quotation mark more or less leaves its pair open: the marks and the speech dash around the span stay."""
+        span, new = issue['translation_span'] or '', issue['suggested_correction']
+        if marks(span) == marks(new):
+            return new
+        if words(span) == words(new):
+            return span         # only another style of quotation: nothing to correct
+        return opening.match(span).group() + closing.sub('', opening.sub('', new, count=1)) + closing.search(span).group()
     text, reviewed = record['target_text'], {
         _issue_key(i) for i in (record.get('review') or {}).get('issues') or []}
     prefix = '[והבכלמש]{0,3}' if target_languages.current().hebrew_prefixes else ''
+    style = [i for i in issues if _issue_key(i) in reviewed and i['translation_span'] != i['suggested_correction']
+             and as_in_text(i) == i['translation_span']]
+    issues, sent = [i for i in issues if i not in style], sent | {_issue_key(i) for i in style}
     places = []
     for issue in issues:
         span = issue.get('translation_span')
-        if _issue_key(issue) not in reviewed or text.count(span) != 1 or marks(span) != marks(issue['suggested_correction']):
-            continue        # a quotation mark more or less leaves its pair open
+        if _issue_key(issue) not in reviewed or text.count(span) != 1 or marks(span) != marks(as_in_text(issue)):
+            continue
         start = text.index(span)
         end = start + len(span)
         before, after = re.search(r'\w*$', text[:start]).group(), text[end:end + 1]
@@ -607,7 +644,7 @@ def _apply_anchored(job, record, issues, sent, structure, glossary):
     if not places:
         return issues, sent
     for start, end, issue in sorted(places, key=lambda p: p[0], reverse=True):
-        text = text[:start] + issue['suggested_correction'] + text[end:]
+        text = text[:start] + as_in_text(issue) + text[end:]
     done = [issue for _, _, issue in places]
     record['target_versions'].append(_correction_version(record, 'anchored_correction', done))
     record['target_text'] = _clean(job, record['source_text'], text)
@@ -1514,7 +1551,8 @@ def _run_cross_window(job, groups, structure, glossary, configuration, profile, 
         def apply(result):
             job['local_replays'] = job.get('local_replays', 0) + int(result[1])
             record['target_versions'].append(_correction_version(record, 'cross_chapter_correction', material))
-            record['target_text'] = _clean(job, record['source_text'], result[0][uid]['translation'])
+            record['target_text'] = _keep_words(record['target_text'], _clean(
+                job, record['source_text'], result[0][uid]['translation']), material)
             record['findings'] = _unit_findings(record['source_text'], record['target_text'], record['source_language'],
                                                 job, structure, glossary, uid)
             job['revision'] += 1
@@ -2898,7 +2936,8 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                             {'unit_id': uid, 'issues': material}, adapter_factory, held)
                     def apply(result):
                         record['target_versions'].append(_correction_version(record, 'bounded_model_correction', material))
-                        record['target_text'] = _clean(job, record['source_text'], result[0][uid]['translation'])
+                        record['target_text'] = _keep_words(record['target_text'], _clean(
+                            job, record['source_text'], result[0][uid]['translation']), material)
                         record['findings'] = _unit_findings(record['source_text'], record['target_text'],
                                                             record['source_language'], job, structure, glossary, uid)
                         record['correction_done'], record['correction_pending_recheck'] = True, True

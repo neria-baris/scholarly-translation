@@ -47,5 +47,14 @@ it; it was put back. `alters_name` now ignores capital letters. Unit 171 was not
 0.8642 with the 14 units before it. "Main d'Argent" is an epithet with a meaning, not a proper name: it is now translated in all its
 17 places, in the name table and in the notebook; "Eirin" stays. The user's rule (no automatic change of full or personal names) does
 not cover epithets.
-Known gap: Luna rewrites the whole unit when a remark cannot be put in place by the program, and a few words lost there pass both the
-recheck and the omission check, which looks for whole paragraphs or a much shorter unit (unit 172).
+Found there: Luna rewrites the whole unit when a remark cannot be put in place by the program, and lost a few words of unit 172, which
+passed the recheck and the omission check (it looks for whole paragraphs or a much shorter unit).
+
+11. **Fewer corrections by a model, and no lost words** (user, same day). All 18 remarks of the chapter that went to Luna did so only
+    because their quotation marks differed from the text's. The marks and the speech dash of the text now stay and only the words are
+    replaced; a remark that differs in quotation marks alone is dropped. Whatever a model still corrects (also in the ordinary review,
+    the cross-chapter check and a corrected term) is compared with the text before it: words it left out, quoted by no remark, are put
+    back without a call (`_keep_words`). Nothing is put back when a remark cannot be located, when a word only moved, or for one word
+    next to a quoted place; words lost inside other changed words are not told apart.
+    Replayed offline: 549 corrections of the chapter, none left for a model, the lost words of unit 172 back; of 545 ordinary corrections
+    in saved books one would differ, by a pronoun; 408 with a remark that is not located are left as the model wrote them.

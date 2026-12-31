@@ -1384,3 +1384,6 @@ Paid: 0.7965 USD of the approved 1.00 (GPT-6.2 Sol, Luna), 14 units, read and me
 
 ## 2026-12-31T19:01:09Z | Gagner: unit 171 and the epithet Main d'Argent
 Paid: 0.0677 USD (GPT-6.2 Sol, Luna), 0.8642 of the approved 1.10 for the rest of the chapter. The epithet translated in 17 places. No code changed.
+
+## 2026-12-31T19:17:24Z | Corrections keep the text's quotation marks and lose no words
+A remark that differs in quotation marks no longer goes to a model; words a model left out of its correction are put back. No paid call.

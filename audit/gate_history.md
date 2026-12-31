@@ -794,3 +794,6 @@ Whole suite in 16 parts (temp folder on X:): all passed. Merge: 170 paragraphs, 
 
 ## 2026-12-31T19:01:09Z | Gagner: unit 171 and the epithet Main d'Argent | software acceptance PASS
 Merge: 12 paragraphs, tags equal; the epithet 17 of 17 places in the saved job and in the EPUB, none left.
+
+## 2026-12-31T19:17:24Z | Corrections keep the text's quotation marks and lose no words | software acceptance PASS
+Whole suite in 16 parts: all passed. Replay: 549 corrections, 0 left for a model; 545 ordinary corrections, 1 differs.

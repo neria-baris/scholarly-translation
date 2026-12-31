@@ -132,10 +132,28 @@ class AnchorTests(unittest.TestCase):
             for text, span in (('מט, אמר. מט!', 'מט'), ('הספרים נפלו', 'ספר'), ('אין כאן דבר', 'חסר')):
                 record, left = self.corrected(text, (span, 'שח'))
                 self.assertEqual((record['target_text'], left), (text, [span]))
-            record, left = self.corrected('״בוא,״ אמר.', ('בוא,״', 'לך,'))          # it would leave a quotation open
-            self.assertEqual(left, ['בוא,״'])
+            record, left = self.corrected('״בוא,״ אמר.', ('בוא,״ אמר', 'לך, ענה'))    # it would leave a quotation open
+            self.assertEqual(left, ['בוא,״ אמר'])
             record, left = self.corrected('הלך והסוס נפל', ('סוס', 'חמור'))     # a prefix letter is not another word
             self.assertEqual((record['target_text'], left), ('הלך והחמור נפל', []))
+
+    def test_the_quotation_marks_of_the_text_stay_and_are_no_reason_to_ask_a_model(self):
+        with unittest.mock.patch.object(pipeline, '_unit_findings', return_value=[]):
+            record, left = self.corrected('״מה חשבת?״ אמר. ״בוא!״', ('״מה חשבת?״', '— מה אתה מעלה בדעתך?'), ('בוא!״', 'לך!'))
+            self.assertEqual((record['target_text'], left), ('״מה אתה מעלה בדעתך?״ אמר. ״לך!״', []))
+            record, left = self.corrected('״הוא שלח אותך?״ אמר.', ('״הוא שלח אותך?״', '— הוא שלח אותך?'))
+            self.assertEqual((record['target_text'], left, record['target_versions']), ('״הוא שלח אותך?״ אמר.', [], []))
+
+    def test_words_that_a_model_left_out_of_its_correction_are_put_back(self):
+        before = '״מה יש לי להפסיד?״ לחש בחיוך כואב. ״הוא שלח אותך.״ הספר נפל, והיא ראתה את הכלב הגדול.'
+        keep = lambda after, *spans: pipeline._keep_words(before, after, [{'translation_span': s} for s in spans])
+        fixed = before.replace('שלח', 'שיגר')
+        self.assertEqual(keep('״מה יש לי להפסיד? — הוא שיגר אותך.״ הספר נפל, והיא ראתה את הכלב הגדול.', 'שלח'), fixed)
+        self.assertEqual(keep(fixed.replace(' והיא ראתה את הכלב הגדול', ''), 'שלח'), fixed)            # the end of the unit
+        for after, span in ((before.replace(' לחש בחיוך כואב', ''), 'לחש בחיוך כואב'),                  # what was asked for
+                            (before.replace('את הכלב', 'כלב'), 'הכלב'), (before.replace('הספר נפל', 'נפל הספר'), 'שלח'),
+                            (before.replace('שלח', 'שיגר'), 'שילח')):
+            self.assertEqual(keep(after, span), after)
 
     def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self):
         table = {'entries': [{'source': "L'autoursier", 'aliases': [], 'hebrew': 'צייד העקבים', 'kind': 'title', 'origin': 'prepass'}]}
