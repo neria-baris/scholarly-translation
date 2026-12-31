@@ -6298,9 +6298,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 802,
+   "lines": 805,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "489449428b694444b436be72074b67af41efb59c39076a16ec896480d1ad3e95"
+   "sha256": "93b504bdcdf0601f20e0e0355a8870f394defe636468edfed316042cb273f263"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6340,9 +6340,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1392,
+   "lines": 1395,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "942cbe2e1a06ed36d337c21958bbaef172156f1dba148e53ab00b34dae1abb57"
+   "sha256": "02c72f343df6b6a6fd01097d4b7a111ae17ee52f8f8f126d35036500f8c85fe5"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -7848,7 +7848,7 @@
    "kind": "python",
    "lines": 3061,
    "purpose": "Chapter planning and bounded, journalled execution. All outputs are drafts.",
-   "sha256": "cbbc059fcc63de2032301188b3744a1f053fb248b45d006e2266b6893ae8ccd4"
+   "sha256": "cd32a5ccd4a9205405865eef13fabe8274c8eb31610c85474bf18e9c6c2a1c6c"
   },
   "scholarly_translation/translate/context_strategy.py": {
    "kind": "python",
@@ -8766,7 +8766,7 @@
    "kind": "python",
    "lines": 324,
    "purpose": "",
-   "sha256": "67be4773df0a3988bbd857680d53d49dcd4133352d37b4963f9222ed2f41ee83"
+   "sha256": "16cff63c3e7a29c2d0b76e71b545b9a838008f08e9f95fdd575bff6d41b30b42"
   },
   "tests/translate/test_context_strategy.py": {
    "kind": "python",
@@ -101806,5 +101806,5 @@
    "invokes": []
   }
  },
- "sources_digest": "3cf5f0cf8a674ac5270c394d8cafc1762eaca4ccc19f50cf018abc329fd59a56"
+ "sources_digest": "1512e9c21f4908363eae59166ec87618fc17afbda113ffee04f87d31699ce3ec"
 }
