@@ -2,6 +2,7 @@
 from copy import deepcopy
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scholarly_translation.learning.contracts import LearningError, source_hash
 from scholarly_translation.learning.service import LearningService
@@ -72,6 +73,18 @@ class FrontmatterTests(unittest.TestCase):
         self.assertEqual(notebook, expected)
         context, _ = surrounding_context(plans, 1, 100000)
         self.assertNotIn('כל הזכויות', context)
+
+    def test_skipped_chapters_are_not_saved_one_by_one(self):
+        saves = []
+        for chapters in (3, 9):
+            with tempfile.TemporaryDirectory() as folder:
+                service = LearningService(folder)
+                service._add_source(butterfly_book('butterflies', chapters))
+                with patch.object(service, '_save', wraps=service._save) as save:
+                    service.start('butterflies', 1, configuration(), ProposalAdapter(service).factory,
+                                  background=False, skip_initial_chapters=chapters - 1)
+                saves.append(save.call_count)
+        self.assertEqual(saves[0], saves[1])
 
     def test_invalid_counts_do_not_claim_session(self):
         for count in (-1, 3, True, '1', 1.5, None):

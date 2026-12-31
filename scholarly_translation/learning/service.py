@@ -575,8 +575,7 @@ class LearningService:
                             chunk, recap = passthrough(job['plans'][index], session['language'])
                             job['chunks'].append(chunk)
                             job['proposals'].append({'chunk_id': chunk['plan_id'], 'recap': recap})
-                            self._save()
-                            continue
+                            continue    # made again from the plan if lost; saved with the next passage
                         catalog = effective_catalog(load_catalog(session['language'], version=session['catalog_version']),
                                                     session.get('vocabulary', []), job['chunks'])
                         if job['current_plan'] is None:

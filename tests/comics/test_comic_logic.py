@@ -92,10 +92,22 @@ class BalloonTests(unittest.TestCase):
         sound = snapped(open_page, [165, 104, 270, 140], "UMPF!", kind="sfx")
         self.assertEqual(self.measured(open_page, sound)[0]["kind"], "sfx")
 
-    def test_a_shorter_text_that_only_cuts_a_word_is_refused(self):
+    def test_a_caption_does_not_cover_the_text_of_a_balloon(self):
+        def item(kind, bbox, box):
+            return {"bbox": bbox, "layout": {"style": kind, "box": box, "lines": [{"y": box[1]}]}}
+        balloon = item("bubble", [50, 100, 150, 200], [50, 100, 150, 200])
+        sound = item("subtitle", [60, 60, 120, 90], [60, 96, 120, 116])
+        cp.clear_captions([sound, balloon])
+        self.assertEqual((sound["layout"]["box"], sound["layout"]["lines"][0]["y"]), ([60, 36, 120, 56], 36))
+        above = item("bubble", [50, 20, 150, 58], [50, 20, 150, 58])
+        sound = item("subtitle", [60, 60, 120, 90], [60, 96, 120, 116])
+        cp.clear_captions([sound, balloon, above])                      # no free place: as it was
+        self.assertEqual(sound["layout"]["box"], [60, 96, 120, 116])
+
+    def test_a_shorter_text_that_only_cuts_a_word_is_not_used(self):
         answer = json.dumps({"translations": [{"id": "a", "text": "טמגו"}]}, ensure_ascii=False)
-        with self.assertRaisesRegex(model.ComicModelError, "middle of a word"):
-            model.parse_shorten(answer, ["a"], "he", {"a": "טמגוצ'י! בורחים"})
+        present = {"a": "טמגוצ'י! בורחים"}
+        self.assertEqual(model.parse_shorten(answer, ["a"], "he", present), present)
 
     def test_a_kanji_given_back_untranslated_stays_as_drawn(self):
         image = drawn_page(((100, 60, 520, 340), (190, 120), ["PODEMOS LANZAR"]))

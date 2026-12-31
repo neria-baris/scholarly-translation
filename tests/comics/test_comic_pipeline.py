@@ -192,6 +192,7 @@ class InputTests(TempCase):
     def test_pages_spec(self):
         self.assertEqual(cp.parse_pages("1-3,8"), {1, 2, 3, 8})
         self.assertEqual(cp.parse_pages("2-4,9", 5), {2, 3, 4})
+        self.assertEqual(cp.parse_pages("4-9999999999999", 5), {4, 5})     # never counts to the end of it
         self.assertIsNone(cp.parse_pages(None))
         for bad in ("a", "3-1", "0", "1-"):
             with self.assertRaises(cp.ComicPipelineError):
@@ -505,6 +506,25 @@ class ConfiguredTests(TempCase):
                      "dependencies_json": json.dumps({"inputs": {"page": 1, "attempt": 2}})})
         self.assertEqual(ctx._first_cap("s", "p", {"page": 1}, 8000, "translator"), 8000)
         self.assertEqual(ctx._first_cap("s", "p", {"page": 2}, 8000, "translator"), 8000 + 16384)
+
+    def test_a_small_budget_leaves_out_the_room_for_reasoning(self):
+        ctx = self.reasoning_context(SimpleNamespace(job_steps=lambda job: []))
+        ctx.store = SimpleNamespace(status=lambda job: {"list_estimated_spent_usd": 0.0, "held_usd": 0.0,
+                                                        "stopped": False})
+        caps, affordable = [], [10000]
+
+        def controlled(job, role, stage, prompt, configuration, cap, *rest):
+            caps.append(cap)
+            if cap > affordable[0]:
+                raise cp.TranslationBudgetError("persistent list-price reservation limit reached")
+            return "answer", False
+        with mock.patch.object(cp.chapter_pipeline, "_controlled", controlled):
+            self.assertEqual(ctx.call("s", "p", None, {}, 8000, "translator"), "answer")
+            self.assertEqual(caps, [8000 + 16384, 8000])
+            affordable[0] = 100
+            with self.assertRaises(cp.TranslationBudgetError):
+                ctx.call("s", "p", None, {}, 8000, "translator")
+        self.assertTrue(ctx.stopped)
 
     def test_rerun_with_a_model_of_another_output_limit(self):
         self.run_comic(FakeConfigured())

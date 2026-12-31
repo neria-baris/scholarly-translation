@@ -110,7 +110,7 @@ def parse_pages(spec, total=None):
         last = int(match.group(2) or first)
         if first < 1 or last < first:
             raise ComicPipelineError("bad page range %r" % part)
-        pages.update(range(first, last + 1))
+        pages.update(range(first, (last if total is None else min(last, total)) + 1))
     if total is not None:
         pages = {p for p in pages if p <= total}
         if not pages:
@@ -388,9 +388,10 @@ class _Context:
         """One controlled call with the automatic retry rule: a failed, truncated or invalid answer
         is resent (a new attempt number gives a new identity) while this failure row has cost less
         than AUTO_ACCEPT_BELOW_USD and is shorter than AUTO_ACCEPT_MAX_STREAK; otherwise it raises.
-        A cut-off answer is resent with twice the room."""
+        A cut-off answer is resent with twice the room; a first attempt whose room for reasoning is
+        more than the budget has left is sent without that room."""
         dependencies = json.loads(json.dumps(dependencies))      # as the journal returns them
-        cap = self._first_cap(stage, prompt, dependencies, wanted_cap, role)
+        cap = first = self._first_cap(stage, prompt, dependencies, wanted_cap, role)
         base, failures, attempt, skipped, waits = self.spent(), 0, 0, 0, 0
         while True:
             deps = dict(dependencies, attempt=attempt) if attempt else dict(dependencies)
@@ -404,6 +405,9 @@ class _Context:
             except _FATAL:
                 raise
             except TranslationBudgetError as exc:
+                if "reservation limit" in str(exc) and wanted_cap < cap == first:
+                    cap = wanted_cap
+                    continue
                 failures += 1
                 # A stop left by an earlier failed call (e.g. a rerun) is lifted under the same rule.
                 if failures > AUTO_ACCEPT_MAX_STREAK or not self.release_stop(base):
@@ -439,7 +443,7 @@ class _Context:
                     # the separate recognition model keeps failing at the provider: read the rest of
                     # the run with the translator's model instead of waiting on it
                     self.recognizer_role = role = ROLE
-                    cap = self._first_cap(stage, prompt, dependencies, wanted_cap, role)
+                    cap = first = self._first_cap(stage, prompt, dependencies, wanted_cap, role)
                     attempt += 1
                     continue
                 delay = 0 if invalid else AUTO_RETRY_DELAYS[min(failures, len(AUTO_RETRY_DELAYS)) - 1]
@@ -758,6 +762,23 @@ def _fit_region(stages, region, font, rtl, size, mirror=False):
         region["warnings"].append("overflow")
     else:
         region["translation"]["status"] = "ok"
+
+
+def clear_captions(regions):
+    """A sound's caption that would cover another text goes above its lettering instead of under it."""
+    boxes = [(r, r["layout"]["box"]) for r in regions if r.get("layout") and not r.get("skip_layout")]
+
+    def free(region, box):
+        return not any(other is not region and box[0] < b[2] and b[0] < box[2] and box[1] < b[3] and b[1] < box[3]
+                       for other, b in boxes)
+    for region, box in boxes:
+        if region["layout"]["style"] == "subtitle" and not free(region, box):
+            up = box[3] - region["bbox"][1] + 4
+            higher = [box[0], box[1] - up, box[2], box[3] - up]
+            if higher[1] >= 0 and free(region, higher):
+                box[:] = higher             # the layout's own list
+                for line in region["layout"]["lines"]:
+                    line["y"] -= up
 
 
 def is_art_text(region):
@@ -1276,6 +1297,7 @@ def finish_page(ctx, stages, page, image, source_language, target_code, mirror=F
                         continue
                     region["translation"]["text"] = shorter[region["region_id"]]
                     _fit_region(stages, region, font, pack.rtl, image.size, mirror)
+        clear_captions(page["regions"])
         rendered = _render(stages, image, page["regions"], mirror, ctx.editor, pack, _locator(ctx, page),
                            source_language)
         page["mirrored"] = mirror

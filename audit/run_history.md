@@ -1342,3 +1342,6 @@ User approved the retry with the key in OPENAI_API_KEY (ceiling 0.50 USD). Torre
 
 ## 2026-12-30T23:14:00Z | COMICS-BALLOONS
 Second paid run of Torrezno pages 3,37-40 with Luna, own reading, environment key: 5/5 pages in about 2.5 minutes, 0.0249 USD, no failed call. Offline: the saved answers of the first run and the forty saved pages measured by the old and the new code. Whole suite at 61a7ee0: ten parts, 1887 tests, all OK, 1 skipped.
+
+## 2026-12-31T06:06:12Z | EDGE-CASES and the Sol reading of five comic pages
+Real files through every route with the real server and a fake model that also fails (contract audit/contracts/edge_cases.md); ten defects fixed, one test each. Paid: Torrezno pages 3,37-40 read by Sol and translated by Luna, 0.2305 USD of an approved 0.40 (Sol 0.2146, Luna 0.0159). The job's own budget was set to 0.67 because calls an empty account refused had been held as possible charges (0.27); they were not billed.

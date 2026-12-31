@@ -29,6 +29,12 @@ class TriggerTests(unittest.TestCase):
     def test_japanese_unit_is_flagged_as_context_dependent(self):
         self.assertEqual(self.tokens("定理3は成り立つ。", "ja", "japanese_context_dependence"), ["定理3は成り立つ。"])
 
+    def test_a_finding_without_a_place_in_the_source_is_a_flag_too(self):
+        # A footnote mark the model dropped, put back at the end of its unit: stopped the whole job.
+        found = detect_risk_triggers({"text": "Plain words.[^1]", "warnings": []}, "en",
+                                     [{"type": "note_mark_relocated", "unit_id": "u1"}])
+        self.assertEqual([t["type"] for t in found], ["formal_finding"])
+
     def test_ocr_warning_and_draft_findings_become_flags(self):
         unit = {"text": "Theorem 3 holds here.", "warnings": ["low_confidence"]}
         findings = [{"type": kind, "source_char_start": 0, "source_char_end": 7, "source_token": "Theorem"}

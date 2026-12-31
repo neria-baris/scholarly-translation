@@ -1,3 +1,12 @@
+# Current state - EDGE-CASES done, Sol reading tried on five comic pages, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/edge_cases.md. Real files went through every route of the program with the real server and a fake model that also fails in every known way (no cost). Ten defects fixed, one test each; the worst: a footnote mark the model dropped stopped every document with a review ("check your connection"), since 2026-10-06 and in 1.0.2.
+Sol reading of Torrezno pages 3,37-40: 0.2305 USD (Luna 0.025). Clearly better on dense and hand-lettered balloons. Source, Luna, Sol side by side: outputs/comics/trial-window/compare-sol (ignored by Git).
+Not tried with a real model: everything but those comic pages; no real Japanese comic.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: a list of small paid runs with a ceiling; release 1.0.3; replace or forget the refused key saved in the app; whether to merge `thorough` into `checked`; 23 old upload folders.
+Next action: on the user's yes to the paid runs, make them within the ceiling; then ask about 1.0.3 (recipe of 1.0.2 in run_history).
+
+---
 # Current state - COMICS-BALLOONS done, the five pages translated again and better, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/comics_screen.md, section COMICS-BALLOONS. The texts are measured from the drawn balloons (detect.Balloons), not from the model's boxes alone.
 Second paid run of Torrezno pages 3,37-40 (Luna, 0.0249 USD, about two and a half minutes). Source, first result and new result side by side: outputs/comics/trial-window/compare-2 (ignored by Git).

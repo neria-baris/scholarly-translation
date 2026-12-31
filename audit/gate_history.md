@@ -752,3 +752,6 @@ Compared by eye with the source. Dialogue is readable and in the right order. De
 
 ## 2026-12-30T23:14:00Z | COMICS-BALLOONS | software acceptance PASS
 Compared by eye with the source and the first result. Fixed: source letters in about ten balloons, the empty balloon of page 39, the cut and the missing text of page 37, the copyright sign, cries captioned outside their balloon. The new tests fail on the old code. Left: single letters on pages 37, 38, 39 and 40, the ends of three credit lines on page 3; misreadings by Luna on page 39. On the forty saved pages: a few pen strokes beside a balloon lost on pages 11 and 39. The square beside a kanji on page 37 was fixed after the run and is checked by a test only. Japanese not tested.
+
+## 2026-12-31T06:06:12Z | EDGE-CASES and the Sol reading of five comic pages | software acceptance PASS
+Documents, comics and learning edge cases pass after the fixes, including a whole novel of 349 units with no call sent twice. Sol reads dense and hand-lettered balloons clearly better than Luna (page 39 whole, 'iconoclastas' right, no reversed sentence), at about 4.6 cents a page against 0.5; a few letters, invented signs explained in footnotes and one mistranslation by Luna remain.

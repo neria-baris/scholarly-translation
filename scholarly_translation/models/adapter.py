@@ -168,6 +168,8 @@ REJECTION_RETRY_DELAYS = (2.0, 8.0, 20.0)
 MAX_RETRY_AFTER_SECONDS = 60.0
 
 
+# Events OpenAI streams before the model has written anything.
+_BEFORE_OUTPUT = ("response.created", "response.queued", "response.in_progress")
 _NOT_CONNECTED = ("ConnectError", "ConnectTimeout")
 
 
@@ -188,7 +190,11 @@ def _rejected_unprocessed(exc):
 
 
 def _refused(exc):
-    return getattr(exc, "status_code", None) in (401, 403) or getattr(exc, "code", None) == "insufficient_quota"
+    """A bad key, a missing permission or an account without credit. OpenAI may say the last as an
+    event inside the stream (no HTTP status); Anthropic says it only in the message of a 400."""
+    return (getattr(exc, "status_code", None) in (401, 402, 403)
+            or "insufficient_quota" in (getattr(exc, "code", None), getattr(exc, "type", None))
+            or "credit balance is too low" in str(exc))
 
 
 def _failure_kind(exc):
@@ -390,8 +396,9 @@ class OpenAITextGenerationAdapter(TextGenerationAdapter):
             def attempt(progress):
                 if self._max_output_tokens > 8192 and callable(getattr(client.responses, 'stream', None)):
                     with client.responses.stream(**payload) as stream:
-                        for _event in stream:
-                            progress["received"] = True
+                        for event in stream:
+                            if getattr(event, "type", None) not in _BEFORE_OUTPUT:
+                                progress["received"] = True
                             if time.monotonic() - start > self._max_wall_seconds:
                                 raise TimeoutError('generation wall limit')
                         return stream.get_final_response()

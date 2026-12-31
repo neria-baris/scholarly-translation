@@ -85,6 +85,28 @@ class RejectionRetryTests(unittest.TestCase):
                 self.adapter(error, openai_response()).generate("p", "gpt-6-luna")
             self.assertEqual((self.create.sent, self.slept), (1, []))
 
+    def test_an_empty_account_reported_inside_the_stream_stops_at_once(self):
+        error = type("APIError", (Exception,), {"code": "credit_balance_exhausted", "type": "insufficient_quota"})
+
+        class Stream:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def __iter__(self):
+                yield SimpleNamespace(type="response.created")
+                yield SimpleNamespace(type="response.in_progress")
+                raise error("no credit")
+
+        client = SimpleNamespace(responses=SimpleNamespace(stream=lambda **payload: Stream(), create=None))
+        with self.assertRaises(ProviderRefusedError):
+            OpenAITextGenerationAdapter(client=client, max_output_tokens=16384).generate("p", "gpt-6-luna")
+        for message in (StatusError(402), Exception("Your credit balance is too low to access the Anthropic API.")):
+            with self.assertRaises(ProviderRefusedError):
+                self.adapter(message, openai_response()).generate("p", "gpt-6-luna")
+
     def test_connection_that_never_opened_is_resent(self):
         for name in ("ConnectError", "ConnectTimeout"):
             result = self.adapter(not_connected(name), openai_response()).generate("p", "gpt-6-luna")

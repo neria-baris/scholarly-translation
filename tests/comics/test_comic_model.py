@@ -349,7 +349,8 @@ class ShortenTests(unittest.TestCase):
         raw = json.dumps({"translations": [{"id": ids[1], "text": "בספרייה!"}]}, ensure_ascii=False)
         self.assertEqual(cm.parse_shorten(raw, [ids[1]], "he", {ids[1]: items[0]["text"]}), {ids[1]: "בספרייה!"})
         longer = json.dumps({"translations": [{"id": ids[1], "text": items[0]["text"] + " עוד"}]}, ensure_ascii=False)
-        for raw in (longer, json.dumps({"translations": []}), json.dumps({"translations": [{"id": "x", "text": "ש"}]})):
+        self.assertEqual(cm.parse_shorten(longer, [ids[1]], "he", {ids[1]: items[0]["text"]}), {ids[1]: items[0]["text"]})
+        for raw in (json.dumps({"translations": []}), json.dumps({"translations": [{"id": "x", "text": "ש"}]})):
             with self.assertRaises(cm.ComicModelError):
                 cm.parse_shorten(raw, [ids[1]], "he", {ids[1]: items[0]["text"]})
 

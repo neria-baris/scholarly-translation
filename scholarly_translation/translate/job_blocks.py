@@ -67,7 +67,8 @@ def _unresolved_anomaly(status):
 
 def _budget_options(status):
     hard = status["hard_list_usd"]
-    suggested = [round(hard * factor, 2) for factor in (1.25, 1.5, 2.0)]
+    least = math.floor(hard * 100) + 1      # whole cents; a tiny budget rounds to itself or to zero
+    suggested = sorted({max(round(hard * factor * 100), least) / 100 for factor in (1.25, 1.5, 2.0)})
     return ([_option("raise_budget", "העלאת התקציב ל־$%.2f" % value, value) for value in suggested]
             + [_option("raise_budget", "תקציב אחר (בדולרים)", input_kind="usd")])
 
@@ -96,7 +97,8 @@ def diagnose(job, store, journal):
         s["stage"] in (_NOTEBOOK_STAGE, _NAME_TABLE_STAGE, _CROSS_QA_STAGE)
         or s["stage"] == _VISION_STAGE and job["settings"].get("ocr_review") == "off"))]
     details = {"spent_usd": status["list_estimated_spent_usd"], "budget_usd": status["hard_list_usd"],
-               "calls": status["attempted_calls"], "max_calls": status["max_calls"]}
+               "calls": status["attempted_calls"], "max_calls": status["max_calls"],
+               "completed": journal.count(job_id, "completed")}
     uncertain = store.uncertain_calls(job_id)
     if uncertain:
         call = uncertain[0]
@@ -175,15 +177,15 @@ def diagnose(job, store, journal):
     return None
 
 
-def _auto_row(job, calls):
-    """The automatic decisions at the end of ``job["decisions"]`` that form one row
-    ending at ``calls`` attempted calls (no other call reserved in between)."""
+def _auto_row(job, completed):
+    """The automatic decisions at the end of ``job["decisions"]`` that form one row: no step was
+    completed since the first of them (calls that run together fail together, so the number of
+    calls in between says nothing)."""
     row = []
     for decision in reversed(job.get("decisions", [])):
-        if not decision.get("auto") or calls - decision.get("calls", 0) > 1:
+        if not decision.get("auto") or decision.get("completed") != completed:
             break
         row.append(decision)
-        calls = decision.get("calls", 0)
     return row
 
 
@@ -202,7 +204,7 @@ def auto_decision(job, store, journal):
         option = "accept_and_retry"
     else:
         return None
-    row = _auto_row(job, store.status(job["job_id"])["attempted_calls"])
+    row = _auto_row(job, block["details"]["completed"])
     accepted = sum(c.get("charged_usd") or 0.0 for d in row for c in d.get("accepted_charges", []))
     now = sum(c["held_usd"] if c["known_usd"] is None else c["known_usd"] for c in store.uncertain_calls(job["job_id"]))
     if accepted + now >= AUTO_ACCEPT_BELOW_USD or len(row) >= AUTO_ACCEPT_MAX_STREAK:
@@ -212,8 +214,7 @@ def auto_decision(job, store, journal):
 
 def auto_retry_delay(job):
     """Seconds to wait before resending after the automatic decision just recorded."""
-    last = job["decisions"][-1]
-    position = len(_auto_row(job, last.get("calls", 0))) - 1
+    position = len(_auto_row(job, job["decisions"][-1].get("completed"))) - 1
     return AUTO_RETRY_DELAYS[min(max(position, 0), len(AUTO_RETRY_DELAYS) - 1)]
 
 
@@ -315,7 +316,7 @@ def apply_decision(job, store, journal, option_id, value=None, auto=False):
         if type(amount) not in (int, float) or isinstance(amount, bool) or not math.isfinite(amount) \
                 or amount <= block["details"]["budget_usd"]:
             raise BlockDecisionError("יש להזין תקציב גבוה מהתקציב הנוכחי.")
-        amount = round(float(amount), 2)
+        amount = float(amount)
         try:
             settings["budget_usd"] = store.user_raise_limits(job_id, hard_list_usd=amount)["hard_list_usd"]
         except RuntimeControlsError:
@@ -328,7 +329,7 @@ def apply_decision(job, store, journal, option_id, value=None, auto=False):
                 "value": settings.get("budget_usd") if option_id == "raise_budget" else offered[option_id].get("value"),
                 "accepted_charges": accepted}
     if auto:
-        decision.update(auto=True, calls=block["details"]["calls"])
+        decision.update(auto=True, completed=block["details"]["completed"])
     job.setdefault("decisions", []).append(decision)
     job["error"] = None
     return job

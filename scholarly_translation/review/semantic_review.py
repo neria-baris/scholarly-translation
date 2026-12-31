@@ -173,14 +173,8 @@ def detect_risk_triggers(unit, source_language, draft_findings, reading_origin=N
     if ocr_hits:
         triggers.append(_trigger("ocr_source_uncertainty", 0, len(text), ",".join(ocr_hits)))
     for finding in draft_findings:
-        if finding["type"] == "unapproved_loaded_term":
-            triggers.append(_trigger(
-                "unapproved_loaded_term", finding["source_char_start"], finding["source_char_end"],
-                finding["source_token"],
-            ))
-        else:
-            triggers.append(_trigger(
-                "formal_finding", finding["source_char_start"], finding["source_char_end"],
-                finding["source_token"],
-            ))
+        kind = "unapproved_loaded_term" if finding["type"] == "unapproved_loaded_term" else "formal_finding"
+        # Not every finding names a place in the source (a note mark put back at the end of its unit).
+        triggers.append(_trigger(kind, finding.get("source_char_start"), finding.get("source_char_end"),
+                                 finding.get("source_token")))
     return triggers

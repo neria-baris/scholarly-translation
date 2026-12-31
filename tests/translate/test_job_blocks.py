@@ -305,6 +305,18 @@ class JobBlocksTests(unittest.TestCase):
             self.fail(RuntimeError("connection lost"))
             self.assertIsNone(job_blocks.auto_decision(self.job, self.store, self.journal))
 
+    def test_calls_that_failed_together_do_not_start_a_new_row(self):
+        # Reviews run side by side: each round of failures reserved several calls, so the row (and with
+        # it the limits on count and cost) started again every time.
+        rounds = [{"auto": True, "completed": 4} for _ in range(3)]
+        self.assertEqual(len(job_blocks._auto_row({"decisions": rounds}, 4)), 3)
+        self.assertEqual(job_blocks._auto_row({"decisions": rounds}, 5), [])      # a step was completed since
+
+    def test_a_tiny_budget_is_offered_a_higher_one(self):
+        for hard, values in ((0.0005, [0.01]), (0.01, [0.02]), (0.02, [0.03, 0.04]), (2.0, [2.5, 3.0, 4.0])):
+            offered = [o["value"] for o in job_blocks._budget_options({"hard_list_usd": hard}) if "value" in o]
+            self.assertEqual(offered, values)
+
     def test_automatic_retries_wait_longer_each_time_in_a_row(self):
         delays = []
         for _ in range(len(job_blocks.AUTO_RETRY_DELAYS) + 1):

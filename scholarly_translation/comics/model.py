@@ -538,15 +538,14 @@ def shorten_prompt(image, page, overflowing, target_code):
 
 def parse_shorten(text, ids, target_code, current=None, kinds=None, sources=None):
     """Validator for the shorten answer: exactly ``ids``, non-empty target-script text; when
-    ``current`` (id -> present text) is given the new text must not be longer.
-    Returns ``{id: text}``."""
+    ``current`` (id -> present text) is given, it stays for a rewrite that is longer or only stops
+    in the middle of a word (asking again gives the same). Returns ``{id: text}``."""
     data = _object(text, "shorten")
     result = {}
     for item in _translations(data, list(ids), target_code, kinds, False, sources):
-        if current and len(item["text"]) > len(current[item["id"]]):
-            _fail("%s: the rewrite is longer than the current text" % item["id"])
-        if current and re.match(re.escape(item["text"]) + r"[\w'\u05f3]", current[item["id"]]):
-            _fail("%s: the rewrite stops in the middle of a word" % item["id"])
+        if current and (len(item["text"]) > len(current[item["id"]])
+                        or re.match(re.escape(item["text"]) + r"[\w'\u05f3]", current[item["id"]])):
+            item["text"] = current[item["id"]]
         result[item["id"]] = item["text"]
     return result
 

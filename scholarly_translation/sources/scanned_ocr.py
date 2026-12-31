@@ -36,6 +36,7 @@ VISION_STAGE = "ocr-vision"              # journal/budget stage of the review ca
 DISAGREEMENT_RATIO = 0.6                 # word-sequence similarity below this is surfaced
 VISION_IMAGE_LONG_EDGE = 1800            # page image sent to the model (JPEG)
 OCR_PAGE_TIMEOUT_SECONDS = 90.0
+NO_TEXT_MARK = "[NO TEXT]"               # the answer for a blank page or a picture (an empty one counts as a failure)
 _LANGUAGE_NAMES = {"en": "English", "fr": "French", "ja": "Japanese"}
 _FENCE_RE = re.compile(r"^```[A-Za-z]*\s*|\s*```$")
 _HEBREW_RE = re.compile(r"[֐-׿]")
@@ -185,12 +186,14 @@ def vision_output_cap(entry, max_output_tokens):
 
 
 def parse_vision_text(raw_text):
-    """Validator for the reviewer's answer: non-empty source-language page text."""
+    """Validator for the reviewer's answer: source-language page text, or the mark of a page without any."""
     if not isinstance(raw_text, str):
         raise ValueError("vision review returned no text")
     text = _FENCE_RE.sub("", raw_text.replace("\r\n", "\n").strip()).strip()
     if not text:
         raise ValueError("vision review returned an empty page")
+    if text == NO_TEXT_MARK:
+        return {"text": ""}
     letters = sum(ch.isalpha() for ch in text)
     if letters and len(_HEBREW_RE.findall(text)) / letters > 0.3:
         raise ValueError("vision review answered in Hebrew instead of transcribing the source")

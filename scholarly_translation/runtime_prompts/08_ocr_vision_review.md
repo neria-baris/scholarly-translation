@@ -13,6 +13,7 @@ Rules:
 - Write footnote reference marks as printed (superscript digits or symbols).
 - If a word or symbol cannot be read, write [?] in its place. Never guess silently and never invent text.
 - Ignore pictures and decorations; transcribe only text and formulas.
+- If the page has no text at all (a blank page or only a picture), output exactly [NO TEXT].
 
 Output only the page text. No commentary, no explanations, no code fences.
 

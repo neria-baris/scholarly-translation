@@ -272,8 +272,8 @@ def extract_document(path, language="auto"):
         if hebrew:
             raise DocumentDraftError(hebrew) from None
         raise DocumentDraftError(f"לא ניתן לקרוא את הקובץ: {exc}") from None
-    except pdf_extract.ExtractionError as exc:
-        raise DocumentDraftError(f"לא ניתן לקרוא את הקובץ: {exc}") from None
+    except pdf_extract.ExtractionError:
+        raise DocumentDraftError("לא ניתן לפתוח את קובץ ה־PDF. ייתכן שהוא פגום, ריק או מוגן בסיסמה.") from None
     if len(document.pages) > MAX_PAGES:
         raise DocumentDraftError(f"המסמך מוגבל כרגע ל־{MAX_PAGES:,} עמודים/פרקים.")
     total_chars = sum(len(p.source_text or "") for p in document.pages)
@@ -294,6 +294,8 @@ def structure_from_document(document, unit_policy=None, ocr_bundle=None):
     if not structure["units"]:
         if kind == "epub":
             raise DocumentDraftError("קובץ ה־EPUB אינו מכיל טקסט הניתן לתרגום.")
+        if ocr_bundle:
+            raise DocumentDraftError("לא נמצא טקסט בעמודי ה־PDF, גם אחרי זיהוי הטקסט (OCR).")
         raise DocumentDraftError("ה־PDF מכיל עמודים סרוקים ללא טקסט. נדרש OCR לפני התרגום.")
     return structure
 
@@ -389,7 +391,7 @@ def _write_json(path, value):
     # as a zero-filled job.json, and the job then disappears from the library.
     temp = path.with_suffix(".tmp")
     with temp.open("w", encoding="utf-8") as handle:
-        handle.write(json.dumps(value, ensure_ascii=False, indent=2))
+        handle.write(json.dumps(value, ensure_ascii=False))     # no indent: ten times slower on a whole book
         handle.flush()
         os.fsync(handle.fileno())
     for attempt in range(20):
@@ -944,7 +946,7 @@ class DocumentJobs:
             if type(expected_revision) is not int or expected_revision != job["revision"]:
                 raise DocumentDraftError("המסמך השתנה. רעננו את התוצאה לפני שמירה.")
             (self._folder(job_id) / f"revision-{job['revision']}.json").write_text(
-                json.dumps(job, ensure_ascii=False, indent=2), encoding="utf-8")
+                json.dumps(job, ensure_ascii=False), encoding="utf-8")
             term_correction.apply_correction(job, plan)
             if job.get("term_corrections") and job["status"] == "completed":
                 job["status"], job["stage_label"] = "paused", "ממתין לתיקון מונח"
@@ -1219,7 +1221,7 @@ class DocumentJobs:
             raise DocumentDraftError("יש להזין טקסט תקין עד 30,000 תווים למקטע.")
         folder = self._folder(job_id)
         revision = job["revision"] + 1
-        (folder / f"revision-{job['revision']}.json").write_text(json.dumps(job, ensure_ascii=False, indent=2), encoding="utf-8")
+        (folder / f"revision-{job['revision']}.json").write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
         unit_record = job["units"][unit_index]
         unit_record["target_text"], unit_record["human_edited"] = target_text, True
         unit_record['review_stale'] = True

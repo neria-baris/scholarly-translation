@@ -138,6 +138,8 @@ class UnitTests(unittest.TestCase):
 
     def test_vision_text_validator(self):
         self.assertEqual(scanned_ocr.parse_vision_text("```\nPage text\n```")["text"], "Page text")
+        self.assertEqual(scanned_ocr.parse_vision_text("[NO TEXT]\n")["text"], "")     # a blank page is no failure
+        self.assertIn(scanned_ocr.NO_TEXT_MARK, scanned_ocr.PROMPT_PATH.read_text(encoding="utf-8"))
         for bad in ("", "   ", None, "זה תרגום לעברית של העמוד כולו"):
             with self.assertRaises(ValueError):
                 scanned_ocr.parse_vision_text(bad)
