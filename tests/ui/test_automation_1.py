@@ -69,6 +69,11 @@ class ModelCatalogTests(unittest.TestCase):
         )
         self.assertFalse(small["long_context_applied"])
         self.assertTrue(big["long_context_applied"])
+        # Claude Haiku 5.5 has its own step: five times every rate above 100,000 input tokens.
+        at, above = (model_catalog.estimate_cost("anthropic", "claude-haiku-5-5", {"input": n, "output": 1000})["cost_usd"]
+                     for n in (100_000, 100_001))
+        self.assertAlmostEqual(at, 0.0105)
+        self.assertAlmostEqual(above, 0.0525, places=5)
         self.assertEqual(big["rates_per_million"]["input"], 2.0 * 2.0)
         self.assertEqual(big["rates_per_million"]["output"], 10.0 * 1.5)
 

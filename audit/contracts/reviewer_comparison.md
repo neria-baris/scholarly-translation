@@ -35,3 +35,21 @@ Decision proposed: one unit a request stays.
 - **Names and terms must not be corrected in one unit.** "autoursier" is bound as "צייד העקבים" in the name table of La Horde (63 times);
   the two corrected units got two different new names. The same holds for "cyclotheisme". Such a remark belongs to the name table
   and to every occurrence in the book.
+
+## Third trial (same day): GPT-6.2 Sol on the same nine passages
+User request, ceiling 1.12 USD. Paid: 0.6512 USD (6.1 Sol: 0.5725). Same prompt, medium reasoning, same list price.
+
+| | 6.1 Sol | 6.2 Sol |
+|---|---|---|
+| Known errors found, of 11 | 7 | 8 |
+| Remarks | 78 | 224 (73 MAJOR or CRITICAL, 151 MINOR) |
+| Remarks at a place the other marked too | 63 | 63 |
+| First reviews of a whole Gagner, chapter text cached | about 5.1 USD | about 6.5 USD |
+
+- New among the known ones: "frileuses" and "deconcerta". Lost: "cocus", which 6.1 had found. Neither can object to "Main d'Argent",
+  and neither saw the dropped "des Etourdis".
+- Read beside the source by the conductor (not blind, not counted one by one): most remarks are right; roughly 25 to 30 are shades
+  or taste, and about 8 would make the text worse (a changed dialogue mark in one line of an exchange, a too literal image).
+- Free check of the anchored correction on both sets: of 78 remarks 75 are replaced in place, 2 are the name "autoursier", 1 goes to
+  the translator; of 224, 212 are replaced, 3 are names, 9 go to the translator. "Flottilles", lost by Luna, stays.
+Decision: 6.2 Sol is the meaning reviewer. Not tested: the new sentences of the prompt about exact spans, and a whole book.

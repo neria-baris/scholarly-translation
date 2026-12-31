@@ -10,6 +10,12 @@ every cache key stay as they were): claude-haiku-4-5, from Anthropic's
 current model table -- $1 input / $5 output per MTok, 200K context, 64K
 output; cache reads 0.1x and 5m/1h cache writes 1.25x/2x input. Haiku 4.5
 takes no effort setting; this project sends it no thinking parameter.
+Added 2026-12-31 the same way: gpt-6.2-sol
+(https://developers.openai.com/api/docs/models/gpt-6.2-sol), at the rates and limits of gpt-6.1-sol, and
+gpt-6.1-terra; from https://platform.claude.com/docs/en/about-claude/pricing: claude-fable-5-2,
+claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5 (dearer above 100,000 input tokens). The cache-read
+rate of claude-sonnet-5-5 was corrected from 0.20 to the 0.10 of that page; the version stays, because it is
+part of the local cache's keys.
 
 Rates are standard USD list price per 1,000,000 tokens as verified on
 ``CATALOG_VERSION``'s date. This module performs no network call and holds
@@ -53,6 +59,10 @@ class ModelPricing:
     rates_per_million: dict
     reasoning_values: tuple = ()
     long_context: bool = False
+    # Above ``[0]`` input tokens the whole request costs ``[1]`` times the input and ``[2]`` times the output rate.
+    long_rates: tuple = (LONG_CONTEXT_INPUT_TOKENS, LONG_CONTEXT_INPUT_MULTIPLIER, LONG_CONTEXT_OUTPUT_MULTIPLIER)
+    # The provider's own effort of a model that always thinks and that this project sends no effort to.
+    own_effort: str | None = None
     # The project's default effort when the user picks none; must be one of reasoning_values.
     default_reasoning: str | None = None
 
@@ -73,10 +83,52 @@ _CATALOG = {
         reasoning_values=("low", "medium", "high", "xhigh", "max"), long_context=True,
         default_reasoning="medium",  # user decision 2026-11-05
     ),
+    ("openai", "gpt-6.2-sol"): ModelPricing(
+        provider="openai", model="gpt-6.2-sol",
+        context_window=1_050_000, max_output_tokens=128_000,
+        rates_per_million={"input": 2.0, "output": 10.0, "cached": 0.10, "cache_write": 2.50},
+        reasoning_values=("low", "medium", "high", "xhigh", "max"), long_context=True,
+        default_reasoning="medium",
+    ),
+    ("openai", "gpt-6.1-terra"): ModelPricing(
+        provider="openai", model="gpt-6.1-terra",
+        context_window=1_050_000, max_output_tokens=128_000,
+        rates_per_million={"input": 1.0, "output": 5.0, "cached": 0.05, "cache_write": 1.25},
+        reasoning_values=("none", "low", "medium", "high", "xhigh", "max"), long_context=True,
+        default_reasoning="medium",
+    ),
+    ("anthropic", "claude-fable-5-2"): ModelPricing(
+        provider="anthropic", model="claude-fable-5-2",
+        context_window=1_000_000, max_output_tokens=128_000,
+        rates_per_million={"input": 8.0, "output": 40.0, "cached": 0.20,
+                            "cache_write": 10.0, "cache_write_1h": 16.0},
+        own_effort="high",
+    ),
+    ("anthropic", "claude-opus-5-6"): ModelPricing(
+        provider="anthropic", model="claude-opus-5-6",
+        context_window=1_000_000, max_output_tokens=128_000,
+        rates_per_million={"input": 4.0, "output": 20.0, "cached": 0.20,
+                            "cache_write": 5.0, "cache_write_1h": 8.0},
+        own_effort="medium",
+    ),
+    ("anthropic", "claude-sonnet-5-6"): ModelPricing(
+        provider="anthropic", model="claude-sonnet-5-6",
+        context_window=1_000_000, max_output_tokens=128_000,
+        rates_per_million={"input": 2.0, "output": 10.0, "cached": 0.10,
+                            "cache_write": 2.50, "cache_write_1h": 4.0},
+        own_effort="medium",
+    ),
+    ("anthropic", "claude-haiku-5-5"): ModelPricing(
+        provider="anthropic", model="claude-haiku-5-5",
+        context_window=1_000_000, max_output_tokens=128_000,
+        rates_per_million={"input": 0.10, "output": 0.50, "cached": 0.01,
+                            "cache_write": 0.125, "cache_write_1h": 0.20},
+        long_context=True, long_rates=(100_000, 5.0, 5.0), own_effort="medium",
+    ),
     ("anthropic", "claude-sonnet-5-5"): ModelPricing(
         provider="anthropic", model="claude-sonnet-5-5",
         context_window=1_000_000, max_output_tokens=128_000,
-        rates_per_million={"input": 2.0, "output": 10.0, "cached": 0.20,
+        rates_per_million={"input": 2.0, "output": 10.0, "cached": 0.10,
                             "cache_write": 2.50, "cache_write_1h": 4.0},
         reasoning_values=(), long_context=False,
     ),
@@ -196,9 +248,8 @@ def estimate_cost(provider, model, token_usage, *, custom_rates=None):
         return None
     uncached = input_tokens - cached - cache_write - cache_write_1h
 
-    apply_long = bool(long_context and input_tokens > LONG_CONTEXT_INPUT_TOKENS)
-    input_mult = LONG_CONTEXT_INPUT_MULTIPLIER if apply_long else 1.0
-    output_mult = LONG_CONTEXT_OUTPUT_MULTIPLIER if apply_long else 1.0
+    apply_long = bool(long_context and input_tokens > entry.long_rates[0])
+    input_mult, output_mult = entry.long_rates[1:] if apply_long else (1.0, 1.0)
     effective_rates = {
         "input": rates["input"] * input_mult,
         "output": rates["output"] * output_mult,

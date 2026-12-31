@@ -44,6 +44,10 @@ class ReasoningCapTests(unittest.TestCase):
     def test_implicit_defaults_match_adapter_and_legacy_none_is_unchanged(self):
         luna = model_settings.build_configuration({"translator": LUNA}).models["chapter_qa"]
         sol = model_settings.build_configuration({"translator": dict(LUNA, model="gpt-6.1-sol")}).models["chapter_qa"]
+        # A Claude model that always thinks needs the same room, though no effort is sent to it.
+        sonnet = model_settings.build_configuration({"translator": {
+            "source": "catalog", "provider": "anthropic", "model": "claude-sonnet-5-6"}}).models["chapter_qa"]
+        self.assertEqual(pipeline._review_cap(sonnet, 2), pipeline._review_cap(sol, 2))
         # Implicit defaults (user decision 2026-11-05): Luna low, Sol medium.
         self.assertEqual(pipeline._review_cap(luna, 2), pipeline._review_cap(
             replace(luna, capabilities=replace(luna.capabilities, reasoning="low")), 2))

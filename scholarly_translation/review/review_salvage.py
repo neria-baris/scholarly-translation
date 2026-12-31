@@ -42,9 +42,10 @@ def recheck_saved_reviews(job, journal):
     chapter_of = {uid: index for index, ids in enumerate(job.get("chapter_groups") or []) for uid in ids}
     saved = {}
     for step in journal.job_steps(job["job_id"]):
-        if step["stage"] in (_REVIEW_STAGE, _QA_STAGE) and step["raw_json"]:
+        stage = step["stage"].replace(cp.MEANING_ROLE, "semantic_reviewer")
+        if stage in (_REVIEW_STAGE, _QA_STAGE) and step["raw_json"]:
             inputs = json.loads(step["dependencies_json"]).get("inputs", {})
-            saved[(step["stage"], tuple(inputs.get("ids") or ()), inputs.get("targets"))] = step["identity"]
+            saved[(stage, tuple(inputs.get("ids") or ()), inputs.get("targets"))] = step["identity"]
 
     def answer(stage, records):
         identity = saved.get((stage, tuple(r["unit_id"] for r in records),

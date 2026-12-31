@@ -1366,3 +1366,6 @@ Luna: 0.0027 + 0.0367 USD, approved by the user
 
 ## 2026-12-31T16:14:46Z | PARAGRAPH-FORM and SHORT-NAMES
 The first request of a new EPUB is a form with a field for every paragraph; an omission only the recheck reports is corrected once more; a review remark that lengthens a short name is not sent. 87 segments of the second Jade City translation corrected without a model. Paid: 0.1298 USD (Luna, form comparison) and 0.6599 USD (Luna and Sol, reviewer comparison), both approved by the user.
+
+## 2026-12-31T17:02:31Z | MEANING-REVIEW and new models
+Optional check by GPT-6.2 Sol (off by default), corrections in place by exact span, a wrong name corrected once in the whole book; catalogue entries for six new models. Paid: 0.6512 USD for the 6.2 Sol trial of nine passages.

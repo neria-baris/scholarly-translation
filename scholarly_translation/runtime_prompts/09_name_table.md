@@ -24,6 +24,7 @@ Task:
 - "gender": decide from the text: female, male, plural, none (not a person or no gender), or unknown.
 - "kind": character, person, place, organization, title, work, term or other.
 - Real people, places, works and terms that have an established {{T:TARGET}} form must use it. Otherwise transliterate names by sound, consistently; translate terms and titles into {{T:TARGET}}.
+- A nickname or epithet made of ordinary words is translated by its meaning, never by its sound, also beside a personal name: in "Harald Silverhand" the first word is transliterated and the second translated.
 {{T:NAMES_DISTINCTNESS}}
 {{T:NAMES_NIQQUD}}
 {{T:NAMES_FIELD_LINE}}

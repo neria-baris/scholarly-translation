@@ -1,3 +1,12 @@
+# Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/meaning_review.md. An optional check, off by default: GPT-6.2 Sol reviews each unit against the source, unambiguous corrections are put in place without a model, and a wrong name or term is corrected once in the whole book. New books translate epithets by meaning. The catalogue has the new Anthropic models, GPT-6.2 Sol and GPT-6.1 Terra.
+Paid: 0.6512 USD (6.2 Sol, audit/contracts/reviewer_comparison.md, third trial): 8 of 11 known errors against 7, 224 remarks against 78.
+Not tested with a real model: a whole book with the check, the new prompt sentences on exact spans. Known, older: on a phone the estimate table widens the page.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 only on the user's word. Approved: GPT-6.1 Terra (0.60 USD) and Claude Sonnet 5.6 (1.40 USD) on the same nine passages.
+Next action: record that comparison in audit/contracts/reviewer_comparison.md.
+
+---
 # Current state - PARAGRAPH-FORM and SHORT-NAMES done, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/paragraph_form.md. The first request of a new EPUB is a form with a required field for every paragraph (strict schema at OpenAI); an omission that only the recheck reports is corrected once more. A review remark that lengthens a short name is not sent. Names in the second Jade City translation corrected. Both library translations of Jade City are complete.
 Paid: 0.1298 USD (Luna) for the form comparison; 0.6599 USD (Luna, Sol) for the reviewer comparison, audit/contracts/reviewer_comparison.md: Sol found 7 of 11 known errors, Luna 2; 0.2793 USD for the chapter window (30% cheaper, 30% fewer errors found) and the correction by Luna (78 of 78 remarks applied).

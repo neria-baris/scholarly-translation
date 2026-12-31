@@ -17,7 +17,8 @@ def review_reasoning_headroom(selection):
     effort = getattr(capabilities, "reasoning", None)
     entry = resolve("openai", getattr(selection, "model", ""))
     if effort is None:
-        effort = default_reasoning(entry) or "none"
+        always = resolve("anthropic", getattr(selection, "model", ""))
+        effort = default_reasoning(entry) or (always and always.own_effort) or "none"
     if effort not in REASONING_HEADROOM:
         raise ValueError("unsupported review reasoning effort")
     if entry and effort not in entry.reasoning_values:

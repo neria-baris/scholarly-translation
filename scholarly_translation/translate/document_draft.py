@@ -53,6 +53,7 @@ from ..core.formal_checks import run_formal_checks
 from ..export.epub import export_epub_from_document_structure as _export_epub
 from ..export.pdf import export_pdf as _export_pdf
 from .glossary import new_store as _new_glossary_store
+from ..models import catalog as model_catalog
 from ..models import timing
 from ..models.adapter import OpenAIConfigurationError
 from ..models.config import ModelConfigError, ModelConfiguration
@@ -329,7 +330,8 @@ def validate_settings(settings):
         if not isinstance(font_id, str) or font_id not in {f['id'] for f in list_pdf_fonts() if f['available']}:
             raise DocumentDraftError('בחרו פונט PDF זמין מהרשימה.')
     overlap = settings.get("overlap_chapters", False)
-    if type(overlap) is not bool:
+    meaning = settings.get("meaning_review", False)
+    if type(overlap) is not bool or type(meaning) is not bool:
         raise DocumentDraftError("הגדרות תרגום לא תקינות.")
     if type(automation) is not bool:
         raise DocumentDraftError("הגדרת האוטומציה חייבת להיות בוליאנית.")
@@ -360,11 +362,14 @@ def validate_settings(settings):
         raise DocumentDraftError(BUDGET_REQUIRED_MESSAGE)
     if model_choice not in MODEL_CHOICES:
         raise DocumentDraftError("בחרו מודל נתמך.")
+    meaning = meaning and model_choice == "configured" and quality != "fast"
     if model_choice == "configured":
         if not isinstance(model_config_data, dict):
             raise DocumentDraftError("יש לצרף קובץ תצורת מודל כדי להשתמש במודל מוגדר.")
         try:
             configuration = ModelConfiguration.from_dict(model_config_data)
+            if meaning and chapter_pipeline.MEANING_ROLE not in configuration.models:   # a saved book keeps its own
+                model_config_data = _with_meaning_reviewer(configuration)
         except ModelConfigError as exc:
             raise DocumentDraftError(f"קובץ תצורת המודל אינו תקין: {exc}") from None
         if "translator" not in configuration.models:
@@ -377,7 +382,22 @@ def validate_settings(settings):
         # Hebrew jobs keep their historical settings shape (no key = Hebrew).
         **({"target_language": target} if target != target_languages.DEFAULT else {}),
         **({"overlap_chapters": True} if overlap and model_choice == "configured" else {}),
+        **({"meaning_review": True} if meaning else {}),
     }
+
+
+def _with_meaning_reviewer(configuration):
+    """The model configuration with the stronger first reviewer (MEANING-REVIEW), at the native OpenAI provider."""
+    provider, model = "openai", "gpt-6.2-sol"
+    data, entry = configuration.to_dict(), model_catalog.resolve(provider, model)
+    native = next((pid for pid, d in configuration.providers.items() if d.provider_type == provider and not d.base_url), None)
+    if native is None:
+        native = provider if provider not in data["providers"] else "openai-native"
+        data["providers"][native] = {"type": provider, "credential_env": "OPENAI_API_KEY"}
+    data["models"][chapter_pipeline.MEANING_ROLE] = {"provider": native, "model": model, "capabilities": {
+        "context_window": entry.context_window, "usable_context_tokens": entry.context_window,
+        "max_output_tokens": entry.max_output_tokens}}
+    return ModelConfiguration.from_dict(data).to_dict()
 
 
 def _check_source_differs(document, settings):

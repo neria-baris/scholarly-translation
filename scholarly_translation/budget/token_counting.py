@@ -26,7 +26,7 @@ _TIKTOKEN_MISSING = [False]
 # Models this project targets that tiktoken has never published a mapping
 # for; forcing the fallback encoding instead of attempting (and silently
 # mis-resolving against) ``encoding_for_model``.
-_NO_TIKTOKEN_MAPPING = {"gpt-6-luna", "gpt-6.1-sol"}
+_NO_TIKTOKEN_MAPPING = {"gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.1-terra"}
 _FALLBACK_ENCODING = "o200k_base"
 
 # Planning bound for byte/subword text tokenizers, plus explicit margin.

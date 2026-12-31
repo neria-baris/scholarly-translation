@@ -17,6 +17,7 @@ from .catalog import ModelCatalogError, validate_custom_pricing
 ROLES = (
     "translator",
     "semantic_reviewer",
+    "meaning_reviewer",        # optional: the first review of each unit by a stronger model
     "chapter_qa",
     "candidate_evaluator",
     "context_state_builder",

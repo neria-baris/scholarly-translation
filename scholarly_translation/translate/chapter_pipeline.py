@@ -8,7 +8,7 @@ import math
 import re
 import threading
 import time
-from collections import deque
+from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from functools import partial
@@ -243,7 +243,8 @@ def _chapter_issue_plan(job, key, records, chapter):
                 exceptions.append({'type': 'qa_note_retained', 'chapter': chapter, 'issue': issue})
                 continue
             affected = reviewed or _issue_unit(issue, frozen)
-            if affected and nt.lengthens_name(job.get('name_table'), issue, affected['source_text'], affected['target_text']):
+            if affected and (nt.lengthens_name(job.get('name_table'), issue, affected['source_text'], affected['target_text'])
+                             or job.get('settings', {}).get('meaning_review') and nt.renames(job.get('name_table'), issue)):
                 exceptions.append({'type': 'qa_note_retained', 'chapter': chapter, 'issue': issue})
             elif affected:
                 located[affected['unit_id']].append(issue)
@@ -551,10 +552,107 @@ def _fits(prompt, selection, cap):
             and _prompt_ub(prompt, selection.model) + getattr(prompt, 'image_tokens', 0)
             + cap + ENVELOPE_TOKENS <= selection.capabilities.usable_context_tokens)
 
+# MEANING-REVIEW: the first review of each unit by a stronger model (optional role).
+MEANING_ROLE = 'meaning_reviewer'
+MEANING_TEXT = """MEANING CHECK (do this first, sentence by sentence): say to yourself what the source sentence states, then what the translation states to a reader who does not see the source, and compare the two. Look in particular for:
+- a sentence whose relation or reference is turned around: what is compared with what, what is denied, what "this" or "that" points to;
+- idioms, slang and figurative uses rendered by their literal words;
+- a rare, technical or dialect word rendered as the more common word it resembles, or by a guess;
+- a qualifier, an epithet or a part of a title that was dropped;
+- the grammatical gender and number of the person who speaks, is spoken to or is spoken of, against what the context shows;
+- a word in the translation that is not a real word, or is a different word from the one meant.
+Each one found is a real issue: MAJOR when the reader understands something else, MINOR when only a shade is lost. What is merely a matter of taste is still not an issue.
+Your suggested correction replaces the translation span exactly as you wrote both, without another reading:
+- quote enough words for the span to occur only once, and include every neighbouring word that must change with it (gender, number, prefix, preposition); the sentence must be grammatical with the correction in its place;
+- report every place on its own, also when the same mistake returns, and let no two spans overlap.
+A form in NAMES that itself mistranslates the name (another animal, trade or object; an epithet of ordinary words left as mere sounds) is an issue as well: quote the name alone in both spans, and give the name alone as the correction.
+
+"""
+
+def _meaning_review(configuration):
+    return MEANING_ROLE in configuration.models
+
+def _meaning_quote(selection, definition, prompt, cap, record, first):
+    """``_quote`` whose expected cost is that of a meaning review: about 2,900 tokens of answer for 11,000
+    characters (nine units measured on 2026-12-31), and the chapter text written to the provider's cache
+    by the ``first`` review and read by the others. The ceiling stays the worst case."""
+    quote = _quote(selection, definition, prompt, cap)
+    if quote['expected']:
+        usage = {'input': quote['count']['count'] + ENVELOPE_TOKENS, 'output': min(cap, 1000 + len(record['source_text']) // 6),
+                 'cache_write' if first else 'cached': _tok(prompt.stable_prefix, selection.model)['count']}
+        quote['expected'] = estimate_cost(definition.provider_type, selection.model, usage,
+                                          custom_rates=selection.capabilities.custom_pricing)['cost_usd']
+    return quote
+
+def _apply_anchored(job, record, issues, sent, structure, glossary):
+    """Replace each span of the meaning review in place, without a model, where it stands exactly once, as
+    whole words and apart from the others. Returns ``(issues left for the translator, keys sent)``."""
+    marks = lambda value: len(re.findall('[\u05f4"\u201c\u201d\u201e\u00ab\u00bb]', value))
+    text, reviewed = record['target_text'], {
+        _issue_key(i) for i in (record.get('review') or {}).get('issues') or []}
+    prefix = '[והבכלמש]{0,3}' if target_languages.current().hebrew_prefixes else ''
+    places = []
+    for issue in issues:
+        span = issue.get('translation_span')
+        if _issue_key(issue) not in reviewed or text.count(span) != 1 or marks(span) != marks(issue['suggested_correction']):
+            continue        # a quotation mark more or less leaves its pair open
+        start = text.index(span)
+        end = start + len(span)
+        before, after = re.search(r'\w*$', text[:start]).group(), text[end:end + 1]
+        if (span[:1].isalnum() and not re.fullmatch(prefix, before) or span[-1:].isalnum() and after.isalnum()
+                or any(start < b and a < end for a, b, _ in places)):
+            continue
+        places.append((start, end, issue))
+    if not places:
+        return issues, sent
+    for start, end, issue in sorted(places, key=lambda p: p[0], reverse=True):
+        text = text[:start] + issue['suggested_correction'] + text[end:]
+    done = [issue for _, _, issue in places]
+    record['target_versions'].append(_correction_version(record, 'anchored_correction', done))
+    record['target_text'] = _clean(job, record['source_text'], text)
+    record['findings'] = _unit_findings(record['source_text'], record['target_text'], record['source_language'],
+                                        job, structure, glossary, record['unit_id'])
+    sent = sent | {_issue_key(i) for i in done}
+    record['correction_done'] = record['correction_pending_recheck'] = True
+    record['applied_issues'] = sorted(sent)
+    job['revision'] += 1
+    return [i for i in issues if i not in done and _issue_still_present(i, record)], sent
+
+NAME_CORRECTED_NOTE = 'בדיקת המשמעות תיקנה שם או מונח בכל הספר: ״%s״ הוחלף ב־״%s״.'
+
+def _correct_names(job):
+    """At the end of the book: a form that the meaning reviews of two units asked for (or of the only
+    unit with that name) becomes the name's form in the table, the notebook and every unit."""
+    from . import term_correction as tc
+    asked = {}
+    for record in job['units']:
+        for issue in (record.get('review') or {}).get('issues') or []:
+            found = nt.renames(job['name_table'], issue)
+            if found:
+                asked.setdefault(found[0]['source'], []).append((found[1], record['unit_id']))
+    for source, rows in asked.items():
+        entry = next(e for e in job['name_table']['entries'] if e['source'] == source)
+        having = sum(any(nt._occurs(form, r['source_text']) for form in [source, *entry['aliases']]) for r in job['units'])
+        if entry['origin'] == 'human' or len({uid for _, uid in rows}) < min(2, having):
+            continue
+        old, new = entry['hebrew'], Counter(form for form, _ in rows).most_common(1)[0][0]
+        try:
+            plan = tc.plan_correction(job, source, new)
+        except tc.TermCorrectionError:
+            continue
+        if plan['same_as']:       # two people would share one name
+            continue
+        tc.apply_correction(job, plan)
+        _keeper_note(job, NAME_CORRECTED_NOTE % (old, plan['target']))
+        job['exceptions'] = [e for e in job.get('exceptions', []) if e['type'] != 'qa_note_retained'
+                             or (nt.renames({'entries': [dict(entry, hebrew=old)]}, e['issue']) is None)]
+    job['names_corrected'] = True
+
 def _resolve_required_roles(configuration, quality):
     _require(quality in {'fast', 'checked', 'thorough'}, 'unsupported quality mode')
     try:
-        names = ['translator'] + ([] if quality == 'fast' else ['semantic_reviewer', 'chapter_qa'])
+        names = ['translator'] + ([] if quality == 'fast' else ['semantic_reviewer', 'chapter_qa'] +
+                                  ([MEANING_ROLE] if _meaning_review(configuration) else []))
         roles = {name: configuration.resolve(name) for name in names}
         from ..models.catalog import resolve
         for selection, definition in roles.values():
@@ -580,7 +678,7 @@ def _synthetic_target(source):
     return text if pack.has_script(text) else pack.meta.get('sample', 'x') + ' ' + text
 
 def _review_request(role, records, configuration, profile, cap, policy='all', book_notebook=''):
-    selection, _ = configuration.resolve(role)
+    selection, definition = configuration.resolve(role)
     if role == 'chapter_qa':
         request = rq.build_chapter_qa_request_for_role('\n\n'.join(r['source_text'] for r in records),
             '\n\n'.join(r['target_text'] for r in records), configuration, profile=profile, policy='on',
@@ -589,7 +687,8 @@ def _review_request(role, records, configuration, profile, cap, policy='all', bo
         record = records[0]
         request = rq.build_unit_review_request_for_role(record['source_text'], record['target_text'],
             configuration, policy=policy, risk_flags=detect_risk_triggers(record, profile))
-    return replace(request, capabilities=replace(selection.capabilities, max_output_tokens=cap))
+    return replace(request, provider=selection.provider, model=selection.model, provider_definition=definition,
+                   capabilities=replace(selection.capabilities, max_output_tokens=cap))
 
 def _render_review(request, role, unit_notebook=''):
     if role == 'chapter_qa':
@@ -602,11 +701,12 @@ def _render_review(request, role, unit_notebook=''):
             # The notebook replaces persistent state: drop that task instead of countermanding it.
             text = _QA_STATE_SECTION_RE.sub(lambda m: '## Persistent state\n' + NOTEBOOK_QA_STATE_RULE, text, count=1)
         return text
-    return rq._render(rq.UNIT_REVIEW_PROMPT_ID, {'source_text': request.source_text,
+    text = rq._render(rq.UNIT_REVIEW_PROMPT_ID, {'source_text': request.source_text,
         'translation': request.translation, 'source_context': rq._context_text(request.source_context),
         'glossary_and_decisions': rq._glossary_text(request.glossary_decisions),
         'book_notebook': unit_notebook or '(none)',
         'review_focus': _review_focus(request.risk_flags.get('configured_risk_flags', []))})
+    return text.replace('SOURCE_CONTEXT:\n', MEANING_TEXT + 'SOURCE_CONTEXT:\n', 1) if role == MEANING_ROLE else text
 
 # What the unit reviewer should check for each deterministic trigger type.
 REVIEW_FOCUS_TEXT = {
@@ -1540,9 +1640,9 @@ def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_
     batches = _pack_translation(units, translator, resolver, profile_id, document_state, full_reading,
                                 full_prefix, translation_prompt)
     role_usage = {}
-    def add(role, prompt, cap, calls=1, expected_factor=1):
+    def add(role, prompt, cap, calls=1, expected_factor=1, q=None):
         selection, definition = roles[role]
-        q = _quote(selection, definition, prompt, cap)
+        q = q or _quote(selection, definition, prompt, cap)
         row = role_usage.setdefault(role, {'provider': selection.provider, 'provider_type': definition.provider_type,
             'model': selection.model, 'count_method': q['count']['method'], 'exact': q['count']['exact'],
             'input_tokens_upper_bound': 0, 'output_tokens_upper_bound': 0, 'calls': 0,
@@ -1609,7 +1709,16 @@ def plan_chapter(structure, glossary, unit_ids, configuration, quality, profile_
                 prefix = _prefix(structure, glossary, [record['unit_id']], profile_id, resolver)
                 prompt = _review_transport(_render_review(request, 'semantic_reviewer', unit_notebook), request, 'semantic_reviewer', prefix, [record['unit_id']])
             _require(_fits(prompt, reviewer, cap), 'required unit review does not fit')
-            add('semantic_reviewer', prompt, cap, calls=2)
+            if MEANING_ROLE in roles:
+                add('semantic_reviewer', prompt, cap)      # the recheck
+                selection, definition = roles[MEANING_ROLE]
+                cap = _unit_review_cap(selection, record)
+                request = _review_request(MEANING_ROLE, [record], configuration, profile_id, cap)
+                prompt = _review_transport(_render_review(request, MEANING_ROLE, unit_notebook), request, MEANING_ROLE, prefix, [record['unit_id']])
+                _require(_fits(prompt, selection, cap), 'required unit review does not fit')
+                add(MEANING_ROLE, prompt, cap, q=_meaning_quote(selection, definition, prompt, cap, record, record is records[0]))
+            else:
+                add('semantic_reviewer', prompt, cap, calls=2)
             # One correction per unit uses only grounded local input, not the book.
             # The actual serialized issue payload is limited to 8000 characters.
             # Reserve its full worst UTF-8/escaping envelope, not a tiny dummy issue.
@@ -2425,7 +2534,7 @@ def _run_review(job_id, role, records, configuration, profile, store, journal, h
     """``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
     the unit for the unit reviewer."""
     selection, _ = configuration.resolve(role)
-    unit = role == 'semantic_reviewer'
+    unit = role != 'chapter_qa'
     cap = _unit_review_cap(selection, records[0]) if unit else _review_cap(selection, len(records))
     request = _review_request(role, records, configuration, profile, cap, policy, '' if unit else book_notebook)
     if unit and (policy == 'off' or
@@ -2683,17 +2792,22 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                     request = _review_request('chapter_qa', qa_group, configuration, profile, cap, book_notebook=qa_notebook)
                     transport = _resolved_review_prompt(request, 'chapter_qa', qa_group, prefix)
                     pending['qa:'+str(qa_index)] = PLAN_MARGIN * _quote(qa_selection, qa_definition, transport, cap)['expected']
-                reviewer, reviewer_def = configuration.resolve('semantic_reviewer')
+                reviewer, _ = configuration.resolve('semantic_reviewer')
                 translator, _ = configuration.resolve('translator')
                 def unit_notebook(record):
                     return _unit_notebook(notes, record, reviewer) if notebook_mode else ''
+                meaning = _meaning_review(configuration)
+                first_role = MEANING_ROLE if meaning else 'semantic_reviewer'
+                first_reviewer, first_def = configuration.resolve(first_role)
                 for record in records:
                     if record['review'] is not None:
                         continue        # corrections and rechecks are within the margin of the first reviews
-                    cap = _unit_review_cap(reviewer, record)
-                    request = _review_request('semantic_reviewer', [record], configuration, profile, cap)
-                    prompt = _resolved_review_prompt(request, 'semantic_reviewer', [record], prefix, unit_notebook(record))
-                    pending['review:'+record['unit_id']] = PLAN_MARGIN * _quote(reviewer, reviewer_def, prompt, cap)['expected']
+                    cap = _unit_review_cap(first_reviewer, record)
+                    request = _review_request(first_role, [record], configuration, profile, cap)
+                    prompt = _resolved_review_prompt(request, first_role, [record], prefix, unit_notebook(record))
+                    quote = (_meaning_quote(first_reviewer, first_def, prompt, cap, record, record is records[0]) if meaning
+                             else _quote(first_reviewer, first_def, prompt, cap))
+                    pending['review:'+record['unit_id']] = PLAN_MARGIN * quote['expected']
                 for qa_index in range(len(qa_groups)):
                     if key+':'+str(qa_index) in job.get('automation_qa', {}):
                         pending.pop('qa:'+str(qa_index), None)
@@ -2737,18 +2851,21 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 # deterministic risk flags only focus the review.
                 waiting = [r for r in records if r['review'] is None]
                 held = tail(['review:'+r['unit_id'] for r in waiting] + ['qa:'+str(i) for i in range(len(qa_groups))])
-                _parallel(job_id, [review_task('semantic_reviewer', [r], 'review:'+r['unit_id'], held, unit_notebook(r),
+                _parallel(job_id, [review_task(first_role, [r], 'review:'+r['unit_id'], held, unit_notebook(r),
                                                keep_review) for r in waiting] +
                           [review_task('chapter_qa', qa_group, 'qa:'+str(i), held, qa_notebook, keep_qa(key+':'+str(i)))
                            for i, qa_group in enumerate(qa_groups) if key+':'+str(i) not in entries], store, journal,
                           # Another model than the translator's: the first review writes the chapter to its prompt cache.
-                          first_alone=len(waiting) > 1 and (reviewer.provider, reviewer.model) != (translator.provider, translator.model))
+                          first_alone=len(waiting) > 1 and (first_reviewer.provider, first_reviewer.model) != (translator.provider, translator.model))
                 issue_plan, exceptions = _chapter_issue_plan(job, key, records, index+1)
                 for exception in exceptions:
                     _exception_once(job, exception)
                 corrections = []
                 for record in records:
                     material, sent = issue_plan[record['unit_id']]
+                    if meaning and material:
+                        material, sent = _apply_anchored(job, record, material, sent, structure, glossary)
+                        save()
                     if not material and not record.get('correction_pending_recheck'):
                         continue
                     if material:
@@ -2855,6 +2972,12 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
             if all(job['chapter_completion'].get(str(i)) for i in range(len(groups))):
                 break
         cross_windows()
+        if _meaning_review(configuration) and job.get('name_table') and not job.get('names_corrected'):
+            _correct_names(job)
+            persist(job)
+            if job.get('term_corrections'):
+                _run_term_corrections(job, structure, configuration, store, journal, hard, max_calls, shared_cap,
+                                      adapter_factory, save, format_repaired)
     _note_missing_text(job)
     job['quality_status'] = ('unreviewed_draft' if quality == 'fast' else
         'draft_with_exceptions' if job.get('exceptions') or any(r.get('unresolved') or _material_findings(r['findings']) or

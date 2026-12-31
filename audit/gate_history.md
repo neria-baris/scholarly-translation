@@ -776,3 +776,6 @@ whole suite in 16 parts, no failure
 
 ## 2026-12-31T16:14:46Z | PARAGRAPH-FORM and SHORT-NAMES | software acceptance PASS
 1,922 tests in 16 parts: 5 tests failed on time limits or dropped local connections while the computer was fully loaded; all 5 passed when run again on their own (two with their whole files). Contracts: audit/contracts/paragraph_form.md, audit/contracts/reviewer_comparison.md.
+
+## 2026-12-31T17:02:31Z | MEANING-REVIEW and new models | software acceptance PASS
+Whole suite in 16 parts: all passed but two. test_800k_char_50_chapter_preview_is_fast_in_every_quality went over its 60 s limit under load and passed alone (15 to 28 s); the new test_remarks_are_corrected_in_place failed because its fake reviewer looked for the source in the wrong place, was fixed and passed 6 of 6 repeats and the module run. Not run: a whole book with a real model.

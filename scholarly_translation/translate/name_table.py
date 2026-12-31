@@ -523,6 +523,26 @@ def lengthens_name(table, issue, source, target):
     return False
 
 
+_ARTICLE_RE = re.compile(r"^(?:l['’]|\w{1,3}\s+)?$", re.I)      # le, la, au, the, der, el: nothing else beside the name
+
+
+def renames(table, issue):
+    """``(entry, new form)`` when ``issue`` gives a name or term of the table another form, else None:
+    its source span is the name itself and its translation span the binding form. A name changes in
+    the whole book or not at all."""
+    source, span = _key(issue.get("source_span") or "").strip(), _nfc(plain_form(issue.get("translation_span"))).strip()
+    new = _nfc(plain_form(issue.get("suggested_correction"))).strip()
+    for e in (table or {}).get("entries", []):
+        bound = _nfc(plain_form(e["hebrew"]))
+        letters = "[והבכלמש]{0,3}" if target_languages.current().hebrew_prefixes else ""
+        prefix = re.fullmatch("(%s)%s" % (letters, re.escape(bound)), span)
+        name = next((_key(form) for form in [e["source"], re.sub(r"^\w{1,3}['’\s]\s*", "", e["source"])]
+                     if form and source.endswith(_key(form))), None)
+        if prefix and name and _ARTICLE_RE.match(source[:-len(name)]) and bound not in new:
+            return e, new[len(prefix.group(1)):] if new.startswith(prefix.group(1)) else new
+    return None
+
+
 def _line(e, hebrew):
     also = f" (also: {', '.join(e['aliases'])})" if e["aliases"] else ""
     note = f" — {e['note']}" if e["note"] else ""
