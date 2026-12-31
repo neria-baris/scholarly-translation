@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/name_table.py](../../../../../scholarly_translation/translate/name_table.py)
 - Kind: python
-- Lines: 626
+- Lines: 627
 
 ## Module docstring
 
@@ -135,11 +135,11 @@
 - **function `_occurs`** [L493-507]: `def _occurs(form, text, ignore_case=False)` - ``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no
 - **function `lengthens_name`** [L510-523]: `def lengthens_name(table, issue, source, target)` - The correction of ``issue`` adds a full name although the text already has it as often as the
 - **function `renames`** [L529-543]: `def renames(table, issue)` - ``(entry, new form)`` when ``issue`` gives a name or term of the table another form, else None:
-- **function `alters_name`** [L546-559]: `def alters_name(table, issue)` - The correction drops a word of a bound name that both of its spans hold, so this one unit would
-- **function `_line`** [L562-565]: `def _line(e, hebrew)`
-- **function `_alike_key`** [L568-571]: `def _alike_key(hebrew)`
-- **function `_shown_forms`** [L577-585]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud, a form that
-- **function `render_names`** [L588-609]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
-- **function `_cell`** [L612-613]: `def _cell(value)`
-- **function `render_markdown`** [L616-626]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
+- **function `alters_name`** [L546-560]: `def alters_name(table, issue)` - The correction drops a word of a bound name that both of its spans hold, so this one unit would
+- **function `_line`** [L563-566]: `def _line(e, hebrew)`
+- **function `_alike_key`** [L569-572]: `def _alike_key(hebrew)`
+- **function `_shown_forms`** [L578-586]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud, a form that
+- **function `render_names`** [L589-610]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
+- **function `_cell`** [L613-614]: `def _cell(value)`
+- **function `render_markdown`** [L617-627]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
 

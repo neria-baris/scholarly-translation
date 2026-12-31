@@ -6022,9 +6022,9 @@
   },
   "audit/contracts/meaning_review.md": {
    "kind": "markdown",
-   "lines": 38,
+   "lines": 44,
    "purpose": "MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book",
-   "sha256": "3878364d3b78258d69d884c769b546a025bf8ad274b58af976ad9fa1acf49e01"
+   "sha256": "703e188369e774a4f43d00edf4acb0e6f910be8bcb5b31665ed9994e6cae533a"
   },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
@@ -6276,7 +6276,7 @@
    "kind": "markdown",
    "lines": 275,
    "purpose": "Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "378176a48149a549e663203c849081efa3a908e370bd5451e754626b02a34593"
+   "sha256": "48899afa1f786cc1f196e497cae19abb401bb72dff73d92618093f4beae061ee"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6298,9 +6298,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 790,
+   "lines": 793,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "cdae7c8f26f38395da857969125ba32f86404183451dc8e8ae7a4a690e302302"
+   "sha256": "f9d72092b4edeaf16c773c219b7eab1d224c7e4a1cfe61c806e1a87892b193ea"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6340,9 +6340,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1380,
+   "lines": 1383,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "31ed47438e87368650649cabb53fa49838e16576b0a5151ed551ea55c81179a2"
+   "sha256": "2e3afdfa92effb7333f0ba1b8e7e0412e6a14dd59b7c8195d01be5d984c5f883"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -7876,9 +7876,9 @@
   },
   "scholarly_translation/translate/name_table.py": {
    "kind": "python",
-   "lines": 626,
+   "lines": 627,
    "purpose": "Book name table (``name-table@1``): one binding Hebrew form per name.",
-   "sha256": "aa879a613c5c36d898f5cc90d10bc1ea22da6f2b6e7c2f7301e86a4396f56de0"
+   "sha256": "73278e4b8d35c67c47b9a5af6d6b5b101485b536d8593928be48247d09ce9699"
   },
   "scholarly_translation/translate/term_correction.py": {
    "kind": "python",
@@ -8812,9 +8812,9 @@
   },
   "tests/translate/test_meaning_review.py": {
    "kind": "python",
-   "lines": 157,
+   "lines": 158,
    "purpose": "MEANING-REVIEW: a stronger model's first review, corrections by anchor without a model, and names",
-   "sha256": "41059bcca9f588f7379cd5f06ff103d4392f060717b73a76f434b10420244ec3"
+   "sha256": "e5b721afb6db2c725737ed7b19809eeacac3752cae1c65934b8c63022cd979ee"
   },
   "tests/translate/test_name_table.py": {
    "kind": "python",
@@ -39221,7 +39221,7 @@
     {
      "decorators": [],
      "doc": "The correction drops a word of a bound name that both of its spans hold, so this one unit would",
-     "end": 559,
+     "end": 560,
      "kind": "function",
      "name": "alters_name",
      "qual": "alters_name",
@@ -39231,62 +39231,62 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 565,
+     "end": 566,
      "kind": "function",
      "name": "_line",
      "qual": "_line",
      "sig": "def _line(e, hebrew)",
-     "start": 562
+     "start": 563
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 571,
+     "end": 572,
      "kind": "function",
      "name": "_alike_key",
      "qual": "_alike_key",
      "sig": "def _alike_key(hebrew)",
-     "start": 568
+     "start": 569
     },
     {
      "decorators": [],
      "doc": "Plain forms, except where two different stored forms would read alike without niqqud, a form that",
-     "end": 585,
+     "end": 586,
      "kind": "function",
      "name": "_shown_forms",
      "qual": "_shown_forms",
      "sig": "def _shown_forms(entries)",
-     "start": 577
+     "start": 578
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 609,
+     "end": 610,
      "kind": "function",
      "name": "render_names",
      "qual": "render_names",
      "sig": "def render_names(table, text=None, token_budget=None, count_tokens=None)",
-     "start": 588
+     "start": 589
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 613,
+     "end": 614,
      "kind": "function",
      "name": "_cell",
      "qual": "_cell",
      "sig": "def _cell(value)",
-     "start": 612
+     "start": 613
     },
     {
      "decorators": [],
      "doc": "The table as a Markdown section for the notebook download; \"\" when it has no entries.",
-     "end": 626,
+     "end": 627,
      "kind": "function",
      "name": "render_markdown",
      "qual": "render_markdown",
      "sig": "def render_markdown(table)",
-     "start": 616
+     "start": 617
     }
    ],
    "syspath": []
@@ -83730,7 +83730,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 153,
+     "end": 154,
      "kind": "class",
      "name": "AnchorTests",
      "qual": "AnchorTests",
@@ -83759,7 +83759,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 153,
+     "end": 154,
      "kind": "test",
      "name": "test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence",
      "qual": "AnchorTests.test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence",
@@ -101741,5 +101741,5 @@
    "invokes": []
   }
  },
- "sources_digest": "10a51830dcd20046347ef390d188c38eef637a552d712ad2abf6fcbb07cd7c58"
+ "sources_digest": "cb2ce73c3a25973bc0f66d7e131297a14e328caa99248fdac572f0c1eb79c216"
 }
