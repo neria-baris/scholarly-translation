@@ -58,3 +58,9 @@ passed the recheck and the omission check (it looks for whole paragraphs or a mu
     next to a quoted place; words lost inside other changed words are not told apart.
     Replayed offline: 549 corrections of the chapter, none left for a model, the lost words of unit 172 back; of 545 ordinary corrections
     in saved books one would differ, by a pronoun; 408 with a remark that is not located are left as the model wrote them.
+
+**Chapter XIII of the same book** (user, same day, without a ceiling): 15 units, 0.8110 USD. 399 remarks, 387 corrected and 12 held;
+six units still went to Luna for a few remarks each. Found on reading: about 30 places rewritten by hand; the nickname "Rempailleur"
+was a different word in different units and is now one word in the whole book (also in the name table).
+Known gap: where a remark spans a speech and the words after it ("...?" asked X) in the dash style, Luna wrote the paragraph in that style
+and the closing quotation mark was lost (two paragraphs, restored by hand); no check of the program reports it.
