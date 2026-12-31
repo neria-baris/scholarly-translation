@@ -33,7 +33,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 575 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 265 lines | Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31) |
+| `current_state.md` | markdown | 266 lines | Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
@@ -123,7 +123,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 575 tracked file
 | `review_fixes_2.md` | markdown | 25 lines | REVIEW-FIXES-2 — the remaining bugs and slowness of the 2026-12-30 code review |
 | `review_fixes_3.md` | markdown | 21 lines | REVIEW-FIXES-3 — the rest of the 2026-12-30 code review: small bugs and superfluous code |
 | `review_suggestions.md` | markdown | 37 lines | REVIEW-SUGGESTIONS — apply review suggestions automatically; idiomatic translation |
-| `reviewer_comparison.md` | markdown | 55 lines | REVIEWER-COMPARISON: which reviewer finds errors of meaning (2026-12-31, trial only; no product change) |
+| `reviewer_comparison.md` | markdown | 74 lines | REVIEWER-COMPARISON: which reviewer finds errors of meaning (2026-12-31, trial only; no product change) |
 | `scanned_ocr_vision.md` | markdown | 44 lines | SCANNED-OCR — scanned PDFs in the simple flow, with model vision review |
 | `scholarly_parity.md` | markdown | 44 lines | SCHOLARLY-PARITY — notebook, name table and cross-chapter QA for scholarly books |
 | `scholarly_profile_and_math.md` | markdown | 58 lines | SCHOLARLY-MATH — profile-aware notebook, academic triggers, mathematics |

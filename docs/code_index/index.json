@@ -6142,9 +6142,9 @@
   },
   "audit/contracts/reviewer_comparison.md": {
    "kind": "markdown",
-   "lines": 55,
+   "lines": 74,
    "purpose": "REVIEWER-COMPARISON: which reviewer finds errors of meaning (2026-12-31, trial only; no product change)",
-   "sha256": "5b3845df594c186f7c0f9b4e943a8aa66d560fb56d171bc100fad6979949afa4"
+   "sha256": "b665b9283fa48fd67c2a5ffadee79c40ec0387ee085ca21844d49263e20f65f8"
   },
   "audit/contracts/scanned_ocr_vision.md": {
    "kind": "markdown",
@@ -6274,9 +6274,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 265,
+   "lines": 266,
    "purpose": "Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "5bef85017658871edddf36a2d4832f63f65a97c1901cc088d357b10756f8c342"
+   "sha256": "bdb16a01f479cac45d0ec58146ad2f9039c4875697a00043291acf3f76c1a487"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -101679,5 +101679,5 @@
    "invokes": []
   }
  },
- "sources_digest": "b4a5fc252295d50ce76fbb35ec9c37127eada0b7ca81b497eca781726d291eec"
+ "sources_digest": "f45df2210c4eabb9b22a93d4b5e62b1e419a45c2a10e6177c6a20dc264e2fd25"
 }
