@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/review/review_salvage.py](../../../../../scholarly_translation/review/review_salvage.py)
 - Kind: python
-- Lines: 122
+- Lines: 123
 
 ## Module docstring
 
@@ -60,5 +60,5 @@
 
 - **function `_frozen`** [L26-27]: `def _frozen(records)`
 - **function `candidates`** [L30-34]: `def candidates(job)` - Saved results that an older parser left for a human: (unit reviews, chapter QA).
-- **function `recheck_saved_reviews`** [L37-122]: `def recheck_saved_reviews(job, journal)` - Mutates and returns a report; the caller persists ``job``.
+- **function `recheck_saved_reviews`** [L37-123]: `def recheck_saved_reviews(job, journal)` - Mutates and returns a report; the caller persists ``job``.
 

@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/name_table.py](../../../../../scholarly_translation/translate/name_table.py)
 - Kind: python
-- Lines: 585
+- Lines: 605
 
 ## Module docstring
 
@@ -59,6 +59,7 @@
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1313, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 14, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 19, import)
+- [tests/translate/test_meaning_review.py](../../tests/translate/test_meaning_review.py.md) (line 13, import)
 - [tests/translate/test_name_table.py](../../tests/translate/test_name_table.py.md) (line 6, import)
 - [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 18, import)
 - [tests/translate/test_prompt_fixes.py](../../tests/translate/test_prompt_fixes.py.md) (line 8, import)
@@ -92,6 +93,7 @@
 - `ORIGINS`
 - `SCHEMA`
 - `STATUSES`
+- `_ARTICLE_RE`
 - `_CJK`
 - `_CJK_RE`
 - `_NIQQUD_RE`
@@ -131,10 +133,11 @@
 - **function `_search_text`** [L488-490]: `def _search_text(text, ignore_case)` decorators: @functools.lru_cache(maxsize=8)
 - **function `_occurs`** [L493-507]: `def _occurs(form, text, ignore_case=False)` - ``form`` in ``text`` as a whole word, however either writes its accents. CJK text has no
 - **function `lengthens_name`** [L510-523]: `def lengthens_name(table, issue, source, target)` - The correction of ``issue`` adds a full name although the text already has it as often as the
-- **function `_line`** [L526-529]: `def _line(e, hebrew)`
-- **function `_alike_key`** [L532-535]: `def _alike_key(hebrew)`
-- **function `_shown_forms`** [L538-544]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
-- **function `render_names`** [L547-568]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
-- **function `_cell`** [L571-572]: `def _cell(value)`
-- **function `render_markdown`** [L575-585]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
+- **function `renames`** [L529-543]: `def renames(table, issue)` - ``(entry, new form)`` when ``issue`` gives a name or term of the table another form, else None:
+- **function `_line`** [L546-549]: `def _line(e, hebrew)`
+- **function `_alike_key`** [L552-555]: `def _alike_key(hebrew)`
+- **function `_shown_forms`** [L558-564]: `def _shown_forms(entries)` - Plain forms, except where two different stored forms would read alike without niqqud.
+- **function `render_names`** [L567-588]: `def render_names(table, text=None, token_budget=None, count_tokens=None)`
+- **function `_cell`** [L591-592]: `def _cell(value)`
+- **function `render_markdown`** [L595-605]: `def render_markdown(table)` - The table as a Markdown section for the notebook download; "" when it has no entries.
 

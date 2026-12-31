@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 573 tracked files; 253 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 575 tracked files; 254 code files (linked to their pages).
 
 ## (repo root)
 
@@ -33,13 +33,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 256 lines | Current state - PARAGRAPH-FORM and SHORT-NAMES done, not yet released (Claude Code conductor, 2026-12-31) |
+| `current_state.md` | markdown | 265 lines | Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 778 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 781 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1368 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1371 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -103,6 +103,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | `literary_notebook.md` | markdown | 55 lines | LIT-NOTEBOOK — mandatory budget, rolling book notebook, sharper literary review |
 | `long_documents_chapters.md` | markdown | 47 lines | LONG-DOCS — real chapters, size safety and planner scale |
 | `manga_and_french_article.md` | markdown | 132 lines | MANGA and FRENCH-ARTICLE (2026-12-31) |
+| `meaning_review.md` | markdown | 21 lines | MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book |
 | `names_cross_qa.md` | markdown | 197 lines | NAMES-CROSSQA — name table, cross-chapter QA, notebook keeper fixes |
 | `openai_account_sign_in.md` | markdown | 173 lines | OPENAI-ACCOUNT: Sign in with ChatGPT, plan usage first, API key on exhaustion |
 | `overlapping_chapters.md` | markdown | 12 lines | OVERLAP-1: several chapters in work together, the user's choice (conductor, 2026-12-30) |
@@ -122,7 +123,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | `review_fixes_2.md` | markdown | 25 lines | REVIEW-FIXES-2 — the remaining bugs and slowness of the 2026-12-30 code review |
 | `review_fixes_3.md` | markdown | 21 lines | REVIEW-FIXES-3 — the rest of the 2026-12-30 code review: small bugs and superfluous code |
 | `review_suggestions.md` | markdown | 37 lines | REVIEW-SUGGESTIONS — apply review suggestions automatically; idiomatic translation |
-| `reviewer_comparison.md` | markdown | 37 lines | REVIEWER-COMPARISON: which reviewer finds errors of meaning (2026-12-31, trial only; no product change) |
+| `reviewer_comparison.md` | markdown | 55 lines | REVIEWER-COMPARISON: which reviewer finds errors of meaning (2026-12-31, trial only; no product change) |
 | `scanned_ocr_vision.md` | markdown | 44 lines | SCANNED-OCR — scanned PDFs in the simple flow, with model vision review |
 | `scholarly_parity.md` | markdown | 44 lines | SCHOLARLY-PARITY — notebook, name table and cross-chapter QA for scholarly books |
 | `scholarly_profile_and_math.md` | markdown | 58 lines | SCHOLARLY-MATH — profile-aware notebook, academic triggers, mathematics |
@@ -532,7 +533,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/budget/__init__.py.md) | python | 0 lines |  |
-| [reasoning_budget.py](files/scholarly_translation/budget/reasoning_budget.py.md) | python | 41 lines | Local review output planning: answer allowance plus reasoning headroom. |
+| [reasoning_budget.py](files/scholarly_translation/budget/reasoning_budget.py.md) | python | 42 lines | Local review output planning: answer allowance plus reasoning headroom. |
 | [runtime_controls.py](files/scholarly_translation/budget/runtime_controls.py.md) | python | 769 lines | Persistent local call reservations, verified raw-result cache and usage events. |
 | [token_counting.py](files/scholarly_translation/budget/token_counting.py.md) | python | 188 lines | Deterministic local token counting with explicitly labelled uncertainty. |
 
@@ -647,9 +648,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/models/__init__.py.md) | python | 0 lines |  |
 | [adapter.py](files/scholarly_translation/models/adapter.py.md) | python | 749 lines | Provider-independent text-generation adapters (provider plumbing only). |
-| [catalog.py](files/scholarly_translation/models/catalog.py.md) | python | 217 lines | Secret-free model catalogue: dated list pricing and context/output limits. |
+| [catalog.py](files/scholarly_translation/models/catalog.py.md) | python | 268 lines | Secret-free model catalogue: dated list pricing and context/output limits. |
 | [chatgpt_plan.py](files/scholarly_translation/models/chatgpt_plan.py.md) | python | 350 lines | Plan-first text generation through "Sign in with ChatGPT" plan usage. |
-| [config.py](files/scholarly_translation/models/config.py.md) | python | 244 lines | Versioned, secret-free provider/model configuration. |
+| [config.py](files/scholarly_translation/models/config.py.md) | python | 245 lines | Versioned, secret-free provider/model configuration. |
 | [key_store.py](files/scholarly_translation/models/key_store.py.md) | python | 116 lines | Opt-in persistent storage for provider API keys. |
 | [settings.py](files/scholarly_translation/models/settings.py.md) | python | 204 lines | UI-facing model/QA settings: catalogue listing and a config-from-selections |
 | [timing.py](files/scholarly_translation/models/timing.py.md) | python | 45 lines | Wall-time planning estimate for provider calls: a hypothesis, not a provider promise. |
@@ -662,7 +663,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | [cross_chapter_qa.py](files/scholarly_translation/review/cross_chapter_qa.py.md) | python | 202 lines | Cross-chapter QA: windows of consecutive chapters, prompt, response parsing, unit location. |
 | [output_checks.py](files/scholarly_translation/review/output_checks.py.md) | python | 207 lines | Deterministic output checks (audit/contracts/target_languages.md). |
 | [review_qa.py](files/scholarly_translation/review/review_qa.py.md) | python | 704 lines | Session C: optional semantic review and chapter QA. |
-| [review_salvage.py](files/scholarly_translation/review/review_salvage.py.md) | python | 122 lines | REVIEW-EFFECT salvage (contract: audit/contracts/review_effect.md). |
+| [review_salvage.py](files/scholarly_translation/review/review_salvage.py.md) | python | 123 lines | REVIEW-EFFECT salvage (contract: audit/contracts/review_effect.md). |
 | [semantic_review.py](files/scholarly_translation/review/semantic_review.py.md) | python | 180 lines | Deterministic risk flags over a source unit. |
 
 ## scholarly_translation/runtime_prompts/
@@ -673,7 +674,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | `06_chapter_level_qa.md` | markdown | 102 lines | Chapter-Level QA Runtime Prompt |
 | `07_book_notebook_keeper.md` | markdown | 45 lines | Book Notebook Keeper Runtime Prompt |
 | `08_ocr_vision_review.md` | markdown | 21 lines | OCR Vision Review Runtime Prompt |
-| `09_name_table.md` | markdown | 33 lines |  |
+| `09_name_table.md` | markdown | 34 lines |  |
 | `10_cross_chapter_qa.md` | markdown | 47 lines | Cross-Chapter QA Runtime Prompt |
 | `14_comic_recognition.md` | markdown | 28 lines | Comic Text Recognition Runtime Prompt |
 | `15_comic_translation.md` | markdown | 54 lines | Comic Translation Runtime Prompt |
@@ -700,12 +701,12 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 717 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2861 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2984 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 299 lines | Session D: semantic-unit, chapter-aware translation context selection. |
-| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1235 lines | Automated whole-document drafts, driven by the canonical translation |
+| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1255 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 271 lines | Versioned scholarly terminology glossary. |
 | [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 343 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
-| [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 585 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
+| [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 605 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
 | [term_correction.py](files/scholarly_translation/translate/term_correction.py.md) | python | 219 lines | Correct one name or term inside a book that is being, or was, translated (TRANSLATION-LOGIC D). |
 | [translation.py](files/scholarly_translation/translate/translation.py.md) | python | 696 lines | Gate 7: smallest source-bound scholarly translation job. |
 | [translation_profiles.py](files/scholarly_translation/translate/translation_profiles.py.md) | python | 215 lines | Gate 12: versioned scholarly/literary translation profile prompts. |
@@ -722,7 +723,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | `comics.css` | css | 19 lines |  |
 | `comics.html` | html | 50 lines |  |
 | `comics.js` | js | 221 lines |  |
-| `help.html` | html | 356 lines |  |
+| `help.html` | html | 358 lines |  |
 | `keys_guide.html` | html | 118 lines |  |
 | `learning-theme.css` | css | 51 lines |  |
 | `learning.css` | css | 136 lines |  |
@@ -735,8 +736,8 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | `shelf.js` | js | 167 lines |  |
 | `ui-theme.css` | css | 351 lines |  |
 | `ui.css` | css | 65 lines |  |
-| `ui.html` | html | 183 lines |  |
-| `ui.js` | js | 1709 lines |  |
+| `ui.html` | html | 184 lines |  |
+| `ui.js` | js | 1715 lines |  |
 | [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1395 lines | The local browser interface. No runtime service beyond localhost. |
 | `whats_new.json` | json | 37 lines |  |
 
@@ -833,7 +834,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/tests/budget/__init__.py.md) | python | 0 lines |  |
-| [test_reasoning_caps.py](files/tests/budget/test_reasoning_caps.py.md) | python | 164 lines | Offline regression for review reasoning starving the visible answer. |
+| [test_reasoning_caps.py](files/tests/budget/test_reasoning_caps.py.md) | python | 168 lines | Offline regression for review reasoning starving the visible answer. |
 | [test_runtime_controls.py](files/tests/budget/test_runtime_controls.py.md) | python | 754 lines |  |
 
 ## tests/comics/
@@ -971,6 +972,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | [test_lit_notebook_integration.py](files/tests/translate/test_lit_notebook_integration.py.md) | python | 423 lines | LIT-NOTEBOOK integration: rolling book notebook wired into the chapter engine, |
 | [test_long_docs_integration.py](files/tests/translate/test_long_docs_integration.py.md) | python | 153 lines | LONG-DOCS integration: structural chapters + size fitting + unit policy wired |
 | [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 410 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
+| [test_meaning_review.py](files/tests/translate/test_meaning_review.py.md) | python | 141 lines | MEANING-REVIEW: a stronger model's first review, corrections by anchor without a model, and names |
 | [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 397 lines |  |
 | [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 491 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
 | [test_overlapping_chapters.py](files/tests/translate/test_overlapping_chapters.py.md) | python | 261 lines | OVERLAP-1: several chapters in work together (offline, fake adapter). |
@@ -992,7 +994,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 573 tracked file
 | [__init__.py](files/tests/ui/__init__.py.md) | python | 0 lines |  |
 | [test_account_sync.py](files/tests/ui/test_account_sync.py.md) | python | 82 lines | One OpenAI account state across the app, project reasoning defaults, and the blinking key light |
 | [test_account_ui.py](files/tests/ui/test_account_ui.py.md) | python | 412 lines | CLOUD-LIBRARY C3: account routes, background Drive sync and the account UI. |
-| [test_automation_1.py](files/tests/ui/test_automation_1.py.md) | python | 264 lines | Focused tests for the AUTOMATION-1 model-catalogue/token-counting slice. |
+| [test_automation_1.py](files/tests/ui/test_automation_1.py.md) | python | 269 lines | Focused tests for the AUTOMATION-1 model-catalogue/token-counting slice. |
 | [test_automation_1_contract.py](files/tests/ui/test_automation_1_contract.py.md) | python | 102 lines |  |
 | [test_automation_2_contract.py](files/tests/ui/test_automation_2_contract.py.md) | python | 73 lines |  |
 | [test_automation_3.py](files/tests/ui/test_automation_3.py.md) | python | 313 lines | Focused HTTP/injected-client tests for the AUTOMATION-3/4 UI slice: |

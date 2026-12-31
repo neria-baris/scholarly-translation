@@ -69,7 +69,7 @@
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 392, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 540, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 33, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 59, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 60, import)
 - [scholarly_translation/translate/job_blocks.py](../translate/job_blocks.py.md) (line 17, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 15, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 16, import)

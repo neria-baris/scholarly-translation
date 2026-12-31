@@ -41,8 +41,8 @@
 ## Imported by
 
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 37, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 56, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 1175, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 57, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 1195, import)
 - [tests/models/test_timing.py](../../tests/models/test_timing.py.md) (line 10, import)
 - [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 14, import)
 

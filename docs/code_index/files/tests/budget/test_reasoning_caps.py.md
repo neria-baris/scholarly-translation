@@ -2,7 +2,7 @@
 
 - Source: [tests/budget/test_reasoning_caps.py](../../../../../tests/budget/test_reasoning_caps.py)
 - Kind: python
-- Lines: 164
+- Lines: 168
 
 ## Module docstring
 
@@ -63,14 +63,14 @@
 ## Classes and functions
 
 - **function `config`** [L27-30]: `def config(effort)`
-- **class `ReasoningCapTests(unittest.TestCase)`** [L33-160]
+- **class `ReasoningCapTests(unittest.TestCase)`** [L33-164]
 - **test `ReasoningCapTests.test_levels_preserve_answer_space_and_increase_total`** [L34-42]: `def test_levels_preserve_answer_space_and_increase_total(self)`
-- **test `ReasoningCapTests.test_implicit_defaults_match_adapter_and_legacy_none_is_unchanged`** [L44-55]: `def test_implicit_defaults_match_adapter_and_legacy_none_is_unchanged(self)`
-- **test `ReasoningCapTests.test_declared_limit_cannot_silently_erase_answer_allowance`** [L57-64]: `def test_declared_limit_cannot_silently_erase_answer_allowance(self)`
-- **test `ReasoningCapTests.test_context_guard_accounts_for_reasoning_and_cross_review_uses_it`** [L66-77]: `def test_context_guard_accounts_for_reasoning_and_cross_review_uses_it(self)`
-- **test `ReasoningCapTests.test_preview_includes_same_review_caps_and_extra_cost`** [L79-89]: `def test_preview_includes_same_review_caps_and_extra_cost(self)`
-- **test `ReasoningCapTests.test_saved_plan_refresh_preserves_units_context_and_pause`** [L91-111]: `def test_saved_plan_refresh_preserves_units_context_and_pause(self)`
-- **test `ReasoningCapTests.test_actual_openai_payload_reserves_headroom_and_recheck_replays`** [L113-114]: `def test_actual_openai_payload_reserves_headroom_and_recheck_replays(self)`
-- **test `ReasoningCapTests.test_insufficient_budget_blocks_before_provider_call`** [L116-117]: `def test_insufficient_budget_blocks_before_provider_call(self)`
-- **method `ReasoningCapTests._dispatch`** [L119-160]: `def _dispatch(self, hard, blocked=False)`
+- **test `ReasoningCapTests.test_implicit_defaults_match_adapter_and_legacy_none_is_unchanged`** [L44-59]: `def test_implicit_defaults_match_adapter_and_legacy_none_is_unchanged(self)`
+- **test `ReasoningCapTests.test_declared_limit_cannot_silently_erase_answer_allowance`** [L61-68]: `def test_declared_limit_cannot_silently_erase_answer_allowance(self)`
+- **test `ReasoningCapTests.test_context_guard_accounts_for_reasoning_and_cross_review_uses_it`** [L70-81]: `def test_context_guard_accounts_for_reasoning_and_cross_review_uses_it(self)`
+- **test `ReasoningCapTests.test_preview_includes_same_review_caps_and_extra_cost`** [L83-93]: `def test_preview_includes_same_review_caps_and_extra_cost(self)`
+- **test `ReasoningCapTests.test_saved_plan_refresh_preserves_units_context_and_pause`** [L95-115]: `def test_saved_plan_refresh_preserves_units_context_and_pause(self)`
+- **test `ReasoningCapTests.test_actual_openai_payload_reserves_headroom_and_recheck_replays`** [L117-118]: `def test_actual_openai_payload_reserves_headroom_and_recheck_replays(self)`
+- **test `ReasoningCapTests.test_insufficient_budget_blocks_before_provider_call`** [L120-121]: `def test_insufficient_budget_blocks_before_provider_call(self)`
+- **method `ReasoningCapTests._dispatch`** [L123-164]: `def _dispatch(self, hard, blocked=False)`
 

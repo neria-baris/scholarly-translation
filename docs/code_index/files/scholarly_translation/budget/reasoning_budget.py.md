@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/budget/reasoning_budget.py](../../../../../scholarly_translation/budget/reasoning_budget.py)
 - Kind: python
-- Lines: 41
+- Lines: 42
 
 ## Module docstring
 
@@ -53,6 +53,6 @@
 
 ## Classes and functions
 
-- **function `review_reasoning_headroom`** [L15-25]: `def review_reasoning_headroom(selection)`
-- **function `review_output_cap`** [L28-41]: `def review_output_cap(selection, answer_tokens, fallback_limit=4096)`
+- **function `review_reasoning_headroom`** [L15-26]: `def review_reasoning_headroom(selection)`
+- **function `review_output_cap`** [L29-42]: `def review_output_cap(selection, answer_tokens, fallback_limit=4096)`
 
