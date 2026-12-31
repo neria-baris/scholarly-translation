@@ -1345,3 +1345,6 @@ Second paid run of Torrezno pages 3,37-40 with Luna, own reading, environment ke
 
 ## 2026-12-31T06:06:12Z | EDGE-CASES and the Sol reading of five comic pages
 Real files through every route with the real server and a fake model that also fails (contract audit/contracts/edge_cases.md); ten defects fixed, one test each. Paid: Torrezno pages 3,37-40 read by Sol and translated by Luna, 0.2305 USD of an approved 0.40 (Sol 0.2146, Luna 0.0159). The job's own budget was set to 0.67 because calls an empty account refused had been held as possible charges (0.27); they were not billed.
+
+## 2026-12-31T06:42:44Z | PLANNED-BUDGET and the four paid runs
+Four paid runs with Luna, 0.0666 USD of an approved 0.50: French article (2 pages, checked), Japanese page (checked), scan with a blank page (fast), three learning chapters. needed_budget replaces the sum of worst cases; reviewer quotes are matched across words broken at a line end; a learning note is written once. Whole suite on a clean copy of d8317a6: ten parts, 1,897 tests and the timing test, two failures about the English of one new message, fixed and the ui part run again.

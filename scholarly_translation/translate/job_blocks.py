@@ -88,8 +88,8 @@ def diagnose(job, store, journal):
         if any(phrase in error for phrase in _BUDGET_PHRASES):
             budget, needed = job["settings"]["budget_usd"], job.get("needed_budget_usd", 0.0)
             return {"kind": "budget_limit", "details": {"spent_usd": 0.0, "budget_usd": budget},
-                    "message": "התקציב שהוגדר (%s) אינו מספיק לתכנון העבודה." % _usd(budget)
-                    + (" נדרשים לפחות %s." % _usd(needed) if needed else ""),
+                    "message": "התקציב שהוגדר (%s) אינו מספיק לתכנון העבודה. נדרשים לפחות %s." % (_usd(budget), _usd(needed))
+                    if needed else "התקציב שהוגדר (%s) אינו מספיק לתכנון העבודה." % _usd(budget),
                     "options": _budget_options({"hard_list_usd": budget}, needed)}
         return None
     steps = journal.job_steps(job_id)

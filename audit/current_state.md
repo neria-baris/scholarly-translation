@@ -1,3 +1,12 @@
+# Current state - PLANNED-BUDGET done, the four paid runs done, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/planned_budget.md. The budget a job must have is 1.5 x its expected cost + its dearest single call, instead of every call at its worst (novel 22.69 -> 4.51 USD, real 1.45). The reservation before each call is unchanged, so a budget is still never passed.
+Paid runs (Luna, 0.0666 USD of the approved 0.50): French article, Japanese page, scan with a blank page, three learning chapters; all finished, compared with the source, good. Results: outputs/paid-trial-1 (ignored by Git). They showed that reviewer remarks citing a word broken at the end of a PDF line were dropped (32 of 179 in saved PDF jobs, now 2): fixed.
+Not tried with a real model: a run after this change; no real Japanese comic; installer and updater of 1.0.3.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 (recommended: 1.0.2 stops on a dropped footnote mark); replace or forget the refused key saved in the app; whether to merge `thorough` into `checked`; 23 old upload folders.
+Next action: ask the user about 1.0.3; on a yes, publish by the recipe of 1.0.2 (run_history).
+
+---
 # Current state - EDGE-CASES done, Sol reading tried on five comic pages, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/edge_cases.md. Real files went through every route of the program with the real server and a fake model that also fails in every known way (no cost). Ten defects fixed, one test each; the worst: a footnote mark the model dropped stopped every document with a review ("check your connection"), since 2026-10-06 and in 1.0.2.
 Sol reading of Torrezno pages 3,37-40: 0.2305 USD (Luna 0.025). Clearly better on dense and hand-lettered balloons. Source, Luna, Sol side by side: outputs/comics/trial-window/compare-sol (ignored by Git).

@@ -755,3 +755,6 @@ Compared by eye with the source and the first result. Fixed: source letters in a
 
 ## 2026-12-31T06:06:12Z | EDGE-CASES and the Sol reading of five comic pages | software acceptance PASS
 Documents, comics and learning edge cases pass after the fixes, including a whole novel of 349 units with no call sent twice. Sol reads dense and hand-lettered balloons clearly better than Luna (page 39 whole, 'iconoclastas' right, no reversed sentence), at about 4.6 cents a page against 0.5; a few letters, invented signs explained in footnotes and one mistranslation by Luna remain.
+
+## 2026-12-31T06:42:44Z | PLANNED-BUDGET and the four paid runs | software acceptance PASS
+On 13 finished real jobs the budget needed fell from 6-238 to 1.5-106 times the real cost (1.5-10 for whole documents). Through the real server with a fake model the previewed sum equals the job's own, and a budget of that sum completes. A job dearer than planned stops inside its budget and goes on after a raise. Not tried: a paid run after the change, real Japanese comics, installer and updater.
