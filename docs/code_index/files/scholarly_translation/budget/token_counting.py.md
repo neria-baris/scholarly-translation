@@ -48,7 +48,7 @@
 
 ## Imported by
 
-- [scholarly_translation/budget/runtime_controls.py](runtime_controls.py.md) (line 597, import)
+- [scholarly_translation/budget/runtime_controls.py](runtime_controls.py.md) (line 599, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 165, import)
 - [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 546, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 35, import)

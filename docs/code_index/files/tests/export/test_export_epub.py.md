@@ -2,7 +2,7 @@
 
 - Source: [tests/export/test_export_epub.py](../../../../../tests/export/test_export_epub.py)
 - Kind: python
-- Lines: 586
+- Lines: 603
 
 ## Module docstring
 
@@ -18,11 +18,11 @@
 - `from scholarly_translation.export.epub import export_epub, export_epub_from_document_structure, extract_epub_structure` -> [scholarly_translation/export/epub.py](../../scholarly_translation/export/epub.py.md) (line 13, via unique basename)
 - `from scholarly_translation.core.segmentation import build_structure` -> [scholarly_translation/core/segmentation.py](../../scholarly_translation/core/segmentation.py.md) (line 16, via unique basename)
 - `from scholarly_translation.core.source_reading import build_readings` -> [scholarly_translation/core/source_reading.py](../../scholarly_translation/core/source_reading.py.md) (line 17, via unique basename)
-- `from scholarly_translation.export.epub import _split_across_blocks` -> [scholarly_translation/export/epub.py](../../scholarly_translation/export/epub.py.md) (line 561, via unique basename) (inside a function)
+- `from scholarly_translation.export.epub import _split_across_blocks` -> [scholarly_translation/export/epub.py](../../scholarly_translation/export/epub.py.md) (line 578, via unique basename) (inside a function)
 
 ### External (third-party)
 
-- `tests` (lines 438, 523)
+- `tests` (lines 438, 540)
 
 ### Standard library
 
@@ -105,7 +105,7 @@
 - **test `MergedUnitSpreadTests.test_line_per_block_when_counts_match`** [L395-404]: `def test_line_per_block_when_counts_match(self)`
 - **test `MergedUnitSpreadTests.test_fewer_lines_empties_blocks_and_records_limitation`** [L406-413]: `def test_fewer_lines_empties_blocks_and_records_limitation(self)`
 - **test `MergedUnitSpreadTests.test_more_lines_are_all_kept_in_order`** [L415-420]: `def test_more_lines_are_all_kept_in_order(self)`
-- **class `BlockWalkTests(unittest.TestCase)`** [L423-516] - Export finds the blocks extraction found, for new jobs and for jobs saved before walk 2.
+- **class `BlockWalkTests(unittest.TestCase)`** [L423-533] - Export finds the blocks extraction found, for new jobs and for jobs saved before walk 2.
 - **method `BlockWalkTests._export`** [L429-435]: `def _export(self, epub, structure=None, text=None)`
 - **method `BlockWalkTests._epub`** [L437-439]: `def _epub(self, *bodies, **options)`
 - **test `BlockWalkTests.test_every_block_is_translated_once_in_place`** [L441-446]: `def test_every_block_is_translated_once_in_place(self)`
@@ -113,15 +113,16 @@
 - **test `BlockWalkTests.test_whatever_extraction_accepts_can_be_exported`** [L461-468]: `def test_whatever_extraction_accepts_can_be_exported(self)`
 - **test `BlockWalkTests.test_blocks_with_line_breaks_keep_their_own_lines`** [L470-473]: `def test_blocks_with_line_breaks_keep_their_own_lines(self)`
 - **test `BlockWalkTests.test_line_breaks_of_a_verse_and_line_ends_of_the_file`** [L475-486]: `def test_line_breaks_of_a_verse_and_line_ends_of_the_file(self)`
-- **test `BlockWalkTests.test_signs_of_the_speakers_are_not_turned_round`** [L488-492]: `def test_signs_of_the_speakers_are_not_turned_round(self)`
-- **test `BlockWalkTests.test_links_never_repeat_their_source_words`** [L494-516]: `def test_links_never_repeat_their_source_words(self)`
-- **class `SplitBlockTests(unittest.TestCase)`** [L519-556] - One long EPUB block cut into several units keeps the translation of all of them.
-- **method `SplitBlockTests.setUp`** [L522-533]: `def setUp(self)`
-- **method `SplitBlockTests._export`** [L535-538]: `def _export(self, translations)`
-- **test `SplitBlockTests.test_every_part_is_exported_in_source_order`** [L540-547]: `def test_every_part_is_exported_in_source_order(self)`
-- **test `SplitBlockTests.test_missing_part_keeps_its_source_text_and_is_reported`** [L549-556]: `def test_missing_part_keeps_its_source_text_and_is_reported(self)`
-- **class `SplitAcrossBlocksTests(unittest.TestCase)`** [L559-566]
-- **test `SplitAcrossBlocksTests.test_exact_and_proportional`** [L560-566]: `def test_exact_and_proportional(self)`
-- **class `InputFormatDeterminesEpubOutputFormatTests(unittest.TestCase)`** [L569-582]
-- **test `InputFormatDeterminesEpubOutputFormatTests.test_epub_input_produces_a_valid_zip_epub_by_default`** [L570-582]: `def test_epub_input_produces_a_valid_zip_epub_by_default(self)`
+- **test `BlockWalkTests.test_the_table_of_contents_takes_the_translated_headings`** [L488-503]: `def test_the_table_of_contents_takes_the_translated_headings(self)`
+- **test `BlockWalkTests.test_signs_of_the_speakers_are_not_turned_round`** [L505-509]: `def test_signs_of_the_speakers_are_not_turned_round(self)`
+- **test `BlockWalkTests.test_links_never_repeat_their_source_words`** [L511-533]: `def test_links_never_repeat_their_source_words(self)`
+- **class `SplitBlockTests(unittest.TestCase)`** [L536-573] - One long EPUB block cut into several units keeps the translation of all of them.
+- **method `SplitBlockTests.setUp`** [L539-550]: `def setUp(self)`
+- **method `SplitBlockTests._export`** [L552-555]: `def _export(self, translations)`
+- **test `SplitBlockTests.test_every_part_is_exported_in_source_order`** [L557-564]: `def test_every_part_is_exported_in_source_order(self)`
+- **test `SplitBlockTests.test_missing_part_keeps_its_source_text_and_is_reported`** [L566-573]: `def test_missing_part_keeps_its_source_text_and_is_reported(self)`
+- **class `SplitAcrossBlocksTests(unittest.TestCase)`** [L576-583]
+- **test `SplitAcrossBlocksTests.test_exact_and_proportional`** [L577-583]: `def test_exact_and_proportional(self)`
+- **class `InputFormatDeterminesEpubOutputFormatTests(unittest.TestCase)`** [L586-599]
+- **test `InputFormatDeterminesEpubOutputFormatTests.test_epub_input_produces_a_valid_zip_epub_by_default`** [L587-599]: `def test_epub_input_produces_a_valid_zip_epub_by_default(self)`
 

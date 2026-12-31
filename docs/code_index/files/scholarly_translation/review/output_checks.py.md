@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/review/output_checks.py](../../../../../scholarly_translation/review/output_checks.py)
 - Kind: python
-- Lines: 183
+- Lines: 207
 
 ## Module docstring
 
@@ -58,6 +58,7 @@
 - `_CJK_RE`
 - `_DASHES`
 - `_MATH_RE`
+- `_PARAGRAPH_END_RE`
 - `_SENTENCE_END_RE`
 - `_WORD_RE`
 
@@ -68,14 +69,16 @@
 - **function `_sentences`** [L47-48]: `def _sentences(text)`
 - **function `_length_ratio`** [L51-60]: `def _length_ratio(source, target, language, pack)`
 - **function `length_error`** [L63-69]: `def length_error(source, target, language)` - How far the length of a long unit's translation is from the expected one; 0 when it is within
-- **function `_sentence_count`** [L72-76]: `def _sentence_count(source, target)`
-- **function `_copied_run`** [L79-100]: `def _copied_run(source, target)`
-- **function `_added_dash`** [L103-105]: `def _added_dash(source, target)`
-- **function `_target_forms`** [L108-113]: `def _target_forms(form, pack)`
-- **function `_contains`** [L116-129]: `def _contains(target, form, pack)` - ``form`` appears in ``target``; for Hebrew a prefix letter may stand before it.
-- **function `_place`** [L132-134]: `def _place(form, source)`
-- **function `_names`** [L137-145]: `def _names(source, target, entries, pack)`
-- **function `_contains_term`** [L148-154]: `def _contains_term(target, form, pack)` - A term rendering appears in ``target``; for a prefixed script (Hebrew) hyphen, maqaf and
-- **function `_terms`** [L157-167]: `def _terms(source, target, terms, pack)`
-- **function `run_output_checks`** [L170-183]: `def run_output_checks(source_text, target_text, source_language, *, names=None, terms=None, pack=None)` - Deterministic findings for one translated unit (``[]`` for an empty target).
+- **function `paragraphs`** [L75-84]: `def paragraphs(text)` - The paragraphs of a unit: its lines, joined where a line stops before the end of a sentence.
+- **function `lost_paragraphs`** [L87-91]: `def lost_paragraphs(source, target)` - A long unit came back with fewer lines: paragraphs are missing, or merely joined. With far fewer,
+- **function `_sentence_count`** [L94-98]: `def _sentence_count(source, target)`
+- **function `_copied_run`** [L101-122]: `def _copied_run(source, target)`
+- **function `_added_dash`** [L125-127]: `def _added_dash(source, target)`
+- **function `_target_forms`** [L130-135]: `def _target_forms(form, pack)`
+- **function `_contains`** [L138-151]: `def _contains(target, form, pack)` - ``form`` appears in ``target``; for Hebrew a prefix letter may stand before it.
+- **function `_place`** [L154-156]: `def _place(form, source)`
+- **function `_names`** [L159-167]: `def _names(source, target, entries, pack)`
+- **function `_contains_term`** [L170-176]: `def _contains_term(target, form, pack)` - A term rendering appears in ``target``; for a prefixed script (Hebrew) hyphen, maqaf and
+- **function `_terms`** [L179-189]: `def _terms(source, target, terms, pack)`
+- **function `run_output_checks`** [L192-207]: `def run_output_checks(source_text, target_text, source_language, *, names=None, terms=None, pack=None)` - Deterministic findings for one translated unit (``[]`` for an empty target).
 

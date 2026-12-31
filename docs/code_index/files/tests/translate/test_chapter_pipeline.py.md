@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_chapter_pipeline.py](../../../../../tests/translate/test_chapter_pipeline.py)
 - Kind: python
-- Lines: 314
+- Lines: 324
 
 ## Module docstring
 
@@ -58,7 +58,7 @@
 
 - **function `_build_pdf`** [L22-42]: `def _build_pdf(path, pages_lines)`
 - **function `_config`** [L45-64]: `def _config(usable_context_tokens=6000, roles=('translator',))`
-- **class `ChapterPipelineTests(unittest.TestCase)`** [L67-310]
+- **class `ChapterPipelineTests(unittest.TestCase)`** [L67-320]
 - **method `ChapterPipelineTests.setUp`** [L68-71]: `def setUp(self)`
 - **method `ChapterPipelineTests._structure`** [L73-76]: `def _structure(self, pages_lines)`
 - **test `ChapterPipelineTests.test_parse_batch_translation_response_happy_path`** [L80-85]: `def test_parse_batch_translation_response_happy_path(self)`
@@ -71,18 +71,19 @@
 - **test `ChapterPipelineTests.test_rejects_empty_translation`** [L126-129]: `def test_rejects_empty_translation(self)`
 - **test `ChapterPipelineTests.test_rejects_truncated_json`** [L131-134]: `def test_rejects_truncated_json(self)`
 - **test `ChapterPipelineTests.test_tolerates_closers_fence_and_leading_text_but_not_trailing_text`** [L136-143]: `def test_tolerates_closers_fence_and_leading_text_but_not_trailing_text(self)`
-- **test `ChapterPipelineTests.test_text_before_the_answer_is_skipped_and_counted`** [L145-161]: `def test_text_before_the_answer_is_skipped_and_counted(self)`
-- **test `ChapterPipelineTests.test_approved_echo_and_empty_note_are_repaired`** [L163-174]: `def test_approved_echo_and_empty_note_are_repaired(self)`
-- **test `ChapterPipelineTests.test_punctuation_slips_around_complete_items_are_tolerated`** [L176-189]: `def test_punctuation_slips_around_complete_items_are_tolerated(self)`
-- **test `ChapterPipelineTests.test_content_still_decides_and_truncation_still_fails`** [L191-205]: `def test_content_still_decides_and_truncation_still_fails(self)`
-- **test `ChapterPipelineTests.test_never_falls_back_to_source_text`** [L207-211]: `def test_never_falls_back_to_source_text(self)`
-- **test `ChapterPipelineTests.test_accepts_untranslatable_unit_kept_verbatim`** [L213-220]: `def test_accepts_untranslatable_unit_kept_verbatim(self)`
-- **test `ChapterPipelineTests.test_untranslatable_exemption_requires_source_and_no_words`** [L222-235]: `def test_untranslatable_exemption_requires_source_and_no_words(self)`
-- **test `ChapterPipelineTests.test_output_token_cap_is_deterministic_and_monotonic`** [L239-243]: `def test_output_token_cap_is_deterministic_and_monotonic(self)`
-- **test `ChapterPipelineTests.test_plan_whole_chapter_when_it_fits`** [L247-255]: `def test_plan_whole_chapter_when_it_fits(self)`
-- **test `ChapterPipelineTests.test_plan_splits_when_translator_capacity_is_small`** [L257-275]: `def test_plan_splits_when_translator_capacity_is_small(self)`
-- **test `ChapterPipelineTests.test_checked_quality_requires_chapter_qa_and_semantic_reviewer`** [L277-282]: `def test_checked_quality_requires_chapter_qa_and_semantic_reviewer(self)`
-- **test `ChapterPipelineTests.test_checked_quality_plans_with_required_roles_configured`** [L284-292]: `def test_checked_quality_plans_with_required_roles_configured(self)`
-- **test `ChapterPipelineTests.test_too_large_single_unit_is_explicit_error_never_cropped`** [L294-300]: `def test_too_large_single_unit_is_explicit_error_never_cropped(self)`
-- **test `ChapterPipelineTests.test_batch_prompt_has_stable_prefix_and_dynamic_suffix`** [L304-310]: `def test_batch_prompt_has_stable_prefix_and_dynamic_suffix(self)`
+- **test `ChapterPipelineTests.test_a_bare_quotation_mark_inside_a_hebrew_word_is_text`** [L145-153]: `def test_a_bare_quotation_mark_inside_a_hebrew_word_is_text(self)`
+- **test `ChapterPipelineTests.test_text_before_the_answer_is_skipped_and_counted`** [L155-171]: `def test_text_before_the_answer_is_skipped_and_counted(self)`
+- **test `ChapterPipelineTests.test_approved_echo_and_empty_note_are_repaired`** [L173-184]: `def test_approved_echo_and_empty_note_are_repaired(self)`
+- **test `ChapterPipelineTests.test_punctuation_slips_around_complete_items_are_tolerated`** [L186-199]: `def test_punctuation_slips_around_complete_items_are_tolerated(self)`
+- **test `ChapterPipelineTests.test_content_still_decides_and_truncation_still_fails`** [L201-215]: `def test_content_still_decides_and_truncation_still_fails(self)`
+- **test `ChapterPipelineTests.test_never_falls_back_to_source_text`** [L217-221]: `def test_never_falls_back_to_source_text(self)`
+- **test `ChapterPipelineTests.test_accepts_untranslatable_unit_kept_verbatim`** [L223-230]: `def test_accepts_untranslatable_unit_kept_verbatim(self)`
+- **test `ChapterPipelineTests.test_untranslatable_exemption_requires_source_and_no_words`** [L232-245]: `def test_untranslatable_exemption_requires_source_and_no_words(self)`
+- **test `ChapterPipelineTests.test_output_token_cap_is_deterministic_and_monotonic`** [L249-253]: `def test_output_token_cap_is_deterministic_and_monotonic(self)`
+- **test `ChapterPipelineTests.test_plan_whole_chapter_when_it_fits`** [L257-265]: `def test_plan_whole_chapter_when_it_fits(self)`
+- **test `ChapterPipelineTests.test_plan_splits_when_translator_capacity_is_small`** [L267-285]: `def test_plan_splits_when_translator_capacity_is_small(self)`
+- **test `ChapterPipelineTests.test_checked_quality_requires_chapter_qa_and_semantic_reviewer`** [L287-292]: `def test_checked_quality_requires_chapter_qa_and_semantic_reviewer(self)`
+- **test `ChapterPipelineTests.test_checked_quality_plans_with_required_roles_configured`** [L294-302]: `def test_checked_quality_plans_with_required_roles_configured(self)`
+- **test `ChapterPipelineTests.test_too_large_single_unit_is_explicit_error_never_cropped`** [L304-310]: `def test_too_large_single_unit_is_explicit_error_never_cropped(self)`
+- **test `ChapterPipelineTests.test_batch_prompt_has_stable_prefix_and_dynamic_suffix`** [L314-320]: `def test_batch_prompt_has_stable_prefix_and_dynamic_suffix(self)`
 

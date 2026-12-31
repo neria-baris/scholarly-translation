@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/core/formal_checks.py](../../../../../scholarly_translation/core/formal_checks.py)
 - Kind: python
-- Lines: 159
+- Lines: 160
 
 ## Module docstring
 
@@ -79,5 +79,5 @@
 - **function `_normalize`** [L87-88]: `def _normalize(text)`
 - **function `_spans`** [L91-92]: `def _spans(pattern, text)`
 - **function `_missing_findings`** [L95-111]: `def _missing_findings(pattern, finding_type, source_text, target_text)`
-- **function `run_formal_checks`** [L114-159]: `def run_formal_checks(source_text, target_text, source_language)` - Typed findings over protected source elements.
+- **function `run_formal_checks`** [L114-160]: `def run_formal_checks(source_text, target_text, source_language)` - Typed findings over protected source elements.
 

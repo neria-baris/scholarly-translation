@@ -2,7 +2,7 @@
 
 - Source: [tests/budget/test_runtime_controls.py](../../../../../tests/budget/test_runtime_controls.py)
 - Kind: python
-- Lines: 752
+- Lines: 754
 
 ## Module docstring
 
@@ -133,7 +133,7 @@
 - **test `PlanSettleTests.test_plan_result_settles_free_and_is_cacheable`** [L468-478]: `def test_plan_result_settles_free_and_is_cacheable(self)`
 - **test `PlanSettleTests.test_normal_result_still_priced`** [L480-486]: `def test_normal_result_still_priced(self)`
 - **test `PlanSettleTests.test_unmetered_plan_result_is_not_cached_but_not_an_error`** [L488-507]: `def test_unmetered_plan_result_is_not_cached_but_not_an_error(self)`
-- **class `DurableBoundaryRegressionTests(unittest.TestCase)`** [L510-748]
+- **class `DurableBoundaryRegressionTests(unittest.TestCase)`** [L510-750]
 - **method `DurableBoundaryRegressionTests.setUp`** [L511-515]: `def setUp(self)`
 - **method `DurableBoundaryRegressionTests._controls`** [L517-520]: `def _controls(self, store, provider='mock', max_calls=3)`
 - **method `DurableBoundaryRegressionTests._execute`** [L522-525]: `def _execute(self, cache, budget, call=None, identity='identity-1', prompt='PRIVATE_PROMPT_SENTINEL', stage='translate', model='gpt-6-luna')`
@@ -153,6 +153,6 @@
 - **test `DurableBoundaryRegressionTests.test_cache_model_and_original_event_tampering_fail_closed`** [L699-709]: `def test_cache_model_and_original_event_tampering_fail_closed(self)`
 - **test `DurableBoundaryRegressionTests.test_stages_share_one_durable_document_task`** [L711-717]: `def test_stages_share_one_durable_document_task(self)`
 - **test `DurableBoundaryRegressionTests.test_invalid_task_or_policy_creates_no_task`** [L719-725]: `def test_invalid_task_or_policy_creates_no_task(self)`
-- **test `DurableBoundaryRegressionTests.test_status_is_read_only_and_missing_store_not_created`** [L727-737]: `def test_status_is_read_only_and_missing_store_not_created(self)`
-- **test `DurableBoundaryRegressionTests.test_protected_evidence_sidecar_hardlink_rejected`** [L739-748]: `def test_protected_evidence_sidecar_hardlink_rejected(self)`
+- **test `DurableBoundaryRegressionTests.test_status_is_read_only_and_missing_store_not_created`** [L727-739]: `def test_status_is_read_only_and_missing_store_not_created(self)`
+- **test `DurableBoundaryRegressionTests.test_protected_evidence_sidecar_hardlink_rejected`** [L741-750]: `def test_protected_evidence_sidecar_hardlink_rejected(self)`
 

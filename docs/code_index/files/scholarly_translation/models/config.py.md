@@ -50,7 +50,7 @@
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 466, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 509, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 760, import)
-- [scholarly_translation/models/adapter.py](adapter.py.md) (line 15, import)
+- [scholarly_translation/models/adapter.py](adapter.py.md) (line 16, import)
 - [scholarly_translation/models/settings.py](settings.py.md) (line 20, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 35, import)
 - [scholarly_translation/review/review_salvage.py](../review/review_salvage.py.md) (line 17, import)

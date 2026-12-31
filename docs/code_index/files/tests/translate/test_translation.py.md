@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_translation.py](../../../../../tests/translate/test_translation.py)
 - Kind: python
-- Lines: 675
+- Lines: 677
 
 ## Module docstring
 
@@ -21,7 +21,7 @@
 - `from scholarly_translation.core.source_reading import build_readings, fingerprint, text_hash` -> [scholarly_translation/core/source_reading.py](../../scholarly_translation/core/source_reading.py.md) (line 27, via unique basename)
 - `from scholarly_translation.core.store import deterministic_id` -> [scholarly_translation/core/store.py](../../scholarly_translation/core/store.py.md) (line 28, via unique basename)
 - `from scholarly_translation.translate.translation import TranslationBudget, TranslationBudgetError, TranslationRequestError, build_translation_request, compute_cache_key, run_translation` -> [scholarly_translation/translate/translation.py](../../scholarly_translation/translate/translation.py.md) (line 29, via unique basename)
-- `from scholarly_translation.models.adapter import AnthropicTextGenerationAdapter` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 511, via unique basename) (inside a function)
+- `from scholarly_translation.models.adapter import AnthropicTextGenerationAdapter` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 513, via unique basename) (inside a function)
 
 ### External (third-party)
 
@@ -111,32 +111,32 @@
 - **test `RunTranslationOpenAITests.test_empty_response_is_explicit_failure`** [L430-435]: `def test_empty_response_is_explicit_failure(self)`
 - **test `RunTranslationOpenAITests.test_missing_key_raises_before_network`** [L437-440]: `def test_missing_key_raises_before_network(self)`
 - **test `RunTranslationOpenAITests.test_exact_request_params`** [L442-461]: `def test_exact_request_params(self)`
-- **class `FormalChecksTests(unittest.TestCase)`** [L464-503]
+- **class `FormalChecksTests(unittest.TestCase)`** [L464-505]
 - **test `FormalChecksTests.test_missing_number_flagged`** [L465-467]: `def test_missing_number_flagged(self)`
 - **test `FormalChecksTests.test_number_present_not_flagged`** [L469-471]: `def test_number_present_not_flagged(self)`
 - **test `FormalChecksTests.test_number_substring_and_duplicate_do_not_count_as_preserved`** [L473-475]: `def test_number_substring_and_duplicate_do_not_count_as_preserved(self)`
-- **test `FormalChecksTests.test_missing_footnote_and_formula_tokens_are_reported`** [L477-481]: `def test_missing_footnote_and_formula_tokens_are_reported(self)`
-- **test `FormalChecksTests.test_citation_missing_flagged`** [L483-485]: `def test_citation_missing_flagged(self)`
-- **test `FormalChecksTests.test_proper_name_always_surfaced_not_asserted_wrong`** [L487-491]: `def test_proper_name_always_surfaced_not_asserted_wrong(self)`
-- **test `FormalChecksTests.test_missing_hebrew_script_flagged`** [L493-495]: `def test_missing_hebrew_script_flagged(self)`
-- **test `FormalChecksTests.test_clean_draft_no_findings_besides_names`** [L497-499]: `def test_clean_draft_no_findings_besides_names(self)`
-- **test `FormalChecksTests.test_none_target_never_crashes`** [L501-503]: `def test_none_target_never_crashes(self)`
-- **class `TranslationAdapterBuilderTests(unittest.TestCase)`** [L506-519]
-- **test `TranslationAdapterBuilderTests.test_build_mock_adapter`** [L507-508]: `def test_build_mock_adapter(self)`
-- **test `TranslationAdapterBuilderTests.test_build_supports_anthropic_provider`** [L510-515]: `def test_build_supports_anthropic_provider(self)`
-- **test `TranslationAdapterBuilderTests.test_build_rejects_unsupported_model`** [L517-519]: `def test_build_rejects_unsupported_model(self)`
-- **class `TranslationProfileTests(unittest.TestCase)`** [L522-671]
-- **method `TranslationProfileTests.setUp`** [L523-531]: `def setUp(self)`
-- **method `TranslationProfileTests.tearDown`** [L533-534]: `def tearDown(self)`
-- **test `TranslationProfileTests.test_unsupported_literary_profile_still_rejects_unknown_id`** [L536-540]: `def test_unsupported_literary_profile_still_rejects_unknown_id(self)`
-- **test `TranslationProfileTests.test_scholarly_and_literary_prompts_are_distinct_and_carry_markers`** [L542-559]: `def test_scholarly_and_literary_prompts_are_distinct_and_carry_markers(self)`
-- **test `TranslationProfileTests.test_profiles_preserve_runtime_pack_context_and_uncertainty_rules`** [L561-574]: `def test_profiles_preserve_runtime_pack_context_and_uncertainty_rules(self)`
-- **test `TranslationProfileTests.test_target_unit_only_instruction_distinguishes_source_context`** [L576-581]: `def test_target_unit_only_instruction_distinguishes_source_context(self)`
-- **test `TranslationProfileTests.test_approved_decisions_appear_only_in_glossary_layer`** [L583-592]: `def test_approved_decisions_appear_only_in_glossary_layer(self)`
-- **test `TranslationProfileTests.test_changing_layered_context_changes_cache_identity_but_is_stable`** [L594-617]: `def test_changing_layered_context_changes_cache_identity_but_is_stable(self)`
-- **test `TranslationProfileTests.test_oversized_local_state_fails_closed`** [L619-624]: `def test_oversized_local_state_fails_closed(self)`
-- **test `TranslationProfileTests.test_malformed_approved_decisions_fail_closed`** [L626-631]: `def test_malformed_approved_decisions_fail_closed(self)`
-- **test `TranslationProfileTests.test_structured_completed_result_exposes_translation_text_and_null_note`** [L633-646]: `def test_structured_completed_result_exposes_translation_text_and_null_note(self)`
-- **test `TranslationProfileTests.test_structured_result_with_brief_uncertainty_note`** [L648-663]: `def test_structured_result_with_brief_uncertainty_note(self)`
-- **test `TranslationProfileTests.test_legacy_unstructured_mock_output_keeps_null_note`** [L665-671]: `def test_legacy_unstructured_mock_output_keeps_null_note(self)`
+- **test `FormalChecksTests.test_missing_footnote_and_formula_tokens_are_reported`** [L477-483]: `def test_missing_footnote_and_formula_tokens_are_reported(self)`
+- **test `FormalChecksTests.test_citation_missing_flagged`** [L485-487]: `def test_citation_missing_flagged(self)`
+- **test `FormalChecksTests.test_proper_name_always_surfaced_not_asserted_wrong`** [L489-493]: `def test_proper_name_always_surfaced_not_asserted_wrong(self)`
+- **test `FormalChecksTests.test_missing_hebrew_script_flagged`** [L495-497]: `def test_missing_hebrew_script_flagged(self)`
+- **test `FormalChecksTests.test_clean_draft_no_findings_besides_names`** [L499-501]: `def test_clean_draft_no_findings_besides_names(self)`
+- **test `FormalChecksTests.test_none_target_never_crashes`** [L503-505]: `def test_none_target_never_crashes(self)`
+- **class `TranslationAdapterBuilderTests(unittest.TestCase)`** [L508-521]
+- **test `TranslationAdapterBuilderTests.test_build_mock_adapter`** [L509-510]: `def test_build_mock_adapter(self)`
+- **test `TranslationAdapterBuilderTests.test_build_supports_anthropic_provider`** [L512-517]: `def test_build_supports_anthropic_provider(self)`
+- **test `TranslationAdapterBuilderTests.test_build_rejects_unsupported_model`** [L519-521]: `def test_build_rejects_unsupported_model(self)`
+- **class `TranslationProfileTests(unittest.TestCase)`** [L524-673]
+- **method `TranslationProfileTests.setUp`** [L525-533]: `def setUp(self)`
+- **method `TranslationProfileTests.tearDown`** [L535-536]: `def tearDown(self)`
+- **test `TranslationProfileTests.test_unsupported_literary_profile_still_rejects_unknown_id`** [L538-542]: `def test_unsupported_literary_profile_still_rejects_unknown_id(self)`
+- **test `TranslationProfileTests.test_scholarly_and_literary_prompts_are_distinct_and_carry_markers`** [L544-561]: `def test_scholarly_and_literary_prompts_are_distinct_and_carry_markers(self)`
+- **test `TranslationProfileTests.test_profiles_preserve_runtime_pack_context_and_uncertainty_rules`** [L563-576]: `def test_profiles_preserve_runtime_pack_context_and_uncertainty_rules(self)`
+- **test `TranslationProfileTests.test_target_unit_only_instruction_distinguishes_source_context`** [L578-583]: `def test_target_unit_only_instruction_distinguishes_source_context(self)`
+- **test `TranslationProfileTests.test_approved_decisions_appear_only_in_glossary_layer`** [L585-594]: `def test_approved_decisions_appear_only_in_glossary_layer(self)`
+- **test `TranslationProfileTests.test_changing_layered_context_changes_cache_identity_but_is_stable`** [L596-619]: `def test_changing_layered_context_changes_cache_identity_but_is_stable(self)`
+- **test `TranslationProfileTests.test_oversized_local_state_fails_closed`** [L621-626]: `def test_oversized_local_state_fails_closed(self)`
+- **test `TranslationProfileTests.test_malformed_approved_decisions_fail_closed`** [L628-633]: `def test_malformed_approved_decisions_fail_closed(self)`
+- **test `TranslationProfileTests.test_structured_completed_result_exposes_translation_text_and_null_note`** [L635-648]: `def test_structured_completed_result_exposes_translation_text_and_null_note(self)`
+- **test `TranslationProfileTests.test_structured_result_with_brief_uncertainty_note`** [L650-665]: `def test_structured_result_with_brief_uncertainty_note(self)`
+- **test `TranslationProfileTests.test_legacy_unstructured_mock_output_keeps_null_note`** [L667-673]: `def test_legacy_unstructured_mock_output_keeps_null_note(self)`
 

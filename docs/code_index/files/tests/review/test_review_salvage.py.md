@@ -2,7 +2,7 @@
 
 - Source: [tests/review/test_review_salvage.py](../../../../../tests/review/test_review_salvage.py)
 - Kind: python
-- Lines: 125
+- Lines: 129
 
 ## Module docstring
 
@@ -62,12 +62,12 @@
 
 ## Classes and functions
 
-- **class `ReviewSalvageTests(unittest.TestCase)`** [L27-119]
+- **class `ReviewSalvageTests(unittest.TestCase)`** [L27-123]
 - **method `ReviewSalvageTests.setUpClass`** [L29-36]: `def setUpClass(cls)` decorators: @classmethod
 - **method `ReviewSalvageTests.tearDownClass`** [L39-40]: `def tearDownClass(cls)` decorators: @classmethod
-- **method `ReviewSalvageTests.setUp`** [L42-45]: `def setUp(self)`
-- **method `ReviewSalvageTests.factory`** [L47-72]: `def factory(self, role, descriptor)`
-- **method `ReviewSalvageTests.execute`** [L74-77]: `def execute(self, job)`
-- **test `ReviewSalvageTests.test_rejected_saved_review_is_recovered_and_corrected_on_resume`** [L79-108]: `def test_rejected_saved_review_is_recovered_and_corrected_on_resume(self)`
-- **test `ReviewSalvageTests.test_recheck_without_saved_answers_changes_nothing`** [L110-119]: `def test_recheck_without_saved_answers_changes_nothing(self)`
+- **method `ReviewSalvageTests.setUp`** [L42-49]: `def setUp(self)`
+- **method `ReviewSalvageTests.factory`** [L51-76]: `def factory(self, role, descriptor)`
+- **method `ReviewSalvageTests.execute`** [L78-81]: `def execute(self, job)`
+- **test `ReviewSalvageTests.test_rejected_saved_review_is_recovered_and_corrected_on_resume`** [L83-112]: `def test_rejected_saved_review_is_recovered_and_corrected_on_resume(self)`
+- **test `ReviewSalvageTests.test_recheck_without_saved_answers_changes_nothing`** [L114-123]: `def test_recheck_without_saved_answers_changes_nothing(self)`
 
