@@ -41,7 +41,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 27, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 28, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 11, import)
 - [tests/review/test_semantic_review.py](../../tests/review/test_semantic_review.py.md) (line 3, import)
 - [tests/translate/test_lit_budget_prompts.py](../../tests/translate/test_lit_budget_prompts.py.md) (line 8, import)

@@ -51,7 +51,7 @@
 - [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 898, import)
 - [scholarly_translation/export/html.py](../export/html.py.md) (line 28, import)
 - [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 34, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 29, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 30, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 48, import)
 - [scholarly_translation/translate/glossary.py](../translate/glossary.py.md) (line 11, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 34, import)

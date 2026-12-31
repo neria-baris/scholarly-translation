@@ -48,7 +48,7 @@
 
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 47, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 541, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 40, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 41, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 49, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 20, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 18, import)

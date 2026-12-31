@@ -60,7 +60,7 @@
 - [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 624, import)
 - [scholarly_translation/budget/runtime_controls.py](../budget/runtime_controls.py.md) (line 663, import)
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 46, import)
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 32, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 33, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 61, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 17, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 30, import)

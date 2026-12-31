@@ -43,7 +43,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 28, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 29, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 55, import)
 - [scholarly_translation/translate/translation.py](translation.py.md) (line 23, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 12, import)

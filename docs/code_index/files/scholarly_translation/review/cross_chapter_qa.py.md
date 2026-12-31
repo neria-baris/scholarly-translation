@@ -44,7 +44,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 21, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 22, import)
 - [tests/budget/test_reasoning_caps.py](../../tests/budget/test_reasoning_caps.py.md) (line 11, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 12, import)
 - [tests/review/test_cross_chapter_qa.py](../../tests/review/test_cross_chapter_qa.py.md) (line 4, import)

@@ -40,7 +40,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 37, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 38, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 57, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 1195, import)
 - [tests/models/test_timing.py](../../tests/models/test_timing.py.md) (line 10, import)

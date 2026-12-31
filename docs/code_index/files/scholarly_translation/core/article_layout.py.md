@@ -46,7 +46,7 @@
 - [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 25, import)
 - [scholarly_translation/export/html.py](../export/html.py.md) (line 23, import)
 - [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 28, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 20, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 21, import)
 - [tests/core/test_cjk_structure.py](../../tests/core/test_cjk_structure.py.md) (line 9, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 11, import)
 - [tests/translate/test_article_notes.py](../../tests/translate/test_article_notes.py.md) (line 16, import)

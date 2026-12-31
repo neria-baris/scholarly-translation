@@ -66,7 +66,7 @@
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 31, import)
 - [scholarly_translation/review/review_salvage.py](../review/review_salvage.py.md) (line 16, import)
 - [scholarly_translation/sources/scanned_ocr.py](../sources/scanned_ocr.py.md) (line 27, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 30, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 31, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 58, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 24, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 228, import)

@@ -45,7 +45,7 @@
 
 - [scholarly_translation/core/article_layout.py](article_layout.py.md) (line 402, import)
 - [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 26, import)
-- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 24, import)
+- [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 25, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 52, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 22, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 10, import)
