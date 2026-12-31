@@ -3,8 +3,9 @@ Contract audit/contracts/meaning_review.md. An optional check, off by default: G
 Paid: 0.6512 USD (6.2 Sol, audit/contracts/reviewer_comparison.md, third trial): 8 of 11 known errors against 7, 224 remarks against 78.
 Not tested with a real model: a whole book with the check, the new prompt sentences on exact spans. Known, older: on a phone the estimate table widens the page.
 Uncommitted: only the untracked comic PDF (do not commit).
-User decisions: release 1.0.3 only on the user's word. Approved: GPT-6.1 Terra (0.60 USD) and Claude Sonnet 5.6 (1.40 USD) on the same nine passages.
-Next action: record that comparison in audit/contracts/reviewer_comparison.md.
+Paid too: 0.2629 USD (GPT-6.1 Terra) and 0.9720 USD (Claude Sonnet 5.6) for the fourth trial: 6.2 Sol finds the most, Terra finds as much as 6.1 Sol for 40% of its price, Sonnet is the dearest.
+User decisions: release 1.0.3 only on the user's word; whether to offer Terra as a cheaper choice for the meaning review.
+Next action: on the user's yes, translate one chapter of a book with the meaning review on, with a stated ceiling, and read the result.
 
 ---
 # Current state - PARAGRAPH-FORM and SHORT-NAMES done, not yet released (Claude Code conductor, 2026-12-31)

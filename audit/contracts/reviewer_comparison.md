@@ -53,3 +53,22 @@ User request, ceiling 1.12 USD. Paid: 0.6512 USD (6.1 Sol: 0.5725). Same prompt,
 - Free check of the anchored correction on both sets: of 78 remarks 75 are replaced in place, 2 are the name "autoursier", 1 goes to
   the translator; of 224, 212 are replaced, 3 are names, 9 go to the translator. "Flottilles", lost by Luna, stays.
 Decision: 6.2 Sol is the meaning reviewer. Not tested: the new sentences of the prompt about exact spans, and a whole book.
+
+## Fourth trial (same day): GPT-6.1 Terra and Claude Sonnet 5.6
+User approval: ceilings 0.60 and 1.40 USD. Paid: 0.2629 USD (Terra) and 0.9720 USD (Sonnet). Same prompt; both at medium thinking,
+for Sonnet its own default. The ninth passage (horde/75) was not sent to Sonnet: its worst case would have passed the ceiling.
+So the table is on the eight passages that all four read.
+
+| | 6.2 Sol | 6.1 Sol | 6.1 Terra | Sonnet 5.6 |
+|---|---|---|---|---|
+| Known errors found, of 9 | 6 | 6 | 5 | 4 |
+| Remarks (MAJOR or CRITICAL) | 203 (64) | 71 (32) | 63 (34) | 102 (30) |
+| Of the places that two of the other three marked | 90% (61/68) | 58% (53/91) | 52% (46/88) | 66% (52/79) |
+| Of those that one of the others called MAJOR | 89% (42/47) | 69% (40/58) | 64% (37/58) | 74% (37/50) |
+| First reviews of a whole Gagner, chapter text cached | about 6.5 USD | about 5.1 USD | about 2.1 USD | about 11.3 USD |
+
+- Terra found 7 of 11 on all nine passages, like 6.1 Sol, for less than half its price. One of its corrections holds a non-word, one changes nothing.
+- Sonnet writes about 5,100 tokens a passage (6.2 Sol 2,900) and counts more tokens for the same text, hence its price. One of its
+  corrections is wrong ("balancelle", a boat, turned into a swing); several are taste.
+- Read by the conductor, not blind. One run each, one language, two books.
+Decision: 6.2 Sol stays the meaning reviewer. Terra is the cheap alternative; it is in the catalogue but not offered in the screen's option.
