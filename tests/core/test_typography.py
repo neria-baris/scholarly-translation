@@ -11,12 +11,12 @@ class TypographyTests(unittest.TestCase):
                 ('בע"מ וארה"ב', 'בע״מ וארה״ב'), ('„המעגל הגדול” שימש', '״המעגל הגדול״ שימש'),
                 ('הן “אמיתיות”, כלומר', 'הן ״אמיתיות״, כלומר'), ('"בוא" "הנה"', '״בוא״ ״הנה״'),
                 ('אבל...״', 'אבל…״'), ('לאחר מכן . . .', 'לאחר מכן…'), ('תודעה **של דבר מה**.', 'תודעה של דבר מה.'),
-                ('שתי  מילים', 'שתי מילים')):
+                ('שתי  מילים', 'שתי מילים'), ('אותם «עיונים» ו« ניגודים »', 'אותם ״עיונים״ ו״ניגודים״')):
             self.assertEqual(typography.clean('source', text), expected)
             self.assertEqual(typography.clean('source', expected), expected)
 
     def test_leaves_what_is_not_a_typing_matter(self):
-        for text in ("הוא אמר 'שלום' והלך", 'הספר "The Tower" יצא', "O'Brien", 'עמ׳ 5–7 — כך', 'ארבע.... נקודות',
+        for text in ("הוא אמר 'שלום' והלך", 'הספר "The Tower" יצא', "O'Brien", 'ב«Pléiade»', 'עמ׳ 5–7 — כך', 'ארבע.... נקודות',
                      'שורה  \n  שורה', '5*3**2'):
             self.assertEqual(typography.clean('source', text), text)
         self.assertEqual(typography.clean('**bold**  x', '**מודגש**  א'), '**מודגש**  א')

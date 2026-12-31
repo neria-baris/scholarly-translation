@@ -13,6 +13,7 @@ _END_GERESH = re.compile(f"(?<![\\w'’‘])((?:{_H}{_MARK}){{1,4}})['’](?![\\
 _OPENING_SINGLE = re.compile(r"(?<![\w׳])['‘](?=\w)")
 _GERSHAYIM = re.compile(f"({_H}{_MARK})[\"“”](?={_H}{_MARK}(?!\\w))")     # before the last letter: בע"מ
 _QUOTED = re.compile(r"[\"“„]([^\"“”„\n]*)[\"”“]")
+_GUILLEMETS = re.compile(r"«\s*([^«»]*?)\s*»")
 _DOTS = re.compile(r"(?<!\.)(?:\.\.\.|(?<=\w) ?\. \. \.)(?!\.)")
 _STRAY = re.compile(r"[^\s]*[\u0400-\u052f\u0600-\u06ff][^\s]*")      # Cyrillic, Arabic
 _BROKEN = re.compile(f"[\\w\u0591-\u05c7]*[ךםןףץ]{_MARK}{_H}[\\w\u0591-\u05c7]*")
@@ -33,6 +34,7 @@ def clean(source, text):
                      for line in text.split("\n"))
     text = _GERSHAYIM.sub(r"\1״", text)
     text = _QUOTED.sub(lambda m: f"״{m.group(1)}״" if re.search(_H, m.group(1)) else m.group(0), text)
+    text = _GUILLEMETS.sub(lambda m: f"״{m.group(1)}״" if re.search(_H, m.group(1)) else m.group(0), text)
     return _DOTS.sub("…", text)
 
 

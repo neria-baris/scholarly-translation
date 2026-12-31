@@ -1,3 +1,11 @@
+# Current state - MANGA and FRENCH-ARTICLE done, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/manga_and_french_article.md. French article: drop cap joined to its word, note 1 and its mark recognised, Hebrew quotation marks, a correction prompt that asks for agreement. Manga: a real free Japanese volume, eight pages marked by hand, three run through the whole program with hand-written Hebrew; seven defects of erasing fixed.
+No paid call was made. Not tried with a real model: Japanese comics, the new correction prompt.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: a small Luna run on Japanese pages; release 1.0.3 (recommended: 1.0.2 stops on a dropped footnote mark); replace or forget the refused key saved in the app; whether to merge `thorough` into `checked`; 23 old upload folders.
+Next action: on the user's yes, translate pages 7, 9, 11, 12 and 13 of outputs/comics/source-ja/bj01.pdf with Luna within the ceiling and compare with the source; then 1.0.3 on their word.
+
+---
 # Current state - PLANNED-BUDGET done, the four paid runs done, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/planned_budget.md. The budget a job must have is 1.5 x its expected cost + its dearest single call, instead of every call at its worst (novel 22.69 -> 4.51 USD, real 1.45). The reservation before each call is unchanged, so a budget is still never passed.
 Paid runs (Luna, 0.0666 USD of the approved 0.50): French article, Japanese page, scan with a blank page, three learning chapters; all finished, compared with the source, good. Results: outputs/paid-trial-1 (ignored by Git). They showed that reviewer remarks citing a word broken at the end of a PDF line were dropped (32 of 179 in saved PDF jobs, now 2): fixed.

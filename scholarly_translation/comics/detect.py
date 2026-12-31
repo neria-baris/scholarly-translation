@@ -49,7 +49,11 @@ def _otsu(histogram):
         between = w0 * (total - w0) * (m0 - m1) ** 2
         if between > best:
             best, threshold = between, i
-    return threshold
+    if best < 0:
+        return threshold
+    # Ink is what is darker than the threshold: with no greys between the two (a page of pure black
+    # and white) it lies halfway, not on the black itself.
+    return (threshold + next(i for i in range(threshold + 1, len(histogram)) if histogram[i])) // 2
 
 
 def _runs(mask):
@@ -411,9 +415,10 @@ def _lettering(dark, box):
         return (b[2] - b[0]) * (b[3] - b[1]) / ((box[2] - box[0]) * (box[3] - box[1]))
     height = statistics.median(g[3] - g[1] for g in inside)
     core = block(height)
-    if core and share(core) < 0.1:
-        # Dots and specks outnumber the letters of "LA MADRE QUE..." and make them look too tall
-        # to be lettering; the letters hold the ink, so take the height at half of it.
+    if core and (share(core) < 0.1 or sum(ink[g] for g in core) < 0.5 * sum(ink[g] for g in inside)):
+        # Dots and specks (of "LA MADRE QUE...", or of the shading beside a balloon) outnumber the
+        # letters and make them look too tall to be lettering; the letters hold the ink, so take
+        # the height at half of it.
         half = sum(ink[g] for g in inside) / 2
         for g in sorted(inside, key=lambda g: g[3] - g[1]):
             half -= ink[g]
@@ -423,6 +428,8 @@ def _lettering(dark, box):
         core = block(height)
     if not core:
         return [], None
+    # kanji fall apart into small strokes: a letter is about as large as the largest piece
+    height = max(height, 0.8 * max(g[3] - g[1] for g in core))
     # growth stays near the given box sideways (the model's split between neighbouring balloons
     # wins) but may follow stacked lines a model box cut off at its top or bottom
     near, stacked = 0.75 * height, 2.5 * height
@@ -500,8 +507,10 @@ def _words(glyphs, offset):
 
 def _letter_words(words, line_height):
     """Words of letter height only: chains of outline strokes (a jagged balloon edge) are far
-    taller than a line, specks of hatching far smaller."""
-    kept = [w for w in words if 0.3 * line_height <= w[3] - w[1] <= 2.2 * line_height]
+    taller than a line, specks of hatching far smaller. A flat stroke counts by its width: a dash,
+    or a letter made of flat strokes."""
+    kept = [w for w in words
+            if 0.3 * line_height <= max(w[2] - w[0], w[3] - w[1]) and w[3] - w[1] <= 2.2 * line_height]
     return kept or words
 
 
@@ -776,10 +785,11 @@ class Balloons:
                     if g not in taken or away < taken[g][1]:
                         taken[g] = (i, away)
             taken = {g: i for g, (i, _) in taken.items()}
-            sizes = []
+            sizes, tall = [], []               # tall: kanji beside kana and small readings
             for i in range(len(group)):
                 heights = sorted(g[3] - g[1] for g, k in taken.items() if k == i)
                 sizes.append(max(statistics.median(heights), 0.4 * heights[-1]) if heights else 0)
+                tall.append(1.4 * heights[-1] if heights else 0)
             edge = list(taken)
             while edge:                        # line after line, away from the letters already held
                 reached = {}
@@ -787,7 +797,8 @@ class Balloons:
                     if g in taken:
                         continue
                     near = [(max(t[0] - g[2], g[0] - t[2], t[1] - g[3], g[1] - t[3]), taken[t]) for t in edge]
-                    near = [(gap, i) for gap, i in near if gap <= sizes[i] and g[3] - g[1] <= 3 * sizes[i] + 2]
+                    near = [(gap, i) for gap, i in near
+                            if gap <= sizes[i] and g[3] - g[1] <= max(3 * sizes[i] + 2, tall[i])]
                     if near:
                         reached[g] = min(near)[1]
                 taken.update(reached)
@@ -798,7 +809,7 @@ class Balloons:
                 first = _within(letters, region["bbox"])
                 added = [g for g in letters if g not in first]
                 if first and added:            # scattered or uneven marks: it grew into the art
-                    like = [g for g in added if 0.6 * sizes[i] <= g[3] - g[1] <= 1.6 * sizes[i]]
+                    like = [g for g in added if 0.6 * sizes[i] <= g[3] - g[1] <= max(1.6 * sizes[i], tall[i])]
                     if _size(added) < 0.3 * (_size([_union(letters)]) - _size([_union(first)])) \
                             or _size(like) < 0.2 * _size(added):
                         letters = first

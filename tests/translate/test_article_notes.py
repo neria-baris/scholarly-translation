@@ -152,6 +152,18 @@ class OcrShapeTests(unittest.TestCase):
         self.assertEqual(over[starts[2]][0], "note")
         self.assertEqual(len({v[2] for v in over.values() if v[0] == "note"}), 1)   # one note, two lines
 
+    def test_a_taller_line_inside_a_note_does_not_end_the_notes(self):
+        lines = ["The body of the article runs on here."] * 4 + [
+                 "It mentions a source here.1 And another one.2 So on.", "1. A small note at the bottom of the page.", "All citations are from SADE, Works, volume one.",
+                 "published in Paris in the year 1990.", "2. Another small note of this page."]
+        small = {5: 8.0, 6: 10.0, 7: 8.0, 8: 8.0}         # small capitals raise the box of line 6
+        over = al.analyze_readings([_reading("p1", lines, small)])["p1"]
+        self.assertEqual([v[0] for v in over.values()], ["note"] * 4)
+        self.assertEqual(len({v[2] for v in over.values()}), 2)
+        # A line of the body size does end them.
+        over = al.analyze_readings([_reading("p1", lines, small | {6: 11.0})])["p1"]
+        self.assertEqual(len(over), 1)
+
     def test_small_lines_without_label_are_body(self):
         readings = [_reading("p1", ["Normal body text line of the page here.", "Another normal body line here.",
                                      "a small caption line without a number"], {2: 8.0})]

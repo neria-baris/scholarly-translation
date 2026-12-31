@@ -401,6 +401,46 @@ def _erase_ink(image, region):
     image.paste(tuple(region["background"]), box, mask)
 
 
+def _drop_punctuation(line_height, dark, stats, own, outside, keep):
+    """Take out of ``outside`` the punctuation of the words ``own``: a full stop under a column of
+    kana, the dots of an ellipsis one after the other, a long dash that goes on from a word. The
+    shading of the art stays: a drawn line lies between, or there are dots all around."""
+    small, near, ink = 0.35 * line_height, 0.6 * line_height, dark.load()
+    dots = [st for st in stats.values() if max(st[2] - st[0], st[3] - st[1]) <= small]
+
+    def shading(st):
+        reach = 1.5 * max(st[2] - st[0], st[3] - st[1]) + 2
+        return sum(d[0] < st[2] + reach and d[2] > st[0] - reach and d[1] < st[3] + reach and d[3] > st[1] - reach
+                   for d in dots) > 3        # itself and one on each side
+
+    def follows(st, e, dot):
+        w, h = st[2] - st[0], st[3] - st[1]
+        cx, cy = (st[0] + st[2]) // 2, (st[1] + st[3]) // 2
+        if not (st[0] < e[2] + near and st[2] > e[0] - near and st[1] < e[3] + near and st[3] > e[1] - near):
+            return False
+        inline = (e[0] <= cx <= e[2], e[1] <= cy <= e[3])
+        if not (e in own or any(inline) if dot else inline[0 if h > w else 1]):
+            return False
+        ex, ey = min(max(cx, e[0]), e[2] - 1), min(max(cy, e[1]), e[3] - 1)
+        n = max(abs(ex - cx), abs(ey - cy), 1)
+        way = [(cx + (ex - cx) * k // n, cy + (ey - cy) * k // n) for k in range(n)]
+        return not any(ink[p] for p in way if not (st[0] <= p[0] < st[2] and st[1] <= p[1] < st[3]
+                                                   or e[0] <= p[0] < e[2] and e[1] <= p[1] < e[3]))
+    ends = own + [st for root, st in stats.items()
+                  if max(st[2] - st[0], st[3] - st[1]) <= small and root not in outside]
+    while ends:
+        found = []
+        for root in outside - keep:
+            st = stats[root]
+            w, h = st[2] - st[0], st[3] - st[1]
+            dot = max(w, h) <= small
+            if (dot or min(w, h) <= 0.12 * line_height and max(w, h) <= 3 * line_height) and any(
+                    follows(st, e, dot) for e in ends) and not (dot and shading(st)):
+                found.append(root)
+        outside.difference_update(found)
+        ends = [stats[root] for root in found]
+
+
 def _erase_balloon(image, region, protected=()):
     """Erase ALL lettering inside the balloon's free light area, whether or not it was part of
     the lettering box or got a translation: every dark component that lies wholly inside the
@@ -414,10 +454,12 @@ def _erase_balloon(image, region, protected=()):
     width, height = image.size
     rows, step = area["rows"], area["step"]
     words = region.get("words") or []
-    box = (max(0, min([r[1] for r in rows] + [w[0] - 5 for w in words]) - 2),
+    text = (max(0, min([r[1] for r in rows] + [w[0] - 5 for w in words]) - 2),
            max(0, min([rows[0][0] - step] + [w[1] - 5 for w in words])),
            min(width, max([r[2] for r in rows] + [w[2] + 5 for w in words]) + 2),
            min(height, max([rows[-1][0] + step + 1] + [w[3] + 5 for w in words])))
+    out = int(3 * float(region["line_height"]))       # a dash or an ellipsis may go on past the area
+    box = (max(0, text[0] - out), max(0, text[1] - out), min(width, text[2] + out), min(height, text[3] + out))
     inside = Image.new("L", (box[2] - box[0], box[3] - box[1]), 0)
     mark = ImageDraw.Draw(inside)
     for i, (y, a, b) in enumerate(rows):
@@ -428,7 +470,7 @@ def _erase_balloon(image, region, protected=()):
     inside_px = inside.load()
     crop = image.crop(box).convert("L")
     background = _luminance(region["background"])
-    threshold = min(_otsu(crop.histogram()), int(background) - 30)
+    threshold = min(_otsu(image.crop(text).convert("L").histogram()), int(background) - 30)
     dark = crop.point(lambda v: 255 if v < threshold else 0)
     runs = _runs(dark)
     ids, stats = _label(runs, True)
@@ -445,13 +487,7 @@ def _erase_balloon(image, region, protected=()):
         if any(st[0] >= w[0] and st[1] >= w[1] and st[2] <= w[2] and st[3] <= w[3] for w in own):
             outside.discard(root)
             keep.discard(root)
-    small, near = 0.35 * float(region["line_height"]), 0.6 * float(region["line_height"])
-    for root in outside - keep:              # and its small punctuation (a full stop under a column of kana)
-        st = stats[root]
-        if max(st[2] - st[0], st[3] - st[1]) <= small and any(
-                st[0] < w[2] + near and st[2] > w[0] - near and st[1] < w[3] + near and st[3] > w[1] - near
-                for w in own):
-            outside = outside - {root}
+    _drop_punctuation(float(region["line_height"]), dark, stats, own, outside, keep)
     for root, st in stats.items():           # ink of protected art lettering stays
         gx0, gy0, gx1, gy1 = st[0] + box[0], st[1] + box[1], st[2] + box[0], st[3] + box[1]
         if any(gx0 < p[2] and gx1 > p[0] and gy0 < p[3] and gy1 > p[1] for p in protected) and not any(

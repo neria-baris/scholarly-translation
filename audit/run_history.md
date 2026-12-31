@@ -1348,3 +1348,6 @@ Real files through every route with the real server and a fake model that also f
 
 ## 2026-12-31T06:42:44Z | PLANNED-BUDGET and the four paid runs
 Four paid runs with Luna, 0.0666 USD of an approved 0.50: French article (2 pages, checked), Japanese page (checked), scan with a blank page (fast), three learning chapters. needed_budget replaces the sum of worst cases; reviewer quotes are matched across words broken at a line end; a learning note is written once. Whole suite on a clean copy of d8317a6: ten parts, 1,897 tests and the timing test, two failures about the English of one new message, fixed and the ui part run again.
+
+## 2026-12-31T07:12:55Z | MANGA and FRENCH-ARTICLE
+User request: fix the small defects of the French article and test the comics program on real Japanese manga. A free volume (Give My Regards to Black Jack 1, SHUHO SATO) was downloaded from the author's page to outputs/comics/source-ja (ignored). Eight pages marked by hand, three run through the whole program with hand-written Hebrew; no model call, no cost. Contract audit/contracts/manga_and_french_article.md.

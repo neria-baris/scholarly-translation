@@ -175,6 +175,76 @@ class RegionTests(unittest.TestCase):
         self.assertGreater(image.convert("L").getextrema()[0], 200)
 
 
+def letters(draw, *boxes):
+    """Letters of a manga column: a frame with a stroke in it for each box."""
+    for x0, y0, x1, y1 in boxes:
+        draw.rectangle([x0, y0, x1, y1], outline="black", width=5)
+
+
+class MangaTests(unittest.TestCase):
+    """Defects found on real Japanese pages: lettering in columns, strokes of very uneven size."""
+
+    def balloon(self):
+        image = Image.new("RGB", (900, 1400), "white")      # pure black on white, as a scan of two levels
+        draw = ImageDraw.Draw(image)
+        draw.ellipse([250, 150, 650, 750], outline="black", width=5)
+        return image, draw
+
+    def dark(self, image, box):
+        return sum(1 for v in image.convert("L").crop(box).tobytes() if v < 128)
+
+    def test_a_letter_of_flat_strokes_is_lettering_and_a_speck_is_not(self):
+        flat, speck, letter = [0, 0, 40, 12], [60, 0, 68, 8], [0, 30, 50, 80]
+        self.assertEqual(detect._letter_words([flat, speck, letter], 74), [flat, letter])
+
+    def test_shading_in_the_box_does_not_hide_the_letters(self):
+        image, draw = self.balloon()
+        letters(draw, *[(440, y, 490, y + 50) for y in range(280, 580, 60)])
+        for x in range(186, 240, 10):              # the shading of the art beside the balloon
+            for y in range(300, 560, 10):
+                draw.rectangle([x, y, x + 4, y + 4], fill="black")
+        found = detect.snap_region(image, [185, 270, 495, 590])["bbox"]
+        self.assertLessEqual(found[1], 281)
+        self.assertGreaterEqual(found[3], 570)
+
+    def test_a_tall_letter_in_the_next_column_belongs_to_the_text(self):
+        image, draw = self.balloon()
+        for y in range(300, 420, 24):              # the column the model boxed: small strokes, one letter
+            draw.rectangle([470, y, 486, y + 13], fill="black")
+        letters(draw, (460, 420, 500, 460))
+        letters(draw, (396, 300, 446, 350), (396, 360, 446, 416), (396, 426, 446, 476))
+        found = region([460, 300, 501, 461], words=[[460, 300, 501, 461]], line_height=39.0)
+        detect.Balloons(image).measure([found])
+        self.assertLessEqual(found["bbox"][0], 397)
+        self.assertGreaterEqual(found["bbox"][3], 476)
+
+    def test_the_column_goes_on_past_a_letter_of_small_strokes(self):
+        image, draw = self.balloon()
+        letters(draw, (430, 300, 480, 350))
+        for y in range(362, 412, 9):               # one letter that falls apart into flat strokes
+            draw.rectangle([430, y, 480, y + 4], fill="black")
+        letters(draw, (430, 436, 480, 486))        # below the box the model gave
+        self.assertGreaterEqual(detect.snap_region(image, [425, 295, 485, 420])["bbox"][3], 486)
+
+    def test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays(self):
+        image, draw = self.balloon()
+        words = [(470, 300, 520, 350), (380, 300, 430, 350)]
+        letters(draw, *words)
+        for y in range(370, 500, 24):
+            draw.ellipse([491, y, 499, y + 8], fill="black")                      # an ellipsis
+        draw.line([(405, 362), (405, 500)], fill="black", width=5)                 # a long dash
+        draw.line([(360, 270), (360, 370)], fill="black", width=5)                 # a drawn line, and shading past it
+        for x in range(320, 352, 10):
+            for y in range(290, 350, 10):
+                draw.rectangle([x, y, x + 4, y + 4], fill="black")
+        before = self.dark(image, (300, 260, 365, 380))
+        rows = [[y, 372, 530] for y in range(290, 398, 12)]       # it ends between the dots
+        ts._erase_balloon(image, region([380, 300, 520, 350], words=[list(w) for w in words], line_height=72.0,
+                                        background=[255, 255, 255], balloon={"step": 12, "rows": rows}))
+        self.assertEqual(self.dark(image, (375, 280, 530, 510)), 0)
+        self.assertEqual(self.dark(image, (300, 260, 365, 380)), before)
+
+
 class RenderTests(unittest.TestCase):
     def page(self):
         image = Image.new("RGB", (200, 100), "white")

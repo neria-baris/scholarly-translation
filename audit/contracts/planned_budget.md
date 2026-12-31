@@ -32,4 +32,4 @@ back during the run. On 13 finished real jobs this was 6 to 238 times the real c
 ## Known, not changed
 - A one-page document still needs several times its real cost (cents): the plan assumes a full notebook.
 - The preview of a scan covers only the reading of the pages; the translation is planned after it.
-- French article: a drop cap is read as a unit of its own; a note mark glued to a word stays a plain digit.
+- French article: the drop cap and the glued note mark are fixed, see audit/contracts/manga_and_french_article.md.

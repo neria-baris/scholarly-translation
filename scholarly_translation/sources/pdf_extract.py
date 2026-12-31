@@ -7,6 +7,7 @@ layout_unverified warning.
 from __future__ import annotations
 
 import hashlib
+import re
 import statistics
 from pathlib import Path
 from typing import List
@@ -104,6 +105,64 @@ def _in_reading_order(page, lines: List[dict]) -> List[dict]:
     return ordered if _characters(ordered) == _characters(lines) else lines
 
 
+DROP_CAP_RE = re.compile(r"[«“„\"'‘(]?\s?[^\W\d_]['’]?")
+DROP_CAP_SIZE = 1.8         # times the height of the lines beside it
+
+
+def _box_of(chars: list) -> dict:
+    return {"x0": min(c["x0"] for c in chars), "x1": max(c["x1"] for c in chars),
+            "top": min(c["top"] for c in chars), "bottom": max(c["bottom"] for c in chars)}
+
+
+def _drop_cap(line: dict):
+    """``(letter, rest)`` as two lines when ``line`` is or opens with one enlarged letter; ``rest`` is
+    None when the letter stands alone."""
+    if DROP_CAP_RE.fullmatch(line["text"]):
+        return line, None
+    chars = [c for c in line["chars"] if c["text"].strip()]
+    if len(chars) > 1 and DROP_CAP_RE.fullmatch(chars[0]["text"]):
+        others = [c for c in chars[1:] if c["bottom"] - c["top"] < (chars[0]["bottom"] - chars[0]["top"]) / DROP_CAP_SIZE]
+        if len(others) == len(chars) - 1 and line["text"].startswith(chars[0]["text"]):
+            return (dict(line, text=chars[0]["text"], chars=chars[:1], **_box_of(chars[:1])),
+                    dict(line, text=line["text"][len(chars[0]["text"]):], chars=others, **_box_of(others)))
+    return None
+
+
+def _with_drop_caps(lines: List[dict], stream: list) -> List[dict]:
+    """A paragraph's enlarged first letter joined to the line it opens, whose height stays that of its
+    text; the lines beside the letter start at its edge, as they do for a reader."""
+    for line in list(lines):
+        cap, rest = _drop_cap(line) or (None, None)
+        if cap is None:
+            continue
+        height = cap["bottom"] - cap["top"]
+        rows = [rest if other is line else other for other in lines if other is not line or rest]
+        beside = [row for row in rows if height >= DROP_CAP_SIZE * (row["bottom"] - row["top"])
+                  and cap["top"] < (row["top"] + row["bottom"]) / 2 < cap["bottom"]
+                  and -1 <= row["x0"] - cap["x1"] <= 1.5 * (row["bottom"] - row["top"])]
+        if len(beside) < 2:
+            continue
+        first = min(beside, key=lambda row: row["top"])
+        letter, text = cap["text"], first["text"].lstrip()    # the margin beside the letter is no space
+        if _is_a_word(cap, text, rows, stream):
+            letter += " "
+        lines = [dict(row, x0=cap["x0"], text=letter + text if row is first else row["text"])
+                 if any(row is other for other in beside) else row for row in rows]
+    return lines
+
+
+def _is_a_word(cap: dict, text: str, rows: List[dict], stream: list) -> bool:
+    """Whether the letter is a word ("A man") and not the start of one ("A|lthough"): the file has a
+    space after it, or the page knows what follows as a word and does not know the joined form."""
+    letter, after = cap["text"].lower(), re.match(r"\w*", text.lower()).group(0)
+    last = (cap["chars"][-1]["x0"], cap["chars"][-1]["top"], cap["chars"][-1]["text"])
+    index = next((i for i, c in enumerate(stream) if (c["x0"], c["top"], c["text"]) == last), len(stream))
+    if index + 1 < len(stream) and stream[index + 1]["text"].isspace():
+        return letter in "aeioyàèó"
+    words = {word for row in rows if not row["text"].endswith(text) for word in re.findall(r"\w+", row["text"].lower())}
+    return letter in "aioày" and len(after) > 1 and after in words and letter + after not in words
+
+
 MIN_BOX_EXTENT = 0.01
 
 
@@ -157,7 +216,7 @@ def extract_pdf(path, language: str, document_version: int = 1) -> Document:
                 raise ExtractionError("PDF has no pages")
             for page_number, pdf_page in enumerate(pdf_pages, start=1):
                 page_id = deterministic_id(document_id, "page", str(page_number))
-                lines = _in_reading_order(pdf_page, _extract_page_lines(pdf_page))
+                lines = _with_drop_caps(_in_reading_order(pdf_page, _extract_page_lines(pdf_page)), pdf_page.chars)
                 page_width, page_height = float(pdf_page.width), float(pdf_page.height)
                 pdf_page.close()        # drops the parsed page: a long book would fill the memory
 

@@ -221,10 +221,13 @@ def analyze_readings(readings):
             previous_had_notes = False
             continue
         zone = []
-        for ln in reversed(lines):
-            if ln["start"] in page_over or _PAGE_NUMBER_RE.match(ln["text"].strip()):
-                continue            # footer / page number below the notes
-            if ln["height"] is None or _effective_height(ln) > body * NOTE_HEIGHT_RATIO:
+        below = [ln for ln in reversed(lines) if ln["start"] not in page_over
+                 and not _PAGE_NUMBER_RE.match(ln["text"].strip())]      # no footer / page number
+        small = [ln["height"] is not None and _effective_height(ln) <= body * NOTE_HEIGHT_RATIO for ln in below]
+        for i, ln in enumerate(below):
+            # Small capitals or a symbol make one line of a note taller, still under the body size.
+            if not small[i] and not (zone and ln["height"] is not None and _effective_height(ln) < body * 0.97
+                                     and i + 1 < len(below) and small[i - 1] and small[i + 1]):
                 break
             zone.append(ln)
         zone.reverse()

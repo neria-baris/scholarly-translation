@@ -26,6 +26,39 @@ def _draw(path, rows, rules=()):
     pdf.save()
 
 
+class DropCapTests(unittest.TestCase):
+    def _texts(self, letter, beside, size=40, down=128):
+        from reportlab.pdfgen import canvas
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "page.pdf"
+            pdf = canvas.Canvas(str(path), pagesize=(612, 792))
+            pdf.setFont("Helvetica", size)
+            pdf.drawString(60, 792 - down, letter)
+            pdf.setFont("Helvetica", 11)
+            for i, text in enumerate(beside):
+                pdf.drawString(62 + pdf.stringWidth(letter, "Helvetica", size), 792 - 104 - 13 * i, text)
+            for i, text in enumerate(("under the letter the lines are long", "and a man of the page is named")):
+                pdf.drawString(60, 792 - 143 - 13 * i, text)
+            pdf.save()
+            segments = extract_pdf(path, language="en").pages[0].segments
+            return ([s.text for s in segments], [round(s.bbox[0]) for s in segments],
+                    max(s.bbox[3] - s.bbox[1] for s in segments))
+
+    def test_an_enlarged_first_letter_opens_its_word(self):
+        for letter, first, whole in (("O", "nce upon a time there", "Once upon a time there"),
+                                     ("A", "man came to the town", "A man came to the town"),
+                                     ("A", "lthough it was late", "Although it was late")):
+            for down in (122, 128):                  # extracted alone, or with its line
+                texts, lefts, height = self._texts(letter, (first, "second line beside it"), down=down)
+                self.assertEqual(texts[:2], [whole, "second line beside it"])
+                self.assertEqual(len(set(lefts)), 1)          # no line looks indented
+                self.assertLess(height, 15)                   # nor like a heading
+
+    def test_other_single_letters_stay_lines_of_their_own(self):
+        self.assertEqual(self._texts("O", ("nce upon a time there",), down=122)[0][0], "O")   # one line beside it
+        self.assertEqual(self._texts("B", (), down=122)[0][0], "B")
+
+
 class TwoColumnPageTests(unittest.TestCase):
     LEFT = [(60, 140 + 14 * i, f"Left column line {i:02} of the running text") for i in range(20)]
     RIGHT = [(320, 140 + 14 * i, f"Right column line {i:02} of the running text") for i in range(20)]
