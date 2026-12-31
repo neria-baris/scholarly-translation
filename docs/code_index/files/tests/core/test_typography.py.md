@@ -2,7 +2,7 @@
 
 - Source: [tests/core/test_typography.py](../../../../../tests/core/test_typography.py)
 - Kind: python
-- Lines: 34
+- Lines: 44
 
 ## Module docstring
 
@@ -48,8 +48,9 @@
 
 ## Classes and functions
 
-- **class `TypographyTests(unittest.TestCase)`** [L7-30]
+- **class `TypographyTests(unittest.TestCase)`** [L7-40]
 - **test `TypographyTests.test_one_form_for_each_mark`** [L8-16]: `def test_one_form_for_each_mark(self)`
-- **test `TypographyTests.test_leaves_what_is_not_a_typing_matter`** [L18-24]: `def test_leaves_what_is_not_a_typing_matter(self)`
-- **test `TypographyTests.test_defects`** [L26-30]: `def test_defects(self)`
+- **test `TypographyTests.test_dialogue_of_a_french_novel`** [L18-26]: `def test_dialogue_of_a_french_novel(self)`
+- **test `TypographyTests.test_leaves_what_is_not_a_typing_matter`** [L28-34]: `def test_leaves_what_is_not_a_typing_matter(self)`
+- **test `TypographyTests.test_defects`** [L36-40]: `def test_defects(self)`
 

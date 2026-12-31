@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/comics/service.py](../../../../../scholarly_translation/comics/service.py)
 - Kind: python
-- Lines: 324
+- Lines: 328
 
 ## Module docstring
 
@@ -58,8 +58,8 @@
 
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 268, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 349, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 933, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 946, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 934, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 947, import)
 - [tests/comics/test_comic_service.py](../../tests/comics/test_comic_service.py.md) (line 21, import)
 
 ## Top-level constants
@@ -77,7 +77,7 @@
 - **function `require`** [L39-41]: `def require(condition, code)`
 - **function `page_estimates`** [L44-52]: `def page_estimates()` - ``{model: {"own": usd, "sol": usd}}``: the list price of a page, by who reads it.
 - **function `build_configuration`** [L55-61]: `def build_configuration(model, reading)` - The model translates and reviews; it also reads the page, or Sol does.
-- **class `ComicJobs`** [L64-317]
+- **class `ComicJobs`** [L64-321]
 - **method `ComicJobs.__init__`** [L65-80]: `def __init__(self, root)`
 - **method `ComicJobs._update`** [L83-87]: `def _update(self, job, **fields)`
 - **method `ComicJobs._job`** [L89-92]: `def _job(self, job_id)`
@@ -90,13 +90,13 @@
 - **method `ComicJobs.state`** [L129-132]: `def state(self)`
 - **method `ComicJobs.add`** [L135-173]: `def add(self, name, stream, length)` - Save an uploaded comic; ``stream`` is read to ``length`` bytes.
 - **method `ComicJobs.configuration`** [L175-178]: `def configuration(self, job_id, model=None, reading=None)` - The model configuration a start would use; what the first start chose stays.
-- **method `ComicJobs.start`** [L180-207]: `def start(self, job_id, configuration, adapter_factory, *, source_language=None, model=None, reading=None, pages='', budget_usd=None)` - First start, going on after a pause, repeating failed pages, or adding pages. The language,
-- **method `ComicJobs._start_next`** [L209-222]: `def _start_next(self)`
-- **method `ComicJobs._run`** [L224-259]: `def _run(self, job, configuration, adapter_factory, pause)`
-- **method `ComicJobs.pause`** [L261-269]: `def pause(self, job_id)`
-- **method `ComicJobs.delete`** [L271-277]: `def delete(self, job_id)`
-- **method `ComicJobs.page`** [L280-291]: `def page(self, job_id, number)` - The texts of a finished page and the marks a person should look at.
-- **method `ComicJobs.image`** [L293-296]: `def image(self, job_id, number, original=False)`
-- **method `ComicJobs.download`** [L298-317]: `def download(self, job_id, kind)` - ``(path, file name, media type)`` of the finished pages as one file; a page that failed
-- **function `_reason`** [L320-324]: `def _reason(page)`
+- **method `ComicJobs.start`** [L180-210]: `def start(self, job_id, configuration, adapter_factory, *, source_language=None, model=None, reading=None, pages='', budget_usd=None, right_to_left=None)` - First start, going on after a pause, repeating failed pages, or adding pages. The language,
+- **method `ComicJobs._start_next`** [L212-225]: `def _start_next(self)`
+- **method `ComicJobs._run`** [L227-263]: `def _run(self, job, configuration, adapter_factory, pause)`
+- **method `ComicJobs.pause`** [L265-273]: `def pause(self, job_id)`
+- **method `ComicJobs.delete`** [L275-281]: `def delete(self, job_id)`
+- **method `ComicJobs.page`** [L284-295]: `def page(self, job_id, number)` - The texts of a finished page and the marks a person should look at.
+- **method `ComicJobs.image`** [L297-300]: `def image(self, job_id, number, original=False)`
+- **method `ComicJobs.download`** [L302-321]: `def download(self, job_id, kind)` - ``(path, file name, media type)`` of the finished pages as one file; a page that failed
+- **function `_reason`** [L324-328]: `def _reason(page)`
 

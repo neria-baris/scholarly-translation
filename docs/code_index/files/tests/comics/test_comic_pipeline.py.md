@@ -2,7 +2,7 @@
 
 - Source: [tests/comics/test_comic_pipeline.py](../../../../../tests/comics/test_comic_pipeline.py)
 - Kind: python
-- Lines: 730
+- Lines: 732
 
 ## Module docstring
 
@@ -19,9 +19,9 @@
 - `from scholarly_translation.models.adapter import TextGenerationResult` -> [scholarly_translation/models/adapter.py](../../scholarly_translation/models/adapter.py.md) (line 22, via unique basename)
 - `from scholarly_translation.budget.runtime_controls import ControlStore` -> [scholarly_translation/budget/runtime_controls.py](../../scholarly_translation/budget/runtime_controls.py.md) (line 298, via unique basename) (inside a function)
 - `from scholarly_translation.budget.runtime_controls import ControlStore, validate_store_path` -> [scholarly_translation/budget/runtime_controls.py](../../scholarly_translation/budget/runtime_controls.py.md) (line 568, via unique basename) (inside a function)
-- `from scholarly_translation.comics import model` -> [scholarly_translation/comics/model.py](../../scholarly_translation/comics/model.py.md) (line 642, via unique basename) (inside a function)
-- `from scholarly_translation.comics import model` -> [scholarly_translation/comics/model.py](../../scholarly_translation/comics/model.py.md) (line 696, via unique basename) (inside a function)
-- `from scholarly_translation.core import target_languages` -> [scholarly_translation/core/target_languages.py](../../scholarly_translation/core/target_languages.py.md) (line 704, via unique basename) (inside a function)
+- `from scholarly_translation.comics import model` -> [scholarly_translation/comics/model.py](../../scholarly_translation/comics/model.py.md) (line 644, via unique basename) (inside a function)
+- `from scholarly_translation.comics import model` -> [scholarly_translation/comics/model.py](../../scholarly_translation/comics/model.py.md) (line 698, via unique basename) (inside a function)
+- `from scholarly_translation.core import target_languages` -> [scholarly_translation/core/target_languages.py](../../scholarly_translation/core/target_languages.py.md) (line 706, via unique basename) (inside a function)
 
 ### External (third-party)
 
@@ -122,23 +122,23 @@
 - **test `ConfiguredTests.test_budget_exhaustion_stops_the_remaining_pages`** [L555-561]: `def test_budget_exhaustion_stops_the_remaining_pages(self)`
 - **class `BudgetTests(unittest.TestCase)`** [L566-578]
 - **test `BudgetTests.test_rerun_with_a_higher_budget_raises_the_ceiling`** [L567-578]: `def test_rerun_with_a_higher_budget_raises_the_ceiling(self)`
-- **class `MirrorTests(unittest.TestCase)`** [L581-610]
-- **test `MirrorTests.test_auto_mirrors_ltr_comics_into_rtl_languages_only`** [L582-588]: `def test_auto_mirrors_ltr_comics_into_rtl_languages_only(self)`
-- **test `MirrorTests.test_mirror_region`** [L590-595]: `def test_mirror_region(self)`
-- **test `MirrorTests.test_render_flips_art_and_keeps_sfx_readable`** [L597-610]: `def test_render_flips_art_and_keeps_sfx_readable(self)`
-- **class `SeparateRegionsTests(unittest.TestCase)`** [L612-629]
-- **method `SeparateRegionsTests.region`** [L613-614]: `def region(self, bbox, rows)`
-- **test `SeparateRegionsTests.test_touching_balloons_do_not_share_space`** [L616-629]: `def test_touching_balloons_do_not_share_space(self)`
-- **class `RecognizerAndPlacementTests(unittest.TestCase)`** [L635-663]
-- **test `RecognizerAndPlacementTests.test_recognizer_role_in_configuration`** [L636-639]: `def test_recognizer_role_in_configuration(self)`
-- **test `RecognizerAndPlacementTests.test_parse_placement`** [L641-649]: `def test_parse_placement(self)`
-- **test `RecognizerAndPlacementTests.test_moved_region_takes_its_new_words`** [L652-663]: `def test_moved_region_takes_its_new_words(self)`
-- **class `RecognizerFallbackTests(unittest.TestCase)`** [L666-691]
-- **test `RecognizerFallbackTests.test_failing_recognizer_falls_back_to_the_translator`** [L667-691]: `def test_failing_recognizer_falls_back_to_the_translator(self)`
-- **class `KeepOriginalTests(unittest.TestCase)`** [L694-718]
-- **test `KeepOriginalTests.test_parse_footnote_only_for_scene_lettering`** [L695-701]: `def test_parse_footnote_only_for_scene_lettering(self)`
-- **test `KeepOriginalTests.test_footnotes_in_the_bottom_margin`** [L703-713]: `def test_footnotes_in_the_bottom_margin(self)`
-- **method `KeepOriginalTests.region`** [L715-718]: `def region(self, bbox)`
-- **class `ComicPageTests(unittest.TestCase)`** [L721-730]
-- **test `ComicPageTests.test_only_comic_pages_are_mirrored`** [L722-730]: `def test_only_comic_pages_are_mirrored(self)`
+- **class `MirrorTests(unittest.TestCase)`** [L581-612]
+- **test `MirrorTests.test_auto_mirrors_ltr_comics_into_rtl_languages_only`** [L582-590]: `def test_auto_mirrors_ltr_comics_into_rtl_languages_only(self)`
+- **test `MirrorTests.test_mirror_region`** [L592-597]: `def test_mirror_region(self)`
+- **test `MirrorTests.test_render_flips_art_and_keeps_sfx_readable`** [L599-612]: `def test_render_flips_art_and_keeps_sfx_readable(self)`
+- **class `SeparateRegionsTests(unittest.TestCase)`** [L614-631]
+- **method `SeparateRegionsTests.region`** [L615-616]: `def region(self, bbox, rows)`
+- **test `SeparateRegionsTests.test_touching_balloons_do_not_share_space`** [L618-631]: `def test_touching_balloons_do_not_share_space(self)`
+- **class `RecognizerAndPlacementTests(unittest.TestCase)`** [L637-665]
+- **test `RecognizerAndPlacementTests.test_recognizer_role_in_configuration`** [L638-641]: `def test_recognizer_role_in_configuration(self)`
+- **test `RecognizerAndPlacementTests.test_parse_placement`** [L643-651]: `def test_parse_placement(self)`
+- **test `RecognizerAndPlacementTests.test_moved_region_takes_its_new_words`** [L654-665]: `def test_moved_region_takes_its_new_words(self)`
+- **class `RecognizerFallbackTests(unittest.TestCase)`** [L668-693]
+- **test `RecognizerFallbackTests.test_failing_recognizer_falls_back_to_the_translator`** [L669-693]: `def test_failing_recognizer_falls_back_to_the_translator(self)`
+- **class `KeepOriginalTests(unittest.TestCase)`** [L696-720]
+- **test `KeepOriginalTests.test_parse_footnote_only_for_scene_lettering`** [L697-703]: `def test_parse_footnote_only_for_scene_lettering(self)`
+- **test `KeepOriginalTests.test_footnotes_in_the_bottom_margin`** [L705-715]: `def test_footnotes_in_the_bottom_margin(self)`
+- **method `KeepOriginalTests.region`** [L717-720]: `def region(self, bbox)`
+- **class `ComicPageTests(unittest.TestCase)`** [L723-732]
+- **test `ComicPageTests.test_only_comic_pages_are_mirrored`** [L724-732]: `def test_only_comic_pages_are_mirrored(self)`
 

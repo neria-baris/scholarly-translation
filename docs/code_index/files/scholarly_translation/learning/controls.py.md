@@ -46,7 +46,7 @@
 - [scholarly_translation/learning/service.py](service.py.md) (line 17, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 330, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 352, import)
-- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 375, import)
+- [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 376, import)
 - [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 11, import)
 - [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 231, import)
 - [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 253, import)

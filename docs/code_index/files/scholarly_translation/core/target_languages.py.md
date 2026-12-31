@@ -67,7 +67,7 @@
 - [scholarly_translation/translate/term_correction.py](../translate/term_correction.py.md) (line 12, import)
 - [scholarly_translation/translate/translation_profiles.py](../translate/translation_profiles.py.md) (line 13, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 21, import)
-- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 704, import)
+- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 706, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 17, import)
 - [tests/core/test_typography.py](../../tests/core/test_typography.py.md) (line 4, import)
 - [tests/review/test_output_checks.py](../../tests/review/test_output_checks.py.md) (line 4, import)

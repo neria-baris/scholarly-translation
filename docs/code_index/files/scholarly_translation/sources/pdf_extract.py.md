@@ -51,7 +51,7 @@
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 10, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 9, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 13, import)
-- [tests/sources/test_ocr.py](../../tests/sources/test_ocr.py.md) (line 9, import)
+- [tests/sources/test_ocr.py](../../tests/sources/test_ocr.py.md) (line 12, import)
 - [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 7, import)
 - [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 114, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 20, import)

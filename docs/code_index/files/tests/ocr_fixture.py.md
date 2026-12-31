@@ -46,7 +46,7 @@
 ## Imported by
 
 - [tests/core/test_structure.py](core/test_structure.py.md) (line 14, import)
-- [tests/sources/test_ocr.py](sources/test_ocr.py.md) (line 12, import)
+- [tests/sources/test_ocr.py](sources/test_ocr.py.md) (line 15, import)
 
 ## Top-level constants
 

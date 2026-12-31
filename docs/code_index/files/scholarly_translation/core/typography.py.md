@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/core/typography.py](../../../../../scholarly_translation/core/typography.py)
 - Kind: python
-- Lines: 47
+- Lines: 72
 
 ## Module docstring
 
@@ -52,16 +52,17 @@
 - `_DOTS`
 - `_END_GERESH`
 - `_GERSHAYIM`
-- `_GUILLEMETS`
 - `_H`
 - `_INNER_GERESH`
 - `_MARK`
 - `_OPENING_SINGLE`
 - `_QUOTED`
 - `_STRAY`
+- `_TURNED_GUILLEMETS`
 
 ## Classes and functions
 
-- **function `clean`** [L22-38]: `def clean(source, text)` - ``text`` with Hebrew geresh, gershayim and quotation marks, one ellipsis character, and without
-- **function `defects`** [L41-47]: `def defects(source, text)` - ``[(type, piece of text)]``: letters of a script the source does not use, and a final-form
+- **function `_hebrew_guillemets`** [L22-43]: `def _hebrew_guillemets(line)` - « » as Hebrew quotation marks, one inside another too, and also where a speech goes on in the next
+- **function `clean`** [L46-63]: `def clean(source, text)` - ``text`` with Hebrew geresh, gershayim and quotation marks, one ellipsis character, and without
+- **function `defects`** [L66-72]: `def defects(source, text)` - ``[(type, piece of text)]``: letters of a script the source does not use, and a final-form
 

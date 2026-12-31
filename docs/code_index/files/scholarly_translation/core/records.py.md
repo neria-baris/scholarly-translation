@@ -48,7 +48,7 @@
 - [scholarly_translation/core/segmentation.py](segmentation.py.md) (line 9, import)
 - [scholarly_translation/core/source_reading.py](source_reading.py.md) (line 15, import)
 - [scholarly_translation/sources/epub_extract.py](../sources/epub_extract.py.md) (line 30, import)
-- [scholarly_translation/sources/ocr.py](../sources/ocr.py.md) (line 18, import)
+- [scholarly_translation/sources/ocr.py](../sources/ocr.py.md) (line 22, import)
 - [scholarly_translation/sources/pdf_extract.py](../sources/pdf_extract.py.md) (line 17, import)
 - [tests/_long_docs_synth.py](../../tests/_long_docs_synth.py.md) (line 5, import)
 - [tests/budget/test_runtime_controls.py](../../tests/budget/test_runtime_controls.py.md) (line 16, import)

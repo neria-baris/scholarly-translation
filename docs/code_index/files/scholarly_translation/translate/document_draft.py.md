@@ -83,9 +83,9 @@
 ## Imported by
 
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 17, import)
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2358, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2359, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 223, import)
-- [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 518, import)
+- [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 519, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 13, import)
 - [tests/export/test_library_html.py](../../tests/export/test_library_html.py.md) (line 20, import)
 - [tests/review/test_cross_review_action.py](../../tests/review/test_cross_review_action.py.md) (line 12, import)
