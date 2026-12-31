@@ -6022,9 +6022,9 @@
   },
   "audit/contracts/meaning_review.md": {
    "kind": "markdown",
-   "lines": 44,
+   "lines": 51,
    "purpose": "MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book",
-   "sha256": "4f5ed2302b24dc1f1349a17b874f883c3e40b21192c737bc89732a3f4ac978e6"
+   "sha256": "036e0fbf2c96f5630e9bcab81e175d288c2cd650e341a482a942e2d833244098"
   },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
@@ -6276,7 +6276,7 @@
    "kind": "markdown",
    "lines": 275,
    "purpose": "Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "33bf8be7eba7462dd28ebc16f6c36ec609023ea4376e155e7fee55c6c3896867"
+   "sha256": "91ff568ec02476a3faf49246b76694febff6c404bc5f736607292404d63eed2a"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6298,9 +6298,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 793,
+   "lines": 796,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "f9d72092b4edeaf16c773c219b7eab1d224c7e4a1cfe61c806e1a87892b193ea"
+   "sha256": "aea47ee7983edbeea2c9fa89e1ce31af14cde2024a1a82e6417f501c3b7eb5bc"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6340,9 +6340,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1383,
+   "lines": 1386,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "2e3afdfa92effb7333f0ba1b8e7e0412e6a14dd59b7c8195d01be5d984c5f883"
+   "sha256": "94ad3893401f682b0876d706fab5e2e222583e8b937bae21d7a1197172871e7b"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -101741,5 +101741,5 @@
    "invokes": []
   }
  },
- "sources_digest": "9bf4c74e9d037e81106b47f5b3cbdba3522ba0b1074b30b67c6ebda301d21037"
+ "sources_digest": "53e1d8634ebee765a55720db17f45e0caa15db5d45896012013176847aa06101"
 }
