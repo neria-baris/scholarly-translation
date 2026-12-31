@@ -83,7 +83,7 @@
 - [tests/learning/test_learning_epub_preserve.py](../../tests/learning/test_learning_epub_preserve.py.md) (line 9, import)
 - [tests/learning/test_learning_export.py](../../tests/learning/test_learning_export.py.md) (line 8, import)
 - [tests/learning/test_learning_export_service.py](../../tests/learning/test_learning_export_service.py.md) (line 10, import)
-- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 6, import)
+- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 7, import)
 - [tests/learning/test_learning_generation.py](../../tests/learning/test_learning_generation.py.md) (line 5, import)
 - [tests/learning/test_learning_generation.py](../../tests/learning/test_learning_generation.py.md) (line 101, import)
 - [tests/learning/test_learning_import.py](../../tests/learning/test_learning_import.py.md) (line 12, import)

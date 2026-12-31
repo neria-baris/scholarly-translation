@@ -48,9 +48,9 @@
 ## Imported by
 
 - [scholarly_translation/learning/epub_preserve.py](epub_preserve.py.md) (line 24, import)
-- [scholarly_translation/learning/service.py](service.py.md) (line 907, import)
+- [scholarly_translation/learning/service.py](service.py.md) (line 906, import)
 - [tests/learning/test_learning_export.py](../../tests/learning/test_learning_export.py.md) (line 12, import)
-- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 89, import)
+- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 102, import)
 
 ## Top-level constants
 

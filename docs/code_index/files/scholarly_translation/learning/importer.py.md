@@ -50,7 +50,7 @@
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 382, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1003, import)
 - [tests/learning/test_learning_epub_preserve.py](../../tests/learning/test_learning_epub_preserve.py.md) (line 15, import)
-- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 99, import)
+- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 112, import)
 - [tests/learning/test_learning_import.py](../../tests/learning/test_learning_import.py.md) (line 13, import)
 
 ## Top-level constants

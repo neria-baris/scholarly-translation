@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/comics/model.py](../../../../../scholarly_translation/comics/model.py)
 - Kind: python
-- Lines: 600
+- Lines: 599
 
 ## Module docstring
 
@@ -57,8 +57,8 @@
 - [scholarly_translation/comics/service.py](service.py.md) (line 18, import)
 - [tests/comics/test_comic_logic.py](../../tests/comics/test_comic_logic.py.md) (line 13, import)
 - [tests/comics/test_comic_model.py](../../tests/comics/test_comic_model.py.md) (line 11, import)
-- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 622, import)
-- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 676, import)
+- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 642, import)
+- [tests/comics/test_comic_pipeline.py](../../tests/comics/test_comic_pipeline.py.md) (line 696, import)
 - [tests/comics/test_comic_review.py](../../tests/comics/test_comic_review.py.md) (line 9, import)
 - [tests/comics/test_comic_review.py](../../tests/comics/test_comic_review.py.md) (line 98, import)
 
@@ -117,6 +117,6 @@
 - **function `placement_prompt`** [L494-499]: `def placement_prompt(image, page)` - Vision prompt checking that each region's frame encloses its own lettering.
 - **function `parse_placement`** [L502-521]: `def parse_placement(text, numbers)` - Validator: every number once; a wrong placement carries a corrected 0..1000 box.
 - **function `shorten_prompt`** [L524-536]: `def shorten_prompt(image, page, overflowing, target_code)` - Vision prompt asking for shorter translations of the ``overflowing`` regions.
-- **function `parse_shorten`** [L539-551]: `def parse_shorten(text, ids, target_code, current=None, kinds=None, sources=None)` - Validator for the shorten answer: exactly ``ids``, non-empty target-script text; when
-- **function `merge_notebook`** [L556-600]: `def merge_notebook(notebook, updates)` - Notebook with ``updates`` merged in, and the warnings. Earlier decisions win: an update
+- **function `parse_shorten`** [L539-550]: `def parse_shorten(text, ids, target_code, current=None, kinds=None, sources=None)` - Validator for the shorten answer: exactly ``ids``, non-empty target-script text; when
+- **function `merge_notebook`** [L555-599]: `def merge_notebook(notebook, updates)` - Notebook with ``updates`` merged in, and the warnings. Earlier decisions win: an update
 

@@ -53,7 +53,7 @@
 
 ## Imported by
 
-- [scholarly_translation/learning/service.py](service.py.md) (line 930, import)
+- [scholarly_translation/learning/service.py](service.py.md) (line 929, import)
 - [tests/learning/test_learning_epub_preserve.py](../../tests/learning/test_learning_epub_preserve.py.md) (line 13, import)
 
 ## Top-level constants

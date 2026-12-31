@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/review/semantic_review.py](../../../../../scholarly_translation/review/semantic_review.py)
 - Kind: python
-- Lines: 186
+- Lines: 180
 
 ## Module docstring
 
@@ -70,5 +70,5 @@
 - **function `_trigger`** [L98-99]: `def _trigger(trigger_type, start, end, token)`
 - **function `_academic_triggers`** [L102-118]: `def _academic_triggers(text, source_language)`
 - **function `_literary_triggers`** [L121-143]: `def _literary_triggers(text, source_language)`
-- **function `detect_risk_triggers`** [L146-186]: `def detect_risk_triggers(unit, source_language, draft_findings, reading_origin=None, profile=None, academic=False)` - Deterministic flags only; never a semantic-error assertion by itself.
+- **function `detect_risk_triggers`** [L146-180]: `def detect_risk_triggers(unit, source_language, draft_findings, reading_origin=None, profile=None, academic=False)` - Deterministic flags only; never a semantic-error assertion by itself.
 

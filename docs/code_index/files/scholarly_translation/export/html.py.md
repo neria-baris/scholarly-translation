@@ -47,7 +47,7 @@
 
 ## Imported by
 
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 452, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 454, import)
 - [tests/export/test_library_html.py](../../tests/export/test_library_html.py.md) (line 22, import)
 - [tests/translate/test_article_notes.py](../../tests/translate/test_article_notes.py.md) (line 20, import)
 - [tests/translate/test_scholarly_math.py](../../tests/translate/test_scholarly_math.py.md) (line 24, import)

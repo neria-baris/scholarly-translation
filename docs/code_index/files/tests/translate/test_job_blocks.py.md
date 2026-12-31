@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_job_blocks.py](../../../../../tests/translate/test_job_blocks.py)
 - Kind: python
-- Lines: 404
+- Lines: 416
 
 ## Module docstring
 
@@ -59,7 +59,7 @@
 ## Classes and functions
 
 - **function `raw`** [L22-23]: `def raw(status='completed', text='{"target":"עברית"}', output=10)`
-- **class `JobBlocksTests(unittest.TestCase)`** [L26-400]
+- **class `JobBlocksTests(unittest.TestCase)`** [L26-412]
 - **method `JobBlocksTests.setUp`** [L27-43]: `def setUp(self)`
 - **method `JobBlocksTests.call`** [L45-54]: `def call(self, response, stage='chapter-translate', role='translator', cap=1000, max_calls=20, hard=1.0, prompt='p', deps=None)`
 - **method `JobBlocksTests.fail`** [L56-58]: `def fail(self, response, **kwargs)`
@@ -83,17 +83,19 @@
 - **method `JobBlocksTests.auto_retry`** [L281-284]: `def auto_retry(self)`
 - **test `JobBlocksTests.test_repeated_unknown_outcome_continues_while_row_total_stays_below_limit`** [L286-298]: `def test_repeated_unknown_outcome_continues_while_row_total_stays_below_limit(self)`
 - **test `JobBlocksTests.test_unknown_outcome_row_has_a_count_backstop`** [L300-306]: `def test_unknown_outcome_row_has_a_count_backstop(self)`
-- **test `JobBlocksTests.test_automatic_retries_wait_longer_each_time_in_a_row`** [L308-314]: `def test_automatic_retries_wait_longer_each_time_in_a_row(self)`
-- **method `JobBlocksTests.keeper_stuck`** [L316-317]: `def keeper_stuck(self, response, chapter, **kwargs)`
-- **test `JobBlocksTests.test_unknown_keeper_retry_reopens_uncompleted_chapter_only`** [L319-326]: `def test_unknown_keeper_retry_reopens_uncompleted_chapter_only(self)`
-- **test `JobBlocksTests.test_unknown_keeper_retry_keeps_completed_chapter`** [L328-333]: `def test_unknown_keeper_retry_keeps_completed_chapter(self)`
-- **test `JobBlocksTests.test_failed_keeper_accept_and_retry_reopens_chapter`** [L335-341]: `def test_failed_keeper_accept_and_retry_reopens_chapter(self)`
-- **test `JobBlocksTests.test_name_table_skipped_becomes_pending_on_retry`** [L343-347]: `def test_name_table_skipped_becomes_pending_on_retry(self)`
-- **test `JobBlocksTests.test_cross_qa_skipped_window_popped_completed_window_kept`** [L349-353]: `def test_cross_qa_skipped_window_popped_completed_window_kept(self)`
-- **test `JobBlocksTests.test_raise_cap_reopens_unknown_keeper_step`** [L355-359]: `def test_raise_cap_reopens_unknown_keeper_step(self)`
-- **test `JobBlocksTests.test_skip_notebook_after_unknown_outcome_unblocks_other_calls`** [L361-366]: `def test_skip_notebook_after_unknown_outcome_unblocks_other_calls(self)`
-- **test `JobBlocksTests.test_call_limit_and_budget_limit_raise_settings_and_store`** [L368-382]: `def test_call_limit_and_budget_limit_raise_settings_and_store(self)`
-- **test `JobBlocksTests.test_unoffered_option_and_unblocked_job_are_refused`** [L384-390]: `def test_unoffered_option_and_unblocked_job_are_refused(self)`
-- **test `JobBlocksTests.test_keeper_cap_override_is_bounded_by_role`** [L392-395]: `def test_keeper_cap_override_is_bounded_by_role(self)`
-- **test `JobBlocksTests.test_reasoning_role_gets_room_for_the_notebook_answer`** [L397-400]: `def test_reasoning_role_gets_room_for_the_notebook_answer(self)`
+- **test `JobBlocksTests.test_calls_that_failed_together_do_not_start_a_new_row`** [L308-313]: `def test_calls_that_failed_together_do_not_start_a_new_row(self)`
+- **test `JobBlocksTests.test_a_tiny_budget_is_offered_a_higher_one`** [L315-318]: `def test_a_tiny_budget_is_offered_a_higher_one(self)`
+- **test `JobBlocksTests.test_automatic_retries_wait_longer_each_time_in_a_row`** [L320-326]: `def test_automatic_retries_wait_longer_each_time_in_a_row(self)`
+- **method `JobBlocksTests.keeper_stuck`** [L328-329]: `def keeper_stuck(self, response, chapter, **kwargs)`
+- **test `JobBlocksTests.test_unknown_keeper_retry_reopens_uncompleted_chapter_only`** [L331-338]: `def test_unknown_keeper_retry_reopens_uncompleted_chapter_only(self)`
+- **test `JobBlocksTests.test_unknown_keeper_retry_keeps_completed_chapter`** [L340-345]: `def test_unknown_keeper_retry_keeps_completed_chapter(self)`
+- **test `JobBlocksTests.test_failed_keeper_accept_and_retry_reopens_chapter`** [L347-353]: `def test_failed_keeper_accept_and_retry_reopens_chapter(self)`
+- **test `JobBlocksTests.test_name_table_skipped_becomes_pending_on_retry`** [L355-359]: `def test_name_table_skipped_becomes_pending_on_retry(self)`
+- **test `JobBlocksTests.test_cross_qa_skipped_window_popped_completed_window_kept`** [L361-365]: `def test_cross_qa_skipped_window_popped_completed_window_kept(self)`
+- **test `JobBlocksTests.test_raise_cap_reopens_unknown_keeper_step`** [L367-371]: `def test_raise_cap_reopens_unknown_keeper_step(self)`
+- **test `JobBlocksTests.test_skip_notebook_after_unknown_outcome_unblocks_other_calls`** [L373-378]: `def test_skip_notebook_after_unknown_outcome_unblocks_other_calls(self)`
+- **test `JobBlocksTests.test_call_limit_and_budget_limit_raise_settings_and_store`** [L380-394]: `def test_call_limit_and_budget_limit_raise_settings_and_store(self)`
+- **test `JobBlocksTests.test_unoffered_option_and_unblocked_job_are_refused`** [L396-402]: `def test_unoffered_option_and_unblocked_job_are_refused(self)`
+- **test `JobBlocksTests.test_keeper_cap_override_is_bounded_by_role`** [L404-407]: `def test_keeper_cap_override_is_bounded_by_role(self)`
+- **test `JobBlocksTests.test_reasoning_role_gets_room_for_the_notebook_answer`** [L409-412]: `def test_reasoning_role_gets_room_for_the_notebook_answer(self)`
 

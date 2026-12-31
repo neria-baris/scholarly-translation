@@ -50,7 +50,7 @@
 - [tests/learning/test_learning_arabic.py](../../tests/learning/test_learning_arabic.py.md) (line 3, import)
 - [tests/learning/test_learning_catalog_v2.py](../../tests/learning/test_learning_catalog_v2.py.md) (line 6, import)
 - [tests/learning/test_learning_cumulative.py](../../tests/learning/test_learning_cumulative.py.md) (line 14, import)
-- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 9, import)
+- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 10, import)
 - [tests/learning/test_learning_generation.py](../../tests/learning/test_learning_generation.py.md) (line 99, import)
 - [tests/learning/test_learning_integration.py](../../tests/learning/test_learning_integration.py.md) (line 13, import)
 - [tests/learning/test_learning_open_vocabulary.py](../../tests/learning/test_learning_open_vocabulary.py.md) (line 6, import)

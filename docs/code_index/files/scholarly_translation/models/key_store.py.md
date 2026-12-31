@@ -44,7 +44,7 @@
 
 - [scholarly_translation/account/google_auth.py](../account/google_auth.py.md) (line 326, import)
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 258, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 1631, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 1653, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1367, import)
 - [tests/models/test_key_store.py](../../tests/models/test_key_store.py.md) (line 21, import)
 

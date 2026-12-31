@@ -53,7 +53,7 @@
 - [tests/learning/test_learning_dictionary.py](../../tests/learning/test_learning_dictionary.py.md) (line 9, import)
 - [tests/learning/test_learning_epub_preserve.py](../../tests/learning/test_learning_epub_preserve.py.md) (line 14, import)
 - [tests/learning/test_learning_export.py](../../tests/learning/test_learning_export.py.md) (line 13, import)
-- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 8, import)
+- [tests/learning/test_learning_frontmatter.py](../../tests/learning/test_learning_frontmatter.py.md) (line 9, import)
 - [tests/learning/test_learning_generation.py](../../tests/learning/test_learning_generation.py.md) (line 6, import)
 - [tests/learning/test_learning_open_vocabulary.py](../../tests/learning/test_learning_open_vocabulary.py.md) (line 8, import)
 - [tests/learning/test_learning_salvage.py](../../tests/learning/test_learning_salvage.py.md) (line 7, import)

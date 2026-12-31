@@ -52,13 +52,13 @@
 ## Imported by
 
 - [scholarly_translation/comics/edit.py](../comics/edit.py.md) (line 394, import)
-- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 804, import)
+- [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 825, import)
 - [scholarly_translation/comics/typeset.py](../comics/typeset.py.md) (line 20, import)
 - [scholarly_translation/export/epub.py](epub.py.md) (line 54, import)
 - [scholarly_translation/export/html.py](html.py.md) (line 24, import)
 - [scholarly_translation/export/pdf.py](pdf.py.md) (line 29, import)
 - [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 51, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 326, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 328, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 227, import)
 - [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 11, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 11, import)

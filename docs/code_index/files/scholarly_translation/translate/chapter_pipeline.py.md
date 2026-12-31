@@ -85,7 +85,7 @@
 
 - [scholarly_translation/comics/pipeline.py](../comics/pipeline.py.md) (line 34, import)
 - [scholarly_translation/learning/service.py](../learning/service.py.md) (line 539, import)
-- [scholarly_translation/learning/service.py](../learning/service.py.md) (line 795, import)
+- [scholarly_translation/learning/service.py](../learning/service.py.md) (line 794, import)
 - [scholarly_translation/review/review_salvage.py](../review/review_salvage.py.md) (line 14, import)
 - [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 37, import)
 - [scholarly_translation/translate/job_blocks.py](job_blocks.py.md) (line 14, import)

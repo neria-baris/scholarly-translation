@@ -2,7 +2,7 @@
 
 - Source: [tests/comics/test_comic_model.py](../../../../../tests/comics/test_comic_model.py)
 - Kind: python
-- Lines: 390
+- Lines: 391
 
 ## Module docstring
 
@@ -89,10 +89,10 @@
 - **test `ParseTranslationTests.test_rejects`** [L302-320]: `def test_rejects(self)`
 - **test `ParseTranslationTests.test_sfx_may_stay_in_source_letters_and_short_names_pass`** [L322-328]: `def test_sfx_may_stay_in_source_letters_and_short_names_pass(self)`
 - **test `ParseTranslationTests.test_english_target_check_uses_latin`** [L330-335]: `def test_english_target_check_uses_latin(self)`
-- **class `ShortenTests(unittest.TestCase)`** [L338-354]
-- **test `ShortenTests.test_prompt_and_parse`** [L339-354]: `def test_prompt_and_parse(self)`
-- **class `NotebookMergeTests(unittest.TestCase)`** [L357-386]
-- **test `NotebookMergeTests.test_new_entries_added_and_earlier_names_win`** [L358-371]: `def test_new_entries_added_and_earlier_names_win(self)`
-- **test `NotebookMergeTests.test_agreeing_update_is_silent_and_gender_conflict_warns`** [L373-381]: `def test_agreeing_update_is_silent_and_gender_conflict_warns(self)`
-- **test `NotebookMergeTests.test_invalid_result_raises`** [L383-386]: `def test_invalid_result_raises(self)`
+- **class `ShortenTests(unittest.TestCase)`** [L338-355]
+- **test `ShortenTests.test_prompt_and_parse`** [L339-355]: `def test_prompt_and_parse(self)`
+- **class `NotebookMergeTests(unittest.TestCase)`** [L358-387]
+- **test `NotebookMergeTests.test_new_entries_added_and_earlier_names_win`** [L359-372]: `def test_new_entries_added_and_earlier_names_win(self)`
+- **test `NotebookMergeTests.test_agreeing_update_is_silent_and_gender_conflict_warns`** [L374-382]: `def test_agreeing_update_is_silent_and_gender_conflict_warns(self)`
+- **test `NotebookMergeTests.test_invalid_result_raises`** [L384-387]: `def test_invalid_result_raises(self)`
 
