@@ -67,3 +67,11 @@ closing quotation mark was lost (two paragraphs, restored by hand). Fixed the sa
 a model's correction left out beside words that stayed or were replaced are put back, for every correction by a model. Not put back:
 beside deleted words, or where the other punctuation at that place changed too. Replayed on 1,147 saved corrections: the lost marks of
 the Gagner units come back; outside that trial one correction changes, by the missing marks of a title.
+
+**Chapter XIV of the same book, units 195-214** (user, same day; about 1 USD stated): 20 units, 1.0608 USD. 556 remarks, 545 corrected
+and 11 held. About 45 places rewritten by hand after reading every correction in its sentence. Two passages of a paragraph each that
+the saved job lacked are now in it, in the wording the complete EPUB already had. Units 215-219 (group 36, about 0.28 USD) are not
+reviewed. The chapter is 273 thousand characters, so the whole of it costs about 1.4 USD.
+Two faults of the program found on the way: an answer with an extra field `approval_status: "unapproved"` was refused as a whole (now
+dropped, like a boolean `approved`), and one closing quotation mark was lost beside deleted words; `_keep_quotes` now puts back a
+single missing mark there too, since words that go with their marks take a pair. Replayed on 1,302 saved corrections: only that one changes.

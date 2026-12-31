@@ -1393,3 +1393,6 @@ _keep_quotes: marks that a correction by a model left out beside words that stay
 
 ## 2026-12-31T20:36:44Z | An answer with an extra approval_status field is accepted
 Luna echoed approval_status 'unapproved'; the answer was refused and would have been paid for again. The field is dropped like its sibling 'approved'.
+
+## 2026-12-31T20:46:27Z | A single lost quotation mark beside deleted words is put back; chapter XIV of Gagner reviewed
+_keep_quotes also restores one missing mark beside deleted words. Units 195-214 reviewed by GPT-6.2 Sol, read and merged (1.0608 USD; book files ignored by Git).

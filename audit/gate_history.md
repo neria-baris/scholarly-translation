@@ -803,3 +803,6 @@ Whole suite in 16 parts: all passed. Replay on 1,147 saved corrections: one chan
 
 ## 2026-12-31T20:36:44Z | An answer with an extra approval_status field is accepted | software acceptance PASS
 Whole suite in 16 parts: all passed; the preserved answer was accepted without a new call.
+
+## 2026-12-31T20:46:27Z | A single lost quotation mark beside deleted words is put back; chapter XIV of Gagner reviewed | software acceptance PASS
+Whole suite in 16 parts: all passed. Replay on 1,302 saved corrections: one changes, rightly. EPUB: valid XML, same paragraph counts, two files changed.

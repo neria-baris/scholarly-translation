@@ -1,11 +1,11 @@
 # Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/meaning_review.md, point 10 and its last section. A name that is also an ordinary word is pointed in the name table and never replaced as text; a remark that quotes part of a bound name is held too. Chapter XII of Gagner la guerre was reviewed by GPT-6.2 Sol, read and merged into the existing translation (ignored by Git; backups in outputs/french-fantasy-queue/backup-before-*).
-Chapter XIII was reviewed and merged the same way (last section of the contract).
-Paid: 0.2389 USD of the approved 0.50, 0.8642 USD of the approved 1.10, and 0.8110 USD for chapter XIII (the user asked for it without a ceiling).
-Not tested with a real model: the new sentence on pointing names, a whole book with the check. Known: about one automatic correction in eleven was poor; words that a model drops in a correction are put back when every remark is located (point 11); the saved job of Gagner still lacks the 13 paragraphs that only its complete EPUB has.
+Chapters XIII and XIV (units 195-214) were reviewed and merged the same way (last sections of the contract).
+Paid: 0.2389 USD of the approved 0.50, 0.8642 USD of the approved 1.10, 0.8110 USD for chapter XIII (the user asked for it without a ceiling), and 1.0608 USD for chapter XIV (about 1 USD stated).
+Not tested with a real model: the new sentence on pointing names, a whole book with the check. Known: about one automatic correction in eleven was poor; words that a model drops in a correction are put back when every remark is located (point 11); the saved job of Gagner still lacks 11 paragraphs that only its complete EPUB has.
 Uncommitted: only the untracked comic PDF (do not commit).
-User decisions: release 1.0.3 only on the user's word; whether to check the chapters after XIII.
-Next action: finish chapter XIV of Gagner (groups 32-35 approved at about 1 USD; group 36 only on the user's yes). Test runs put their temp folder on X:\tmp\scholarly-translation (C: is nearly full).
+User decisions: release 1.0.3 only on the user's word; whether to check the end of chapter XIV (units 215-219, about 0.28 USD) and the chapters after it.
+Next action: on the user's yes, group 36 of chapter XIV of Gagner. Test runs put their temp folder on X:\tmp\scholarly-translation (C: is nearly full).
 
 ---
 # Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31)

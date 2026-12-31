@@ -155,11 +155,13 @@ def _correction_version(record, reason, issues):
 
 def _keep_quotes(before, after):
     """``after`` with the quotation marks put back that a model's correction of ``before`` left out beside
-    words that stayed or were replaced (it may write speech with a dash). Marks beside deleted words are not."""
+    words that stayed or were replaced (it may write speech with a dash). Marks beside deleted words are not,
+    unless a single mark is missing: words that go with their marks take a pair."""
     # shortcut: where the other punctuation at that place changed as well, the lost mark is not put back.
     quote = '[\u05f4"\u201c\u201d\u201e\u00ab\u00bb]'
     marks, bare = lambda text: len(re.findall(quote, text)), lambda text: re.sub(quote + r'|[\u2014\u2013]\s*', '', text)
-    if marks(after) >= marks(before):
+    lost = marks(before) - marks(after)
+    if lost <= 0:
         return after
     a, b = (list(re.finditer(r'\w+', text)) for text in (before, after))
     gap = lambda text, words, i: (words[i - 1].end() if i else 0, words[i].start() if i < len(words) else len(text))
@@ -172,7 +174,7 @@ def _keep_quotes(before, after):
     places = {}
     for i in range(len(a) + 1):         # the gap before word i
         old = before[slice(*gap(before, a, i))]
-        if marks(old) and {i - 1, i} <= kept:
+        if marks(old) and (lost == 1 or {i - 1, i} <= kept):
             for j in {same.get(i), same.get(i - 1, -2) + 1} - {None, -1}:
                 start, end = gap(after, b, j)
                 if marks(after[start:end]) < marks(old) and bare(after[start:end]) == bare(old):

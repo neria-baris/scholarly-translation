@@ -162,6 +162,8 @@ class AnchorTests(unittest.TestCase):
         for after in (before.replace(',\u05f4 ענתה. \u05f4הרי', ' הרי'),               # the words between them were taken out
                       before.replace('לא,\u05f4', 'לא!\u05f4'), before + ' \u05f4כן.\u05f4'):
             self.assertEqual(pipeline._keep_quotes(before, after), after)
+        self.assertEqual(pipeline._keep_quotes('\u05f4המסע הזה הותיר אותי כואב,\u05f4 השיב קול.', '\u05f4הגוף תפוס מהמסע הזה, השיב קול.'),
+                         '\u05f4הגוף תפוס מהמסע הזה,\u05f4 השיב קול.')       # one mark lost beside deleted words
 
     def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self):
         table = {'entries': [{'source': "L'autoursier", 'aliases': [], 'hebrew': 'צייד העקבים', 'kind': 'title', 'origin': 'prepass'}]}
