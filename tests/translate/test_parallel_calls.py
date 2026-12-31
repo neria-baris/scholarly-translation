@@ -57,6 +57,35 @@ class ParallelCallTests(unittest.TestCase):
         time.sleep(0.02)
         return TextGenerationResult('completed', json.dumps({'p': prompt}), {'input': 10, 'output': 10}, model, 0)
 
+    def test_a_unit_cut_short_or_doubled_is_asked_for_once_more(self):
+        sources = {'a': 'word ' * 400, 'b': 'word ' * 400, 'c': 'word ' * 400, 'short': 'a title'}
+        structure = {'units': [{'unit_id': uid, 'text': text, 'language': 'en'} for uid, text in sources.items()]}
+        full = 'מילה ' * 320
+
+        def run(job, first, second):
+            answers, asked = [first, second], []
+
+            def answer(prompt, model):
+                ids = json.loads(prompt[1:prompt.index(']') + 1])
+                asked.append(ids)
+                texts = answers.pop(0)
+                return TextGenerationResult('completed', json.dumps([{'unit_id': uid, 'translation': texts[uid],
+                    'translation_note': None} for uid in ids]), {'input': 10, 'output': 10}, model, 0)
+            with unittest.mock.patch.object(pipeline, 'build_batch_translation_prompt', lambda s, g, ids, *rest:
+                                            pipeline.CacheablePrompt('p', json.dumps(list(ids)))), \
+                 unittest.mock.patch.object(pipeline.article_layout, 'marked_text', lambda s, unit: unit['text']):
+                for _ in range(2):              # the second time reads the saved answers
+                    result, _ = pipeline.dispatch_batch_translation(job, structure, {}, list(sources), 'literary',
+                        configuration(), self.store, self.journal, 5.0, 500, 4096, 4096, adapter_factory=self.factory(answer))
+            return asked, {uid: item['translation'] for uid, item in result.items()}
+        everything = list(sources)
+        first = {'a': full[:300], 'b': full, 'c': full * 2, 'short': 'שם'}
+        asked, result = run('one', first, dict(first, a=full, c=full[:100]))
+        self.assertEqual(asked, [everything, ['a', 'c']])
+        self.assertEqual(result, {'a': full, 'b': full, 'c': full * 2, 'short': 'שם'})     # c: the first was nearer
+        good = dict(first, a=full, c=full)
+        self.assertEqual(run('two', good, None), ([everything], good))
+
     def test_runs_together_and_applies_in_order(self):
         prompts = ['prompt %d' % i for i in range(40)]
         together = threading.Barrier(2)

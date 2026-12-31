@@ -22,7 +22,7 @@ from ..review import cross_chapter_qa as cq
 from . import name_table as nt
 from . import user_glossary
 from ..core.formal_checks import has_translatable_words, run_formal_checks
-from ..review.output_checks import NOTE_ONLY_TYPES, run_output_checks
+from ..review.output_checks import NOTE_ONLY_TYPES, length_error, run_output_checks
 from ..sources.epub_archive import MATH_CLOSE, MATH_OPEN
 from ..review.semantic_review import detect_risk_triggers as semantic_risks
 from .glossary import validate_glossary
@@ -463,6 +463,9 @@ NOTE_MARK_RULE = (' [^n] is a footnote mark: copy each one exactly once, right a
 SPLIT_UNIT_RULE = (' A unit may begin or end mid-sentence where the source breaks at a page: translate only '
                    "that unit's own words, so the units read as one text when joined in order. Never repeat "
                    'or complete content that belongs to a neighbouring unit.')
+WHOLE_UNIT_RULE = (' An earlier answer left out part of a target unit or went on into the text after it. Translate '
+                   'every paragraph of each target unit, from its first line to its last, keep its line breaks, '
+                   'and stop where the unit ends.')
 NOTE_UNIT_RULE = (' A unit that starts with a note number is a footnote: keep that number first, then the '
                   'translated note.')
 
@@ -2291,13 +2294,27 @@ def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id
     prompt = build_batch_translation_prompt(structure, glossary, unit_ids, profile_id,
                                            document_state, source_unit_ids)
     units = _units_by_id(structure)
-    return _controlled(job_id, 'translator', 'chapter-translate', prompt, configuration, call_output_cap,
-        store, journal, hard_list_usd, max_calls, shared_output_cap,
-        lambda result: parse_batch_translation_response(result.text, unit_ids,
-            {uid: article_layout.marked_text(structure, units[uid]) for uid in unit_ids}, on_format_repair,
-            set(source_unit_ids or ())),
-        {'ids': list(unit_ids), 'source': fingerprint(structure), 'glossary': fingerprint(glossary), 'profile': profile_id},
-        adapter_factory, qa_tail_usd)
+    sources = {uid: article_layout.marked_text(structure, units[uid]) for uid in unit_ids}
+    def call(ids, prompt, cap):
+        return _controlled(job_id, 'translator', 'chapter-translate', prompt, configuration, cap,
+            store, journal, hard_list_usd, max_calls, shared_output_cap,
+            lambda result: parse_batch_translation_response(result.text, ids, {uid: sources[uid] for uid in ids},
+                on_format_repair, set(source_unit_ids or ()) | set(unit_ids)),
+            {'ids': list(ids), 'source': fingerprint(structure), 'glossary': fingerprint(glossary), 'profile': profile_id},
+            adapter_factory, qa_tail_usd)
+    translations, replay = call(unit_ids, prompt, call_output_cap)
+    def error(uid, answer):
+        return length_error(sources[uid], answer[uid]['translation'], units[uid]['language'])
+    wrong = [uid for uid in unit_ids if error(uid, translations)]
+    if wrong:
+        # The model stopped early in a unit, or went on into the next one: once more, for these units only.
+        again = build_batch_translation_prompt(structure, glossary, wrong, profile_id, document_state,
+                                               source_unit_ids or unit_ids)
+        second, _ = call(wrong, CacheablePrompt(again.stable_prefix, again.suffix + WHOLE_UNIT_RULE),
+                         min(call_output_cap, _translation_cap([units[uid] for uid in wrong])))
+        translations = {**translations, **{uid: second[uid] for uid in wrong
+                                           if error(uid, second) < error(uid, translations)}}
+    return translations, replay
 
 def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd,
                 max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all',

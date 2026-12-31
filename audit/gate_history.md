@@ -767,3 +767,6 @@ New tests: DropCapTests (4, real engine), dialogue marks (1), reading direction 
 
 ## 2026-12-31T11:38:29Z | SPEAKER-SIGNS and HELP | software acceptance PASS
 Whole suite in a clean worktree: 1910 tests, 0 failures, 0 errors. All 540 editorial changes present in the reviewed copy. Known: units 159 and 340 of the novel lack text.
+
+## 2026-12-31T12:00:54Z | SECOND-REQUEST | software acceptance PASS
+Whole suite in a clean worktree: 1911 tests, 0 failures, 0 errors, after ten tests whose fake model answers a long unit with one sentence were told not to check its length. Export compared before and after on six saved EPUB jobs, clean-up on 18 saved jobs.

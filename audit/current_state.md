@@ -1,3 +1,11 @@
+# Current state - SECOND-REQUEST done, missing passages of two books completed, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/manga_and_french_article.md, third part. A long unit whose translation is much too short or too long is asked for once more. The French novel and Jade City have complete new copies (ignored by Git); the saved jobs were not changed. The export was compared before and after on all saved books.
+Paid (Luna): 0.0174 USD of the approved 0.20.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 only on the user's word.
+Next action: none pending; on the user's word, publish 1.0.3 by the recipe of 1.0.2 (run_history).
+
+---
 # Current state - SPEAKER-SIGNS and HELP done, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/manga_and_french_article.md, third part. EPUB keeps the line breaks of the source and the signs that open a paragraph; two corrected copies of the French novel were made (ignored by Git); the update window has the user's wording; the help follows it in both languages.
 No paid call was made. Known: units 159 and 340 of the novel lack part of their text; a unit much too short or too long is flagged but not asked for again.

@@ -76,3 +76,19 @@ up to date with the list of changes, whose wording the user supplied.
   program flags such a unit but does not ask for it again by itself. The grey ground of a sign is lost.
 - Help, both languages: reading direction, refused key, punctuation, enlarged letters, blank scanned page, what's new;
   corrected: scans are supported, and the English rule for unknown outcomes was old.
+- User question, can this harm other books: the code before and after was run over all 18 saved translations. About
+  4,400 texts through the clean-up: none changed. Six EPUB files: only line breaks were added, each where the source
+  changes paragraph, speaker or title line; no sign mark, no other word. Found by it: a file that breaks its own lines
+  in the middle of a sentence could have got a break there; now only after a full sentence, a dash or a sign.
+- User question, why text is missing in units 159 and 340: the translating model stopped early by itself (status
+  completed, 13,164 of 114,734 and 4,884 of 67,465 output tokens). The reviewer remarked on words of the part that is
+  there, not on the missing part; the correction then changed those words only. The finding stays a remark.
+- On the user's word: `dispatch_batch_translation` asks once more for a long unit (600 characters and up) whose answer
+  is outside 0.62-1.6 of the expected length, for these units only, and keeps the answer that is nearer. Over the saved
+  books: 5 of 691 long units would be asked again; three lacked text, one was doubled, one was in order. Units under
+  600 characters are not asked again (bibliography lines gave false alarms). Budget, resume and failures go the way of
+  any other call.
+- Live, through that code (Luna, 0.0174 USD of the approved 0.20, review and correction included): Horde units 159 and
+  340 and Jade City unit 234 (1 of 18 paragraphs, the whole scene missing) are complete, paragraph for paragraph.
+  Files: `outputs/la-horde-du-contrevent/..._HE_Reviewed_v3.epub`, `outputs/jade-city/Jade_City_HE_complete.epub`. The
+  saved jobs were not changed. Speaker signs in v3: 640, as in the source.

@@ -9,6 +9,7 @@ finding: a review trigger and a visible note. ``added_dash`` is a note only
 """
 from __future__ import annotations
 
+import math
 import re
 
 from ..core import target_languages, typography
@@ -16,6 +17,9 @@ from ..translate.name_table import _nfc, _occurs, plain_form
 
 MIN_RATIO_CHARS = 80          # shorter units vary too much for a length ratio
 RATIO_LOW, RATIO_HIGH = 0.4, 2.5   # x the pack's expected ratio
+# A long unit varies less: of 691 in saved books all but five were within 0.70-1.14, and four of the five
+# lacked text or had the next unit in them.
+LONG_CHARS, LONG_LOW, LONG_HIGH = 600, 0.62, 1.6
 MIN_SENTENCES = 4
 COPY_WORDS = 8                # consecutive source words copied into the target
 COPY_CJK_CHARS = 12
@@ -50,9 +54,19 @@ def _length_ratio(source, target, language, pack):
     if not expected or size < MIN_RATIO_CHARS:
         return []
     actual = len(target.strip()) / size
-    if expected * RATIO_LOW <= actual <= expected * RATIO_HIGH:
+    low, high = (LONG_LOW, LONG_HIGH) if size >= LONG_CHARS else (RATIO_LOW, RATIO_HIGH)
+    if expected * low <= actual <= expected * high:
         return []
     return [_finding("length_ratio", evidence=f"{actual:.2f} (expected about {expected:g})")]
+
+
+def length_error(source, target, language):
+    """How far the length of a long unit's translation is from the expected one; 0 when it is within
+    the range, and for a short unit (a reference, a title), whose length says little."""
+    pack = target_languages.current()
+    if len(source.strip()) < LONG_CHARS or not _length_ratio(source, target, language, pack):
+        return 0
+    return abs(math.log(len(target.strip()) / len(source.strip()) / pack.ratio(language)))
 
 
 def _sentence_count(source, target):

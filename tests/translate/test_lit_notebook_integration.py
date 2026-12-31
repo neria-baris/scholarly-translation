@@ -75,6 +75,10 @@ class LitNotebookTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def setUp(self):
+        # The fake translator answers a long unit with one sentence: no second request for its length.
+        length = unittest.mock.patch.object(pipeline, 'length_error', return_value=0)
+        length.start()
+        self.addCleanup(length.stop)
         self.folder = Path(tempfile.mkdtemp(dir=self.temp.name))
         self.config = ModelConfiguration.from_dict(config_dict())
         self.calls = []

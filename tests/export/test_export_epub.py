@@ -476,6 +476,9 @@ class BlockWalkTests(unittest.TestCase):
         for source, translation, expected in (
                 ("one<br/>two<br/><br/>three", "אחת\nשתיים\n\nשלוש", "אחת<br />שתיים<br /><br />שלוש"),
                 ("<i>one</i>\ntwo<br/>three", "אחת\nשתיים\nשלוש", "אחת שתיים<br />שלוש"),
+                # line ends of the file, one of them gone in the translation: none in the middle of a sentence
+                ("<i>one</i>\ntwo\nthree\nfour", "אחת שתיים\nשלוש.\nארבע", "אחת שתיים שלוש.<br />ארבע"),
+                ("a<br/>b<br/>c", "אחת\nשתיים", "אחת<br />שתיים"), ("one", "אחת\nπ שתיים", "אחת<br />π שתיים"),
                 ("one", "אחת\n) שתיים", "אחת<br />\u200e)\u200e שתיים"),
                 ('a<br/>note<a href="n">1</a>', "א\nהערה1", 'א<br />הערה<a href="n">1</a>')):
             with self.subTest(source):

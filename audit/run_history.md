@@ -1357,3 +1357,6 @@ Enlarged first letters on scanned pages, quotation marks of dialogue, reading di
 
 ## 2026-12-31T11:38:29Z | SPEAKER-SIGNS and HELP
 EPUB line breaks and speakers' signs keep their place; single foreign words and signs lose guillemets; help and update notes follow the user's wording. Two corrected copies of the French novel, no paid call.
+
+## 2026-12-31T12:00:54Z | SECOND-REQUEST
+A long unit translated much too short or too long is asked for once more; EPUB breaks never in the middle of a sentence of a file that wraps its lines. Three missing passages of two books completed with Luna, 0.0174 USD.

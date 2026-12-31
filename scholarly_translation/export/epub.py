@@ -172,17 +172,21 @@ def _line_breaks(el, walk) -> list:
 
 
 def _with_breaks(text, breaks) -> str:
-    """``text`` with a line break only where the block has one; where the lines are not those of the
-    block, each stays a line of its own."""
+    """``text`` with a line break only where the block has one. Where the lines are not those of the
+    block, each stays a line of its own; but if the file itself breaks its lines inside the block, only
+    after a full sentence or before a dash or a sign, since the rest may be in the middle of a sentence."""
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     if len(lines) != len(breaks) + 1:
-        return "\n".join(lines)
+        return "".join(("\n" if all(breaks) or _SENTENCE_END_RE.search(before) or _LINE_START_RE.match(line) else " ") * bool(before)
+                       + line for before, line in zip([""] + lines, lines))
     return "".join(line + ("\n" * count or " ") for line, count in zip(lines, breaks + [0])).rstrip()
 
 
 _WORD_RE = re.compile(r"[^\W\d_]{2}|[\u0590-\u08ff]")
 _SIGN_RE = re.compile(r"(?!(?:[–—…-]+|[.?!]+)(?:\s|$))(?=\S*[()\[\]{}<>]|\S\S)[^\w\s]{1,3}(?=\s|$)")
 _LRM = "\u200e"
+_SENTENCE_END_RE = re.compile(r"[.!?…:][\"'“”’״»)\]]*$")
+_LINE_START_RE = re.compile(r"[–—-]\s|(?![\"'“”„‘’״׳«»–—…,.:;!?-]+\s)[^\w\s]{1,3}\s|[Α-Ωα-ω]\s")
 
 
 def _hold_signs(line) -> str:
