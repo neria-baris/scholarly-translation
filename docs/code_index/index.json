@@ -6234,7 +6234,7 @@
    "kind": "markdown",
    "lines": 766,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "cd4d69cf78077fc7a079f0ee856a317d87a0c0059b9eb28f61ec7d100fdc4e2e"
+   "sha256": "04b4b230ea53c67394482f801f5fed2ba97226b33c4298f0f3a321a27df8fa1f"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -8784,7 +8784,7 @@
    "kind": "python",
    "lines": 119,
    "purpose": "PROMPT-FIXES (audit/contracts/prompt_fixes.md): contradictions removed from the runtime prompts.",
-   "sha256": "2e349fb0f96fa5dc12508c7d7a913c5601b1a4dde0d42ccde83043481fca4c5f"
+   "sha256": "d36bb6f0d55f0b5773ed326a59316c719ec8450f5db38d72325f908cb2c19856"
   },
   "tests/translate/test_rejection_retry.py": {
    "kind": "python",
@@ -100703,5 +100703,5 @@
    "invokes": []
   }
  },
- "sources_digest": "ebc4e59a4472f605ba883a969e833887a6f1dc59913d2f6497e01d7ebf759c99"
+ "sources_digest": "df861e4302a2d9ab9f134df42ffca9719f1847e311cbb2389d2acd16f33bd747"
 }
