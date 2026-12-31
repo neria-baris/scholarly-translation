@@ -6202,9 +6202,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 199,
-   "purpose": "Current state - EDGE-CASES done, Sol reading tried on five comic pages, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "922800ecb00ded1b98abdfe94bf6f0a71078a150a1bbd19b2ab394bf8c0ce27d"
+   "lines": 208,
+   "purpose": "Current state - PLANNED-BUDGET done, the four paid runs done, not yet released (Claude Code conductor, 2026-12-31)",
+   "sha256": "2b7b8e31540e5999da37d79c95660dbef88c7e9e41b1f7fdf19bd0fb6332d58d"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6226,9 +6226,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 757,
+   "lines": 760,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "fcde45c40f6aa970997537766c1d93fbc61bea5067b61490b87286d50e397356"
+   "sha256": "220193bec661c6f97a68bceb6808c8c04b93f65e3227db7e943809fee166cc6e"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6268,9 +6268,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1347,
+   "lines": 1350,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "06b240af0ea21b623d042b936d7cc2102ab09084e5ff7e8611db5c9b89658393"
+   "sha256": "07cb395e4e576deabb6b53196513831a10381d7c3c2e20f733932f41fde4cabf"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -7800,7 +7800,7 @@
    "kind": "python",
    "lines": 337,
    "purpose": "User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md).",
-   "sha256": "77be60403063790ae74214cfe5701be26f07a4523f319c59a70edcfeb60f60bc"
+   "sha256": "b69b14ab82e4b9f8b5e9526799ac60be53598651a8a21300bca617fc6927e3ab"
   },
   "scholarly_translation/translate/name_table.py": {
    "kind": "python",
@@ -100227,5 +100227,5 @@
    "invokes": []
   }
  },
- "sources_digest": "121f8e01affe15dce752cda2cfa3e697bddb3d3e951170893294957fa818a048"
+ "sources_digest": "06f4f10b44df52854ec740312846290a491e3cdd8d49cff5bd4139568da448fe"
 }
