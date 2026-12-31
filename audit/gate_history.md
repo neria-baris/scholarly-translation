@@ -809,3 +809,6 @@ Whole suite in 16 parts: all passed. Replay on 1,302 saved corrections: one chan
 
 ## 2026-12-31T20:56:45Z | Chapter XIV of Gagner complete | software acceptance PASS
 EPUB: valid XML, same paragraph count, one file changed; saved book and EPUB agree on these units.
+
+## 2026-12-31T21:54:22Z | Two novels read in full and corrected; lessons for the code | software acceptance PASS
+Documents only. Both EPUB files: valid XML, archive test, same files as before, no broken links, saved jobs updated. No test run: no code changed.

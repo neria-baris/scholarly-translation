@@ -1399,3 +1399,6 @@ _keep_quotes also restores one missing mark beside deleted words. Units 195-214 
 
 ## 2026-12-31T20:56:45Z | Chapter XIV of Gagner complete
 Units 215-219 reviewed by GPT-6.2 Sol, read and merged (0.3179 USD; book files ignored by Git). No code change.
+
+## 2026-12-31T21:54:22Z | Two novels read in full and corrected; lessons for the code
+Gagner la guerre and La Horde du Contrevent read against the French and corrected outside Git; Sol sample 0.9731 USD. Lessons document added. No program code changed.

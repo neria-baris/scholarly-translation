@@ -1,3 +1,12 @@
+# Current state - TWO NOVELS READ IN FULL AND CORRECTED, not yet released (Claude Code conductor, 2026-12-31)
+Contract audit/contracts/meaning_review.md, last section; lessons and proposals for the code: audit/contracts/final_reading_lessons_he.md. Gagner la guerre (complete copy, in place) and La Horde du Contrevent (new file Reviewed_v4; v3 is unchanged) were read against the French by Claude, corrected, and their inline formatting restored. All of it is under outputs/, ignored by Git. No program code was changed.
+Paid: 0.9731 USD (GPT-6.2 Sol, a sample of 3.6% and 5.3% of the books, asked for by the user; own ceiling 1.50).
+Known: in Gagner the sexual passages with a fifteen-year-old character in chapter VI were not read or corrected; 35 changed paragraphs of Gagner and 135 of La Horde could not be matched in the saved jobs, so only the EPUB files have them. The sample suggests that many small faults and some hundreds of errors of meaning are left in each book.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 only on the user's word; which of the eight proposals to build; a full Sol review of both books (about 22 USD) or none.
+Next action: on the user's yes, proposals 1, 3, 4 and 5 of the lessons document (no running cost), measured on these two books.
+
+---
 # Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/meaning_review.md, point 10 and its last section. A name that is also an ordinary word is pointed in the name table and never replaced as text; a remark that quotes part of a bound name is held too. Chapter XII of Gagner la guerre was reviewed by GPT-6.2 Sol, read and merged into the existing translation (ignored by Git; backups in outputs/french-fantasy-queue/backup-before-*).
 Chapters XIII and XIV were reviewed and merged the same way (last sections of the contract).

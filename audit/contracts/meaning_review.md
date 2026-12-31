@@ -82,3 +82,10 @@ Chapter XIV is complete. The run kept its ceiling of 0.60 USD: the requests went
 Estimates at this price: chapter XV, the last one (units 223-227, 55 thousand characters), about 0.32 USD; the Alticcio chapter of
 La Horde du Contrevent (units 103-106, 45 thousand characters, palindromes and word games), about 0.27 USD. Neither was run.
 Known: speeches in units 38, 60-67 and 153 still open with a dash (134 paragraphs).
+
+**Both novels read in full by Claude** (user, same day): every paragraph of Gagner la guerre and La Horde du Contrevent was compared with
+the French, except the sexual passages with a fifteen-year-old character in chapter VI of Gagner. About 3,650 corrections and 1,460 of
+dialogue marks in Gagner, about 3,430 in La Horde (172 of them tense, parentheses and question marks), placed by exact quotation.
+Afterwards GPT-6.2 Sol reviewed seven random passages of each book, 0.9731 USD: 241 and 248 remarks, of which 229 (95%) and 214 (86%)
+were accepted, 14 and 23 of them major. A full pass at that rate would cost about 13 and 9.5 USD. Replaces the estimates above.
+What the program should learn from it: final_reading_lessons_he.md.
