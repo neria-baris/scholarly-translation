@@ -55,7 +55,7 @@
 - [scholarly_translation/export/html.py](../export/html.py.md) (line 30, import)
 - [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 36, import)
 - [scholarly_translation/review/cross_chapter_qa.py](../review/cross_chapter_qa.py.md) (line 10, import)
-- [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 14, import)
+- [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 15, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 37, import)
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 38, import)
 - [scholarly_translation/translate/book_notebook.py](../translate/book_notebook.py.md) (line 18, import)

@@ -49,7 +49,7 @@
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 20, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 8, import)
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 16, import)
-- [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 218, import)
+- [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 222, import)
 
 ## Top-level constants
 

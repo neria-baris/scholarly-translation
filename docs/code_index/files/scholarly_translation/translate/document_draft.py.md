@@ -83,7 +83,7 @@
 ## Imported by
 
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 17, import)
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2359, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2376, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 223, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 519, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 13, import)
@@ -102,7 +102,7 @@
 - [tests/translate/test_document_draft.py](../../tests/translate/test_document_draft.py.md) (line 422, import)
 - [tests/translate/test_lit_budget_prompts.py](../../tests/translate/test_lit_budget_prompts.py.md) (line 9, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 18, import)
-- [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 13, import)
+- [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 14, import)
 - [tests/translate/test_names_crossqa_integration.py](../../tests/translate/test_names_crossqa_integration.py.md) (line 13, import)
 - [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 17, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 13, import)

@@ -51,7 +51,7 @@
 ## Imported by
 
 - [scholarly_translation/review/cross_chapter_qa.py](../review/cross_chapter_qa.py.md) (line 8, import)
-- [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 15, import)
+- [scholarly_translation/review/output_checks.py](../review/output_checks.py.md) (line 16, import)
 - [scholarly_translation/translate/book_notebook.py](book_notebook.py.md) (line 19, import)
 - [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 22, import)
 - [scholarly_translation/translate/term_correction.py](term_correction.py.md) (line 15, import)
