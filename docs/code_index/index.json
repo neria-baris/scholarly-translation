@@ -5,7 +5,7 @@
   "dynamic imports, dynamic expression or unresolved": 1,
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 575,
+  "files indexed": 576,
   "functions and methods (incl. tests)": 4219,
   "import cycles (strongly connected components)": 4,
   "import statements, external": 157,
@@ -5810,6 +5810,12 @@
    "purpose": "EXPORT-NIQQUD — merged EPUB blocks and niqqud leaking into the prose",
    "sha256": "3adb1c30ecbd1d42ec9bfe5d28e835bc66d586a5dd47ed494ca6f0a10b43f2c5"
   },
+  "audit/contracts/final_reading_lessons_he.md": {
+   "kind": "markdown",
+   "lines": 111,
+   "purpose": "לקחים מהקריאה המלאה של שני הספרים",
+   "sha256": "91b5d51cf5d120d9a4c7811c9d766a5e58f60b3146c432ceaf7aca5356334eb9"
+  },
   "audit/contracts/gate_1.md": {
    "kind": "markdown",
    "lines": 20,
@@ -6022,9 +6028,9 @@
   },
   "audit/contracts/meaning_review.md": {
    "kind": "markdown",
-   "lines": 84,
+   "lines": 91,
    "purpose": "MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book",
-   "sha256": "9ae18918ff3f2a0e933b4894b048b6181bf6a446497d024aa05cb7c19a6a3ae0"
+   "sha256": "ec2e197e50a1c85d24b131a4fdfe01d3c41d7b7a88cc7ad34203e4b910c88461"
   },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
@@ -6274,9 +6280,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 276,
-   "purpose": "Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "306571975ff0970e68cd60387dc036285293475f6a0e61d20b1bcfb2e3c0b9b3"
+   "lines": 285,
+   "purpose": "Current state - TWO NOVELS READ IN FULL AND CORRECTED, not yet released (Claude Code conductor, 2026-12-31)",
+   "sha256": "a71702d56e4a23310df47df03b1fdb425db35852017b4621a837d8d772e83e8d"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6298,9 +6304,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 811,
+   "lines": 814,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "bbbcd3c016c9a204d7f84535296d6c7b2b16d0de77c33b0d7243edeb914904b0"
+   "sha256": "3e575231f743a3628b1367cc5917c70ef2459ba74cbd0503200e0e5539c0953f"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6340,9 +6346,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1401,
+   "lines": 1404,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "8e701e16af6711eb7df08d6f7943bd46b39d4d1fcf3a0fb06c88ed0b22801f71"
+   "sha256": "440be7280bf6aea6463c808b6272adc603dcc956d0c69ebd4d00959e0af892db"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -101806,5 +101812,5 @@
    "invokes": []
   }
  },
- "sources_digest": "70dd8a67cd6e9b36e8c14dd491e79e408f99cb2c07b9751aa4bfd3756196e6dc"
+ "sources_digest": "01b5cc4068775f6c64aaae34ea9dc4001d6b211695c4737a19dbf75bc759a30b"
 }
