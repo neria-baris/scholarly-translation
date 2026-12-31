@@ -779,3 +779,6 @@ whole suite in 16 parts, no failure
 
 ## 2026-12-31T17:02:31Z | MEANING-REVIEW and new models | software acceptance PASS
 Whole suite in 16 parts: all passed but two. test_800k_char_50_chapter_preview_is_fast_in_every_quality went over its 60 s limit under load and passed alone (15 to 28 s); the new test_remarks_are_corrected_in_place failed because its fake reviewer looked for the source in the wrong place, was fixed and passed 6 of 6 repeats and the module run. Not run: a whole book with a real model.
+
+## 2026-12-31T17:22:21Z | MEANING-REVIEW: names of people and places are never changed | software acceptance PASS
+Whole suite in 16 parts: all passed. Simulation on two books: replacing Zé as plain text would have changed 104 ordinary words. Of 474 real remarks, 12 touch a bound name or term and none of them is applied in one unit any more.

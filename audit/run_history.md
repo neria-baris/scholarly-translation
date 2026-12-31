@@ -1369,3 +1369,6 @@ The first request of a new EPUB is a form with a field for every paragraph; an o
 
 ## 2026-12-31T17:02:31Z | MEANING-REVIEW and new models
 Optional check by GPT-6.2 Sol (off by default), corrections in place by exact span, a wrong name corrected once in the whole book; catalogue entries for six new models. Paid: 0.6512 USD for the 6.2 Sol trial of nine passages.
+
+## 2026-12-31T17:22:21Z | MEANING-REVIEW: names of people and places are never changed
+The meaning check only suggests another form for a person's, place's or organization's name; titles and terms are still corrected in the whole book. No paid call.

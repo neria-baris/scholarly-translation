@@ -244,7 +244,8 @@ def _chapter_issue_plan(job, key, records, chapter):
                 continue
             affected = reviewed or _issue_unit(issue, frozen)
             if affected and (nt.lengthens_name(job.get('name_table'), issue, affected['source_text'], affected['target_text'])
-                             or job.get('settings', {}).get('meaning_review') and nt.renames(job.get('name_table'), issue)):
+                             or job.get('settings', {}).get('meaning_review') and (
+                                 nt.renames(job.get('name_table'), issue) or nt.alters_name(job.get('name_table'), issue))):
                 exceptions.append({'type': 'qa_note_retained', 'chapter': chapter, 'issue': issue})
             elif affected:
                 located[affected['unit_id']].append(issue)
@@ -618,11 +619,15 @@ def _apply_anchored(job, record, issues, sent, structure, glossary):
     job['revision'] += 1
     return [i for i in issues if i not in done and _issue_still_present(i, record)], sent
 
-NAME_CORRECTED_NOTE = 'בדיקת המשמעות תיקנה שם או מונח בכל הספר: ״%s״ הוחלף ב־״%s״.'
+NAME_CORRECTED_NOTE = 'בדיקת המשמעות תיקנה תואר או מונח בכל הספר: ״%s״ הוחלף ב־״%s״.'
+NAME_SUGGESTED_NOTE = ('בדיקת המשמעות מציעה לכתוב ״%s״ במקום השם ״%s״. השם לא שונה; אם ההצעה נכונה, '
+                       'אפשר להחליף אותו בכל הספר בחלון ״תיקון שם או מונח״.')
 
 def _correct_names(job):
     """At the end of the book: a form that the meaning reviews of two units asked for (or of the only
-    unit with that name) becomes the name's form in the table, the notebook and every unit."""
+    unit with that name) becomes the form of a title or term in the table, the notebook and every unit.
+    A person's, place's or group's name is only suggested to the user: it is replaced as plain text, and
+    may also be an ordinary word (Zé, "זה") or a part of another name."""
     from . import term_correction as tc
     asked = {}
     for record in job['units']:
@@ -636,6 +641,9 @@ def _correct_names(job):
         if entry['origin'] == 'human' or len({uid for _, uid in rows}) < min(2, having):
             continue
         old, new = entry['hebrew'], Counter(form for form, _ in rows).most_common(1)[0][0]
+        if entry['kind'] in tc.TEXT_KINDS:
+            _keeper_note(job, NAME_SUGGESTED_NOTE % (new, old))
+            continue
         try:
             plan = tc.plan_correction(job, source, new)
         except tc.TermCorrectionError:

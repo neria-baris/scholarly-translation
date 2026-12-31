@@ -19,3 +19,8 @@ User decision 2026-12-31: build it, off by default. Evidence: audit/contracts/re
 8. **Models** (user request, same day): catalogue entries for gpt-6.2-sol, gpt-6.1-terra, claude-fable-5-2, claude-opus-5-6,
    claude-sonnet-5-6 and claude-haiku-5-5 (five times dearer above 100,000 input tokens). New Claude models always think, so a
    review by them reserves room for thinking. claude-sonnet-5-5 keeps its old caps; only its cache-read rate was corrected.
+9. **Names of people, places and organizations are never changed by the program** (user, same day: "without changing occurrences of
+   full or first names, I hope"). Point 4 now holds for titles and terms, which the translator corrects unit by unit; for a name
+   the suggestion is written in the notes of the book. A simulation on both books showed why: a name is replaced as plain text, so
+   "Zé" would have taken 104 ordinary "זה" with it, and "Mozer" the word "מוזר". A remark that would write a bound name differently in
+   one unit only (its full, first or last form) is held back as a note.

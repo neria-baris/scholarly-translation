@@ -543,6 +543,21 @@ def renames(table, issue):
     return None
 
 
+def alters_name(table, issue):
+    """The correction drops a word of a bound name that both of its spans hold, so this one unit would
+    write the name (full, first or last) differently from the rest of the book."""
+    span, new = (_nfc(plain_form(issue.get(key))) for key in ("translation_span", "suggested_correction"))
+    letters = "[והבכלמש]{0,3}" if target_languages.current().hebrew_prefixes else ""
+    has = lambda word, text: re.search(r"(?<!\w)%s%s(?!\w)" % (letters, re.escape(word)), text)
+    for e in (table or {}).get("entries", []):
+        bound = _nfc(plain_form(e["hebrew"]))
+        words = [w for w in bound.split() if len(w) > 2] or [bound]
+        if any(has(w, span) and not has(w, new) for w in words) and any(
+                _occurs(form, issue.get("source_span") or "") for form in [e["source"], *e["aliases"]]):
+            return True
+    return False
+
+
 def _line(e, hebrew):
     also = f" (also: {', '.join(e['aliases'])})" if e["aliases"] else ""
     note = f" — {e['note']}" if e["note"] else ""

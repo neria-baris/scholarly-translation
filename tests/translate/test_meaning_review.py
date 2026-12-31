@@ -40,8 +40,8 @@ class MeaningReviewTests(unittest.TestCase):
         cls.book.write_bytes(build_epub([('c%d.xhtml' % i, XHTML % chapter(i + 1)) for i in range(2)]))
         cls.structure = dd.extract_structure(cls.book, 'en')
 
-    def adapters(self, reviews):
-        names = json.dumps({'names': [{'source': 'Shae', 'hebrew': WRONG, 'kind': 'character', 'gender': 'female'}]})
+    def adapters(self, reviews, kind='character'):
+        names = json.dumps({'names': [{'source': 'Shae', 'hebrew': WRONG, 'kind': kind, 'gender': 'female'}]})
         make = self.Harness.factory(self, names_text=names, cross_issue_window=99)
 
         def wrapped(role, descriptor):
@@ -58,25 +58,34 @@ class MeaningReviewTests(unittest.TestCase):
             return adapter
         return wrapped
 
-    def test_remarks_are_corrected_in_place_and_a_name_in_the_whole_book(self):
+    def reviewed(self, kind):
         self.config = ModelConfiguration.from_dict(dd.validate_settings(dict(SETTINGS, meaning_review=True))['model_config'])
         job = self.job()
         job['settings']['meaning_review'] = True
-        self.execute(job, self.adapters(issue('walked home', 'הלכה הביתה', 'צעדה הביתה') + issue('Shae', WRONG, NEW, 2)))
-        named = [u for u in job['units'] if 'Shae' in u['source_text']]
+        self.execute(job, self.adapters(issue('walked home', 'הלכה הביתה', 'צעדה הביתה') + issue('Shae', WRONG, NEW, 2), kind))
+        return job, [u for u in job['units'] if 'Shae' in u['source_text']], next(
+            e for e in job['name_table']['entries'] if e['source'] == 'Shae')
+
+    def test_remarks_are_corrected_in_place_and_a_persons_name_is_only_suggested(self):
+        job, named, entry = self.reviewed('character')
         self.assertGreaterEqual(len(named), 2)
         for unit in named:
-            self.assertIn(NEW, unit['target_text'])
-            self.assertNotIn(WRONG, unit['target_text'])
-        self.assertTrue(any('צעדה הביתה' in u['target_text'] for u in named))
+            self.assertIn(WRONG + ' צעדה הביתה', unit['target_text'])
+        self.assertEqual(entry['hebrew'], WRONG)
+        self.assertIn(pipeline.NAME_SUGGESTED_NOTE % (NEW, WRONG), job['review_notes'])
         self.assertNotIn('correct', self.kinds())            # nothing was left for the translator
         first, again = self.prompts(pipeline.MEANING_ROLE), self.prompts('semantic_reviewer')
         self.assertTrue(first and all('MEANING CHECK' in p for p in first))
         self.assertTrue(again and not any('MEANING CHECK' in p for p in again))   # the recheck is the usual reviewer's
-        entry = next(e for e in job['name_table']['entries'] if e['source'] == 'Shae')
+
+    def test_a_title_is_corrected_once_in_the_whole_book(self):
+        job, named, entry = self.reviewed('title')
         self.assertEqual(entry['hebrew'], NEW)
         self.assertIn(pipeline.NAME_CORRECTED_NOTE % (WRONG, NEW), job['review_notes'])
         self.assertFalse([e for e in job.get('exceptions', []) if e['type'] == 'qa_note_retained'])
+        self.assertEqual(self.kinds().count('correct'), len(named))        # the translator inflects it in every unit
+        for unit in named:
+            self.assertNotIn(WRONG, unit['target_text'])
         # A form the user set is never changed.
         entry.update(hebrew=WRONG, origin='human')
         pipeline._correct_names(job)
@@ -133,6 +142,10 @@ class AnchorTests(unittest.TestCase):
         remark = lambda source, span, new: {'source_span': source, 'translation_span': span, 'suggested_correction': new}
         self.assertEqual(nt.renames(table, remark("l'autoursier", 'צייד העקבים', 'מאלף הנצים'))[1], 'מאלף הנצים')
         self.assertEqual(nt.renames(table, remark("autoursier", 'לצייד העקבים', 'למאלף הנצים'))[1], 'מאלף הנצים')
+        shae = {'entries': [{'source': 'Kaul Shae', 'aliases': ['Shae'], 'hebrew': 'קול שיי', 'kind': 'character', 'origin': 'prepass'}]}
+        for source, span, new in (('Shae left', 'שיי הלכה', 'שאי הלכה'), ('Kaul Shae', 'לקול שיי', 'לקול שאי')):
+            self.assertTrue(nt.alters_name(shae, remark(source, span, new)))      # first or full name, in one unit only
+        self.assertFalse(nt.alters_name(shae, remark('Shae left', 'שיי הלכה', 'שיי עזבה')))
         self.assertIsNone(nt.renames(table, remark("l'autoursier est parti", 'צייד העקבים הלך', 'צייד העקבים יצא')))
         self.assertIsNone(nt.renames(table, remark("l'autoursier", 'צייד העקבים', 'צייד העקבים הזקן')))
 

@@ -1,5 +1,5 @@
 # Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31)
-Contract audit/contracts/meaning_review.md. An optional check, off by default: GPT-6.2 Sol reviews each unit against the source, unambiguous corrections are put in place without a model, and a wrong name or term is corrected once in the whole book. New books translate epithets by meaning. The catalogue has the new Anthropic models, GPT-6.2 Sol and GPT-6.1 Terra.
+Contract audit/contracts/meaning_review.md. An optional check, off by default: GPT-6.2 Sol reviews each unit against the source, unambiguous corrections are put in place without a model, and a wrong title or term is corrected once in the whole book; names of people, places and organizations are never changed, only suggested in the notes of the book. New books translate epithets by meaning. The catalogue has the new Anthropic models, GPT-6.2 Sol and GPT-6.1 Terra.
 Paid: 0.6512 USD (6.2 Sol, audit/contracts/reviewer_comparison.md, third trial): 8 of 11 known errors against 7, 224 remarks against 78.
 Not tested with a real model: a whole book with the check, the new prompt sentences on exact spans. Known, older: on a phone the estimate table widens the page.
 Uncommitted: only the untracked comic PDF (do not commit).
