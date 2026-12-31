@@ -951,16 +951,16 @@
 | `UnavailableTests` | class | `UnavailableTests` | [tests/ui/test_account_ui.py:151](../../tests/ui/test_account_ui.py#L151) |  |
 | `uncertain_calls` | method | `ControlStore.uncertain_calls` | [scholarly_translation/budget/runtime_controls.py:381](../../scholarly_translation/budget/runtime_controls.py#L381) | Uncertain reservations with their settlement facts: ``known_usd`` is the |
 | `unit` | method | `ReviewSuggestionTests.unit` | [tests/review/test_review_suggestions.py:98](../../tests/review/test_review_suggestions.py#L98) |  |
-| `unit` | method | `_TermResolver.unit` | [scholarly_translation/translate/chapter_pipeline.py:458](../../scholarly_translation/translate/chapter_pipeline.py#L458) |  |
+| `unit` | method | `_TermResolver.unit` | [scholarly_translation/translate/chapter_pipeline.py:460](../../scholarly_translation/translate/chapter_pipeline.py#L460) |  |
 | `unit` | function | `unit` | [tests/translate/test_term_correction.py:11](../../tests/translate/test_term_correction.py#L11) |  |
 | `unit_image` | function | `unit_image` | [scholarly_translation/comics/review.py:106](../../scholarly_translation/comics/review.py#L106) | The unit's pages side by side, each with its unit regions framed and labelled. |
-| `unit_policy_for` | function | `unit_policy_for` | [scholarly_translation/translate/chapter_pipeline.py:1980](../../scholarly_translation/translate/chapter_pipeline.py#L1980) | ``None`` when the default unit size keeps a worst-case unit's output cap |
+| `unit_policy_for` | function | `unit_policy_for` | [scholarly_translation/translate/chapter_pipeline.py:1982](../../scholarly_translation/translate/chapter_pipeline.py#L1982) | ``None`` when the default unit size keeps a worst-case unit's output cap |
 | `unit_with` | method | `_Article.unit_with` | [tests/translate/test_article_notes.py:47](../../tests/translate/test_article_notes.py#L47) |  |
 | `UnitPolicyTests` | class | `UnitPolicyTests` | [tests/translate/test_long_docs_planner.py:369](../../tests/translate/test_long_docs_planner.py#L369) |  |
 | `UnitReviewRequest` | class | `UnitReviewRequest` | [scholarly_translation/review/review_qa.py:198](../../scholarly_translation/review/review_qa.py#L198) |  |
 | `UnitReviewTests` | class | `UnitReviewTests` | [tests/review/test_review_qa.py:40](../../tests/review/test_review_qa.py#L40) |  |
 | `units` | function | `units` | [scholarly_translation/comics/review.py:78](../../scholarly_translation/comics/review.py#L78) | Review units: lists of (page, regions). ``panel`` groups a page's regions by panel. |
-| `units_fit_translator` | function | `units_fit_translator` | [scholarly_translation/translate/chapter_pipeline.py:2003](../../scholarly_translation/translate/chapter_pipeline.py#L2003) | True when every actual unit's worst-case output stays within half the |
+| `units_fit_translator` | function | `units_fit_translator` | [scholarly_translation/translate/chapter_pipeline.py:2005](../../scholarly_translation/translate/chapter_pipeline.py#L2005) | True when every actual unit's worst-case output stays within half the |
 | `UnitTests` | class | `UnitTests` | [tests/comics/test_comic_review.py:66](../../tests/comics/test_comic_review.py#L66) |  |
 | `UnitTests` | class | `UnitTests` | [tests/sources/test_scanned_ocr.py:95](../../tests/sources/test_scanned_ocr.py#L95) |  |
 | `unknown_model_pricing` | function | `unknown_model_pricing` | [scholarly_translation/models/catalog.py:193](../../scholarly_translation/models/catalog.py#L193) | Explicit conservative assumption for a model with no catalogue entry and |

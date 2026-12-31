@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_meaning_review.py](../../../../../tests/translate/test_meaning_review.py)
 - Kind: python
-- Lines: 184
+- Lines: 186
 
 ## Module docstring
 
@@ -66,11 +66,11 @@
 - **test `MeaningReviewTests.test_a_title_is_corrected_once_in_the_whole_book`** [L81-92]: `def test_a_title_is_corrected_once_in_the_whole_book(self)`
 - **test `MeaningReviewTests.test_a_book_without_the_choice_is_reviewed_as_before`** [L94-98]: `def test_a_book_without_the_choice_is_reviewed_as_before(self)`
 - **test `MeaningReviewTests.test_the_choice_is_saved_and_priced`** [L100-113]: `def test_the_choice_is_saved_and_priced(self)`
-- **class `AnchorTests(unittest.TestCase)`** [L116-180]
+- **class `AnchorTests(unittest.TestCase)`** [L116-182]
 - **method `AnchorTests.corrected`** [L117-124]: `def corrected(self, text, *rows)`
 - **test `AnchorTests.test_only_an_unambiguous_span_is_replaced`** [L126-138]: `def test_only_an_unambiguous_span_is_replaced(self)`
 - **test `AnchorTests.test_the_quotation_marks_of_the_text_stay_and_are_no_reason_to_ask_a_model`** [L140-145]: `def test_the_quotation_marks_of_the_text_stay_and_are_no_reason_to_ask_a_model(self)`
 - **test `AnchorTests.test_words_that_a_model_left_out_of_its_correction_are_put_back`** [L147-156]: `def test_words_that_a_model_left_out_of_its_correction_are_put_back(self)`
-- **test `AnchorTests.test_quotation_marks_that_a_model_left_out_of_its_correction_are_put_back`** [L158-164]: `def test_quotation_marks_that_a_model_left_out_of_its_correction_are_put_back(self)`
-- **test `AnchorTests.test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence`** [L166-180]: `def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self)`
+- **test `AnchorTests.test_quotation_marks_that_a_model_left_out_of_its_correction_are_put_back`** [L158-166]: `def test_quotation_marks_that_a_model_left_out_of_its_correction_are_put_back(self)`
+- **test `AnchorTests.test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence`** [L168-182]: `def test_a_remark_on_a_bound_name_is_told_from_a_remark_on_a_sentence(self)`
 
