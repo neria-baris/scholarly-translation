@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 570 tracked files; 253 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 571 tracked files; 253 code files (linked to their pages).
 
 ## (repo root)
 
@@ -33,13 +33,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 208 lines | Current state - PLANNED-BUDGET done, the four paid runs done, not yet released (Claude Code conductor, 2026-12-31) |
+| `current_state.md` | markdown | 216 lines | Current state - MANGA and FRENCH-ARTICLE done, not yet released (Claude Code conductor, 2026-12-31) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 760 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 763 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1350 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1353 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -102,6 +102,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 | `library_html_installer.md` | markdown | 63 lines | LIBRARY-HTML-INSTALLER contract |
 | `literary_notebook.md` | markdown | 55 lines | LIT-NOTEBOOK — mandatory budget, rolling book notebook, sharper literary review |
 | `long_documents_chapters.md` | markdown | 47 lines | LONG-DOCS — real chapters, size safety and planner scale |
+| `manga_and_french_article.md` | markdown | 36 lines | MANGA and FRENCH-ARTICLE (2026-12-31) |
 | `names_cross_qa.md` | markdown | 197 lines | NAMES-CROSSQA — name table, cross-chapter QA, notebook keeper fixes |
 | `openai_account_sign_in.md` | markdown | 173 lines | OPENAI-ACCOUNT: Sign in with ChatGPT, plan usage first, API key on exhaustion |
 | `overlapping_chapters.md` | markdown | 12 lines | OVERLAP-1: several chapters in work together, the user's choice (conductor, 2026-12-30) |
@@ -538,14 +539,14 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/comics/__init__.py.md) | python | 0 lines |  |
-| [detect.py](files/scholarly_translation/comics/detect.py.md) | python | 892 lines | COMIC-A local text/balloon detection (audit/contracts/comic_translation.md). |
+| [detect.py](files/scholarly_translation/comics/detect.py.md) | python | 903 lines | COMIC-A local text/balloon detection (audit/contracts/comic_translation.md). |
 | [edit.py](files/scholarly_translation/comics/edit.py.md) | python | 615 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md). |
 | [model.py](files/scholarly_translation/comics/model.py.md) | python | 599 lines | COMIC model stages (audit/contracts/comic_translation.md): prompts, strict validators, |
 | [pipeline.py](files/scholarly_translation/comics/pipeline.py.md) | python | 1749 lines | COMIC pipeline and CLI (audit/contracts/comic_translation.md). |
 | [records.py](files/scholarly_translation/comics/records.py.md) | python | 248 lines | COMIC data spine (audit/contracts/comic_translation.md). |
 | [review.py](files/scholarly_translation/comics/review.py.md) | python | 319 lines | COMIC review on the literary engine's mechanism (audit/contracts/comic_review.md). |
 | [service.py](files/scholarly_translation/comics/service.py.md) | python | 324 lines | Comics of the application's comics screen (audit/contracts/comics_screen.md): upload, start, |
-| [typeset.py](files/scholarly_translation/comics/typeset.py.md) | python | 560 lines | COMIC-B: typeset translated text into comic regions and render the page |
+| [typeset.py](files/scholarly_translation/comics/typeset.py.md) | python | 596 lines | COMIC-B: typeset translated text into comic regions and render the page |
 
 ## scholarly_translation/core/
 
@@ -553,7 +554,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 |---|---|---|---|
 | `STRUCTURE_SCHEMA.md` | markdown | 117 lines | Document structure schema: logical nodes and semantic units |
 | [__init__.py](files/scholarly_translation/core/__init__.py.md) | python | 0 lines |  |
-| [article_layout.py](files/scholarly_translation/core/article_layout.py.md) | python | 513 lines | Article layout (ARTICLE-NOTES): footnotes, note marks, page furniture and reference lists. |
+| [article_layout.py](files/scholarly_translation/core/article_layout.py.md) | python | 516 lines | Article layout (ARTICLE-NOTES): footnotes, note marks, page furniture and reference lists. |
 | [document_state.py](files/scholarly_translation/core/document_state.py.md) | python | 257 lines | Session D extension: small, versioned, source-backed persistent document |
 | [document_structure.py](files/scholarly_translation/core/document_structure.py.md) | python | 995 lines | Logical document structure (schema 2): hierarchical nodes plus bounded |
 | [formal_checks.py](files/scholarly_translation/core/formal_checks.py.md) | python | 159 lines | Gate 7: pure, deterministic formal checks over a source unit and its draft. |
@@ -562,7 +563,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 | [source_reading.py](files/scholarly_translation/core/source_reading.py.md) | python | 323 lines | Pure evidence validation and explicit human source selection. |
 | [store.py](files/scholarly_translation/core/store.py.md) | python | 15 lines | Deterministic IDs for source records. |
 | [target_languages.py](files/scholarly_translation/core/target_languages.py.md) | python | 176 lines | Target-language packs (audit/contracts/target_languages.md). |
-| [typography.py](files/scholarly_translation/core/typography.py.md) | python | 45 lines | Mechanical clean-up of a translated unit (audit/contracts/clean_text.md): one form for each mark, |
+| [typography.py](files/scholarly_translation/core/typography.py.md) | python | 47 lines | Mechanical clean-up of a translated unit (audit/contracts/clean_text.md): one form for each mark, |
 | [work_journal.py](files/scholarly_translation/core/work_journal.py.md) | python | 318 lines | Durable per-job step journal for resumable automated chapter processing. |
 
 ## scholarly_translation/core/target_languages/
@@ -688,7 +689,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 | [epub_archive.py](files/scholarly_translation/sources/epub_archive.py.md) | python | 426 lines | Shared, defensive EPUB-archive-reading primitives. |
 | [epub_extract.py](files/scholarly_translation/sources/epub_extract.py.md) | python | 177 lines | Digital-text EPUB extraction: pure archive/XHTML-block extraction into |
 | [ocr.py](files/scholarly_translation/sources/ocr.py.md) | python | 279 lines | Local Tesseract OCR fallback for image-only or failed-text pages. |
-| [pdf_extract.py](files/scholarly_translation/sources/pdf_extract.py.md) | python | 221 lines | Digital PDF extraction: pdfplumber-based text and geometry extraction into Document records. |
+| [pdf_extract.py](files/scholarly_translation/sources/pdf_extract.py.md) | python | 280 lines | Digital PDF extraction: pdfplumber-based text and geometry extraction into Document records. |
 | [scanned_ocr.py](files/scholarly_translation/sources/scanned_ocr.py.md) | python | 260 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDF pages in the |
 
 ## scholarly_translation/translate/
@@ -697,7 +698,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 717 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2718 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2719 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 299 lines | Session D: semantic-unit, chapter-aware translation context selection. |
 | [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1235 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 271 lines | Versioned scholarly terminology glossary. |
@@ -841,7 +842,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 | [test_comic_chain.py](files/tests/comics/test_comic_chain.py.md) | python | 69 lines | COMIC integration: local detection feeds typesetting and rendering |
 | [test_comic_detect.py](files/tests/comics/test_comic_detect.py.md) | python | 144 lines | COMIC-A (audit/contracts/comic_translation.md): local text/balloon detection on synthetic |
 | [test_comic_edit.py](files/tests/comics/test_comic_edit.py.md) | python | 238 lines | COMIC sign editing (audit/contracts/comic_sign_edit.md): offline, fake image client. |
-| [test_comic_logic.py](files/tests/comics/test_comic_logic.py.md) | python | 339 lines | COMICS-LOGIC (audit/contracts/comics_screen.md): one test per defect found on real pages, and |
+| [test_comic_logic.py](files/tests/comics/test_comic_logic.py.md) | python | 409 lines | COMICS-LOGIC (audit/contracts/comics_screen.md): one test per defect found on real pages, and |
 | [test_comic_model.py](files/tests/comics/test_comic_model.py.md) | python | 391 lines | COMIC model stages (audit/contracts/comic_translation.md): prompts, validators, |
 | [test_comic_pipeline.py](files/tests/comics/test_comic_pipeline.py.md) | python | 730 lines | COMIC pipeline (audit/contracts/comic_translation.md): input loading, mock end-to-end, |
 | [test_comic_records.py](files/tests/comics/test_comic_records.py.md) | python | 79 lines | COMIC-0 data spine and fixture (audit/contracts/comic_translation.md). |
@@ -950,7 +951,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 | [test_epub_extract.py](files/tests/sources/test_epub_extract.py.md) | python | 295 lines | Tests for the "digital-text" EPUB source-evidence schema extension |
 | [test_long_docs_input.py](files/tests/sources/test_long_docs_input.py.md) | python | 270 lines | LONG-DOCS layers 1, 2, 4 (plumbing) and 5: EPUB diagnosis/fallbacks, |
 | [test_ocr.py](files/tests/sources/test_ocr.py.md) | python | 209 lines |  |
-| [test_pdf_extract.py](files/tests/sources/test_pdf_extract.py.md) | python | 333 lines |  |
+| [test_pdf_extract.py](files/tests/sources/test_pdf_extract.py.md) | python | 366 lines |  |
 | [test_scanned_ocr.py](files/tests/sources/test_scanned_ocr.py.md) | python | 264 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDFs in the simple |
 
 ## tests/translate/
@@ -958,7 +959,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 570 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/tests/translate/__init__.py.md) | python | 0 lines |  |
-| [test_article_notes.py](files/tests/translate/test_article_notes.py.md) | python | 328 lines | ARTICLE-NOTES: footnotes, note marks, page furniture, reference lists and mathematics in |
+| [test_article_notes.py](files/tests/translate/test_article_notes.py.md) | python | 340 lines | ARTICLE-NOTES: footnotes, note marks, page furniture, reference lists and mathematics in |
 | [test_book_notebook.py](files/tests/translate/test_book_notebook.py.md) | python | 459 lines |  |
 | [test_chapter_pipeline.py](files/tests/translate/test_chapter_pipeline.py.md) | python | 314 lines |  |
 | [test_context_strategy.py](files/tests/translate/test_context_strategy.py.md) | python | 517 lines | Session D: semantic-unit, chapter-aware translation context strategy. |

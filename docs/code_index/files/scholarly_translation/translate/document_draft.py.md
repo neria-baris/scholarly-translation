@@ -83,7 +83,7 @@
 ## Imported by
 
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 17, import)
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2356, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2357, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 223, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 516, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 13, import)
@@ -92,7 +92,7 @@
 - [tests/review/test_review_salvage.py](../../tests/review/test_review_salvage.py.md) (line 22, import)
 - [tests/review/test_review_suggestions.py](../../tests/review/test_review_suggestions.py.md) (line 19, import)
 - [tests/sources/test_long_docs_input.py](../../tests/sources/test_long_docs_input.py.md) (line 13, import)
-- [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 68, import)
+- [tests/sources/test_pdf_extract.py](../../tests/sources/test_pdf_extract.py.md) (line 101, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 22, import)
 - [tests/translate/test_article_notes.py](../../tests/translate/test_article_notes.py.md) (line 18, import)
 - [tests/translate/test_chapter_pipeline.py](../../tests/translate/test_chapter_pipeline.py.md) (line 15, import)

@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/core/article_layout.py](../../../../../scholarly_translation/core/article_layout.py)
 - Kind: python
-- Lines: 513
+- Lines: 516
 
 ## Module docstring
 
@@ -13,7 +13,7 @@
 ### Internal (repo files)
 
 - `from .document_structure import classify_line` -> [scholarly_translation/core/document_structure.py](document_structure.py.md) (line 193, via relative) (inside a function)
-- `from .formal_checks import has_translatable_words` -> [scholarly_translation/core/formal_checks.py](formal_checks.py.md) (line 399, via relative) (inside a function)
+- `from .formal_checks import has_translatable_words` -> [scholarly_translation/core/formal_checks.py](formal_checks.py.md) (line 402, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -96,15 +96,15 @@
 - **function `_line_gap`** [L141-147]: `def _line_gap(pages, body)` - Document-wide normal gap between consecutive lines (gaps under two body heights).
 - **function `_edge_lines`** [L150-167]: `def _edge_lines(lines, gap, body)` - Top and bottom blocks of at most EDGE_LINES lines set apart from the rest of the page
 - **function `_selected_anchors`** [L170-175]: `def _selected_anchors(reading)`
-- **function `analyze_readings`** [L178-324]: `def analyze_readings(readings)` - Per-page overrides ``{page_id: {line_start: (kind, level, group_start)}}``.
-- **function `_math_context`** [L335-350]: `def _math_context(text, pos)` - True when the digits at ``pos`` follow mathematics or are part of a number or a page
-- **function `find_marks`** [L353-366]: `def find_marks(text, labels)` - Marks for ``labels`` (in order, each at most once) in ``text``: ``[(start, end, label)]``.
-- **function `mark_token`** [L369-370]: `def mark_token(label)`
-- **function `_units_and_kinds`** [L373-383]: `def _units_and_kinds(structure)`
-- **function `note_index`** [L389-436]: `def note_index(structure)` - ``{"notes": {unit_id: {"label", "page_id", "continues"}}, "marks": {unit_id: [(s, e, label)]},
-- **function `marked_text`** [L439-444]: `def marked_text(structure, unit)` - Unit text with its note marks shown as ``[^n]`` (unchanged without marks).
-- **function `repair_marks`** [L447-468]: `def repair_marks(source, target)` - Make ``target`` hold exactly the marks of ``source`` (each once). Returns
-- **function `display_marks`** [L471-474]: `def display_marks(text)` - ``[^12]`` -> superscript ¹² for plain-text displays.
-- **function `strip_note_label`** [L477-484]: `def strip_note_label(text, label)` - Hebrew note text without its leading number (the export prints the label itself).
-- **function `footnotes`** [L487-513]: `def footnotes(structure, text_of)` - Notes that have a mark in the body, joined with their continuations.
+- **function `analyze_readings`** [L178-327]: `def analyze_readings(readings)` - Per-page overrides ``{page_id: {line_start: (kind, level, group_start)}}``.
+- **function `_math_context`** [L338-353]: `def _math_context(text, pos)` - True when the digits at ``pos`` follow mathematics or are part of a number or a page
+- **function `find_marks`** [L356-369]: `def find_marks(text, labels)` - Marks for ``labels`` (in order, each at most once) in ``text``: ``[(start, end, label)]``.
+- **function `mark_token`** [L372-373]: `def mark_token(label)`
+- **function `_units_and_kinds`** [L376-386]: `def _units_and_kinds(structure)`
+- **function `note_index`** [L392-439]: `def note_index(structure)` - ``{"notes": {unit_id: {"label", "page_id", "continues"}}, "marks": {unit_id: [(s, e, label)]},
+- **function `marked_text`** [L442-447]: `def marked_text(structure, unit)` - Unit text with its note marks shown as ``[^n]`` (unchanged without marks).
+- **function `repair_marks`** [L450-471]: `def repair_marks(source, target)` - Make ``target`` hold exactly the marks of ``source`` (each once). Returns
+- **function `display_marks`** [L474-477]: `def display_marks(text)` - ``[^12]`` -> superscript ¹² for plain-text displays.
+- **function `strip_note_label`** [L480-487]: `def strip_note_label(text, label)` - Hebrew note text without its leading number (the export prints the label itself).
+- **function `footnotes`** [L490-516]: `def footnotes(structure, text_of)` - Notes that have a mark in the body, joined with their continuations.
 

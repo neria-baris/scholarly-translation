@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/chapter_pipeline.py](../../../../../scholarly_translation/translate/chapter_pipeline.py)
 - Kind: python
-- Lines: 2718
+- Lines: 2719
 
 ## Module docstring
 
@@ -41,7 +41,7 @@
 - `from ..core.target_languages import localize` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 42, via relative)
 - `from ..models.catalog import resolve` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 527, via relative) (inside a function)
 - `from ..core.document_structure import DEFAULT_MAX_UNIT_WORDS` -> [scholarly_translation/core/document_structure.py](../core/document_structure.py.md) (line 1746, via relative) (inside a function)
-- `from .document_draft import chapter_groups` -> [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 2356, via relative) (inside a function)
+- `from .document_draft import chapter_groups` -> [scholarly_translation/translate/document_draft.py](document_draft.py.md) (line 2357, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -63,7 +63,7 @@
 - `re` (lines 8)
 - `threading` (lines 9)
 - `time` (lines 10)
-- `types` (lines 1779, 2325)
+- `types` (lines 1779, 2326)
 
 ### Unresolved internal-looking imports
 
@@ -305,31 +305,31 @@
 - **function `_split_until_fits`** [L1796-1805]: `def _split_until_fits(groups, fits)` - Halve only the groups that do not fit; the others (and their saved results) keep their place.
 - **function `_qa_group_fits`** [L1807-1811]: `def _qa_group_fits(group, configuration, profile, selection, notebook, prefix)` - The group with everything its real call carries: notebook, names and source units.
 - **function `detect_risk_triggers`** [L1813-1824]: `def detect_risk_triggers(record, profile=None)`
-- **function `_correction_prompt`** [L1826-1835]: `def _correction_prompt(record, issues)`
-- **function `_correction_issue_limit`** [L1837-1842]: `def _correction_issue_limit(record, selection, cap)`
-- **function `_json_items`** [L1849-1871]: `def _json_items(raw_text)` - ``(value, repaired)``. Strict JSON first. Otherwise the answer is read as a
-- **function `_item_stream`** [L1874-1890]: `def _item_stream(text, pos)`
-- **function `_copies_source`** [L1893-1896]: `def _copies_source(source, translation)` - True when a target in the source's own script is the untranslated source (six or more words).
-- **function `_untranslatable_passthrough`** [L1899-1901]: `def _untranslatable_passthrough(record)`
-- **function `_unit_record`** [L1904-1925]: `def _unit_record(job, structure, unit, translated, state_version, passthrough=None, glossary=None)` - A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit
-- **function `parse_batch_translation_response`** [L1928-2012]: `def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=None, on_format_repair=None, context_unit_ids=())` - Batch translation parse: rejects missing/duplicate/unknown/out-of-order
-- **function `_state_candidates_from_chapter_qa`** [L2017-2038]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
-- **class `ResolvedCall`** [L2044-2050] decorators: @dataclass(frozen=True)
-- **function `_raw`** [L2052-2054]: `def _raw(result)`
-- **class `_Together`** [L2063-2069] - Chapters in work together. Only the thread that holds the turn touches the job; it gives the
-- **method `_Together.__init__`** [L2066-2069]: `def __init__(self)`
-- **function `_reach`** [L2071-2075]: `def _reach(step)`
-- **function `_wait_for`** [L2077-2082]: `def _wait_for(step)`
-- **function `_aside`** [L2085-2095]: `def _aside()` decorators: @contextlib.contextmanager - Let the other chapters go on while this thread waits.
-- **function `_call_slot`** [L2098-2111]: `def _call_slot(job_id, journal)` decorators: @contextlib.contextmanager
-- **function `_uncertain`** [L2113-2115]: `def _uncertain()` - Journal states of a call whose outcome is not known; beside peers an open call is only running.
-- **function `_run_together`** [L2117-2140]: `def _run_together(job_id, chapters, run, store, journal)` - ``run(index, previous, store, journal)`` for every chapter, CHAPTERS_TOGETHER at a time.
-- **function `_parallel`** [L2142-2189]: `def _parallel(job_id, tasks, store, journal, first_alone=False)` - Run ``[(function(store, journal), apply(result))]``: calls that do not read each other's
-- **function `_controlled`** [L2191-2283]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
-- **function `dispatch_batch_translation`** [L2285-2297]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)`
-- **function `_run_review`** [L2299-2318]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')` - ``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
-- **function `_resolved_review_prompt`** [L2320-2332]: `def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')`
-- **function `_issue_unit`** [L2334-2341]: `def _issue_unit(issue, records)`
-- **function `_job_chapter_groups`** [L2343-2357]: `def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)` - Chapter groups for this job. Once planned, a job's grouping is fixed:
-- **function `execute_document_chapters`** [L2359-2718]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
+- **function `_correction_prompt`** [L1826-1836]: `def _correction_prompt(record, issues)`
+- **function `_correction_issue_limit`** [L1838-1843]: `def _correction_issue_limit(record, selection, cap)`
+- **function `_json_items`** [L1850-1872]: `def _json_items(raw_text)` - ``(value, repaired)``. Strict JSON first. Otherwise the answer is read as a
+- **function `_item_stream`** [L1875-1891]: `def _item_stream(text, pos)`
+- **function `_copies_source`** [L1894-1897]: `def _copies_source(source, translation)` - True when a target in the source's own script is the untranslated source (six or more words).
+- **function `_untranslatable_passthrough`** [L1900-1902]: `def _untranslatable_passthrough(record)`
+- **function `_unit_record`** [L1905-1926]: `def _unit_record(job, structure, unit, translated, state_version, passthrough=None, glossary=None)` - A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit
+- **function `parse_batch_translation_response`** [L1929-2013]: `def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=None, on_format_repair=None, context_unit_ids=())` - Batch translation parse: rejects missing/duplicate/unknown/out-of-order
+- **function `_state_candidates_from_chapter_qa`** [L2018-2039]: `def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)` - Adapt review_qa's grounded ``proposed_state_updates`` into
+- **class `ResolvedCall`** [L2045-2051] decorators: @dataclass(frozen=True)
+- **function `_raw`** [L2053-2055]: `def _raw(result)`
+- **class `_Together`** [L2064-2070] - Chapters in work together. Only the thread that holds the turn touches the job; it gives the
+- **method `_Together.__init__`** [L2067-2070]: `def __init__(self)`
+- **function `_reach`** [L2072-2076]: `def _reach(step)`
+- **function `_wait_for`** [L2078-2083]: `def _wait_for(step)`
+- **function `_aside`** [L2086-2096]: `def _aside()` decorators: @contextlib.contextmanager - Let the other chapters go on while this thread waits.
+- **function `_call_slot`** [L2099-2112]: `def _call_slot(job_id, journal)` decorators: @contextlib.contextmanager
+- **function `_uncertain`** [L2114-2116]: `def _uncertain()` - Journal states of a call whose outcome is not known; beside peers an open call is only running.
+- **function `_run_together`** [L2118-2141]: `def _run_together(job_id, chapters, run, store, journal)` - ``run(index, previous, store, journal)`` for every chapter, CHAPTERS_TOGETHER at a time.
+- **function `_parallel`** [L2143-2190]: `def _parallel(job_id, tasks, store, journal, first_alone=False)` - Run ``[(function(store, journal), apply(result))]``: calls that do not read each other's
+- **function `_controlled`** [L2192-2284]: `def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)`
+- **function `dispatch_batch_translation`** [L2286-2298]: `def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)`
+- **function `_run_review`** [L2300-2319]: `def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')` - ``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to
+- **function `_resolved_review_prompt`** [L2321-2333]: `def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')`
+- **function `_issue_unit`** [L2335-2342]: `def _issue_unit(issue, records)`
+- **function `_job_chapter_groups`** [L2344-2358]: `def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)` - Chapter groups for this job. Once planned, a job's grouping is fixed:
+- **function `execute_document_chapters`** [L2360-2719]: `def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)`
 

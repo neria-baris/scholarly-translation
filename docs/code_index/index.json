@@ -1,18 +1,18 @@
 {
  "counts": {
-  "classes": 542,
+  "classes": 544,
   "code files": 253,
   "dynamic imports, dynamic expression or unresolved": 1,
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 570,
-  "functions and methods (incl. tests)": 4129,
+  "files indexed": 571,
+  "functions and methods (incl. tests)": 4146,
   "import cycles (strongly connected components)": 4,
-  "import statements, external": 151,
+  "import statements, external": 152,
   "import statements, internal ambiguous": 40,
   "import statements, internal resolved": 906,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 1298,
+  "import statements, standard library": 1299,
   "internal edges (file to file, with kind and line)": 924,
   "python files": 250
  },
@@ -423,7 +423,7 @@
    "scholarly_translation/comics/typeset.py",
    "scholarly_translation/comics/detect.py",
    "import",
-   409
+   449
   ],
   [
    "scholarly_translation/comics/typeset.py",
@@ -447,7 +447,7 @@
    "scholarly_translation/core/article_layout.py",
    "scholarly_translation/core/formal_checks.py",
    "import",
-   399
+   402
   ],
   [
    "scholarly_translation/core/document_state.py",
@@ -1323,13 +1323,13 @@
    "scholarly_translation/sources/pdf_extract.py",
    "scholarly_translation/core/records.py",
    "import",
-   16
+   17
   ],
   [
    "scholarly_translation/sources/pdf_extract.py",
    "scholarly_translation/core/store.py",
    "import",
-   17
+   18
   ],
   [
    "scholarly_translation/sources/scanned_ocr.py",
@@ -1521,7 +1521,7 @@
    "scholarly_translation/translate/chapter_pipeline.py",
    "scholarly_translation/translate/document_draft.py",
    "import",
-   2356
+   2357
   ],
   [
    "scholarly_translation/translate/chapter_pipeline.py",
@@ -4233,13 +4233,13 @@
    "tests/sources/test_pdf_extract.py",
    "scholarly_translation/sources/pdf_extract.py",
    "import",
-   81
+   114
   ],
   [
    "tests/sources/test_pdf_extract.py",
    "scholarly_translation/translate/document_draft.py",
    "import",
-   68
+   101
   ],
   [
    "tests/sources/test_pdf_extract.py",
@@ -5966,6 +5966,12 @@
    "purpose": "LONG-DOCS — real chapters, size safety and planner scale",
    "sha256": "a36e55b0a882eb86d2127fcf08782817f0b552d05563798fc93aa4d8af987858"
   },
+  "audit/contracts/manga_and_french_article.md": {
+   "kind": "markdown",
+   "lines": 36,
+   "purpose": "MANGA and FRENCH-ARTICLE (2026-12-31)",
+   "sha256": "ebe76de70e3b8125158d7763e2ef06609c88ffb8a2b3101fc7fab78e6fbe2a4a"
+  },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
    "lines": 197,
@@ -6000,7 +6006,7 @@
    "kind": "markdown",
    "lines": 35,
    "purpose": "PLANNED-BUDGET - what a job must have to start, and remarks lost at a broken line",
-   "sha256": "33d7802b9650f4ce932e9b3d072e5dad4de74deff90697d636f71ebd6e3cda28"
+   "sha256": "42a4e23037874a4fbf8eb4f2cca99ea4ecfdea94b9e806e49dcf63125eb4a2f2"
   },
   "audit/contracts/profile_everywhere.md": {
    "kind": "markdown",
@@ -6202,9 +6208,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 208,
-   "purpose": "Current state - PLANNED-BUDGET done, the four paid runs done, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "2b7b8e31540e5999da37d79c95660dbef88c7e9e41b1f7fdf19bd0fb6332d58d"
+   "lines": 216,
+   "purpose": "Current state - MANGA and FRENCH-ARTICLE done, not yet released (Claude Code conductor, 2026-12-31)",
+   "sha256": "22f112993dd4f97af8f3f55ff63a353d251b10232e8c9946d49727e27b3ba45a"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -6226,9 +6232,9 @@
   },
   "audit/gate_history.md": {
    "kind": "markdown",
-   "lines": 760,
+   "lines": 763,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "220193bec661c6f97a68bceb6808c8c04b93f65e3227db7e943809fee166cc6e"
+   "sha256": "515fbab6da1f361cf6f1d8681b1f66f6f29b19b3e2103f24c90704d4a196439f"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -6268,9 +6274,9 @@
   },
   "audit/run_history.md": {
    "kind": "markdown",
-   "lines": 1350,
+   "lines": 1353,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "07cb395e4e576deabb6b53196513831a10381d7c3c2e20f733932f41fde4cabf"
+   "sha256": "d328eefa3aca09386ad60c08e3cf71f3a97155bbdf5c862d0ba14e6701074e4f"
   },
   "audit/support/prepare_gate10_candidates.py": {
    "kind": "python",
@@ -7180,9 +7186,9 @@
   },
   "scholarly_translation/comics/detect.py": {
    "kind": "python",
-   "lines": 892,
+   "lines": 903,
    "purpose": "COMIC-A local text/balloon detection (audit/contracts/comic_translation.md).",
-   "sha256": "941225a041616ff38ffb34d770dfdd99cdd1806ff1b6f2dde47555b25dbbd6df"
+   "sha256": "388ec9c8cef5c1ec6377b09a47caa18dacf697e72572a4425cf09f492446ac13"
   },
   "scholarly_translation/comics/edit.py": {
    "kind": "python",
@@ -7222,9 +7228,9 @@
   },
   "scholarly_translation/comics/typeset.py": {
    "kind": "python",
-   "lines": 560,
+   "lines": 596,
    "purpose": "COMIC-B: typeset translated text into comic regions and render the page",
-   "sha256": "994a9d4425de6bae336aa78e256a7d95bd3098fbc94fbb77f238f754d303c53c"
+   "sha256": "cdeb239d1999b4777f65fea151f392693e08b35db577dbc74dd40eb06dd369f2"
   },
   "scholarly_translation/core/STRUCTURE_SCHEMA.md": {
    "kind": "markdown",
@@ -7240,9 +7246,9 @@
   },
   "scholarly_translation/core/article_layout.py": {
    "kind": "python",
-   "lines": 513,
+   "lines": 516,
    "purpose": "Article layout (ARTICLE-NOTES): footnotes, note marks, page furniture and reference lists.",
-   "sha256": "59ac0981769fbdb694a84bc1d75525ed44da667bb74931e78dd0acc2117a5081"
+   "sha256": "ca8717ef164fae653a7e39f8c84e71294620da5654c6b98b9b5a575b7920ff1d"
   },
   "scholarly_translation/core/document_state.py": {
    "kind": "python",
@@ -7306,9 +7312,9 @@
   },
   "scholarly_translation/core/typography.py": {
    "kind": "python",
-   "lines": 45,
+   "lines": 47,
    "purpose": "Mechanical clean-up of a translated unit (audit/contracts/clean_text.md): one form for each mark,",
-   "sha256": "1172117ce2e140a22d8abc3daed82057de3e44547f728587c02863c66f65552f"
+   "sha256": "c3668d7f27bc813de55ef9e8ce1efa07a7a1b8bc482ccbb16b37f5b690f0de2c"
   },
   "scholarly_translation/core/work_journal.py": {
    "kind": "python",
@@ -7750,9 +7756,9 @@
   },
   "scholarly_translation/sources/pdf_extract.py": {
    "kind": "python",
-   "lines": 221,
+   "lines": 280,
    "purpose": "Digital PDF extraction: pdfplumber-based text and geometry extraction into Document records.",
-   "sha256": "b9ccf46015e63ae43158aa5c6d78d23f4a689a789aa7c7bc77dfcc8b44c64ce0"
+   "sha256": "00af1586383d82bdfa019e9cbaf14fc47af3eeb93fc04241588ab6a60b40ded0"
   },
   "scholarly_translation/sources/scanned_ocr.py": {
    "kind": "python",
@@ -7774,9 +7780,9 @@
   },
   "scholarly_translation/translate/chapter_pipeline.py": {
    "kind": "python",
-   "lines": 2718,
+   "lines": 2719,
    "purpose": "Chapter planning and bounded, journalled execution. All outputs are drafts.",
-   "sha256": "444159e2e8d503f56b2c0fb2f149509a3a5a2928ddb89978f4b706145fdc4521"
+   "sha256": "9bfc1537e7a3d2fd28b1d49bf2239752d7f524e0e13a2f269abbfe2b0fbff548"
   },
   "scholarly_translation/translate/context_strategy.py": {
    "kind": "python",
@@ -7974,7 +7980,7 @@
    "kind": "json",
    "lines": 35,
    "purpose": "",
-   "sha256": "0ccd2fdac46ba3121af056894490dc6d4b3c82d682164d8fc16f1c05766afd29"
+   "sha256": "37bd9c7489aed3eafb9a32cd7397449d03c878615837b5b4508007465e27d804"
   },
   "scholarly_translation/update/__init__.py": {
    "kind": "python",
@@ -8200,9 +8206,9 @@
   },
   "tests/comics/test_comic_logic.py": {
    "kind": "python",
-   "lines": 339,
+   "lines": 409,
    "purpose": "COMICS-LOGIC (audit/contracts/comics_screen.md): one test per defect found on real pages, and",
-   "sha256": "2bd96e4913bd606db4bdab5a9af17b7a8cdf977a20ef18512daa0f7f3d43b7eb"
+   "sha256": "7064a5f314ad5c55863ac79b7124259f4bd3876872a0059787b104ead65a6555"
   },
   "tests/comics/test_comic_model.py": {
    "kind": "python",
@@ -8298,7 +8304,7 @@
    "kind": "python",
    "lines": 34,
    "purpose": "CLEAN-TEXT-1: mechanical clean-up of a translated unit.",
-   "sha256": "0de875ef7959a7e18e78e833d279cc968148ec1e6fb66cb6500f0bc95dd7cb7e"
+   "sha256": "38c873e134bbf89bc5af3366f09c1c16162fca548a8418bc36e5176c3f313082"
   },
   "tests/core/test_work_journal.py": {
    "kind": "python",
@@ -8656,9 +8662,9 @@
   },
   "tests/sources/test_pdf_extract.py": {
    "kind": "python",
-   "lines": 333,
+   "lines": 366,
    "purpose": "",
-   "sha256": "854d1b1c960f21ba1b609bee8cc3b1513dbafcd757b5341cbce2a6cdd2e3abce"
+   "sha256": "4c1060eedbb3d0002ee1ddb947c3fa7abbfb5eb726223a75ff4ce970e6fcd069"
   },
   "tests/sources/test_scanned_ocr.py": {
    "kind": "python",
@@ -8680,9 +8686,9 @@
   },
   "tests/translate/test_article_notes.py": {
    "kind": "python",
-   "lines": 328,
+   "lines": 340,
    "purpose": "ARTICLE-NOTES: footnotes, note marks, page furniture, reference lists and mathematics in",
-   "sha256": "6b5a0e52cc624eda0f069db10abe0e695935ed8c155b74c309fd634d86a071a6"
+   "sha256": "65bdf95d92a24fcb48300beff90b084de76e809020bc180443de3abc369a3b1d"
   },
   "tests/translate/test_book_notebook.py": {
    "kind": "python",
@@ -13753,7 +13759,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 474,
+     "line": 481,
      "module": "",
      "names": [
       "statistics"
@@ -13767,7 +13773,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 52,
+     "end": 56,
      "kind": "function",
      "name": "_otsu",
      "qual": "_otsu",
@@ -13777,484 +13783,484 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 58,
+     "end": 62,
      "kind": "function",
      "name": "_runs",
      "qual": "_runs",
      "sig": "def _runs(mask)",
-     "start": 55
+     "start": 59
     },
     {
      "decorators": [],
      "doc": "Connected components of row runs. Returns (run ids per row, {root: [x0, y0, x1, y1, area]}).",
-     "end": 102,
+     "end": 106,
      "kind": "function",
      "name": "_label",
      "qual": "_label",
      "sig": "def _label(rows, eight)",
-     "start": 61
+     "start": 65
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 107,
+     "end": 111,
      "kind": "function",
      "name": "_union",
      "qual": "_union",
      "sig": "def _union(boxes)",
-     "start": 105
+     "start": 109
     },
     {
      "decorators": [],
      "doc": "Glyph boxes -> lines (lists) by vertical overlap, top to bottom.",
-     "end": 123,
+     "end": 127,
      "kind": "function",
      "name": "_group_lines",
      "qual": "_group_lines",
      "sig": "def _group_lines(glyphs)",
-     "start": 110
+     "start": 114
     },
     {
      "decorators": [],
      "doc": "Glyphs of the text block: the fullest line plus lines close below/above it.",
-     "end": 146,
+     "end": 150,
      "kind": "function",
      "name": "_main_text",
      "qual": "_main_text",
      "sig": "def _main_text(glyphs)",
-     "start": 126
+     "start": 130
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 300,
+     "end": 304,
      "kind": "class",
      "name": "_Analysis",
      "qual": "_Analysis",
-     "start": 149
+     "start": 153
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 174,
+     "end": 178,
      "kind": "method",
      "name": "__init__",
      "qual": "_Analysis.__init__",
      "sig": "def __init__(self, image)",
-     "start": 150
+     "start": 154
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 183,
+     "end": 187,
      "kind": "method",
      "name": "light_label",
      "qual": "_Analysis.light_label",
      "sig": "def light_label(self, x, y)",
-     "start": 177
+     "start": 181
     },
     {
      "decorators": [],
      "doc": "Light region around a glyph (majority of samples on a ring 3 px outside its box).",
-     "end": 196,
+     "end": 200,
      "kind": "method",
      "name": "glyph_label",
      "qual": "_Analysis.glyph_label",
      "sig": "def glyph_label(self, g)",
-     "start": 185
+     "start": 189
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 204,
+     "end": 208,
      "kind": "method",
      "name": "region_ok",
      "qual": "_Analysis.region_ok",
      "sig": "def region_ok(self, label, text=None)",
-     "start": 198
+     "start": 202
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 214,
+     "end": 218,
      "kind": "method",
      "name": "row_spans",
      "qual": "_Analysis.row_spans",
      "sig": "def row_spans(self, label)",
-     "start": 206
+     "start": 210
     },
     {
      "decorators": [],
      "doc": "Sampled light spans of the region holding ``text`` (working-copy box); None if they do not.",
-     "end": 244,
+     "end": 248,
      "kind": "method",
      "name": "interior",
      "qual": "_Analysis.interior",
      "sig": "def interior(self, label, text, step)",
-     "start": 216
+     "start": 220
     },
     {
      "decorators": [],
      "doc": "Working-copy box -> original pixels, tightened to the ink (dark pixels within 2 px).",
-     "end": 256,
+     "end": 260,
      "kind": "method",
      "name": "orig_box",
      "qual": "_Analysis.orig_box",
      "sig": "def orig_box(self, box)",
-     "start": 247
+     "start": 251
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 266,
+     "end": 270,
      "kind": "method",
      "name": "line_height",
      "qual": "_Analysis.line_height",
      "sig": "def line_height(self, glyphs)",
-     "start": 258
+     "start": 262
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 274,
+     "end": 278,
      "kind": "method",
      "name": "_median_colour",
      "qual": "_Analysis._median_colour",
      "sig": "def _median_colour(self, points)",
-     "start": 268
+     "start": 272
     },
     {
      "decorators": [
       "property"
      ],
      "doc": "",
-     "end": 280,
+     "end": 284,
      "kind": "method",
      "name": "rgb",
      "qual": "_Analysis.rgb",
      "sig": "def rgb(self)",
-     "start": 277
+     "start": 281
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 288,
+     "end": 292,
      "kind": "method",
      "name": "fill_colour",
      "qual": "_Analysis.fill_colour",
      "sig": "def fill_colour(self, interior)",
-     "start": 282
+     "start": 286
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 300,
+     "end": 304,
      "kind": "method",
      "name": "ring_colour",
      "qual": "_Analysis.ring_colour",
      "sig": "def ring_colour(self, box)",
-     "start": 290
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 306,
-     "kind": "function",
-     "name": "_candidate",
-     "qual": "_candidate",
-     "sig": "def _candidate(an, glyphs, interior, background, confidence)",
-     "start": 303
+     "start": 294
     },
     {
      "decorators": [],
      "doc": "",
      "end": 310,
      "kind": "function",
-     "name": "_step",
-     "qual": "_step",
-     "sig": "def _step(an, glyphs)",
-     "start": 309
+     "name": "_candidate",
+     "qual": "_candidate",
+     "sig": "def _candidate(an, glyphs, interior, background, confidence)",
+     "start": 307
     },
     {
      "decorators": [],
-     "doc": "Unassigned glyphs (sorted by their top) -> clusters of row-aligned glyphs (>= 3 in a row),",
-     "end": 350,
+     "doc": "",
+     "end": 314,
      "kind": "function",
-     "name": "_row_clusters",
-     "qual": "_row_clusters",
-     "sig": "def _row_clusters(glyphs)",
+     "name": "_step",
+     "qual": "_step",
+     "sig": "def _step(an, glyphs)",
      "start": 313
     },
     {
      "decorators": [],
+     "doc": "Unassigned glyphs (sorted by their top) -> clusters of row-aligned glyphs (>= 3 in a row),",
+     "end": 354,
+     "kind": "function",
+     "name": "_row_clusters",
+     "qual": "_row_clusters",
+     "sig": "def _row_clusters(glyphs)",
+     "start": 317
+    },
+    {
+     "decorators": [],
      "doc": "Text candidates of a page image, top to bottom then left to right.",
-     "end": 378,
+     "end": 382,
      "kind": "function",
      "name": "detect_candidates",
      "qual": "detect_candidates",
      "sig": "def detect_candidates(image)",
-     "start": 353
+     "start": 357
     },
     {
      "decorators": [],
      "doc": "Median distance between lettering lines (1.5x the line height for a single line).",
-     "end": 388,
+     "end": 392,
      "kind": "function",
      "name": "_pitch",
      "qual": "_pitch",
      "sig": "def _pitch(glyphs)",
-     "start": 381
+     "start": 385
     },
     {
      "decorators": [],
      "doc": "``(core, grow)``: glyph components of the lettering block in ``box`` (crop",
-     "end": 431,
+     "end": 438,
      "kind": "function",
      "name": "_lettering",
      "qual": "_lettering",
      "sig": "def _lettering(dark, box)",
-     "start": 391
+     "start": 395
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 449,
+     "end": 456,
      "kind": "function",
      "name": "_grow",
      "qual": "_grow",
      "sig": "def _grow(core, parts, height)",
-     "start": 434
+     "start": 441
     },
     {
      "decorators": [],
      "doc": "Line pitch from the letters themselves: 1.5x the median height of the letter-sized",
-     "end": 467,
+     "end": 474,
      "kind": "function",
      "name": "_letter_pitch",
      "qual": "_letter_pitch",
      "sig": "def _letter_pitch(glyphs)",
-     "start": 452
+     "start": 459
     },
     {
      "decorators": [],
      "doc": "Word boxes (page coordinates) of the lettering: glyphs joined when they overlap",
-     "end": 498,
+     "end": 505,
      "kind": "function",
      "name": "_words",
      "qual": "_words",
      "sig": "def _words(glyphs, offset)",
-     "start": 470
+     "start": 477
     },
     {
      "decorators": [],
      "doc": "Words of letter height only: chains of outline strokes (a jagged balloon edge) are far",
-     "end": 505,
+     "end": 514,
      "kind": "function",
      "name": "_letter_words",
      "qual": "_letter_words",
      "sig": "def _letter_words(words, line_height)",
-     "start": 501
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 509,
-     "kind": "function",
-     "name": "_light_runs",
-     "qual": "_light_runs",
-     "sig": "def _light_runs(row_bytes)",
      "start": 508
     },
     {
      "decorators": [],
+     "doc": "",
+     "end": 518,
+     "kind": "function",
+     "name": "_light_runs",
+     "qual": "_light_runs",
+     "sig": "def _light_runs(row_bytes)",
+     "start": 517
+    },
+    {
+     "decorators": [],
      "doc": "Interior rows: per sampled row, the light run around the lettering, inside a window",
-     "end": 558,
+     "end": 567,
      "kind": "function",
      "name": "_free_space",
      "qual": "_free_space",
      "sig": "def _free_space(gray, bbox, line_height, light_level, letters=None)",
-     "start": 512
+     "start": 521
     },
     {
      "decorators": [],
      "doc": "Interior rows narrowed to the SHAPE of the original lettering: each sampled row keeps",
-     "end": 582,
+     "end": 591,
      "kind": "function",
      "name": "_shaped",
      "qual": "_shaped",
      "sig": "def _shaped(interior, lines, line_height)",
-     "start": 561
+     "start": 570
     },
     {
      "decorators": [],
      "doc": "Candidate for a model-supplied lettering box (possibly loose or a little off): the",
-     "end": 630,
+     "end": 639,
      "kind": "function",
      "name": "snap_region",
      "qual": "snap_region",
      "sig": "def snap_region(image, bbox)",
-     "start": 585
+     "start": 594
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "The balloons of a page, measured from the drawing itself: closed areas between the drawn",
-     "end": 849,
+     "end": 860,
      "kind": "class",
      "name": "Balloons",
      "qual": "Balloons",
-     "start": 633
+     "start": 642
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 653,
+     "end": 662,
      "kind": "method",
      "name": "__init__",
      "qual": "Balloons.__init__",
      "sig": "def __init__(self, image)",
-     "start": 638
+     "start": 647
     },
     {
      "decorators": [],
      "doc": "The areas between the drawn lines of ``ink``, and the letters each of them holds.",
-     "end": 681,
+     "end": 690,
      "kind": "method",
      "name": "_divide",
      "qual": "Balloons._divide",
      "sig": "def _divide(self, ink)",
-     "start": 655
+     "start": 664
     },
     {
      "decorators": [],
      "doc": "``[(box, mask)]`` per area: heavy letters well inside it, which ran together or into the",
-     "end": 717,
+     "end": 726,
      "kind": "method",
      "name": "_heavy",
      "qual": "Balloons._heavy",
      "sig": "def _heavy(self, small)",
-     "start": 683
+     "start": 692
     },
     {
      "decorators": [],
      "doc": "The area that a box (working pixels) lies in, judged by the points around it, or None.",
-     "end": 728,
+     "end": 737,
      "kind": "method",
      "name": "_around",
      "qual": "Balloons._around",
      "sig": "def _around(self, x0, y0, x1, y1)",
-     "start": 719
+     "start": 728
     },
     {
      "decorators": [],
      "doc": "The closed area at a point of the working copy; None on a line, for an area open to the",
-     "end": 738,
+     "end": 747,
      "kind": "method",
      "name": "_area",
      "qual": "Balloons._area",
      "sig": "def _area(self, x, y)",
-     "start": 730
+     "start": 739
     },
     {
      "decorators": [],
      "doc": "``{area: number of its letters in box}``.",
-     "end": 743,
+     "end": 752,
      "kind": "method",
      "name": "holding",
      "qual": "Balloons.holding",
      "sig": "def holding(self, box)",
-     "start": 740
+     "start": 749
     },
     {
      "decorators": [],
      "doc": "The lettering of an area no larger than a balloon or caption around it, else None.",
-     "end": 753,
+     "end": 762,
      "kind": "method",
      "name": "text_box",
      "qual": "Balloons.text_box",
      "sig": "def text_box(self, area, least=6)",
-     "start": 745
+     "start": 754
     },
     {
      "decorators": [],
      "doc": "About how many letters the area holds, also when some of them touch.",
-     "end": 759,
+     "end": 768,
      "kind": "method",
      "name": "length",
      "qual": "Balloons.length",
      "sig": "def length(self, area)",
-     "start": 755
+     "start": 764
     },
     {
      "decorators": [],
      "doc": "Give every region of a balloon all the lettering that belongs to it: the letters in its",
-     "end": 810,
+     "end": 821,
      "kind": "method",
      "name": "measure",
      "qual": "Balloons.measure",
      "sig": "def measure(self, regions)",
-     "start": 761
+     "start": 770
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 849,
+     "end": 860,
      "kind": "method",
      "name": "_apply",
      "qual": "Balloons._apply",
      "sig": "def _apply(self, area, region, letters, shared)",
-     "start": 812
+     "start": 823
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 853,
+     "end": 864,
      "kind": "function",
      "name": "_size",
      "qual": "_size",
      "sig": "def _size(boxes)",
-     "start": 852
+     "start": 863
     },
     {
      "decorators": [],
      "doc": "Share of ``box`` that ``others`` cover (their overlaps counted twice).",
-     "end": 859,
+     "end": 870,
      "kind": "function",
      "name": "_covered",
      "qual": "_covered",
      "sig": "def _covered(box, others)",
-     "start": 856
+     "start": 867
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 863,
+     "end": 874,
      "kind": "function",
      "name": "_within",
      "qual": "_within",
      "sig": "def _within(letters, box)",
-     "start": 862
+     "start": 873
     },
     {
      "decorators": [],
      "doc": "Pixels in a band around ``box``: median colour, median light colour, light share.",
-     "end": 882,
+     "end": 893,
      "kind": "function",
      "name": "_ring",
      "qual": "_ring",
      "sig": "def _ring(gray, rgb, box, band)",
-     "start": 866
+     "start": 877
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 892,
+     "end": 903,
      "kind": "function",
      "name": "_flat",
      "qual": "_flat",
      "sig": "def _flat(gray, box)",
-     "start": 885
+     "start": 896
     }
    ],
    "syspath": []
@@ -18313,7 +18319,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 409,
+     "line": 449,
      "module": "detect",
      "names": [
       "MAX_DARK",
@@ -18575,43 +18581,53 @@
     },
     {
      "decorators": [],
-     "doc": "Erase ALL lettering inside the balloon's free light area, whether or not it was part of",
-     "end": 475,
+     "doc": "Take out of ``outside`` the punctuation of the words ``own``: a full stop under a column of",
+     "end": 441,
      "kind": "function",
-     "name": "_erase_balloon",
-     "qual": "_erase_balloon",
-     "sig": "def _erase_balloon(image, region, protected=())",
+     "name": "_drop_punctuation",
+     "qual": "_drop_punctuation",
+     "sig": "def _drop_punctuation(line_height, dark, stats, own, outside, keep)",
      "start": 404
     },
     {
      "decorators": [],
+     "doc": "Erase ALL lettering inside the balloon's free light area, whether or not it was part of",
+     "end": 511,
+     "kind": "function",
+     "name": "_erase_balloon",
+     "qual": "_erase_balloon",
+     "sig": "def _erase_balloon(image, region, protected=())",
+     "start": 444
+    },
+    {
+     "decorators": [],
      "doc": "Cut a region's text area (``key``) to pixels free of drawn lines in ``erased`` (the page",
-     "end": 513,
+     "end": 549,
      "kind": "function",
      "name": "trim_to_ink",
      "qual": "trim_to_ink",
      "sig": "def trim_to_ink(region, erased, key='interior', band=None)",
-     "start": 478
+     "start": 514
     },
     {
      "decorators": [],
      "doc": "Erase every balloon's lettering in place (independent of the translation). Lettering",
-     "end": 526,
+     "end": 562,
      "kind": "function",
      "name": "erase_balloons",
      "qual": "erase_balloons",
      "sig": "def erase_balloons(image, regions)",
-     "start": 516
+     "start": 552
     },
     {
      "decorators": [],
      "doc": "Erase the source lettering and draw the translations on a copy of ``image``",
-     "end": 560,
+     "end": 596,
      "kind": "function",
      "name": "render_page",
      "qual": "render_page",
      "sig": "def render_page(image, regions, erase=True) -> Image.Image",
-     "start": 529
+     "start": 565
     }
    ],
    "syspath": []
@@ -18731,7 +18747,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 399,
+     "line": 402,
      "module": "formal_checks",
      "names": [
       "has_translatable_words"
@@ -18857,7 +18873,7 @@
     {
      "decorators": [],
      "doc": "Per-page overrides ``{page_id: {line_start: (kind, level, group_start)}}``.",
-     "end": 324,
+     "end": 327,
      "kind": "function",
      "name": "analyze_readings",
      "qual": "analyze_readings",
@@ -18867,102 +18883,102 @@
     {
      "decorators": [],
      "doc": "True when the digits at ``pos`` follow mathematics or are part of a number or a page",
-     "end": 350,
+     "end": 353,
      "kind": "function",
      "name": "_math_context",
      "qual": "_math_context",
      "sig": "def _math_context(text, pos)",
-     "start": 335
+     "start": 338
     },
     {
      "decorators": [],
      "doc": "Marks for ``labels`` (in order, each at most once) in ``text``: ``[(start, end, label)]``.",
-     "end": 366,
+     "end": 369,
      "kind": "function",
      "name": "find_marks",
      "qual": "find_marks",
      "sig": "def find_marks(text, labels)",
-     "start": 353
+     "start": 356
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 370,
+     "end": 373,
      "kind": "function",
      "name": "mark_token",
      "qual": "mark_token",
      "sig": "def mark_token(label)",
-     "start": 369
+     "start": 372
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 383,
+     "end": 386,
      "kind": "function",
      "name": "_units_and_kinds",
      "qual": "_units_and_kinds",
      "sig": "def _units_and_kinds(structure)",
-     "start": 373
+     "start": 376
     },
     {
      "decorators": [],
      "doc": "``{\"notes\": {unit_id: {\"label\", \"page_id\", \"continues\"}}, \"marks\": {unit_id: [(s, e, label)]},",
-     "end": 436,
+     "end": 439,
      "kind": "function",
      "name": "note_index",
      "qual": "note_index",
      "sig": "def note_index(structure)",
-     "start": 389
+     "start": 392
     },
     {
      "decorators": [],
      "doc": "Unit text with its note marks shown as ``[^n]`` (unchanged without marks).",
-     "end": 444,
+     "end": 447,
      "kind": "function",
      "name": "marked_text",
      "qual": "marked_text",
      "sig": "def marked_text(structure, unit)",
-     "start": 439
+     "start": 442
     },
     {
      "decorators": [],
      "doc": "Make ``target`` hold exactly the marks of ``source`` (each once). Returns",
-     "end": 468,
+     "end": 471,
      "kind": "function",
      "name": "repair_marks",
      "qual": "repair_marks",
      "sig": "def repair_marks(source, target)",
-     "start": 447
+     "start": 450
     },
     {
      "decorators": [],
      "doc": "``[^12]`` -> superscript ¹² for plain-text displays.",
-     "end": 474,
+     "end": 477,
      "kind": "function",
      "name": "display_marks",
      "qual": "display_marks",
      "sig": "def display_marks(text)",
-     "start": 471
+     "start": 474
     },
     {
      "decorators": [],
      "doc": "Hebrew note text without its leading number (the export prints the label itself).",
-     "end": 484,
+     "end": 487,
      "kind": "function",
      "name": "strip_note_label",
      "qual": "strip_note_label",
      "sig": "def strip_note_label(text, label)",
-     "start": 477
+     "start": 480
     },
     {
      "decorators": [],
      "doc": "Notes that have a mark in the body, joined with their continuations.",
-     "end": 513,
+     "end": 516,
      "kind": "function",
      "name": "footnotes",
      "qual": "footnotes",
      "sig": "def footnotes(structure, text_of)",
-     "start": 487
+     "start": 490
     }
    ],
    "syspath": []
@@ -21172,6 +21188,7 @@
     "_DOTS",
     "_END_GERESH",
     "_GERSHAYIM",
+    "_GUILLEMETS",
     "_H",
     "_INNER_GERESH",
     "_MARK",
@@ -21236,22 +21253,22 @@
     {
      "decorators": [],
      "doc": "``text`` with Hebrew geresh, gershayim and quotation marks, one ellipsis character, and without",
-     "end": 36,
+     "end": 38,
      "kind": "function",
      "name": "clean",
      "qual": "clean",
      "sig": "def clean(source, text)",
-     "start": 21
+     "start": 22
     },
     {
      "decorators": [],
      "doc": "``[(type, piece of text)]``: letters of a script the source does not use, and a final-form",
-     "end": 45,
+     "end": 47,
      "kind": "function",
      "name": "defects",
      "qual": "defects",
      "sig": "def defects(source, text)",
-     "start": 39
+     "start": 41
     }
    ],
    "syspath": []
@@ -32653,6 +32670,8 @@
     "COLUMN_MIN_CHARS",
     "COLUMN_MIN_LINES",
     "COLUMN_MIN_WIDTH",
+    "DROP_CAP_RE",
+    "DROP_CAP_SIZE",
     "GUTTER_WIDTH",
     "MAX_FULL_WIDTH",
     "MAX_TABLE_RULES",
@@ -32705,6 +32724,21 @@
      "line": 10,
      "module": "",
      "names": [
+      "re"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "re"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
       "statistics"
      ],
      "status": "stdlib",
@@ -32717,7 +32751,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 11,
+     "line": 12,
      "module": "pathlib",
      "names": [
       "Path"
@@ -32732,7 +32766,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 12,
+     "line": 13,
      "module": "typing",
      "names": [
       "List"
@@ -32747,7 +32781,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 15,
      "module": "",
      "names": [
       "pdfplumber"
@@ -32762,7 +32796,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 16,
+     "line": 17,
      "module": "core.records",
      "names": [
       "Document",
@@ -32781,7 +32815,7 @@
      "how": "relative",
      "lazy": false,
      "level": 2,
-     "line": 17,
+     "line": 18,
      "module": "core.store",
      "names": [
       "deterministic_id"
@@ -32800,101 +32834,141 @@
      ],
      "decorators": [],
      "doc": "Raised for invalid, empty, encrypted or missing PDF input. Never carries page content.",
-     "end": 23,
+     "end": 24,
      "kind": "class",
      "name": "ExtractionError",
      "qual": "ExtractionError",
-     "start": 22
+     "start": 23
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 28,
+     "end": 29,
      "kind": "function",
      "name": "_require_positive_int",
      "qual": "_require_positive_int",
      "sig": "def _require_positive_int(value, name: str) -> None",
-     "start": 26
+     "start": 27
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 33,
+     "end": 34,
      "kind": "function",
      "name": "_extract_page_lines",
      "qual": "_extract_page_lines",
      "sig": "def _extract_page_lines(page) -> List[dict]",
-     "start": 31
+     "start": 32
     },
     {
      "decorators": [],
      "doc": "The line's ``[x0, x1]`` stretches of characters, cut at gaps as wide as a gutter.",
-     "end": 53,
+     "end": 54,
      "kind": "function",
      "name": "_line_blocks",
      "qual": "_line_blocks",
      "sig": "def _line_blocks(line: dict) -> list",
-     "start": 45
+     "start": 46
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 57,
+     "end": 58,
      "kind": "function",
      "name": "_crosses",
      "qual": "_crosses",
      "sig": "def _crosses(blocks: list, x: float) -> bool",
-     "start": 56
+     "start": 57
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 61,
+     "end": 62,
      "kind": "function",
      "name": "_characters",
      "qual": "_characters",
      "sig": "def _characters(lines: list) -> list",
-     "start": 60
+     "start": 61
     },
     {
      "decorators": [],
      "doc": "The page's lines, column by column when a clear gutter parts it into two columns of running",
-     "end": 104,
+     "end": 105,
      "kind": "function",
      "name": "_in_reading_order",
      "qual": "_in_reading_order",
      "sig": "def _in_reading_order(page, lines: List[dict]) -> List[dict]",
-     "start": 64
-    },
-    {
-     "decorators": [],
-     "doc": "Clamp a 1-D extent into [0, limit] and give it a positive length.",
-     "end": 123,
-     "kind": "function",
-     "name": "_span",
-     "qual": "_span",
-     "sig": "def _span(low: float, high: float, limit: float) -> tuple",
-     "start": 110
+     "start": 65
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 129,
+     "end": 114,
+     "kind": "function",
+     "name": "_box_of",
+     "qual": "_box_of",
+     "sig": "def _box_of(chars: list) -> dict",
+     "start": 112
+    },
+    {
+     "decorators": [],
+     "doc": "``(letter, rest)`` as two lines when ``line`` is or opens with one enlarged letter; ``rest`` is",
+     "end": 128,
+     "kind": "function",
+     "name": "_drop_cap",
+     "qual": "_drop_cap",
+     "sig": "def _drop_cap(line: dict)",
+     "start": 117
+    },
+    {
+     "decorators": [],
+     "doc": "A paragraph's enlarged first letter joined to the line it opens, whose height stays that of its",
+     "end": 151,
+     "kind": "function",
+     "name": "_with_drop_caps",
+     "qual": "_with_drop_caps",
+     "sig": "def _with_drop_caps(lines: List[dict], stream: list) -> List[dict]",
+     "start": 131
+    },
+    {
+     "decorators": [],
+     "doc": "Whether the letter is a word (\"A man\") and not the start of one (\"A|lthough\"): the file has a",
+     "end": 163,
+     "kind": "function",
+     "name": "_is_a_word",
+     "qual": "_is_a_word",
+     "sig": "def _is_a_word(cap: dict, text: str, rows: List[dict], stream: list) -> bool",
+     "start": 154
+    },
+    {
+     "decorators": [],
+     "doc": "Clamp a 1-D extent into [0, limit] and give it a positive length.",
+     "end": 182,
+     "kind": "function",
+     "name": "_span",
+     "qual": "_span",
+     "sig": "def _span(low: float, high: float, limit: float) -> tuple",
+     "start": 169
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 188,
      "kind": "function",
      "name": "_line_box",
      "qual": "_line_box",
      "sig": "def _line_box(line: dict, width: float, height: float) -> tuple",
-     "start": 126
+     "start": 185
     },
     {
      "decorators": [],
      "doc": "Extract a digital PDF into a Document. Raises ExtractionError on invalid input.",
-     "end": 221,
+     "end": 280,
      "kind": "function",
      "name": "extract_pdf",
      "qual": "extract_pdf",
      "sig": "def extract_pdf(path, language: str, document_version: int = 1) -> Document",
-     "start": 132
+     "start": 191
     }
    ],
    "syspath": []
@@ -34605,7 +34679,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 2325,
+     "line": 2326,
      "module": "types",
      "names": [
       "SimpleNamespace"
@@ -34620,7 +34694,7 @@
      "how": "relative",
      "lazy": true,
      "level": 1,
-     "line": 2356,
+     "line": 2357,
      "module": "document_draft",
      "names": [
       "chapter_groups"
@@ -35812,7 +35886,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 1835,
+     "end": 1836,
      "kind": "function",
      "name": "_correction_prompt",
      "qual": "_correction_prompt",
@@ -35822,82 +35896,82 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 1842,
+     "end": 1843,
      "kind": "function",
      "name": "_correction_issue_limit",
      "qual": "_correction_issue_limit",
      "sig": "def _correction_issue_limit(record, selection, cap)",
-     "start": 1837
+     "start": 1838
     },
     {
      "decorators": [],
      "doc": "``(value, repaired)``. Strict JSON first. Otherwise the answer is read as a",
-     "end": 1871,
+     "end": 1872,
      "kind": "function",
      "name": "_json_items",
      "qual": "_json_items",
      "sig": "def _json_items(raw_text)",
-     "start": 1849
+     "start": 1850
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1890,
+     "end": 1891,
      "kind": "function",
      "name": "_item_stream",
      "qual": "_item_stream",
      "sig": "def _item_stream(text, pos)",
-     "start": 1874
+     "start": 1875
     },
     {
      "decorators": [],
      "doc": "True when a target in the source's own script is the untranslated source (six or more words).",
-     "end": 1896,
+     "end": 1897,
      "kind": "function",
      "name": "_copies_source",
      "qual": "_copies_source",
      "sig": "def _copies_source(source, translation)",
-     "start": 1893
+     "start": 1894
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 1901,
+     "end": 1902,
      "kind": "function",
      "name": "_untranslatable_passthrough",
      "qual": "_untranslatable_passthrough",
      "sig": "def _untranslatable_passthrough(record)",
-     "start": 1899
+     "start": 1900
     },
     {
      "decorators": [],
      "doc": "A job unit record. ``source_text`` shows note marks as [^n]; a passthrough unit",
-     "end": 1925,
+     "end": 1926,
      "kind": "function",
      "name": "_unit_record",
      "qual": "_unit_record",
      "sig": "def _unit_record(job, structure, unit, translated, state_version, passthrough=None, glossary=None)",
-     "start": 1904
+     "start": 1905
     },
     {
      "decorators": [],
      "doc": "Batch translation parse: rejects missing/duplicate/unknown/out-of-order",
-     "end": 2012,
+     "end": 2013,
      "kind": "function",
      "name": "parse_batch_translation_response",
      "qual": "parse_batch_translation_response",
      "sig": "def parse_batch_translation_response(raw_text, expected_unit_ids, source_texts=None, on_format_repair=None, context_unit_ids=())",
-     "start": 1928
+     "start": 1929
     },
     {
      "decorators": [],
      "doc": "Adapt review_qa's grounded ``proposed_state_updates`` into",
-     "end": 2038,
+     "end": 2039,
      "kind": "function",
      "name": "_state_candidates_from_chapter_qa",
      "qual": "_state_candidates_from_chapter_qa",
      "sig": "def _state_candidates_from_chapter_qa(proposed_updates, *, document_id, chapter_node_id, unit_ids, source_chapter)",
-     "start": 2017
+     "start": 2018
     },
     {
      "bases": [],
@@ -35905,185 +35979,185 @@
       "dataclass(frozen=True)"
      ],
      "doc": "",
-     "end": 2050,
+     "end": 2051,
      "kind": "class",
      "name": "ResolvedCall",
      "qual": "ResolvedCall",
-     "start": 2044
+     "start": 2045
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2054,
+     "end": 2055,
      "kind": "function",
      "name": "_raw",
      "qual": "_raw",
      "sig": "def _raw(result)",
-     "start": 2052
+     "start": 2053
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "Chapters in work together. Only the thread that holds the turn touches the job; it gives the",
-     "end": 2069,
+     "end": 2070,
      "kind": "class",
      "name": "_Together",
      "qual": "_Together",
-     "start": 2063
+     "start": 2064
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2069,
+     "end": 2070,
      "kind": "method",
      "name": "__init__",
      "qual": "_Together.__init__",
      "sig": "def __init__(self)",
-     "start": 2066
+     "start": 2067
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2075,
+     "end": 2076,
      "kind": "function",
      "name": "_reach",
      "qual": "_reach",
      "sig": "def _reach(step)",
-     "start": 2071
+     "start": 2072
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2082,
+     "end": 2083,
      "kind": "function",
      "name": "_wait_for",
      "qual": "_wait_for",
      "sig": "def _wait_for(step)",
-     "start": 2077
+     "start": 2078
     },
     {
      "decorators": [
       "contextlib.contextmanager"
      ],
      "doc": "Let the other chapters go on while this thread waits.",
-     "end": 2095,
+     "end": 2096,
      "kind": "function",
      "name": "_aside",
      "qual": "_aside",
      "sig": "def _aside()",
-     "start": 2085
+     "start": 2086
     },
     {
      "decorators": [
       "contextlib.contextmanager"
      ],
      "doc": "",
-     "end": 2111,
+     "end": 2112,
      "kind": "function",
      "name": "_call_slot",
      "qual": "_call_slot",
      "sig": "def _call_slot(job_id, journal)",
-     "start": 2098
+     "start": 2099
     },
     {
      "decorators": [],
      "doc": "Journal states of a call whose outcome is not known; beside peers an open call is only running.",
-     "end": 2115,
+     "end": 2116,
      "kind": "function",
      "name": "_uncertain",
      "qual": "_uncertain",
      "sig": "def _uncertain()",
-     "start": 2113
+     "start": 2114
     },
     {
      "decorators": [],
      "doc": "``run(index, previous, store, journal)`` for every chapter, CHAPTERS_TOGETHER at a time.",
-     "end": 2140,
+     "end": 2141,
      "kind": "function",
      "name": "_run_together",
      "qual": "_run_together",
      "sig": "def _run_together(job_id, chapters, run, store, journal)",
-     "start": 2117
+     "start": 2118
     },
     {
      "decorators": [],
      "doc": "Run ``[(function(store, journal), apply(result))]``: calls that do not read each other's",
-     "end": 2189,
+     "end": 2190,
      "kind": "function",
      "name": "_parallel",
      "qual": "_parallel",
      "sig": "def _parallel(job_id, tasks, store, journal, first_alone=False)",
-     "start": 2142
+     "start": 2143
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2283,
+     "end": 2284,
      "kind": "function",
      "name": "_controlled",
      "qual": "_controlled",
      "sig": "def _controlled(job_id, role, stage, prompt, configuration, cap, store, journal, hard_list_usd, max_calls, shared_output_cap, validator, dependencies, adapter_factory=None, protect_tail_usd=0.0)",
-     "start": 2191
+     "start": 2192
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2297,
+     "end": 2298,
      "kind": "function",
      "name": "dispatch_batch_translation",
      "qual": "dispatch_batch_translation",
      "sig": "def dispatch_batch_translation(job_id, structure, glossary, unit_ids, profile_id, configuration, store, journal, hard_list_usd, max_calls, call_output_cap, shared_output_cap, qa_tail_usd=0.0, document_state=None, adapter_factory=None, source_unit_ids=None, on_format_repair=None)",
-     "start": 2285
+     "start": 2286
     },
     {
      "decorators": [],
      "doc": "``book_notebook``: the chapter excerpt for chapter QA, or the entries relevant to",
-     "end": 2318,
+     "end": 2319,
      "kind": "function",
      "name": "_run_review",
      "qual": "_run_review",
      "sig": "def _run_review(job_id, role, records, configuration, profile, store, journal, hard_list_usd, max_calls, shared_output_cap, adapter_factory, prefix, tail, stage='pass', policy='all', book_notebook='')",
-     "start": 2299
+     "start": 2300
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2332,
+     "end": 2333,
      "kind": "function",
      "name": "_resolved_review_prompt",
      "qual": "_resolved_review_prompt",
      "sig": "def _resolved_review_prompt(request, role, records, prefix, unit_notebook='')",
-     "start": 2320
+     "start": 2321
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2341,
+     "end": 2342,
      "kind": "function",
      "name": "_issue_unit",
      "qual": "_issue_unit",
      "sig": "def _issue_unit(issue, records)",
-     "start": 2334
+     "start": 2335
     },
     {
      "decorators": [],
      "doc": "Chapter groups for this job. Once planned, a job's grouping is fixed:",
-     "end": 2357,
+     "end": 2358,
      "kind": "function",
      "name": "_job_chapter_groups",
      "qual": "_job_chapter_groups",
      "sig": "def _job_chapter_groups(job, structure, glossary, units, configuration, quality, profile)",
-     "start": 2343
+     "start": 2344
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 2718,
+     "end": 2719,
      "kind": "function",
      "name": "execute_document_chapters",
      "qual": "execute_document_chapters",
      "sig": "def execute_document_chapters(job, structure, glossary, units, configuration, store, folder, persist, adapter_factory=None)",
-     "start": 2359
+     "start": 2360
     }
    ],
    "syspath": []
@@ -49097,76 +49171,168 @@
      "start": 163
     },
     {
+     "decorators": [],
+     "doc": "Letters of a manga column: a frame with a stroke in it for each box.",
+     "end": 181,
+     "kind": "function",
+     "name": "letters",
+     "qual": "letters",
+     "sig": "def letters(draw, *boxes)",
+     "start": 178
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "Defects found on real Japanese pages: lettering in columns, strokes of very uneven size.",
+     "end": 245,
+     "kind": "class",
+     "name": "MangaTests",
+     "qual": "MangaTests",
+     "start": 184
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 191,
+     "kind": "method",
+     "name": "balloon",
+     "qual": "MangaTests.balloon",
+     "sig": "def balloon(self)",
+     "start": 187
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 194,
+     "kind": "method",
+     "name": "dark",
+     "qual": "MangaTests.dark",
+     "sig": "def dark(self, image, box)",
+     "start": 193
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 198,
+     "kind": "test",
+     "name": "test_a_letter_of_flat_strokes_is_lettering_and_a_speck_is_not",
+     "qual": "MangaTests.test_a_letter_of_flat_strokes_is_lettering_and_a_speck_is_not",
+     "sig": "def test_a_letter_of_flat_strokes_is_lettering_and_a_speck_is_not(self)",
+     "start": 196
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 208,
+     "kind": "test",
+     "name": "test_shading_in_the_box_does_not_hide_the_letters",
+     "qual": "MangaTests.test_shading_in_the_box_does_not_hide_the_letters",
+     "sig": "def test_shading_in_the_box_does_not_hide_the_letters(self)",
+     "start": 200
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 219,
+     "kind": "test",
+     "name": "test_a_tall_letter_in_the_next_column_belongs_to_the_text",
+     "qual": "MangaTests.test_a_tall_letter_in_the_next_column_belongs_to_the_text",
+     "sig": "def test_a_tall_letter_in_the_next_column_belongs_to_the_text(self)",
+     "start": 210
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 227,
+     "kind": "test",
+     "name": "test_the_column_goes_on_past_a_letter_of_small_strokes",
+     "qual": "MangaTests.test_the_column_goes_on_past_a_letter_of_small_strokes",
+     "sig": "def test_the_column_goes_on_past_a_letter_of_small_strokes(self)",
+     "start": 221
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 245,
+     "kind": "test",
+     "name": "test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays",
+     "qual": "MangaTests.test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays",
+     "sig": "def test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays(self)",
+     "start": 229
+    },
+    {
      "bases": [
       "unittest.TestCase"
      ],
      "decorators": [],
      "doc": "",
-     "end": 213,
+     "end": 283,
      "kind": "class",
      "name": "RenderTests",
      "qual": "RenderTests",
-     "start": 178
+     "start": 248
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 184,
+     "end": 254,
      "kind": "method",
      "name": "page",
      "qual": "RenderTests.page",
      "sig": "def page(self)",
-     "start": 179
+     "start": 249
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 188,
+     "end": 258,
      "kind": "method",
      "name": "render",
      "qual": "RenderTests.render",
      "sig": "def render(self, item, editor=None)",
-     "start": 186
+     "start": 256
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 196,
+     "end": 266,
      "kind": "test",
      "name": "test_a_sound_effect_whose_edit_failed_is_readable",
      "qual": "RenderTests.test_a_sound_effect_whose_edit_failed_is_readable",
      "sig": "def test_a_sound_effect_whose_edit_failed_is_readable(self)",
-     "start": 190
+     "start": 260
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 200,
+     "end": 270,
      "kind": "test",
      "name": "test_lettering_left_as_drawn_is_readable_on_a_mirrored_page",
      "qual": "RenderTests.test_lettering_left_as_drawn_is_readable_on_a_mirrored_page",
      "sig": "def test_lettering_left_as_drawn_is_readable_on_a_mirrored_page(self)",
-     "start": 198
+     "start": 268
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 206,
+     "end": 276,
      "kind": "test",
      "name": "test_no_patch_where_it_would_show",
      "qual": "RenderTests.test_no_patch_where_it_would_show",
      "sig": "def test_no_patch_where_it_would_show(self)",
-     "start": 202
+     "start": 272
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 213,
+     "end": 283,
      "kind": "test",
      "name": "test_a_japanese_footnote_gives_the_meaning",
      "qual": "RenderTests.test_a_japanese_footnote_gives_the_meaning",
      "sig": "def test_a_japanese_footnote_gives_the_meaning(self)",
-     "start": 208
+     "start": 278
     },
     {
      "bases": [
@@ -49174,21 +49340,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 234,
+     "end": 304,
      "kind": "class",
      "name": "ShortenTests",
      "qual": "ShortenTests",
-     "start": 216
+     "start": 286
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 234,
+     "end": 304,
      "kind": "test",
      "name": "test_a_rewrite_that_loses_the_line_is_refused",
      "qual": "ShortenTests.test_a_rewrite_that_loses_the_line_is_refused",
      "sig": "def test_a_rewrite_that_loses_the_line_is_refused(self)",
-     "start": 218
+     "start": 288
     },
     {
      "bases": [
@@ -49196,101 +49362,101 @@
      ],
      "decorators": [],
      "doc": "Four pages; a finished page is saved and never made (or paid for) again.",
-     "end": 326,
+     "end": 396,
      "kind": "class",
      "name": "IncrementalTests",
      "qual": "IncrementalTests",
-     "start": 237
+     "start": 307
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 243,
+     "end": 313,
      "kind": "method",
      "name": "setUp",
      "qual": "IncrementalTests.setUp",
      "sig": "def setUp(self)",
-     "start": 240
+     "start": 310
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 248,
+     "end": 318,
      "kind": "method",
      "name": "go",
      "qual": "IncrementalTests.go",
      "sig": "def go(self, model, budget_usd=5.0, **extra)",
-     "start": 245
+     "start": 315
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 265,
+     "end": 335,
      "kind": "test",
      "name": "test_one_failed_page_is_repeated_alone",
      "qual": "IncrementalTests.test_one_failed_page_is_repeated_alone",
      "sig": "def test_one_failed_page_is_repeated_alone(self)",
-     "start": 250
+     "start": 320
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 275,
+     "end": 345,
      "kind": "test",
      "name": "test_pause_and_resume_repeat_no_call",
      "qual": "IncrementalTests.test_pause_and_resume_repeat_no_call",
      "sig": "def test_pause_and_resume_repeat_no_call(self)",
-     "start": 267
+     "start": 337
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 283,
+     "end": 353,
      "kind": "test",
      "name": "test_stop_while_the_next_page_is_read_pays_for_it_once",
      "qual": "IncrementalTests.test_stop_while_the_next_page_is_read_pays_for_it_once",
      "sig": "def test_stop_while_the_next_page_is_read_pays_for_it_once(self)",
-     "start": 277
+     "start": 347
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 300,
+     "end": 370,
      "kind": "test",
      "name": "test_the_next_page_is_read_while_this_one_is_translated",
      "qual": "IncrementalTests.test_the_next_page_is_read_while_this_one_is_translated",
      "sig": "def test_the_next_page_is_read_while_this_one_is_translated(self)",
-     "start": 285
+     "start": 355
     },
     {
      "decorators": [],
      "doc": "A translation that raises while the next page is read must not declare that call lost.",
-     "end": 319,
+     "end": 389,
      "kind": "test",
      "name": "test_a_failure_does_not_drop_the_call_of_the_page_being_read",
      "qual": "IncrementalTests.test_a_failure_does_not_drop_the_call_of_the_page_being_read",
      "sig": "def test_a_failure_does_not_drop_the_call_of_the_page_being_read(self)",
-     "start": 302
+     "start": 372
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 326,
+     "end": 396,
      "kind": "test",
      "name": "test_the_budget_ends_the_run_and_a_higher_one_goes_on",
      "qual": "IncrementalTests.test_the_budget_ends_the_run_and_a_higher_one_goes_on",
      "sig": "def test_the_budget_ends_the_run_and_a_higher_one_goes_on(self)",
-     "start": 321
+     "start": 391
     },
     {
      "decorators": [],
      "doc": "The classes built on ConfiguredTests add tests; those they inherit run in its own module.",
-     "end": 335,
+     "end": 405,
      "kind": "function",
      "name": "load_tests",
      "qual": "load_tests",
      "sig": "def load_tests(loader, tests, pattern)",
-     "start": 329
+     "start": 399
     }
    ],
    "syspath": []
@@ -75355,10 +75521,25 @@
     {
      "candidates": [],
      "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 31,
+     "module": "reportlab.pdfgen",
+     "names": [
+      "canvas"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "reportlab"
+    },
+    {
+     "candidates": [],
+     "form": "from",
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 68,
+     "line": 101,
      "module": "scholarly_translation.translate.document_draft",
      "names": [
       "structure_from_document"
@@ -75375,7 +75556,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 80,
+     "line": 113,
      "module": "pdfplumber.page",
      "names": [
       "Page"
@@ -75390,7 +75571,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 81,
+     "line": 114,
      "module": "scholarly_translation.sources",
      "names": [
       "pdf_extract"
@@ -75407,7 +75588,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 94,
+     "line": 127,
      "module": "",
      "names": [
       "copy"
@@ -75422,7 +75603,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 109,
+     "line": 142,
      "module": "reportlab.pdfgen",
      "names": [
       "canvas"
@@ -75437,7 +75618,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 110,
+     "line": 143,
      "module": "reportlab.lib.pdfencrypt",
      "names": [
       "StandardEncryption"
@@ -75452,7 +75633,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 207,
+     "line": 240,
      "module": "",
      "names": [
       "hashlib"
@@ -75479,51 +75660,41 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 75,
+     "end": 59,
      "kind": "class",
-     "name": "TwoColumnPageTests",
-     "qual": "TwoColumnPageTests",
+     "name": "DropCapTests",
+     "qual": "DropCapTests",
      "start": 29
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 38,
+     "end": 45,
      "kind": "method",
      "name": "_texts",
-     "qual": "TwoColumnPageTests._texts",
-     "sig": "def _texts(self, rows, rules=())",
-     "start": 34
+     "qual": "DropCapTests._texts",
+     "sig": "def _texts(self, letter, beside, size=40, down=128)",
+     "start": 30
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 45,
+     "end": 55,
      "kind": "test",
-     "name": "test_columns_are_read_one_after_the_other",
-     "qual": "TwoColumnPageTests.test_columns_are_read_one_after_the_other",
-     "sig": "def test_columns_are_read_one_after_the_other(self)",
-     "start": 40
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 65,
-     "kind": "test",
-     "name": "test_other_pages_stay_as_extracted",
-     "qual": "TwoColumnPageTests.test_other_pages_stay_as_extracted",
-     "sig": "def test_other_pages_stay_as_extracted(self)",
+     "name": "test_an_enlarged_first_letter_opens_its_word",
+     "qual": "DropCapTests.test_an_enlarged_first_letter_opens_its_word",
+     "sig": "def test_an_enlarged_first_letter_opens_its_word(self)",
      "start": 47
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 75,
+     "end": 59,
      "kind": "test",
-     "name": "test_the_second_column_keeps_its_own_paragraphs",
-     "qual": "TwoColumnPageTests.test_the_second_column_keeps_its_own_paragraphs",
-     "sig": "def test_the_second_column_keeps_its_own_paragraphs(self)",
-     "start": 67
+     "name": "test_other_single_letters_stay_lines_of_their_own",
+     "qual": "DropCapTests.test_other_single_letters_stay_lines_of_their_own",
+     "sig": "def test_other_single_letters_stay_lines_of_their_own(self)",
+     "start": 57
     },
     {
      "bases": [
@@ -75531,201 +75702,253 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 329,
+     "end": 108,
      "kind": "class",
-     "name": "ExtractPdfTests",
-     "qual": "ExtractPdfTests",
-     "start": 78
+     "name": "TwoColumnPageTests",
+     "qual": "TwoColumnPageTests",
+     "start": 62
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 88,
+     "end": 71,
+     "kind": "method",
+     "name": "_texts",
+     "qual": "TwoColumnPageTests._texts",
+     "sig": "def _texts(self, rows, rules=())",
+     "start": 67
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 78,
+     "kind": "test",
+     "name": "test_columns_are_read_one_after_the_other",
+     "qual": "TwoColumnPageTests.test_columns_are_read_one_after_the_other",
+     "sig": "def test_columns_are_read_one_after_the_other(self)",
+     "start": 73
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 98,
+     "kind": "test",
+     "name": "test_other_pages_stay_as_extracted",
+     "qual": "TwoColumnPageTests.test_other_pages_stay_as_extracted",
+     "sig": "def test_other_pages_stay_as_extracted(self)",
+     "start": 80
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 108,
+     "kind": "test",
+     "name": "test_the_second_column_keeps_its_own_paragraphs",
+     "qual": "TwoColumnPageTests.test_the_second_column_keeps_its_own_paragraphs",
+     "sig": "def test_the_second_column_keeps_its_own_paragraphs(self)",
+     "start": 100
+    },
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 362,
+     "kind": "class",
+     "name": "ExtractPdfTests",
+     "qual": "ExtractPdfTests",
+     "start": 111
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 121,
      "kind": "test",
      "name": "test_each_page_is_released_before_the_next_is_read",
      "qual": "ExtractPdfTests.test_each_page_is_released_before_the_next_is_read",
      "sig": "def test_each_page_is_released_before_the_next_is_read(self)",
-     "start": 79
+     "start": 112
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 101,
+     "end": 134,
      "kind": "test",
      "name": "test_schema_3_pdf_requires_geometry_and_source_text",
      "qual": "ExtractPdfTests.test_schema_3_pdf_requires_geometry_and_source_text",
      "sig": "def test_schema_3_pdf_requires_geometry_and_source_text(self)",
-     "start": 90
+     "start": 123
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 106,
+     "end": 139,
      "kind": "test",
      "name": "test_nonpositive_and_nonfinite_geometry_rejected",
      "qual": "ExtractPdfTests.test_nonpositive_and_nonfinite_geometry_rejected",
      "sig": "def test_nonpositive_and_nonfinite_geometry_rejected(self)",
-     "start": 103
+     "start": 136
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 118,
+     "end": 151,
      "kind": "test",
      "name": "test_encrypted_pdf_fails_without_password_disclosure",
      "qual": "ExtractPdfTests.test_encrypted_pdf_fails_without_password_disclosure",
      "sig": "def test_encrypted_pdf_fails_without_password_disclosure(self)",
-     "start": 108
+     "start": 141
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 123,
+     "end": 156,
      "kind": "method",
      "name": "_fixture",
      "qual": "ExtractPdfTests._fixture",
      "sig": "def _fixture(self, tmp_dir: Path) -> Path",
-     "start": 120
+     "start": 153
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 155,
+     "end": 188,
      "kind": "test",
      "name": "test_extract_two_pages_reading_order_and_content",
      "qual": "ExtractPdfTests.test_extract_two_pages_reading_order_and_content",
      "sig": "def test_extract_two_pages_reading_order_and_content(self)",
-     "start": 125
+     "start": 158
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 174,
+     "end": 207,
      "kind": "test",
      "name": "test_spans_and_bboxes",
      "qual": "ExtractPdfTests.test_spans_and_bboxes",
      "sig": "def test_spans_and_bboxes(self)",
-     "start": 157
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 191,
-     "kind": "test",
-     "name": "test_stable_ids_on_repeat_and_relocation",
-     "qual": "ExtractPdfTests.test_stable_ids_on_repeat_and_relocation",
-     "sig": "def test_stable_ids_on_repeat_and_relocation(self)",
-     "start": 176
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 204,
-     "kind": "test",
-     "name": "test_ids_change_with_bytes_or_version",
-     "qual": "ExtractPdfTests.test_ids_change_with_bytes_or_version",
-     "sig": "def test_ids_change_with_bytes_or_version(self)",
-     "start": 193
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 213,
-     "kind": "test",
-     "name": "test_measured_hash_matches_file",
-     "qual": "ExtractPdfTests.test_measured_hash_matches_file",
-     "sig": "def test_measured_hash_matches_file(self)",
-     "start": 206
+     "start": 190
     },
     {
      "decorators": [],
      "doc": "",
      "end": 224,
      "kind": "test",
-     "name": "test_blank_page_flagged_needs_ocr",
-     "qual": "ExtractPdfTests.test_blank_page_flagged_needs_ocr",
-     "sig": "def test_blank_page_flagged_needs_ocr(self)",
-     "start": 215
+     "name": "test_stable_ids_on_repeat_and_relocation",
+     "qual": "ExtractPdfTests.test_stable_ids_on_repeat_and_relocation",
+     "sig": "def test_stable_ids_on_repeat_and_relocation(self)",
+     "start": 209
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 234,
+     "end": 237,
      "kind": "test",
-     "name": "test_persist_and_reload_roundtrip",
-     "qual": "ExtractPdfTests.test_persist_and_reload_roundtrip",
-     "sig": "def test_persist_and_reload_roundtrip(self)",
+     "name": "test_ids_change_with_bytes_or_version",
+     "qual": "ExtractPdfTests.test_ids_change_with_bytes_or_version",
+     "sig": "def test_ids_change_with_bytes_or_version(self)",
      "start": 226
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 264,
+     "end": 246,
+     "kind": "test",
+     "name": "test_measured_hash_matches_file",
+     "qual": "ExtractPdfTests.test_measured_hash_matches_file",
+     "sig": "def test_measured_hash_matches_file(self)",
+     "start": 239
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 257,
+     "kind": "test",
+     "name": "test_blank_page_flagged_needs_ocr",
+     "qual": "ExtractPdfTests.test_blank_page_flagged_needs_ocr",
+     "sig": "def test_blank_page_flagged_needs_ocr(self)",
+     "start": 248
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 267,
+     "kind": "test",
+     "name": "test_persist_and_reload_roundtrip",
+     "qual": "ExtractPdfTests.test_persist_and_reload_roundtrip",
+     "sig": "def test_persist_and_reload_roundtrip(self)",
+     "start": 259
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 297,
      "kind": "test",
      "name": "test_legacy_schema_1_and_2_still_readable",
      "qual": "ExtractPdfTests.test_legacy_schema_1_and_2_still_readable",
      "sig": "def test_legacy_schema_1_and_2_still_readable(self)",
-     "start": 236
+     "start": 269
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 268,
+     "end": 301,
      "kind": "test",
      "name": "test_missing_pdf_raises_extraction_error",
      "qual": "ExtractPdfTests.test_missing_pdf_raises_extraction_error",
      "sig": "def test_missing_pdf_raises_extraction_error(self)",
-     "start": 266
+     "start": 299
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 275,
+     "end": 308,
      "kind": "test",
      "name": "test_empty_file_raises_extraction_error",
      "qual": "ExtractPdfTests.test_empty_file_raises_extraction_error",
      "sig": "def test_empty_file_raises_extraction_error(self)",
-     "start": 270
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 282,
-     "kind": "test",
-     "name": "test_corrupt_pdf_raises_extraction_error",
-     "qual": "ExtractPdfTests.test_corrupt_pdf_raises_extraction_error",
-     "sig": "def test_corrupt_pdf_raises_extraction_error(self)",
-     "start": 277
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 294,
-     "kind": "test",
-     "name": "test_invalid_bbox_raises_record_validation_error",
-     "qual": "ExtractPdfTests.test_invalid_bbox_raises_record_validation_error",
-     "sig": "def test_invalid_bbox_raises_record_validation_error(self)",
-     "start": 284
+     "start": 303
     },
     {
      "decorators": [],
      "doc": "",
      "end": 315,
      "kind": "test",
-     "name": "test_bbox_out_of_page_bounds_raises_record_validation_error",
-     "qual": "ExtractPdfTests.test_bbox_out_of_page_bounds_raises_record_validation_error",
-     "sig": "def test_bbox_out_of_page_bounds_raises_record_validation_error(self)",
-     "start": 296
+     "name": "test_corrupt_pdf_raises_extraction_error",
+     "qual": "ExtractPdfTests.test_corrupt_pdf_raises_extraction_error",
+     "sig": "def test_corrupt_pdf_raises_extraction_error(self)",
+     "start": 310
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 329,
+     "end": 327,
+     "kind": "test",
+     "name": "test_invalid_bbox_raises_record_validation_error",
+     "qual": "ExtractPdfTests.test_invalid_bbox_raises_record_validation_error",
+     "sig": "def test_invalid_bbox_raises_record_validation_error(self)",
+     "start": 317
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 348,
+     "kind": "test",
+     "name": "test_bbox_out_of_page_bounds_raises_record_validation_error",
+     "qual": "ExtractPdfTests.test_bbox_out_of_page_bounds_raises_record_validation_error",
+     "sig": "def test_bbox_out_of_page_bounds_raises_record_validation_error(self)",
+     "start": 329
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 362,
      "kind": "test",
      "name": "test_degenerate_line_boxes_become_valid_page_evidence",
      "qual": "ExtractPdfTests.test_degenerate_line_boxes_become_valid_page_evidence",
      "sig": "def test_degenerate_line_boxes_become_valid_page_evidence(self)",
-     "start": 317
+     "start": 350
     }
    ],
    "syspath": []
@@ -76803,7 +77026,7 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 158,
+     "end": 170,
      "kind": "class",
      "name": "OcrShapeTests",
      "qual": "OcrShapeTests",
@@ -76822,12 +77045,22 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 158,
+     "end": 165,
+     "kind": "test",
+     "name": "test_a_taller_line_inside_a_note_does_not_end_the_notes",
+     "qual": "OcrShapeTests.test_a_taller_line_inside_a_note_does_not_end_the_notes",
+     "sig": "def test_a_taller_line_inside_a_note_does_not_end_the_notes(self)",
+     "start": 155
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 170,
      "kind": "test",
      "name": "test_small_lines_without_label_are_body",
      "qual": "OcrShapeTests.test_small_lines_without_label_are_body",
      "sig": "def test_small_lines_without_label_are_body(self)",
-     "start": 155
+     "start": 167
     },
     {
      "bases": [
@@ -76835,101 +77068,101 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 192,
+     "end": 204,
      "kind": "class",
      "name": "PipelineTests",
      "qual": "PipelineTests",
-     "start": 161
+     "start": 173
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 163,
+     "end": 175,
      "kind": "method",
      "name": "configuration",
      "qual": "PipelineTests.configuration",
      "sig": "def configuration(self)",
-     "start": 162
+     "start": 174
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 174,
+     "end": 186,
      "kind": "test",
      "name": "test_plan_leaves_passthrough_units_out",
      "qual": "PipelineTests.test_plan_leaves_passthrough_units_out",
      "sig": "def test_plan_leaves_passthrough_units_out(self)",
-     "start": 165
+     "start": 177
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 182,
+     "end": 194,
      "kind": "test",
      "name": "test_prompt_shows_marks_and_rules",
      "qual": "PipelineTests.test_prompt_shows_marks_and_rules",
      "sig": "def test_prompt_shows_marks_and_rules(self)",
-     "start": 176
+     "start": 188
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 192,
+     "end": 204,
      "kind": "test",
      "name": "test_parse_repairs_marks",
      "qual": "PipelineTests.test_parse_repairs_marks",
      "sig": "def test_parse_repairs_marks(self)",
-     "start": 184
+     "start": 196
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "Translates each unit to Hebrew keeping its [^n] marks; drops mark 2 once to exercise repair.",
-     "end": 220,
+     "end": 232,
      "kind": "class",
      "name": "_MarkingTranslator",
      "qual": "_MarkingTranslator",
-     "start": 195
+     "start": 207
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 198,
+     "end": 210,
      "kind": "method",
      "name": "__init__",
      "qual": "_MarkingTranslator.__init__",
      "sig": "def __init__(self)",
-     "start": 197
+     "start": 209
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 220,
+     "end": 232,
      "kind": "method",
      "name": "generate",
      "qual": "_MarkingTranslator.generate",
      "sig": "def generate(self, prompt_text, model)",
-     "start": 200
+     "start": 212
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 227,
+     "end": 239,
      "kind": "class",
      "name": "_Keeper",
      "qual": "_Keeper",
-     "start": 223
+     "start": 235
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 227,
+     "end": 239,
      "kind": "method",
      "name": "generate",
      "qual": "_Keeper.generate",
      "sig": "def generate(self, prompt_text, model)",
-     "start": 224
+     "start": 236
     },
     {
      "bases": [
@@ -76937,21 +77170,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 271,
+     "end": 283,
      "kind": "class",
      "name": "JobTests",
      "qual": "JobTests",
-     "start": 230
+     "start": 242
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 271,
+     "end": 283,
      "kind": "test",
      "name": "test_article_job_end_to_end",
      "qual": "JobTests.test_article_job_end_to_end",
      "sig": "def test_article_job_end_to_end(self)",
-     "start": 231
+     "start": 243
     },
     {
      "bases": [
@@ -76959,61 +77192,61 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 324,
+     "end": 336,
      "kind": "class",
      "name": "ExportTests",
      "qual": "ExportTests",
-     "start": 274
+     "start": 286
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 289,
+     "end": 301,
      "kind": "method",
      "name": "translations",
      "qual": "ExportTests.translations",
      "sig": "def translations(self, body_words=12, note_words=8, note_tail='')",
-     "start": 275
+     "start": 287
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 295,
+     "end": 307,
      "kind": "method",
      "name": "pages",
      "qual": "ExportTests.pages",
      "sig": "def pages(self, content)",
-     "start": 291
+     "start": 303
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 309,
+     "end": 321,
      "kind": "test",
      "name": "test_each_note_on_the_page_of_its_mark",
      "qual": "ExportTests.test_each_note_on_the_page_of_its_mark",
      "sig": "def test_each_note_on_the_page_of_its_mark(self)",
-     "start": 297
+     "start": 309
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 316,
+     "end": 328,
      "kind": "test",
      "name": "test_long_note_continues_on_next_page",
      "qual": "ExportTests.test_long_note_continues_on_next_page",
      "sig": "def test_long_note_continues_on_next_page(self)",
-     "start": 311
+     "start": 323
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 324,
+     "end": 336,
      "kind": "test",
      "name": "test_html_links_marks_and_notes",
      "qual": "ExportTests.test_html_links_marks_and_notes",
      "sig": "def test_html_links_marks_and_notes(self)",
-     "start": 318
+     "start": 330
     }
    ],
    "syspath": [
@@ -100227,5 +100460,5 @@
    "invokes": []
   }
  },
- "sources_digest": "06f4f10b44df52854ec740312846290a491e3cdd8d49cff5bd4139568da448fe"
+ "sources_digest": "faaf2784b4a4ed8162dd31b4783f7d70784971792eb2a38931d7548dc8754722"
 }

@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/comics/typeset.py](../../../../../scholarly_translation/comics/typeset.py)
 - Kind: python
-- Lines: 560
+- Lines: 596
 
 ## Module docstring
 
@@ -16,7 +16,7 @@
 - `from ..core import target_languages` -> [scholarly_translation/core/target_languages.py](../core/target_languages.py.md) (line 19, via relative)
 - `from ..export.common import reorder_bidi_line` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 20, via relative)
 - `from .detect import _label, _otsu, _runs` -> [scholarly_translation/comics/detect.py](detect.py.md) (line 379, via relative) (inside a function)
-- `from .detect import MAX_DARK, _label, _otsu, _runs` -> [scholarly_translation/comics/detect.py](detect.py.md) (line 409, via relative) (inside a function)
+- `from .detect import MAX_DARK, _label, _otsu, _runs` -> [scholarly_translation/comics/detect.py](detect.py.md) (line 449, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -90,8 +90,9 @@
 - **function `capacity`** [L351-365]: `def capacity(region, font_path, rtl, page_height) -> int` - Approximate characters that fit at a comfortable size (a length hint for the prompt).
 - **function `_luminance`** [L370-371]: `def _luminance(color)`
 - **function `_erase_ink`** [L374-401]: `def _erase_ink(image, region)` - Erase only the lettering's ink: dark components inside the lettering box (grown a few
-- **function `_erase_balloon`** [L404-475]: `def _erase_balloon(image, region, protected=())` - Erase ALL lettering inside the balloon's free light area, whether or not it was part of
-- **function `trim_to_ink`** [L478-513]: `def trim_to_ink(region, erased, key='interior', band=None)` - Cut a region's text area (``key``) to pixels free of drawn lines in ``erased`` (the page
-- **function `erase_balloons`** [L516-526]: `def erase_balloons(image, regions)` - Erase every balloon's lettering in place (independent of the translation). Lettering
-- **function `render_page`** [L529-560]: `def render_page(image, regions, erase=True) -> Image.Image` - Erase the source lettering and draw the translations on a copy of ``image``
+- **function `_drop_punctuation`** [L404-441]: `def _drop_punctuation(line_height, dark, stats, own, outside, keep)` - Take out of ``outside`` the punctuation of the words ``own``: a full stop under a column of
+- **function `_erase_balloon`** [L444-511]: `def _erase_balloon(image, region, protected=())` - Erase ALL lettering inside the balloon's free light area, whether or not it was part of
+- **function `trim_to_ink`** [L514-549]: `def trim_to_ink(region, erased, key='interior', band=None)` - Cut a region's text area (``key``) to pixels free of drawn lines in ``erased`` (the page
+- **function `erase_balloons`** [L552-562]: `def erase_balloons(image, regions)` - Erase every balloon's lettering in place (independent of the translation). Lettering
+- **function `render_page`** [L565-596]: `def render_page(image, regions, erase=True) -> Image.Image` - Erase the source lettering and draw the translations on a copy of ``image``
 

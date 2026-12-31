@@ -2,7 +2,7 @@
 
 - Source: [tests/comics/test_comic_logic.py](../../../../../tests/comics/test_comic_logic.py)
 - Kind: python
-- Lines: 339
+- Lines: 409
 
 ## Module docstring
 
@@ -76,23 +76,32 @@
 - **test `RegionTests.test_a_small_balloon_inside_a_captions_box_keeps_its_words`** [L147-153]: `def test_a_small_balloon_inside_a_captions_box_keeps_its_words(self)`
 - **test `RegionTests.test_wordless_lettering_is_neither_translated_nor_reviewed`** [L155-161]: `def test_wordless_lettering_is_neither_translated_nor_reviewed(self)`
 - **test `RegionTests.test_small_punctuation_near_the_words_is_erased`** [L163-175]: `def test_small_punctuation_near_the_words_is_erased(self)`
-- **class `RenderTests(unittest.TestCase)`** [L178-213]
-- **method `RenderTests.page`** [L179-184]: `def page(self)`
-- **method `RenderTests.render`** [L186-188]: `def render(self, item, editor=None)`
-- **test `RenderTests.test_a_sound_effect_whose_edit_failed_is_readable`** [L190-196]: `def test_a_sound_effect_whose_edit_failed_is_readable(self)`
-- **test `RenderTests.test_lettering_left_as_drawn_is_readable_on_a_mirrored_page`** [L198-200]: `def test_lettering_left_as_drawn_is_readable_on_a_mirrored_page(self)`
-- **test `RenderTests.test_no_patch_where_it_would_show`** [L202-206]: `def test_no_patch_where_it_would_show(self)`
-- **test `RenderTests.test_a_japanese_footnote_gives_the_meaning`** [L208-213]: `def test_a_japanese_footnote_gives_the_meaning(self)`
-- **class `ShortenTests(ConfiguredTests)`** [L216-234]
-- **test `ShortenTests.test_a_rewrite_that_loses_the_line_is_refused`** [L218-234]: `def test_a_rewrite_that_loses_the_line_is_refused(self)`
-- **class `IncrementalTests(ConfiguredTests)`** [L237-326] - Four pages; a finished page is saved and never made (or paid for) again.
-- **method `IncrementalTests.setUp`** [L240-243]: `def setUp(self)`
-- **method `IncrementalTests.go`** [L245-248]: `def go(self, model, budget_usd=5.0, **extra)`
-- **test `IncrementalTests.test_one_failed_page_is_repeated_alone`** [L250-265]: `def test_one_failed_page_is_repeated_alone(self)`
-- **test `IncrementalTests.test_pause_and_resume_repeat_no_call`** [L267-275]: `def test_pause_and_resume_repeat_no_call(self)`
-- **test `IncrementalTests.test_stop_while_the_next_page_is_read_pays_for_it_once`** [L277-283]: `def test_stop_while_the_next_page_is_read_pays_for_it_once(self)`
-- **test `IncrementalTests.test_the_next_page_is_read_while_this_one_is_translated`** [L285-300]: `def test_the_next_page_is_read_while_this_one_is_translated(self)`
-- **test `IncrementalTests.test_a_failure_does_not_drop_the_call_of_the_page_being_read`** [L302-319]: `def test_a_failure_does_not_drop_the_call_of_the_page_being_read(self)` - A translation that raises while the next page is read must not declare that call lost.
-- **test `IncrementalTests.test_the_budget_ends_the_run_and_a_higher_one_goes_on`** [L321-326]: `def test_the_budget_ends_the_run_and_a_higher_one_goes_on(self)`
-- **function `load_tests`** [L329-335]: `def load_tests(loader, tests, pattern)` - The classes built on ConfiguredTests add tests; those they inherit run in its own module.
+- **function `letters`** [L178-181]: `def letters(draw, *boxes)` - Letters of a manga column: a frame with a stroke in it for each box.
+- **class `MangaTests(unittest.TestCase)`** [L184-245] - Defects found on real Japanese pages: lettering in columns, strokes of very uneven size.
+- **method `MangaTests.balloon`** [L187-191]: `def balloon(self)`
+- **method `MangaTests.dark`** [L193-194]: `def dark(self, image, box)`
+- **test `MangaTests.test_a_letter_of_flat_strokes_is_lettering_and_a_speck_is_not`** [L196-198]: `def test_a_letter_of_flat_strokes_is_lettering_and_a_speck_is_not(self)`
+- **test `MangaTests.test_shading_in_the_box_does_not_hide_the_letters`** [L200-208]: `def test_shading_in_the_box_does_not_hide_the_letters(self)`
+- **test `MangaTests.test_a_tall_letter_in_the_next_column_belongs_to_the_text`** [L210-219]: `def test_a_tall_letter_in_the_next_column_belongs_to_the_text(self)`
+- **test `MangaTests.test_the_column_goes_on_past_a_letter_of_small_strokes`** [L221-227]: `def test_the_column_goes_on_past_a_letter_of_small_strokes(self)`
+- **test `MangaTests.test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays`** [L229-245]: `def test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays(self)`
+- **class `RenderTests(unittest.TestCase)`** [L248-283]
+- **method `RenderTests.page`** [L249-254]: `def page(self)`
+- **method `RenderTests.render`** [L256-258]: `def render(self, item, editor=None)`
+- **test `RenderTests.test_a_sound_effect_whose_edit_failed_is_readable`** [L260-266]: `def test_a_sound_effect_whose_edit_failed_is_readable(self)`
+- **test `RenderTests.test_lettering_left_as_drawn_is_readable_on_a_mirrored_page`** [L268-270]: `def test_lettering_left_as_drawn_is_readable_on_a_mirrored_page(self)`
+- **test `RenderTests.test_no_patch_where_it_would_show`** [L272-276]: `def test_no_patch_where_it_would_show(self)`
+- **test `RenderTests.test_a_japanese_footnote_gives_the_meaning`** [L278-283]: `def test_a_japanese_footnote_gives_the_meaning(self)`
+- **class `ShortenTests(ConfiguredTests)`** [L286-304]
+- **test `ShortenTests.test_a_rewrite_that_loses_the_line_is_refused`** [L288-304]: `def test_a_rewrite_that_loses_the_line_is_refused(self)`
+- **class `IncrementalTests(ConfiguredTests)`** [L307-396] - Four pages; a finished page is saved and never made (or paid for) again.
+- **method `IncrementalTests.setUp`** [L310-313]: `def setUp(self)`
+- **method `IncrementalTests.go`** [L315-318]: `def go(self, model, budget_usd=5.0, **extra)`
+- **test `IncrementalTests.test_one_failed_page_is_repeated_alone`** [L320-335]: `def test_one_failed_page_is_repeated_alone(self)`
+- **test `IncrementalTests.test_pause_and_resume_repeat_no_call`** [L337-345]: `def test_pause_and_resume_repeat_no_call(self)`
+- **test `IncrementalTests.test_stop_while_the_next_page_is_read_pays_for_it_once`** [L347-353]: `def test_stop_while_the_next_page_is_read_pays_for_it_once(self)`
+- **test `IncrementalTests.test_the_next_page_is_read_while_this_one_is_translated`** [L355-370]: `def test_the_next_page_is_read_while_this_one_is_translated(self)`
+- **test `IncrementalTests.test_a_failure_does_not_drop_the_call_of_the_page_being_read`** [L372-389]: `def test_a_failure_does_not_drop_the_call_of_the_page_being_read(self)` - A translation that raises while the next page is read must not declare that call lost.
+- **test `IncrementalTests.test_the_budget_ends_the_run_and_a_higher_one_goes_on`** [L391-396]: `def test_the_budget_ends_the_run_and_a_higher_one_goes_on(self)`
+- **function `load_tests`** [L399-405]: `def load_tests(loader, tests, pattern)` - The classes built on ConfiguredTests add tests; those they inherit run in its own module.
 

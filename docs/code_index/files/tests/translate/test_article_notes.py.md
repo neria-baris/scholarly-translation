@@ -2,7 +2,7 @@
 
 - Source: [tests/translate/test_article_notes.py](../../../../../tests/translate/test_article_notes.py)
 - Kind: python
-- Lines: 328
+- Lines: 340
 
 ## Module docstring
 
@@ -83,25 +83,26 @@
 - **test `MarkTests.test_repair_marks`** [L117-121]: `def test_repair_marks(self)`
 - **test `MarkTests.test_superscript_marks_keep_digit_order_in_rtl`** [L123-126]: `def test_superscript_marks_keep_digit_order_in_rtl(self)`
 - **function `_reading`** [L129-141]: `def _reading(page_id, lines, heights=None, origin='ocr')` - A resolved OCR-shaped reading: one word anchor per line, pdf_bbox geometry.
-- **class `OcrShapeTests(unittest.TestCase)`** [L144-158]
+- **class `OcrShapeTests(unittest.TestCase)`** [L144-170]
 - **test `OcrShapeTests.test_note_zone_from_ocr_word_geometry`** [L145-153]: `def test_note_zone_from_ocr_word_geometry(self)`
-- **test `OcrShapeTests.test_small_lines_without_label_are_body`** [L155-158]: `def test_small_lines_without_label_are_body(self)`
-- **class `PipelineTests(_Article)`** [L161-192]
-- **method `PipelineTests.configuration`** [L162-163]: `def configuration(self)`
-- **test `PipelineTests.test_plan_leaves_passthrough_units_out`** [L165-174]: `def test_plan_leaves_passthrough_units_out(self)`
-- **test `PipelineTests.test_prompt_shows_marks_and_rules`** [L176-182]: `def test_prompt_shows_marks_and_rules(self)`
-- **test `PipelineTests.test_parse_repairs_marks`** [L184-192]: `def test_parse_repairs_marks(self)`
-- **class `_MarkingTranslator`** [L195-220] - Translates each unit to Hebrew keeping its [^n] marks; drops mark 2 once to exercise repair.
-- **method `_MarkingTranslator.__init__`** [L197-198]: `def __init__(self)`
-- **method `_MarkingTranslator.generate`** [L200-220]: `def generate(self, prompt_text, model)`
-- **class `_Keeper`** [L223-227]
-- **method `_Keeper.generate`** [L224-227]: `def generate(self, prompt_text, model)`
-- **class `JobTests(unittest.TestCase)`** [L230-271]
-- **test `JobTests.test_article_job_end_to_end`** [L231-271]: `def test_article_job_end_to_end(self)`
-- **class `ExportTests(_Article)`** [L274-324]
-- **method `ExportTests.translations`** [L275-289]: `def translations(self, body_words=12, note_words=8, note_tail='')`
-- **method `ExportTests.pages`** [L291-295]: `def pages(self, content)`
-- **test `ExportTests.test_each_note_on_the_page_of_its_mark`** [L297-309]: `def test_each_note_on_the_page_of_its_mark(self)`
-- **test `ExportTests.test_long_note_continues_on_next_page`** [L311-316]: `def test_long_note_continues_on_next_page(self)`
-- **test `ExportTests.test_html_links_marks_and_notes`** [L318-324]: `def test_html_links_marks_and_notes(self)`
+- **test `OcrShapeTests.test_a_taller_line_inside_a_note_does_not_end_the_notes`** [L155-165]: `def test_a_taller_line_inside_a_note_does_not_end_the_notes(self)`
+- **test `OcrShapeTests.test_small_lines_without_label_are_body`** [L167-170]: `def test_small_lines_without_label_are_body(self)`
+- **class `PipelineTests(_Article)`** [L173-204]
+- **method `PipelineTests.configuration`** [L174-175]: `def configuration(self)`
+- **test `PipelineTests.test_plan_leaves_passthrough_units_out`** [L177-186]: `def test_plan_leaves_passthrough_units_out(self)`
+- **test `PipelineTests.test_prompt_shows_marks_and_rules`** [L188-194]: `def test_prompt_shows_marks_and_rules(self)`
+- **test `PipelineTests.test_parse_repairs_marks`** [L196-204]: `def test_parse_repairs_marks(self)`
+- **class `_MarkingTranslator`** [L207-232] - Translates each unit to Hebrew keeping its [^n] marks; drops mark 2 once to exercise repair.
+- **method `_MarkingTranslator.__init__`** [L209-210]: `def __init__(self)`
+- **method `_MarkingTranslator.generate`** [L212-232]: `def generate(self, prompt_text, model)`
+- **class `_Keeper`** [L235-239]
+- **method `_Keeper.generate`** [L236-239]: `def generate(self, prompt_text, model)`
+- **class `JobTests(unittest.TestCase)`** [L242-283]
+- **test `JobTests.test_article_job_end_to_end`** [L243-283]: `def test_article_job_end_to_end(self)`
+- **class `ExportTests(_Article)`** [L286-336]
+- **method `ExportTests.translations`** [L287-301]: `def translations(self, body_words=12, note_words=8, note_tail='')`
+- **method `ExportTests.pages`** [L303-307]: `def pages(self, content)`
+- **test `ExportTests.test_each_note_on_the_page_of_its_mark`** [L309-321]: `def test_each_note_on_the_page_of_its_mark(self)`
+- **test `ExportTests.test_long_note_continues_on_next_page`** [L323-328]: `def test_long_note_continues_on_next_page(self)`
+- **test `ExportTests.test_html_links_marks_and_notes`** [L330-336]: `def test_html_links_marks_and_notes(self)`
 
