@@ -6,7 +6,7 @@
   "dynamic imports, internal": 0,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 571,
-  "functions and methods (incl. tests)": 4157,
+  "functions and methods (incl. tests)": 4159,
   "import cycles (strongly connected components)": 4,
   "import statements, external": 153,
   "import statements, internal ambiguous": 40,
@@ -4197,7 +4197,7 @@
    "tests/sources/test_ocr.py",
    "scholarly_translation/sources/pdf_extract.py",
    "import",
-   12
+   13
   ],
   [
    "tests/sources/test_ocr.py",
@@ -4209,13 +4209,13 @@
    "tests/sources/test_ocr.py",
    "scholarly_translation/sources/scanned_ocr.py",
    "import",
-   13
+   14
   ],
   [
    "tests/sources/test_ocr.py",
    "tests/ocr_fixture.py",
    "import",
-   15
+   16
   ],
   [
    "tests/sources/test_pdf_extract.py",
@@ -5968,9 +5968,9 @@
   },
   "audit/contracts/manga_and_french_article.md": {
    "kind": "markdown",
-   "lines": 56,
+   "lines": 58,
    "purpose": "MANGA and FRENCH-ARTICLE (2026-12-31)",
-   "sha256": "63935657d3f12d269d10c15a579fc2386a1d3c8062974f78d6331a74f752ff81"
+   "sha256": "2b67c47a59880cfaecba58bfb4698af61d4f59d13d7f174517cd1931a7204177"
   },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
@@ -6234,7 +6234,7 @@
    "kind": "markdown",
    "lines": 766,
    "purpose": "Gate 0 | historical 2026-09-29 (time unknown) | imported 2026-09-29T09:24:51.806127+00:00",
-   "sha256": "cb082ef6b1f86b41ff76cc921b4cd4b6a5b746f1679088966901bd69bb939bfc"
+   "sha256": "cd4d69cf78077fc7a079f0ee856a317d87a0c0059b9eb28f61ec7d100fdc4e2e"
   },
   "audit/model_calls.jsonl": {
    "kind": "jsonl",
@@ -7750,9 +7750,9 @@
   },
   "scholarly_translation/sources/ocr.py": {
    "kind": "python",
-   "lines": 400,
+   "lines": 404,
    "purpose": "Local Tesseract OCR fallback for image-only or failed-text pages.",
-   "sha256": "94fcbd3dc7b1996e6abfa3301a620a9dc8e4ad71e36a9b7f88d1935587923610"
+   "sha256": "c4cf104be2d7eba625854deddace8962eada16089a6b177c78b0c2675804f4f0"
   },
   "scholarly_translation/sources/pdf_extract.py": {
    "kind": "python",
@@ -8656,9 +8656,9 @@
   },
   "tests/sources/test_ocr.py": {
    "kind": "python",
-   "lines": 247,
+   "lines": 263,
    "purpose": "",
-   "sha256": "ae964fcaca592fe405452cebc2c8da4ab80910259c09331ca7bdcd5406976374"
+   "sha256": "36c03bc385f737e76756bd645c63b959e14a19634bcc821dfe42c0f0bbfa8e63"
   },
   "tests/sources/test_pdf_extract.py": {
    "kind": "python",
@@ -32431,6 +32431,7 @@
     "SCHEMA_VERSION",
     "STAGE_ID",
     "STAGE_VERSION",
+    "_AFTER_A",
     "_TSV_HEADER"
    ],
    "doc": "Local Tesseract OCR fallback for image-only or failed-text pages.",
@@ -32737,7 +32738,7 @@
     {
      "decorators": [],
      "doc": "``words`` with each enlarged first letter joined to the word it opens. The letter is read by",
-     "end": 232,
+     "end": 231,
      "kind": "function",
      "name": "_read_drop_caps",
      "qual": "_read_drop_caps",
@@ -32747,42 +32748,42 @@
     {
      "decorators": [],
      "doc": "Whether the letter is a word (\"A man\") and not the start of one (\"A|lthough\"). The page tells",
-     "end": 244,
+     "end": 248,
      "kind": "function",
      "name": "_stands_alone",
      "qual": "_stands_alone",
      "sig": "def _stands_alone(letter, rest, words)",
-     "start": 235
+     "start": 239
     },
     {
      "decorators": [],
      "doc": "Group words into lines by block/par/line IDs; join words with a space and",
-     "end": 287,
+     "end": 291,
      "kind": "function",
      "name": "_reconstruct_text_and_spans",
      "qual": "_reconstruct_text_and_spans",
      "sig": "def _reconstruct_text_and_spans(words, pdf_width, pdf_height, image_width, image_height)",
-     "start": 247
+     "start": 251
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 307,
+     "end": 311,
      "kind": "function",
      "name": "_error_page_result",
      "qual": "_error_page_result",
      "sig": "def _error_page_result(page, image_path, image_hash, image_width, image_height, warnings, forced, code, message)",
-     "start": 290
+     "start": 294
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 400,
+     "end": 404,
      "kind": "function",
      "name": "_ocr_page",
      "qual": "_ocr_page",
      "sig": "def _ocr_page(pdf_path, page, tess_language, tesseract_path, tessdata_dir, timeout, output_dir, forced_page_review)",
-     "start": 310
+     "start": 314
     }
    ],
    "syspath": []
@@ -75225,7 +75226,9 @@
      "names": [
       "_ocr_page",
       "_parse_tsv",
-      "_reconstruct_text_and_spans"
+      "_read_drop_caps",
+      "_reconstruct_text_and_spans",
+      "_stands_alone"
      ],
      "status": "internal",
      "targets": [
@@ -75239,7 +75242,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 12,
+     "line": 13,
      "module": "scholarly_translation.sources.pdf_extract",
      "names": [
       "extract_pdf"
@@ -75256,7 +75259,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 13,
+     "line": 14,
      "module": "scholarly_translation.sources.scanned_ocr",
      "names": [
       "ScannedOcrError"
@@ -75273,7 +75276,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 15,
+     "line": 16,
      "module": "ocr_fixture",
      "names": [
       "SENTINEL_WORD",
@@ -75297,71 +75300,71 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 60,
+     "end": 61,
      "kind": "class",
      "name": "ParseTsvTests",
      "qual": "ParseTsvTests",
-     "start": 34
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 40,
-     "kind": "test",
-     "name": "test_nonfinite_negative_and_outside_image_coordinates",
-     "qual": "ParseTsvTests.test_nonfinite_negative_and_outside_image_coordinates",
-     "sig": "def test_nonfinite_negative_and_outside_image_coordinates(self)",
      "start": 35
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 43,
+     "end": 41,
+     "kind": "test",
+     "name": "test_nonfinite_negative_and_outside_image_coordinates",
+     "qual": "ParseTsvTests.test_nonfinite_negative_and_outside_image_coordinates",
+     "sig": "def test_nonfinite_negative_and_outside_image_coordinates(self)",
+     "start": 36
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 44,
      "kind": "test",
      "name": "test_parses_word_level_rows_only",
      "qual": "ParseTsvTests.test_parses_word_level_rows_only",
      "sig": "def test_parses_word_level_rows_only(self)",
-     "start": 41
+     "start": 42
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 48,
+     "end": 49,
      "kind": "test",
      "name": "test_rejects_out_of_range_confidence",
      "qual": "ParseTsvTests.test_rejects_out_of_range_confidence",
      "sig": "def test_rejects_out_of_range_confidence(self)",
-     "start": 45
+     "start": 46
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 52,
+     "end": 53,
      "kind": "test",
      "name": "test_rejects_malformed_header",
      "qual": "ParseTsvTests.test_rejects_malformed_header",
      "sig": "def test_rejects_malformed_header(self)",
-     "start": 50
+     "start": 51
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 56,
+     "end": 57,
      "kind": "test",
      "name": "test_rejects_malformed_row",
      "qual": "ParseTsvTests.test_rejects_malformed_row",
      "sig": "def test_rejects_malformed_row(self)",
-     "start": 54
+     "start": 55
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 60,
+     "end": 61,
      "kind": "test",
      "name": "test_empty_output_raises",
      "qual": "ParseTsvTests.test_empty_output_raises",
      "sig": "def test_empty_output_raises(self)",
-     "start": 58
+     "start": 59
     },
     {
      "bases": [
@@ -75369,21 +75372,21 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 74,
+     "end": 75,
      "kind": "class",
      "name": "ReconstructionTests",
      "qual": "ReconstructionTests",
-     "start": 63
+     "start": 64
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 74,
+     "end": 75,
      "kind": "test",
      "name": "test_line_breaks_from_block_par_line_ids_and_exact_offsets",
      "qual": "ReconstructionTests.test_line_breaks_from_block_par_line_ids_and_exact_offsets",
      "sig": "def test_line_breaks_from_block_par_line_ids_and_exact_offsets(self)",
-     "start": 64
+     "start": 65
     },
     {
      "bases": [
@@ -75391,31 +75394,31 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 101,
+     "end": 102,
      "kind": "class",
      "name": "SelectionTests",
      "qual": "SelectionTests",
-     "start": 77
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 86,
-     "kind": "test",
-     "name": "test_unsupported_language_raises_before_work",
-     "qual": "SelectionTests.test_unsupported_language_raises_before_work",
-     "sig": "def test_unsupported_language_raises_before_work(self)",
      "start": 78
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 101,
+     "end": 87,
+     "kind": "test",
+     "name": "test_unsupported_language_raises_before_work",
+     "qual": "SelectionTests.test_unsupported_language_raises_before_work",
+     "sig": "def test_unsupported_language_raises_before_work(self)",
+     "start": 79
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 102,
      "kind": "test",
      "name": "test_digital_page_is_skipped_and_image_page_is_read",
      "qual": "SelectionTests.test_digital_page_is_skipped_and_image_page_is_read",
      "sig": "def test_digital_page_is_skipped_and_image_page_is_read(self)",
-     "start": 88
+     "start": 89
     },
     {
      "bases": [
@@ -75423,81 +75426,81 @@
      ],
      "decorators": [],
      "doc": "",
-     "end": 174,
+     "end": 175,
      "kind": "class",
      "name": "FakeEngineOutcomeTests",
      "qual": "FakeEngineOutcomeTests",
-     "start": 104
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 109,
-     "kind": "method",
-     "name": "_single_image_document",
-     "qual": "FakeEngineOutcomeTests._single_image_document",
-     "sig": "def _single_image_document(self, tmp_path: Path)",
      "start": 105
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 124,
+     "end": 110,
+     "kind": "method",
+     "name": "_single_image_document",
+     "qual": "FakeEngineOutcomeTests._single_image_document",
+     "sig": "def _single_image_document(self, tmp_path: Path)",
+     "start": 106
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 125,
      "kind": "test",
      "name": "test_success_produces_words_and_needs_human_status",
      "qual": "FakeEngineOutcomeTests.test_success_produces_words_and_needs_human_status",
      "sig": "def test_success_produces_words_and_needs_human_status(self)",
-     "start": 111
+     "start": 112
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 132,
+     "end": 133,
      "kind": "test",
      "name": "test_low_confidence_flagged",
      "qual": "FakeEngineOutcomeTests.test_low_confidence_flagged",
      "sig": "def test_low_confidence_flagged(self)",
-     "start": 126
+     "start": 127
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 146,
+     "end": 147,
      "kind": "test",
      "name": "test_failure_needs_human_without_private_stderr_leak",
      "qual": "FakeEngineOutcomeTests.test_failure_needs_human_without_private_stderr_leak",
      "sig": "def test_failure_needs_human_without_private_stderr_leak(self)",
-     "start": 134
+     "start": 135
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 157,
+     "end": 158,
      "kind": "test",
      "name": "test_timeout_needs_human",
      "qual": "FakeEngineOutcomeTests.test_timeout_needs_human",
      "sig": "def test_timeout_needs_human(self)",
-     "start": 148
+     "start": 149
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 166,
+     "end": 167,
      "kind": "test",
      "name": "test_malformed_output_needs_human",
      "qual": "FakeEngineOutcomeTests.test_malformed_output_needs_human",
      "sig": "def test_malformed_output_needs_human(self)",
-     "start": 159
+     "start": 160
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 174,
+     "end": 175,
      "kind": "test",
      "name": "test_engine_unavailable_needs_human",
      "qual": "FakeEngineOutcomeTests.test_engine_unavailable_needs_human",
      "sig": "def test_engine_unavailable_needs_human(self)",
-     "start": 168
+     "start": 169
     },
     {
      "bases": [
@@ -75507,41 +75510,61 @@
       "unittest.skipUnless(scanned_ocr.find_tesseract(), 'no Tesseract engine')"
      ],
      "doc": "A page whose first paragraph opens with an enlarged letter, read by the real engine.",
-     "end": 208,
+     "end": 224,
      "kind": "class",
      "name": "DropCapTests",
      "qual": "DropCapTests",
-     "start": 178
+     "start": 179
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 201,
+     "end": 202,
      "kind": "method",
      "name": "read",
      "qual": "DropCapTests.read",
      "sig": "def read(self, letter, first, framed=False)",
-     "start": 183
+     "start": 184
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 205,
+     "end": 206,
      "kind": "test",
      "name": "test_the_letter_joins_its_word",
      "qual": "DropCapTests.test_the_letter_joins_its_word",
      "sig": "def test_the_letter_joins_its_word(self)",
-     "start": 203
+     "start": 204
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 208,
+     "end": 212,
+     "kind": "test",
+     "name": "test_a_letter_that_is_a_word_keeps_its_space",
+     "qual": "DropCapTests.test_a_letter_that_is_a_word_keeps_its_space",
+     "sig": "def test_a_letter_that_is_a_word_keeps_its_space(self)",
+     "start": 208
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 221,
+     "kind": "test",
+     "name": "test_a_letter_without_a_place_changes_nothing",
+     "qual": "DropCapTests.test_a_letter_without_a_place_changes_nothing",
+     "sig": "def test_a_letter_without_a_place_changes_nothing(self)",
+     "start": 214
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 224,
      "kind": "test",
      "name": "test_no_letter_is_made_of_a_frame",
      "qual": "DropCapTests.test_no_letter_is_made_of_a_frame",
      "sig": "def test_no_letter_is_made_of_a_frame(self)",
-     "start": 207
+     "start": 223
     },
     {
      "bases": [
@@ -75551,33 +75574,33 @@
       "unittest.skipUnless(Path(REAL_TESSERACT_PATH).is_file(), 'local Tesseract engine not installed')"
      ],
      "doc": "",
-     "end": 243,
+     "end": 259,
      "kind": "class",
      "name": "RealEngineTests",
      "qual": "RealEngineTests",
-     "start": 212
+     "start": 228
     },
     {
      "decorators": [
       "unittest.skipUnless(Path('cache/ocr/tessdata/eng.traineddata').is_file(), 'optional best weights not installed')"
      ],
      "doc": "",
-     "end": 228,
+     "end": 244,
      "kind": "test",
      "name": "test_standalone_language_directory_produces_tsv_and_provenance",
      "qual": "RealEngineTests.test_standalone_language_directory_produces_tsv_and_provenance",
      "sig": "def test_standalone_language_directory_produces_tsv_and_provenance(self)",
-     "start": 214
+     "start": 230
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 243,
+     "end": 259,
      "kind": "test",
      "name": "test_clear_page_recognized_blurred_page_stays_needs_human",
      "qual": "RealEngineTests.test_clear_page_recognized_blurred_page_stays_needs_human",
      "sig": "def test_clear_page_recognized_blurred_page_stays_needs_human(self)",
-     "start": 230
+     "start": 246
     }
    ],
    "syspath": []
@@ -100680,5 +100703,5 @@
    "invokes": []
   }
  },
- "sources_digest": "e270326874a040de25dca20bc487f9d807dc21bda1671f62f9746f4397d83a22"
+ "sources_digest": "ebc4e59a4472f605ba883a969e833887a6f1dc59913d2f6497e01d7ebf759c99"
 }

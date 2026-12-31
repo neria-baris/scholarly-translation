@@ -57,7 +57,7 @@
 - [tests/ocr_fixture.py](../../tests/ocr_fixture.py.md) (line 20, import)
 - [tests/sources/test_bundled_tesseract.py](../../tests/sources/test_bundled_tesseract.py.md) (line 11, import)
 - [tests/sources/test_ocr.py](../../tests/sources/test_ocr.py.md) (line 10, import)
-- [tests/sources/test_ocr.py](../../tests/sources/test_ocr.py.md) (line 13, import)
+- [tests/sources/test_ocr.py](../../tests/sources/test_ocr.py.md) (line 14, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 21, import)
 
 ## Top-level constants

@@ -102,7 +102,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | `library_html_installer.md` | markdown | 63 lines | LIBRARY-HTML-INSTALLER contract |
 | `literary_notebook.md` | markdown | 55 lines | LIT-NOTEBOOK — mandatory budget, rolling book notebook, sharper literary review |
 | `long_documents_chapters.md` | markdown | 47 lines | LONG-DOCS — real chapters, size safety and planner scale |
-| `manga_and_french_article.md` | markdown | 56 lines | MANGA and FRENCH-ARTICLE (2026-12-31) |
+| `manga_and_french_article.md` | markdown | 58 lines | MANGA and FRENCH-ARTICLE (2026-12-31) |
 | `names_cross_qa.md` | markdown | 197 lines | NAMES-CROSSQA — name table, cross-chapter QA, notebook keeper fixes |
 | `openai_account_sign_in.md` | markdown | 173 lines | OPENAI-ACCOUNT: Sign in with ChatGPT, plan usage first, API key on exhaustion |
 | `overlapping_chapters.md` | markdown | 12 lines | OVERLAP-1: several chapters in work together, the user's choice (conductor, 2026-12-30) |
@@ -688,7 +688,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | [__init__.py](files/scholarly_translation/sources/__init__.py.md) | python | 0 lines |  |
 | [epub_archive.py](files/scholarly_translation/sources/epub_archive.py.md) | python | 426 lines | Shared, defensive EPUB-archive-reading primitives. |
 | [epub_extract.py](files/scholarly_translation/sources/epub_extract.py.md) | python | 177 lines | Digital-text EPUB extraction: pure archive/XHTML-block extraction into |
-| [ocr.py](files/scholarly_translation/sources/ocr.py.md) | python | 400 lines | Local Tesseract OCR fallback for image-only or failed-text pages. |
+| [ocr.py](files/scholarly_translation/sources/ocr.py.md) | python | 404 lines | Local Tesseract OCR fallback for image-only or failed-text pages. |
 | [pdf_extract.py](files/scholarly_translation/sources/pdf_extract.py.md) | python | 280 lines | Digital PDF extraction: pdfplumber-based text and geometry extraction into Document records. |
 | [scanned_ocr.py](files/scholarly_translation/sources/scanned_ocr.py.md) | python | 260 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDF pages in the |
 
@@ -950,7 +950,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | [test_bundled_tesseract.py](files/tests/sources/test_bundled_tesseract.py.md) | python | 94 lines | The bundled Tesseract engine: pinned files, licenses, lookup order and a real run. |
 | [test_epub_extract.py](files/tests/sources/test_epub_extract.py.md) | python | 295 lines | Tests for the "digital-text" EPUB source-evidence schema extension |
 | [test_long_docs_input.py](files/tests/sources/test_long_docs_input.py.md) | python | 270 lines | LONG-DOCS layers 1, 2, 4 (plumbing) and 5: EPUB diagnosis/fallbacks, |
-| [test_ocr.py](files/tests/sources/test_ocr.py.md) | python | 247 lines |  |
+| [test_ocr.py](files/tests/sources/test_ocr.py.md) | python | 263 lines |  |
 | [test_pdf_extract.py](files/tests/sources/test_pdf_extract.py.md) | python | 366 lines |  |
 | [test_scanned_ocr.py](files/tests/sources/test_scanned_ocr.py.md) | python | 264 lines | SCANNED-OCR (audit/contracts/scanned_ocr_vision.md): scanned PDFs in the simple |
 
