@@ -5814,7 +5814,7 @@
    "kind": "markdown",
    "lines": 111,
    "purpose": "לקחים מהקריאה המלאה של שני הספרים",
-   "sha256": "91b5d51cf5d120d9a4c7811c9d766a5e58f60b3146c432ceaf7aca5356334eb9"
+   "sha256": "77cc3def9b2586fb914864b55d30196ca2a9ab98c1bf67d504081c2629c84c6e"
   },
   "audit/contracts/gate_1.md": {
    "kind": "markdown",
@@ -101812,5 +101812,5 @@
    "invokes": []
   }
  },
- "sources_digest": "01b5cc4068775f6c64aaae34ea9dc4001d6b211695c4737a19dbf75bc759a30b"
+ "sources_digest": "6b10e9f70a8f7a65b11f3402adfd420bcad63b9dee669b14da1984adc6464d20"
 }
