@@ -698,7 +698,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 717 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2719 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2720 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 299 lines | Session D: semantic-unit, chapter-aware translation context selection. |
 | [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1235 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 271 lines | Versioned scholarly terminology glossary. |
@@ -810,7 +810,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [_article_pdf.py](files/tests/_article_pdf.py.md) | python | 84 lines | Synthetic journal article PDF for ARTICLE-NOTES tests (reportlab, no network). |
-| [_chapter_pipeline_reference.py](files/tests/_chapter_pipeline_reference.py.md) | python | 739 lines | FROZEN reference copy of the pre-LONG-DOCS planner (regression oracle). Do not edit. |
+| [_chapter_pipeline_reference.py](files/tests/_chapter_pipeline_reference.py.md) | python | 741 lines | FROZEN reference copy of the pre-LONG-DOCS planner (regression oracle). Do not edit. |
 | [_long_docs_synth.py](files/tests/_long_docs_synth.py.md) | python | 72 lines | Synthetic long-document builders for planner tests (no files, no network). |
 | [comic_fixtures.py](files/tests/comic_fixtures.py.md) | python | 161 lines | Synthetic comic pages for the COMIC tests (audit/contracts/comic_translation.md). |
 | [ocr_fixture.py](files/tests/ocr_fixture.py.md) | python | 139 lines | Tiny original image-only PDF and fake-engine fixtures for Gate 3 OCR tests. |
