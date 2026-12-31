@@ -8,7 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from scholarly_translation.sources import scanned_ocr
-from scholarly_translation.sources.ocr import _ocr_page, _parse_tsv, _reconstruct_text_and_spans
+from scholarly_translation.sources.ocr import (_ocr_page, _parse_tsv, _read_drop_caps, _reconstruct_text_and_spans,
+                                                _stands_alone)
 from scholarly_translation.sources.pdf_extract import extract_pdf
 from scholarly_translation.sources.scanned_ocr import ScannedOcrError
 
@@ -203,6 +204,21 @@ class DropCapTests(unittest.TestCase):
     def test_the_letter_joins_its_word(self):
         self.assertEqual(self.read("T", "he man")[:2], ["The man" + self.TEXT[0][3:], self.TEXT[1]])
         self.assertEqual(self.read("A", "man")[0], "A " + self.TEXT[0])
+
+    def test_a_letter_that_is_a_word_keeps_its_space(self):
+        page = [{"text": word} for word in "the only man over there".split()]
+        for letter, rest, alone in (("A", "man", True), ("I", "was", True), ("A", "gain", False), ("A", "lthough", False),
+                                    ("O", "ver", False), ("O", "nly", False), ("A", "vant", False), ("T", "he", False)):
+            self.assertEqual(_stands_alone(letter, rest, page), alone, letter + rest)
+
+    def test_a_letter_without_a_place_changes_nothing(self):
+        words = [{"text": "man"}]
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch("scholarly_translation.sources.ocr._find_drop_caps", return_value=([[40, 40, 80, 90]], 20)):
+            Image.new("RGB", (200, 200), "white").save(Path(tmp) / "p.png")
+            far = {"text": "man", "block_num": 1, "par_num": 1, "line_num": 1, "pixel_bbox": [150.0, 150.0, 190.0, 170.0]}
+            read = lambda path, *options: [{"text": "A", "confidence": 90.0}] if options else [far]
+            self.assertIs(_read_drop_caps(words, Path(tmp) / "p.png", read), words)
 
     def test_no_letter_is_made_of_a_frame(self):
         self.assertIn(self.TEXT[0], self.read("", "man", framed=True))

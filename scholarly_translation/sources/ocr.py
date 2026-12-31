@@ -208,10 +208,9 @@ def _read_drop_caps(words, image_path, read):
             return words
         path = Path(folder) / "page.png"
         image.save(path)
-        again = read(path)
-        if len(again) < 0.9 * len(words):
-            return words
-        words = again
+        before, words = words, read(path)
+    if len(words) < 0.9 * len(before):
+        return before
     for seen, box in letters:
         starts = {}
         for w in words:
@@ -219,7 +218,7 @@ def _read_drop_caps(words, image_path, read):
         beside = [w for w in starts.values() if w["pixel_bbox"][1] < box[3]
                   and w["pixel_bbox"][3] > box[1] and -height <= w["pixel_bbox"][0] - box[2] <= 2 * height]
         if not beside:
-            continue
+            return before
         first = min(beside, key=lambda w: w["pixel_bbox"][1])
         near = first["pixel_bbox"]
         first_box = [box[0], min(box[1], near[1]), max(box[2], near[2]), max(box[3], near[3])]
@@ -232,16 +231,21 @@ def _read_drop_caps(words, image_path, read):
     return words
 
 
+# shortcut: common words only, so "A|lice" is read as "A lice"; add a word list if such openings turn up
+_AFTER_A = frozenset("bout bove gain go head lone long mid mong ny nother part re round side way "
+                     "insi lors ucun ucune ujourd uprès ussi utour utre utrefois vant vec".split())
+
+
 def _stands_alone(letter, rest, words):
     """Whether the letter is a word ("A man") and not the start of one ("A|lthough"). The page tells
     when it has either form; else what cannot open a word ("lthough", "t") belongs to the letter."""
     letter, rest = letter.lower(), re.match(r"\w*", rest.lower()).group(0)
-    if letter not in "aioyà" or len(rest) < 2:
+    if letter not in "aioyà" or len(rest) < 2 or letter == "a" and rest in _AFTER_A:
         return False
     known = {part for w in words for part in re.findall(r"\w+", w["text"].lower())}
-    if letter + rest in known:
-        return False
-    return bool(re.match(r"[^aeiouyàâéèêëîïôûù]?h?r?l?[aeiouyàâéèêëîïôûù]", rest))
+    if letter + rest in known or rest in known:
+        return letter + rest not in known
+    return letter in "aià" and bool(re.match(r"[^aeiouyàâéèêëîïôûù]?h?r?l?[aeiouyàâéèêëîïôûù]", rest))
 
 
 def _reconstruct_text_and_spans(words, pdf_width, pdf_height, image_width, image_height):

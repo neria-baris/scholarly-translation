@@ -42,6 +42,8 @@ correction prompt with a real model; a tick box for the reading direction in the
   that then has fewer words: nothing changes. Eight scans (four fonts, two to four lines, the French article): all
   right, before 0. Single letters: 120 of 120 in four fonts. 36 ordinary pages of three PDFs as scans: only the page
   with the letter changed. Costs one more reading of that page, about a second. English and French; not Japanese.
+  "A" stands alone before a word unless the page or a short list of common words says otherwise ("A man", "About");
+  a name such as "Alice" can come out as "A lice".
 - `core/typography.py`: the clean-up runs for every profile, but it knew only a pair inside one paragraph. Now also
   speech over several paragraphs, a quotation inside a quotation, and marks turned outwards. A pair around a foreign
   word stays, and so does a sign between Latin letters.
