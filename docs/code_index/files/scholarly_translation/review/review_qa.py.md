@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/review/review_qa.py](../../../../../scholarly_translation/review/review_qa.py)
 - Kind: python
-- Lines: 701
+- Lines: 704
 
 ## Module docstring
 
@@ -80,6 +80,7 @@
 - `UNIT_REVIEW_POLICIES`
 - `UNIT_REVIEW_PROMPT_ID`
 - `VERDICTS`
+- `_BROKEN_WORD`
 - `_CHAPTER_ISSUE_RE`
 - `_ELLIPSIS_RE`
 - `_ISSUE_START_RE`
@@ -112,17 +113,17 @@
 - **function `_unwrap_once`** [L287-293]: `def _unwrap_once(text)`
 - **function `_unwrap`** [L296-302]: `def _unwrap(text)`
 - **function `_json_unescaped`** [L305-307]: `def _json_unescaped(text)` - ``text`` with the JSON string escapes a model copies from a JSON-quoted source.
-- **function `_loose_find`** [L314-323]: `def _loose_find(span, text)` - The part of ``text`` that ``span`` cites with other line breaks or letter case, or with
-- **function `ground_span`** [L326-341]: `def ground_span(span, *texts)` - The span as it literally occurs in one of ``texts``: exact first, else after
-- **function `_changes_nothing`** [L344-347]: `def _changes_nothing(correction, span, cited)` - The correction repeats the span, as it stands in the text or as the model cited it.
-- **function `_issue_slices`** [L353-359]: `def _issue_slices(block, matches)` - (match, stray) per structured issue; ``stray`` is any non-blank text between this
-- **function `_malformed_issues`** [L362-364]: `def _malformed_issues(block, matches)` - How many numbered issues of ``block`` do not have the required fields.
-- **function `_parse_unit_review_response`** [L367-410]: `def _parse_unit_review_response(raw_text, request: UnitReviewRequest)`
-- **function `run_unit_review`** [L413-480]: `def run_unit_review(request: UnitReviewRequest, generate=None) -> dict` - Run the unit-review workflow. Returns an unapproved schema-1 `unit-review@1` dict.
-- **class `ChapterQARequest`** [L487-497] decorators: @dataclass(frozen=True)
-- **function `build_chapter_qa_request`** [L500-525]: `def build_chapter_qa_request(source_chapter, hebrew_chapter, profile='', glossary_decisions=(), policy='off', provider='mock', model='mock-review-1', provider_definition=None, capabilities=None, book_notebook='') -> ChapterQARequest`
-- **function `build_chapter_qa_request_for_role`** [L528-539]: `def build_chapter_qa_request_for_role(source_chapter, hebrew_chapter, configuration: ModelConfiguration, profile='', glossary_decisions=(), policy='off', book_notebook='') -> ChapterQARequest`
-- **function `_parse_state_updates_block`** [L555-580]: `def _parse_state_updates_block(block, source_chapter)` - Proposed state items, one per line. A malformed, non-allowlisted, ``established``
-- **function `_parse_chapter_qa_response`** [L583-629]: `def _parse_chapter_qa_response(raw_text, request: ChapterQARequest)`
-- **function `run_chapter_qa`** [L632-701]: `def run_chapter_qa(request: ChapterQARequest, generate=None) -> dict` - Run the chapter-level QA workflow. Returns an unapproved schema-1 `chapter-qa@1` dict.
+- **function `_loose_find`** [L316-326]: `def _loose_find(span, text)` - The part of ``text`` that ``span`` cites with other line breaks or letter case, or with
+- **function `ground_span`** [L329-344]: `def ground_span(span, *texts)` - The span as it literally occurs in one of ``texts``: exact first, else after
+- **function `_changes_nothing`** [L347-350]: `def _changes_nothing(correction, span, cited)` - The correction repeats the span, as it stands in the text or as the model cited it.
+- **function `_issue_slices`** [L356-362]: `def _issue_slices(block, matches)` - (match, stray) per structured issue; ``stray`` is any non-blank text between this
+- **function `_malformed_issues`** [L365-367]: `def _malformed_issues(block, matches)` - How many numbered issues of ``block`` do not have the required fields.
+- **function `_parse_unit_review_response`** [L370-413]: `def _parse_unit_review_response(raw_text, request: UnitReviewRequest)`
+- **function `run_unit_review`** [L416-483]: `def run_unit_review(request: UnitReviewRequest, generate=None) -> dict` - Run the unit-review workflow. Returns an unapproved schema-1 `unit-review@1` dict.
+- **class `ChapterQARequest`** [L490-500] decorators: @dataclass(frozen=True)
+- **function `build_chapter_qa_request`** [L503-528]: `def build_chapter_qa_request(source_chapter, hebrew_chapter, profile='', glossary_decisions=(), policy='off', provider='mock', model='mock-review-1', provider_definition=None, capabilities=None, book_notebook='') -> ChapterQARequest`
+- **function `build_chapter_qa_request_for_role`** [L531-542]: `def build_chapter_qa_request_for_role(source_chapter, hebrew_chapter, configuration: ModelConfiguration, profile='', glossary_decisions=(), policy='off', book_notebook='') -> ChapterQARequest`
+- **function `_parse_state_updates_block`** [L558-583]: `def _parse_state_updates_block(block, source_chapter)` - Proposed state items, one per line. A malformed, non-allowlisted, ``established``
+- **function `_parse_chapter_qa_response`** [L586-632]: `def _parse_chapter_qa_response(raw_text, request: ChapterQARequest)`
+- **function `run_chapter_qa`** [L635-704]: `def run_chapter_qa(request: ChapterQARequest, generate=None) -> dict` - Run the chapter-level QA workflow. Returns an unapproved schema-1 `chapter-qa@1` dict.
 

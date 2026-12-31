@@ -299,7 +299,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- scholarly_translation/translate/document_draft.py, tests/translate/test_names_crossqa_integration.py, tests/translate/test_overlapping_chapters.py, tests/translate/test_term_correction.py
 ### `scholarly_translation/translate/translation.py`
 - -> scholarly_translation/budget/token_counting.py, scholarly_translation/core/document_state.py, scholarly_translation/core/formal_checks.py, scholarly_translation/core/segmentation.py, scholarly_translation/core/source_reading.py, scholarly_translation/models/adapter.py, scholarly_translation/models/catalog.py, scholarly_translation/models/config.py, scholarly_translation/translate/context_strategy.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/translation_profiles.py
-- <- scholarly_translation/budget/runtime_controls.py, scholarly_translation/comics/pipeline.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, tests/budget/test_reasoning_caps.py, tests/budget/test_runtime_controls.py, tests/core/test_document_state.py, tests/models/test_model_config.py, tests/sources/test_epub_extract.py, tests/translate/test_context_strategy.py, tests/translate/test_pipeline_recovery_contract.py, tests/translate/test_translation.py, tests/ui/test_automation_1_contract.py
+- <- scholarly_translation/budget/runtime_controls.py, scholarly_translation/comics/pipeline.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, tests/budget/test_reasoning_caps.py, tests/budget/test_runtime_controls.py, tests/core/test_document_state.py, tests/models/test_model_config.py, tests/sources/test_epub_extract.py, tests/translate/test_context_strategy.py, tests/translate/test_overlapping_chapters.py, tests/translate/test_pipeline_recovery_contract.py, tests/translate/test_translation.py, tests/ui/test_automation_1_contract.py
 ### `scholarly_translation/translate/translation_profiles.py`
 - -> scholarly_translation/core/target_languages.py
 - <- scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/translation.py, tests/_chapter_pipeline_reference.py, tests/core/test_target_languages.py, tests/translate/test_lit_budget_prompts.py
@@ -658,7 +658,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> scholarly_translation/budget/runtime_controls.py, scholarly_translation/models/adapter.py, scholarly_translation/models/config.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/term_correction.py
 - <- none
 ### `tests/translate/test_overlapping_chapters.py`
-- -> scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/work_journal.py, scholarly_translation/models/adapter.py, scholarly_translation/models/timing.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/name_table.py, scholarly_translation/translate/term_correction.py
+- -> scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/work_journal.py, scholarly_translation/models/adapter.py, scholarly_translation/models/timing.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/document_draft.py, scholarly_translation/translate/glossary.py, scholarly_translation/translate/name_table.py, scholarly_translation/translate/term_correction.py, scholarly_translation/translate/translation.py
 - <- none
 ### `tests/translate/test_parallel_calls.py`
 - -> scholarly_translation/budget/runtime_controls.py, scholarly_translation/core/work_journal.py, scholarly_translation/models/adapter.py, scholarly_translation/translate/chapter_pipeline.py, scholarly_translation/translate/job_blocks.py
@@ -4005,6 +4005,7 @@ tests/translate/test_overlapping_chapters.py
     scholarly_translation/translate/glossary.py (see above)
     scholarly_translation/translate/name_table.py (see above)
     scholarly_translation/translate/term_correction.py (see above)
+    scholarly_translation/translate/translation.py (see above)
 tests/translate/test_parallel_calls.py
     scholarly_translation/budget/runtime_controls.py (see above)
     scholarly_translation/core/work_journal.py (see above)

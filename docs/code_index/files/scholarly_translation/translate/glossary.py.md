@@ -67,7 +67,7 @@
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 14, import)
 - [tests/translate/test_long_docs_planner.py](../../tests/translate/test_long_docs_planner.py.md) (line 20, import)
 - [tests/translate/test_names_crossqa_integration.py](../../tests/translate/test_names_crossqa_integration.py.md) (line 15, import)
-- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 19, import)
+- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 20, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 14, import)
 - [tests/translate/test_terminology.py](../../tests/translate/test_terminology.py.md) (line 9, import)
 - [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 14, import)

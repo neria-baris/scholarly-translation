@@ -60,7 +60,7 @@
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 14, import)
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 19, import)
 - [tests/translate/test_name_table.py](../../tests/translate/test_name_table.py.md) (line 6, import)
-- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 17, import)
+- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 18, import)
 - [tests/translate/test_prompt_fixes.py](../../tests/translate/test_prompt_fixes.py.md) (line 8, import)
 - [tests/translate/test_scholarly_math.py](../../tests/translate/test_scholarly_math.py.md) (line 18, import)
 - [tests/translate/test_term_correction.py](../../tests/translate/test_term_correction.py.md) (line 7, import)

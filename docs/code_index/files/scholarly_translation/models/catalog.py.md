@@ -52,7 +52,7 @@
 - [scholarly_translation/review/review_qa.py](../review/review_qa.py.md) (line 146, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 36, import)
 - [scholarly_translation/translate/chapter_pipeline.py](../translate/chapter_pipeline.py.md) (line 527, import)
-- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 1173, import)
+- [scholarly_translation/translate/document_draft.py](../translate/document_draft.py.md) (line 1174, import)
 - [scholarly_translation/translate/translation.py](../translate/translation.py.md) (line 691, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 880, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 1244, import)

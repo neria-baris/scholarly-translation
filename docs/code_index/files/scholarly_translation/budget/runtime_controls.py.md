@@ -84,7 +84,7 @@
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 24, import)
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 17, import)
 - [tests/translate/test_names_crossqa_integration.py](../../tests/translate/test_names_crossqa_integration.py.md) (line 18, import)
-- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 11, import)
+- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 12, import)
 - [tests/translate/test_parallel_calls.py](../../tests/translate/test_parallel_calls.py.md) (line 11, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 21, import)
 - [tests/ui/test_automation_1.py](../../tests/ui/test_automation_1.py.md) (line 24, import)

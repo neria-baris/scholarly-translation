@@ -2,7 +2,7 @@
 
 No paths are excluded (configure `exclude` in `.code-index.json`).
 
-The generated index itself (`docs/code_index/`) is not indexed. 569 tracked files; 253 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 570 tracked files; 253 code files (linked to their pages).
 
 ## (repo root)
 
@@ -107,6 +107,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 569 tracked file
 | `overlapping_chapters.md` | markdown | 12 lines | OVERLAP-1: several chapters in work together, the user's choice (conductor, 2026-12-30) |
 | `parallel_calls.md` | markdown | 10 lines | SPEED-1: a chapter's independent calls run together (conductor, 2026-12-30) |
 | `pdf_typography.md` | markdown | 20 lines | PDF-TYPOGRAPHY contract |
+| `planned_budget.md` | markdown | 35 lines | PLANNED-BUDGET - what a job must have to start, and remarks lost at a broken line |
 | `profile_everywhere.md` | markdown | 57 lines | PROFILE-EVERYWHERE: a drawn profile picture and a sign-in window on every screen |
 | `prompt_fixes.md` | markdown | 43 lines | PROMPT-FIXES — contradictions and gaps in the runtime prompts |
 | `provider_model_selection.md` | markdown | 93 lines | Provider and model selection contract |
@@ -657,7 +658,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 569 tracked file
 | [__init__.py](files/scholarly_translation/review/__init__.py.md) | python | 0 lines |  |
 | [cross_chapter_qa.py](files/scholarly_translation/review/cross_chapter_qa.py.md) | python | 202 lines | Cross-chapter QA: windows of consecutive chapters, prompt, response parsing, unit location. |
 | [output_checks.py](files/scholarly_translation/review/output_checks.py.md) | python | 169 lines | Deterministic output checks (audit/contracts/target_languages.md). |
-| [review_qa.py](files/scholarly_translation/review/review_qa.py.md) | python | 701 lines | Session C: optional semantic review and chapter QA. |
+| [review_qa.py](files/scholarly_translation/review/review_qa.py.md) | python | 704 lines | Session C: optional semantic review and chapter QA. |
 | [review_salvage.py](files/scholarly_translation/review/review_salvage.py.md) | python | 122 lines | REVIEW-EFFECT salvage (contract: audit/contracts/review_effect.md). |
 | [semantic_review.py](files/scholarly_translation/review/semantic_review.py.md) | python | 180 lines | Deterministic risk flags over a source unit. |
 
@@ -696,11 +697,11 @@ The generated index itself (`docs/code_index/`) is not indexed. 569 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/translate/__init__.py.md) | python | 0 lines |  |
 | [book_notebook.py](files/scholarly_translation/translate/book_notebook.py.md) | python | 717 lines | Rolling, model-maintained book notebook (``book-notebook@1``). |
-| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2714 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
+| [chapter_pipeline.py](files/scholarly_translation/translate/chapter_pipeline.py.md) | python | 2718 lines | Chapter planning and bounded, journalled execution. All outputs are drafts. |
 | [context_strategy.py](files/scholarly_translation/translate/context_strategy.py.md) | python | 299 lines | Session D: semantic-unit, chapter-aware translation context selection. |
-| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1233 lines | Automated whole-document drafts, driven by the canonical translation |
+| [document_draft.py](files/scholarly_translation/translate/document_draft.py.md) | python | 1235 lines | Automated whole-document drafts, driven by the canonical translation |
 | [glossary.py](files/scholarly_translation/translate/glossary.py.md) | python | 271 lines | Versioned scholarly terminology glossary. |
-| [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 335 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
+| [job_blocks.py](files/scholarly_translation/translate/job_blocks.py.md) | python | 337 lines | User-decided blocks for automation jobs (contract: audit/contracts/user_decided_blocks.md). |
 | [name_table.py](files/scholarly_translation/translate/name_table.py.md) | python | 569 lines | Book name table (``name-table@1``): one binding Hebrew form per name. |
 | [term_correction.py](files/scholarly_translation/translate/term_correction.py.md) | python | 219 lines | Correct one name or term inside a book that is being, or was, translated (TRANSLATION-LOGIC D). |
 | [translation.py](files/scholarly_translation/translate/translation.py.md) | python | 696 lines | Gate 7: smallest source-bound scholarly translation job. |
@@ -732,9 +733,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 569 tracked file
 | `ui-theme.css` | css | 351 lines |  |
 | `ui.css` | css | 65 lines |  |
 | `ui.html` | html | 183 lines |  |
-| `ui.js` | js | 1704 lines |  |
+| `ui.js` | js | 1705 lines |  |
 | [web_ui.py](files/scholarly_translation/ui/web_ui.py.md) | python | 1394 lines | The local browser interface. No runtime service beyond localhost. |
-| `whats_new.json` | json | 31 lines |  |
+| `whats_new.json` | json | 35 lines |  |
 
 ## scholarly_translation/update/
 
@@ -890,7 +891,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 569 tracked file
 | [test_learning_cumulative.py](files/tests/learning/test_learning_cumulative.py.md) | python | 195 lines | Cumulative learning invariants, exercised offline with accepted edit fixtures. |
 | [test_learning_dictionary.py](files/tests/learning/test_learning_dictionary.py.md) | python | 175 lines |  |
 | [test_learning_epub_preserve.py](files/tests/learning/test_learning_epub_preserve.py.md) | python | 335 lines | Asset/DOM fidelity and exact span checks for retained EPUB learning export. |
-| [test_learning_export.py](files/tests/learning/test_learning_export.py.md) | python | 285 lines | Offline learning export fidelity/coverage checks without model or network. |
+| [test_learning_export.py](files/tests/learning/test_learning_export.py.md) | python | 291 lines | Offline learning export fidelity/coverage checks without model or network. |
 | [test_learning_export_service.py](files/tests/learning/test_learning_export_service.py.md) | python | 120 lines | Export is a read-only learning operation using the pinned prepared edition. |
 | [test_learning_frontmatter.py](files/tests/learning/test_learning_frontmatter.py.md) | python | 168 lines | Prefix exclusion is durable and free, while retaining complete book coverage. |
 | [test_learning_generation.py](files/tests/learning/test_learning_generation.py.md) | python | 306 lines | Offline fixtures for learning_generation; no network, fakes only. |
@@ -935,7 +936,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 569 tracked file
 | [test_cross_chapter_qa.py](files/tests/review/test_cross_chapter_qa.py.md) | python | 195 lines |  |
 | [test_cross_review_action.py](files/tests/review/test_cross_review_action.py.md) | python | 140 lines | Cross-chapter review action for an existing book: backend, HTTP, UI and help text. |
 | [test_output_checks.py](files/tests/review/test_output_checks.py.md) | python | 52 lines | False and missed findings of the deterministic output checks. |
-| [test_review_qa.py](files/tests/review/test_review_qa.py.md) | python | 419 lines |  |
+| [test_review_qa.py](files/tests/review/test_review_qa.py.md) | python | 427 lines |  |
 | [test_review_salvage.py](files/tests/review/test_review_salvage.py.md) | python | 125 lines | REVIEW-EFFECT salvage: saved review answers an older parser rejected are re-read |
 | [test_review_suggestions.py](files/tests/review/test_review_suggestions.py.md) | python | 169 lines | REVIEW-SUGGESTIONS: review suggestions (any unit-review issue, chapter-QA Hebrew quality) are |
 | [test_semantic_review.py](files/tests/review/test_semantic_review.py.md) | python | 49 lines |  |
@@ -969,7 +970,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 569 tracked file
 | [test_long_docs_planner.py](files/tests/translate/test_long_docs_planner.py.md) | python | 410 lines | LONG-DOCS layers 3, 4 and 6: planner speed/equivalence, chapter size safety, unit policy. |
 | [test_name_table.py](files/tests/translate/test_name_table.py.md) | python | 386 lines |  |
 | [test_names_crossqa_integration.py](files/tests/translate/test_names_crossqa_integration.py.md) | python | 471 lines | NAMES-CROSSQA integration: name table before chapter 1, NAMES in every prompt, cross-chapter |
-| [test_overlapping_chapters.py](files/tests/translate/test_overlapping_chapters.py.md) | python | 220 lines | OVERLAP-1: several chapters in work together (offline, fake adapter). |
+| [test_overlapping_chapters.py](files/tests/translate/test_overlapping_chapters.py.md) | python | 261 lines | OVERLAP-1: several chapters in work together (offline, fake adapter). |
 | [test_parallel_calls.py](files/tests/translate/test_parallel_calls.py.md) | python | 126 lines | SPEED-1: calls that do not depend on each other run together (offline, fake adapter). |
 | [test_pipeline_recovery_contract.py](files/tests/translate/test_pipeline_recovery_contract.py.md) | python | 442 lines | Offline crash, budget and pause acceptance tests for the real chapter engine. |
 | [test_planner_fillers.py](files/tests/translate/test_planner_fillers.py.md) | python | 36 lines |  |

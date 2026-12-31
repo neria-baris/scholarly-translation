@@ -69,6 +69,7 @@
 - [tests/models/test_model_config.py](../../tests/models/test_model_config.py.md) (line 29, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 24, import)
 - [tests/translate/test_context_strategy.py](../../tests/translate/test_context_strategy.py.md) (line 24, import)
+- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 21, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 22, import)
 - [tests/translate/test_translation.py](../../tests/translate/test_translation.py.md) (line 29, import)
 - [tests/ui/test_automation_1_contract.py](../../tests/ui/test_automation_1_contract.py.md) (line 12, import)

@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/job_blocks.py](../../../../../scholarly_translation/translate/job_blocks.py)
 - Kind: python
-- Lines: 335
+- Lines: 337
 
 ## Module docstring
 
@@ -75,14 +75,14 @@
 - **function `_usd`** [L52-53]: `def _usd(value)`
 - **function `_keeper_limit`** [L56-60]: `def _keeper_limit(job)`
 - **function `_unresolved_anomaly`** [L63-65]: `def _unresolved_anomaly(status)`
-- **function `_budget_options`** [L68-73]: `def _budget_options(status)`
-- **function `diagnose`** [L76-177]: `def diagnose(job, store, journal)` - Return None when nothing blocks the job, else a dict with ``kind``,
-- **function `_auto_row`** [L180-189]: `def _auto_row(job, completed)` - The automatic decisions at the end of ``job["decisions"]`` that form one row: no step was
-- **function `auto_decision`** [L192-212]: `def auto_decision(job, store, journal)` - The option to apply without asking, or None when the user must decide.
-- **function `auto_retry_delay`** [L215-218]: `def auto_retry_delay(job)` - Seconds to wait before resending after the automatic decision just recorded.
-- **function `_reset_stuck`** [L221-233]: `def _reset_stuck(job, journal, stage=None, store=None, identity=None)`
-- **function `_reopen_skipped`** [L236-257]: `def _reopen_skipped(job, journal, stage=None, identity=None)` - Undo the "keeper skipped" bookkeeping for exactly the steps ``_reset_stuck``
-- **function `_reopen_failed_keeper`** [L260-263]: `def _reopen_failed_keeper(job, journal)` - Let the keeper run again (under the new setting) for a chapter whose keeper
-- **function `store_has_task`** [L266-271]: `def store_has_task(store, job_id)`
-- **function `apply_decision`** [L274-335]: `def apply_decision(job, store, journal, option_id, value=None, auto=False)` - Apply one offered option. Mutates and returns ``job`` (caller persists).
+- **function `_budget_options`** [L68-74]: `def _budget_options(status, needed=0.0)`
+- **function `diagnose`** [L77-179]: `def diagnose(job, store, journal)` - Return None when nothing blocks the job, else a dict with ``kind``,
+- **function `_auto_row`** [L182-191]: `def _auto_row(job, completed)` - The automatic decisions at the end of ``job["decisions"]`` that form one row: no step was
+- **function `auto_decision`** [L194-214]: `def auto_decision(job, store, journal)` - The option to apply without asking, or None when the user must decide.
+- **function `auto_retry_delay`** [L217-220]: `def auto_retry_delay(job)` - Seconds to wait before resending after the automatic decision just recorded.
+- **function `_reset_stuck`** [L223-235]: `def _reset_stuck(job, journal, stage=None, store=None, identity=None)`
+- **function `_reopen_skipped`** [L238-259]: `def _reopen_skipped(job, journal, stage=None, identity=None)` - Undo the "keeper skipped" bookkeeping for exactly the steps ``_reset_stuck``
+- **function `_reopen_failed_keeper`** [L262-265]: `def _reopen_failed_keeper(job, journal)` - Let the keeper run again (under the new setting) for a chapter whose keeper
+- **function `store_has_task`** [L268-273]: `def store_has_task(store, job_id)`
+- **function `apply_decision`** [L276-337]: `def apply_decision(job, store, journal, option_id, value=None, auto=False)` - Apply one offered option. Mutates and returns ``job`` (caller persists).
 

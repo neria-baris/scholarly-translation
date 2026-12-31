@@ -2,7 +2,7 @@
 
 - Source: [scholarly_translation/translate/document_draft.py](../../../../../scholarly_translation/translate/document_draft.py)
 - Kind: python
-- Lines: 1233
+- Lines: 1235
 
 ## Module docstring
 
@@ -41,8 +41,8 @@
 - `from .translation_profiles import SUPPORTED_PROFILE_IDS` -> [scholarly_translation/translate/translation_profiles.py](translation_profiles.py.md) (line 66, via relative)
 - `from ..export.common import list_pdf_fonts` -> [scholarly_translation/export/common.py](../export/common.py.md) (line 328, via relative) (inside a function)
 - `from ..export.html import export_html` -> [scholarly_translation/export/html.py](../export/html.py.md) (line 454, via relative) (inside a function)
-- `from ..models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1173, via relative) (inside a function)
-- `from ..models.timing import planned_seconds` -> [scholarly_translation/models/timing.py](../models/timing.py.md) (line 1174, via relative) (inside a function)
+- `from ..models.catalog import estimate_cost` -> [scholarly_translation/models/catalog.py](../models/catalog.py.md) (line 1174, via relative) (inside a function)
+- `from ..models.timing import planned_seconds` -> [scholarly_translation/models/timing.py](../models/timing.py.md) (line 1175, via relative) (inside a function)
 
 ### External (third-party)
 
@@ -83,7 +83,7 @@
 ## Imported by
 
 - [scholarly_translation/learning/importer.py](../learning/importer.py.md) (line 17, import)
-- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2339, import)
+- [scholarly_translation/translate/chapter_pipeline.py](chapter_pipeline.py.md) (line 2356, import)
 - [scholarly_translation/ui/web_ui.py](../ui/web_ui.py.md) (line 223, import)
 - [tests/_chapter_pipeline_reference.py](../../tests/_chapter_pipeline_reference.py.md) (line 516, import)
 - [tests/core/test_target_languages.py](../../tests/core/test_target_languages.py.md) (line 13, import)
@@ -104,7 +104,7 @@
 - [tests/translate/test_lit_notebook_integration.py](../../tests/translate/test_lit_notebook_integration.py.md) (line 18, import)
 - [tests/translate/test_long_docs_integration.py](../../tests/translate/test_long_docs_integration.py.md) (line 13, import)
 - [tests/translate/test_names_crossqa_integration.py](../../tests/translate/test_names_crossqa_integration.py.md) (line 13, import)
-- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 16, import)
+- [tests/translate/test_overlapping_chapters.py](../../tests/translate/test_overlapping_chapters.py.md) (line 17, import)
 - [tests/translate/test_pipeline_recovery_contract.py](../../tests/translate/test_pipeline_recovery_contract.py.md) (line 13, import)
 - [tests/ui/test_automation_1_contract.py](../../tests/ui/test_automation_1_contract.py.md) (line 16, import)
 - [tests/ui/test_automation_2_contract.py](../../tests/ui/test_automation_2_contract.py.md) (line 8, import)
@@ -148,7 +148,7 @@
 - **function `_partial_translations_mapping`** [L413-418]: `def _partial_translations_mapping(job)` - Translated units plus every not-yet-translated unit in its source text.
 - **function `render_download`** [L421-424]: `def render_download(job, kind, source_path=None, font_id=None, partial=False)` - Rebuild the translated document in the job's target language (see ``_render_download``).
 - **function `_render_download`** [L427-473]: `def _render_download(job, kind, source_path=None, font_id=None, partial=False)` - Rebuild the translated document from the job's current (possibly
-- **class `DocumentJobs`** [L476-1233] - One active document worker; durable local results. A document started or continued meanwhile
+- **class `DocumentJobs`** [L476-1235] - One active document worker; durable local results. A document started or continued meanwhile
 - **method `DocumentJobs.__init__`** [L481-490]: `def __init__(self, root, adapter_factory=None, user_glossary_path=None)`
 - **method `DocumentJobs._folder`** [L492-495]: `def _folder(self, job_id)`
 - **method `DocumentJobs.get`** [L497-520]: `def get(self, job_id)`
@@ -183,9 +183,9 @@
 - **method `DocumentJobs._schedule_auto_retry`** [L1062-1096]: `def _schedule_auto_retry(self, job)` - Apply the user's standing rule (job_blocks.auto_decision) to a job that
 - **method `DocumentJobs._auto_resume`** [L1098-1114]: `def _auto_resume(self, job_id, token)` - Resume after the automatic wait, unless the user acted meanwhile (resumed,
 - **method `DocumentJobs.preview`** [L1116-1122]: `def preview(self, path, settings)` - Thin cost/plan preview for a prospective automation run: no job
-- **method `DocumentJobs._preview`** [L1124-1167]: `def _preview(self, path, settings)`
-- **method `DocumentJobs._scanned_preview`** [L1169-1201]: `def _scanned_preview(self, document, settings, configuration)` - Preview for a PDF with scanned pages: the text does not exist before OCR,
-- **method `DocumentJobs.review`** [L1203-1205]: `def review(self, job_id, unit_index, target_text, expected_revision)`
-- **method `DocumentJobs._review_locked`** [L1207-1209]: `def _review_locked(self, job_id, unit_index, target_text, expected_revision)`
-- **method `DocumentJobs._review_locked_body`** [L1211-1233]: `def _review_locked_body(self, job_id, unit_index, target_text, expected_revision)`
+- **method `DocumentJobs._preview`** [L1124-1168]: `def _preview(self, path, settings)`
+- **method `DocumentJobs._scanned_preview`** [L1170-1203]: `def _scanned_preview(self, document, settings, configuration)` - Preview for a PDF with scanned pages: the text does not exist before OCR,
+- **method `DocumentJobs.review`** [L1205-1207]: `def review(self, job_id, unit_index, target_text, expected_revision)`
+- **method `DocumentJobs._review_locked`** [L1209-1211]: `def _review_locked(self, job_id, unit_index, target_text, expected_revision)`
+- **method `DocumentJobs._review_locked_body`** [L1213-1235]: `def _review_locked_body(self, job_id, unit_index, target_text, expected_revision)`
 
