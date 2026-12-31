@@ -791,3 +791,6 @@ Whole suite in 16 parts: all passed. Merge: only one file of the EPUB changed, t
 
 ## 2026-12-31T18:11:25Z | Names in a review remark are held whatever their capital letters; chapter XII of Gagner corrected | software acceptance PASS
 Whole suite in 16 parts (temp folder on X:): all passed. Merge: 170 paragraphs, tags equal, counts of 425 names equal but for two right changes.
+
+## 2026-12-31T19:01:09Z | Gagner: unit 171 and the epithet Main d'Argent | software acceptance PASS
+Merge: 12 paragraphs, tags equal; the epithet 17 of 17 places in the saved job and in the EPUB, none left.

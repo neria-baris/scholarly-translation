@@ -42,3 +42,10 @@ holds that too. The four units were merged into the saved job and the complete E
 inn or of a faction, modern slang, words that no longer agreed). Luna dropped half a sentence of a speech once and the recheck passed
 it; it was put back. `alters_name` now ignores capital letters. Unit 171 was not sent: its worst case would have passed the ceiling.
 170 paragraphs of the complete EPUB and the saved job changed; tags, and the counts of 425 names, as before but for two right changes.
+
+**Unit 171 and the epithet** (user's approval, chapter ceiling 1.10): 28 remarks, 26 put in place, 4 places rewritten by hand; 0.0677 USD,
+0.8642 with the 14 units before it. "Main d'Argent" is an epithet with a meaning, not a proper name: it is now translated in all its
+17 places, in the name table and in the notebook; "Eirin" stays. The user's rule (no automatic change of full or personal names) does
+not cover epithets.
+Known gap: Luna rewrites the whole unit when a remark cannot be put in place by the program, and a few words lost there pass both the
+recheck and the omission check, which looks for whole paragraphs or a much shorter unit (unit 172).

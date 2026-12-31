@@ -1381,3 +1381,6 @@ A remark that quotes only part of a bound source name is held as a name. Paid: 0
 
 ## 2026-12-31T18:11:25Z | Names in a review remark are held whatever their capital letters; chapter XII of Gagner corrected
 Paid: 0.7965 USD of the approved 1.00 (GPT-6.2 Sol, Luna), 14 units, read and merged into the existing translation; one unit not sent because of the ceiling.
+
+## 2026-12-31T19:01:09Z | Gagner: unit 171 and the epithet Main d'Argent
+Paid: 0.0677 USD (GPT-6.2 Sol, Luna), 0.8642 of the approved 1.10 for the rest of the chapter. The epithet translated in 17 places. No code changed.

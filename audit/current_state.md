@@ -1,10 +1,10 @@
 # Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)
-Contract audit/contracts/meaning_review.md, point 10 and its last section. A name that is also an ordinary word is pointed in the name table and never replaced as text; a remark that quotes part of a bound name is held too. Chapter XII of Gagner la guerre, but for unit 171, was reviewed by GPT-6.2 Sol, read and merged into the existing translation (ignored by Git; backups in outputs/french-fantasy-queue/backup-before-*).
-Paid: 0.2389 USD of the approved 0.50 and 0.7965 USD of the approved 1.00.
+Contract audit/contracts/meaning_review.md, point 10 and its last section. A name that is also an ordinary word is pointed in the name table and never replaced as text; a remark that quotes part of a bound name is held too. Chapter XII of Gagner la guerre was reviewed by GPT-6.2 Sol, read and merged into the existing translation (ignored by Git; backups in outputs/french-fantasy-queue/backup-before-*).
+Paid: 0.2389 USD of the approved 0.50 and 0.8642 USD of the approved 1.10.
 Not tested with a real model: the new sentence on pointing names, a whole book with the check. Known: about one automatic correction in eleven was poor, and Luna once dropped half a sentence and the recheck did not notice; the saved job of Gagner still lacks the 13 paragraphs that only its complete EPUB has.
 Uncommitted: only the untracked comic PDF (do not commit).
-User decisions: release 1.0.3 only on the user's word; unit 171 (about 0.06 USD, needs a ceiling of 1.10 for the chapter); whether to check the rest of Gagner; whether "Main d'Argent" stays a transliteration (the story plays on its meaning).
-Next action: on the user's yes, review unit 171 the same way (scratch script rest.py; else run the pipeline functions as the contract tells) and merge it. The rest of the book: state a ceiling first (about 6 USD expected). Test runs put their temp folder on X:\tmp\scholarly-translation (C: is nearly full).
+User decisions: release 1.0.3 only on the user's word; whether to add a check for words lost in a correction by Luna; whether to check the rest of Gagner.
+Next action: on the user's yes, compare the unit before and after a correction by the model and refuse lost words that no remark covers (offline, with a test). The rest of the book: state a ceiling first (about 6 USD expected). Test runs put their temp folder on X:\tmp\scholarly-translation (C: is nearly full).
 
 ---
 # Current state - MEANING-REVIEW and new models done, not yet released (Claude Code conductor, 2026-12-31)
