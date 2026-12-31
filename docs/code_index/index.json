@@ -6022,9 +6022,9 @@
   },
   "audit/contracts/meaning_review.md": {
    "kind": "markdown",
-   "lines": 60,
+   "lines": 66,
    "purpose": "MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book",
-   "sha256": "e3decb66184932e52605aba6ec089ab0ff113cd721b418d556a751a290de88d0"
+   "sha256": "fa32379985c0061683277417f44a870f5f644518a7a75f5ad65b5ca41afc5784"
   },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
@@ -6274,9 +6274,9 @@
   },
   "audit/current_state.md": {
    "kind": "markdown",
-   "lines": 275,
+   "lines": 276,
    "purpose": "Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "2de6ccc41556081e82073e4f7140a89cb551a36a3b7a1072b1a7b2ef2454fe6f"
+   "sha256": "dc2ade86be731fa11ff4cf101e9d6006ab87e7662e7d97125739da94376b2470"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -101786,5 +101786,5 @@
    "invokes": []
   }
  },
- "sources_digest": "29c82f0756b3a6c5cf1ce8a3d5c4eee9017d9079790187bab50d1fdf881602e1"
+ "sources_digest": "9ca63dc78e8a88dbc1dcd2388fe0f12c3d7c640c69e4b15481cf146003193097"
 }
