@@ -36,3 +36,9 @@ Sol 6.2 made 149 remarks; 9 on names or name-like terms were held, 139 put in pl
 source: about 12 were poor and were rewritten by hand, two of them broke the grammar where they met the rest of the sentence, which
 the recheck did not report. One changed the name of an inn because the remark quoted only part of the source name; `alters_name` now
 holds that too. The four units were merged into the saved job and the complete EPUB (60 paragraphs, all tags and names as before).
+
+**The rest of the chapter** (same day, 14 of 15 units, 0.7965 USD of the approved 1.00): 415 remarks, 32 on names held, 383 corrected
+(364 without a model, 19 by Luna). Read beside the source: about 35 were poor and rewritten by hand (a wrong sense, a name of the
+inn or of a faction, modern slang, words that no longer agreed). Luna dropped half a sentence of a speech once and the recheck passed
+it; it was put back. `alters_name` now ignores capital letters. Unit 171 was not sent: its worst case would have passed the ceiling.
+170 paragraphs of the complete EPUB and the saved job changed; tags, and the counts of 425 names, as before but for two right changes.

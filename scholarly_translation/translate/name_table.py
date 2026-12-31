@@ -546,7 +546,7 @@ def renames(table, issue):
 def alters_name(table, issue):
     """The correction drops a word of a bound name that both of its spans hold, so this one unit would
     write the name (full, first or last) differently from the rest of the book."""
-    source = issue.get("source_span") or ""
+    source = (issue.get("source_span") or "").casefold()      # "les Armes d'Arches" is the name "Les Armes d'Arches"
     span, new = (_nfc(plain_form(issue.get(key))) for key in ("translation_span", "suggested_correction"))
     letters = "[והבכלמש]{0,3}" if target_languages.current().hebrew_prefixes else ""
     has = lambda word, text: re.search(r"(?<!\w)%s%s(?!\w)" % (letters, re.escape(word)), text)
@@ -554,7 +554,8 @@ def alters_name(table, issue):
         bound = _nfc(plain_form(e["hebrew"]))
         words = [w for w in bound.split() if len(w) > 2] or [bound]
         if any(has(w, span) and not has(w, new) for w in words) and any(
-                _occurs(form, source) or (source and _occurs(source, form)) for form in [e["source"], *e["aliases"]]):
+                _occurs(form, source) or (source and _occurs(source, form))
+                for form in (name.casefold() for name in [e["source"], *e["aliases"]])):
             return True
     return False
 

@@ -1378,3 +1378,6 @@ A name such as Zé (written like the word for this) is pointed in the name table
 
 ## 2026-12-31T17:45:05Z | Part of a name in a review remark; a passage of Gagner corrected
 A remark that quotes only part of a bound source name is held as a name. Paid: 0.2389 USD (GPT-6.2 Sol, Luna) for four units, merged into the existing translation after reading.
+
+## 2026-12-31T18:11:25Z | Names in a review remark are held whatever their capital letters; chapter XII of Gagner corrected
+Paid: 0.7965 USD of the approved 1.00 (GPT-6.2 Sol, Luna), 14 units, read and merged into the existing translation; one unit not sent because of the ceiling.

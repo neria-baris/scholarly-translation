@@ -147,8 +147,9 @@ class AnchorTests(unittest.TestCase):
             self.assertTrue(nt.alters_name(shae, remark(source, span, new)))      # first or full name, in one unit only
         self.assertFalse(nt.alters_name(shae, remark('Shae left', 'שיי הלכה', 'שיי עזבה')))
         inn, _ = nt.merge_names(nt.new_table(), [{'source': 'Aux Armes d’Arches', 'hebrew': 'כלי הנשק של ארש',
-                                                  'kind': 'place'}], 0, 'prepass')
+                                                  'aliases': ['Les Armes d’Arches'], 'kind': 'place'}], 0, 'prepass')
         self.assertTrue(nt.alters_name(inn, remark('Armes d’Arches', 'כלי הנשק של ארש', 'סמל ארש')))    # part of the name
+        self.assertTrue(nt.alters_name(inn, remark('je vis les Armes d’Arches', 'ראיתי את כלי הנשק של ארש', 'ראיתי את סמל ארש')))
         self.assertIsNone(nt.renames(table, remark("l'autoursier est parti", 'צייד העקבים הלך', 'צייד העקבים יצא')))
         self.assertIsNone(nt.renames(table, remark("l'autoursier", 'צייד העקבים', 'צייד העקבים הזקן')))
 

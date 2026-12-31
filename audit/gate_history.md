@@ -788,3 +788,6 @@ Whole suite in 16 parts: all passed. The rule was run on 751 names of three book
 
 ## 2026-12-31T17:45:05Z | Part of a name in a review remark; a passage of Gagner corrected | software acceptance PASS
 Whole suite in 16 parts: all passed. Merge: only one file of the EPUB changed, tags equal, counts of eight names equal.
+
+## 2026-12-31T18:11:25Z | Names in a review remark are held whatever their capital letters; chapter XII of Gagner corrected | software acceptance PASS
+Whole suite in 16 parts (temp folder on X:): all passed. Merge: 170 paragraphs, tags equal, counts of 425 names equal but for two right changes.
