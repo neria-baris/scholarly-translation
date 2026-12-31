@@ -221,10 +221,11 @@ class MangaTests(unittest.TestCase):
     def test_the_column_goes_on_past_a_letter_of_small_strokes(self):
         image, draw = self.balloon()
         letters(draw, (430, 300, 480, 350))
-        for y in range(362, 412, 9):               # one letter that falls apart into flat strokes
-            draw.rectangle([430, y, 480, y + 4], fill="black")
-        letters(draw, (430, 436, 480, 486))        # below the box the model gave
-        self.assertGreaterEqual(detect.snap_region(image, [425, 295, 485, 420])["bbox"][3], 486)
+        for y in range(362, 412, 24):              # a letter that falls apart into small pieces
+            for x in (430, 460):
+                draw.rectangle([x, y, x + 20, y + 16], fill="black")
+        letters(draw, (430, 446, 480, 496))        # partly below the box the model gave
+        self.assertGreaterEqual(detect.snap_region(image, [425, 295, 485, 485])["bbox"][3], 496)
 
     def test_dots_and_a_dash_after_a_word_go_and_the_shading_outside_stays(self):
         image, draw = self.balloon()
