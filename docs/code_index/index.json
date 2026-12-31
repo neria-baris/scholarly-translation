@@ -6024,7 +6024,7 @@
    "kind": "markdown",
    "lines": 44,
    "purpose": "MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book",
-   "sha256": "703e188369e774a4f43d00edf4acb0e6f910be8bcb5b31665ed9994e6cae533a"
+   "sha256": "4f5ed2302b24dc1f1349a17b874f883c3e40b21192c737bc89732a3f4ac978e6"
   },
   "audit/contracts/names_cross_qa.md": {
    "kind": "markdown",
@@ -6276,7 +6276,7 @@
    "kind": "markdown",
    "lines": 275,
    "purpose": "Current state - ORDINARY-WORD NAMES done, a passage of Gagner corrected, not yet released (Claude Code conductor, 2026-12-31)",
-   "sha256": "48899afa1f786cc1f196e497cae19abb401bb72dff73d92618093f4beae061ee"
+   "sha256": "33bf8be7eba7462dd28ebc16f6c36ec609023ea4376e155e7fee55c6c3896867"
   },
   "audit/gate_10_corpus_preparation.md": {
    "kind": "markdown",
@@ -101741,5 +101741,5 @@
    "invokes": []
   }
  },
- "sources_digest": "cb2ce73c3a25973bc0f66d7e131297a14e328caa99248fdac572f0c1eb79c216"
+ "sources_digest": "9bf4c74e9d037e81106b47f5b3cbdba3522ba0b1074b30b67c6ebda301d21037"
 }
