@@ -65,9 +65,10 @@ def _unresolved_anomaly(status):
     return any(e["outcome"] == "anomaly_over_cap" and e["event_id"] > resumed for e in status["events"])
 
 
-def _budget_options(status):
+def _budget_options(status, needed=0.0):
     hard = status["hard_list_usd"]
-    least = math.floor(hard * 100) + 1      # whole cents; a tiny budget rounds to itself or to zero
+    # Whole cents: a tiny budget rounds to itself or to zero; never less than the plan asked for.
+    least = max(math.floor(hard * 100) + 1, math.ceil(needed * 100))
     suggested = sorted({max(round(hard * factor * 100), least) / 100 for factor in (1.25, 1.5, 2.0)})
     return ([_option("raise_budget", "העלאת התקציב ל־$%.2f" % value, value) for value in suggested]
             + [_option("raise_budget", "תקציב אחר (בדולרים)", input_kind="usd")])
@@ -85,10 +86,11 @@ def diagnose(job, store, journal):
     except RuntimeControlsError:
         # No call was reserved yet (e.g. the plan exceeded the budget before sending).
         if any(phrase in error for phrase in _BUDGET_PHRASES):
-            budget = job["settings"]["budget_usd"]
+            budget, needed = job["settings"]["budget_usd"], job.get("needed_budget_usd", 0.0)
             return {"kind": "budget_limit", "details": {"spent_usd": 0.0, "budget_usd": budget},
-                    "message": "התקציב שהוגדר (%s) אינו מספיק לתכנון העבודה." % _usd(budget),
-                    "options": _budget_options({"hard_list_usd": budget})}
+                    "message": "התקציב שהוגדר (%s) אינו מספיק לתכנון העבודה." % _usd(budget)
+                    + (" נדרשים לפחות %s." % _usd(needed) if needed else ""),
+                    "options": _budget_options({"hard_list_usd": budget}, needed)}
         return None
     steps = journal.job_steps(job_id)
     stuck = [s for s in steps if s["status"] in ("failed", "unknown", "dispatched")]
@@ -152,7 +154,7 @@ def diagnose(job, store, journal):
         return {"kind": "budget_limit", "details": details,
                 "message": "התקציב שהוגדר (%s) אינו מספיק להמשך. הוצאה עד כה: %s."
                            % (_usd(status["hard_list_usd"]), _usd(status["list_estimated_spent_usd"])),
-                "options": _budget_options(status)}
+                "options": _budget_options(status, job.get("needed_budget_usd", 0.0))}
     if blocking and error:
         # The step that stopped the job is the one failed (or re-checked) last; an older
         # failure later in the book must not stand in for it.

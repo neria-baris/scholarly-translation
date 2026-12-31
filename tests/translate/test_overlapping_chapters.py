@@ -1,4 +1,5 @@
 """OVERLAP-1: several chapters in work together (offline, fake adapter)."""
+import dataclasses
 import json
 import re
 import tempfile
@@ -17,6 +18,7 @@ from scholarly_translation.translate import document_draft as dd
 from scholarly_translation.translate import name_table as nt
 from scholarly_translation.translate import term_correction
 from scholarly_translation.translate.glossary import new_store
+from scholarly_translation.translate.translation import TranslationBudgetError
 
 from tests.sources.test_long_docs_input import XHTML, build_epub
 from tests.translate.test_names_crossqa_integration import (
@@ -154,12 +156,51 @@ class OverlappingChaptersTests(unittest.TestCase):
     def test_the_smallest_allowed_budget_is_enough(self):
         glossary, units = new_store(), self.structure['units']
         groups = pipeline._job_chapter_groups({}, self.structure, glossary, units, self.config, 'checked', 'literary')
-        least = sum(pipeline.estimate_preview(self.structure, glossary, [u['unit_id'] for u in group], self.config,
-                    'checked', 'literary')['conservative_total_ceiling_usd'] for group in groups)
+        plans = [pipeline.plan_chapter(self.structure, glossary, [u['unit_id'] for u in group], self.config,
+                                       'checked', 'literary', keeper=True) for group in groups]
+        least = pipeline.needed_budget(plans)
+        # Every call at its worst is not what a job needs.
+        self.assertLess(least, sum(p['conservative_total_ceiling_usd'] for p in plans) / 3)
         job = self.job(budget=least)
         self.execute(job, self.adapters(finding=True))
         self.assertTrue(all(job['chapter_completion'][str(i)] for i in range(CHAPTER_COUNT)))
         self.assertLessEqual(job['estimated_cost_usd'], least)
+        # The optional calls had room too.
+        self.assertEqual(job['name_table']['status'], 'ready')
+        self.assertEqual([w['status'] for w in job['cross_qa']['windows'].values()], ['completed'] * 2)
+
+        short, self.folder = self.job(budget=least - 0.01), self.folder / 'short'
+        self.folder.mkdir()
+        with self.assertRaises(pipeline.ChapterPipelineError):
+            self.execute(short, self.adapters())
+        with ControlStore(self.folder / 'controls.sqlite3') as store, WorkJournal(self.folder / 'journal.sqlite3') as journal:
+            block = dd.job_blocks.diagnose(dict(short, status='failed', error='exceed the document budget'), store, journal)
+        self.assertIn('$%.4f' % least, block['message'])
+        self.assertTrue(all(o['value'] >= least for o in block['options'] if o.get('value')))
+
+    def test_a_job_dearer_than_planned_stops_inside_its_budget_and_goes_on_after_a_raise(self):
+        def dear(role, descriptor, make=self.adapters(finding=True)):
+            answer = make(role, descriptor).generate
+            return unittest.mock.Mock(generate=lambda prompt, model: dataclasses.replace(
+                answer(prompt, model), token_usage={'input': len(str(prompt)) // 4, 'output': 300}))
+        job, budget, stops = self.job(budget=0.1), 0.1, 0
+        with unittest.mock.patch.object(pipeline, 'PLAN_MARGIN', 0.01):
+            while True:
+                try:
+                    self.execute(job, dear)
+                    break
+                except (pipeline.ChapterPipelineError, TranslationBudgetError):
+                    stops += 1
+                    self.assertLess(stops, 60)
+                    self.assertLessEqual(job.get('estimated_cost_usd') or 0.0, budget)
+                    budget = job['settings']['budget_usd'] = budget + 0.05
+                    with ControlStore(self.folder / 'controls.sqlite3') as store:
+                        if dd.job_blocks.store_has_task(store, 'names-job'):
+                            store.user_raise_limits('names-job', hard_list_usd=budget)
+        self.assertGreater(stops, 1)
+        self.assertTrue(all(job['chapter_completion'][str(i)] for i in range(CHAPTER_COUNT)))
+        prompts = [str(p) for _, p in self.calls]
+        self.assertEqual(len(prompts), len(set(prompts)))
 
     def test_no_room_beside_the_others_finishes_one_chapter_alone(self):
         real, refused = pipeline._call_slot, []

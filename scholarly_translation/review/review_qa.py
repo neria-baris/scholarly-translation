@@ -309,6 +309,8 @@ def _json_unescaped(text):
 
 _ELLIPSIS_RE = re.compile(r"\.{3}|…")
 MAX_LEFT_OUT = 300      # characters an ellipsis in a cited span may stand for
+# A PDF line may end inside a word: "impor-\ntance", or Japanese and Chinese with no hyphen at all.
+_BROKEN_WORD = r"(?:[-\u00ad\u2010]?[ \t]*\n[ \t]*)?"
 
 
 def _loose_find(span, text):
@@ -318,7 +320,8 @@ def _loose_find(span, text):
     # One word on a side of an ellipsis would match almost anywhere.
     if not parts or (len(parts) > 1 and min(map(len, parts)) < 2):
         return None
-    pattern = (r"[\s\S]{0,%d}?" % MAX_LEFT_OUT).join(r"\s+".join(map(re.escape, part)) for part in parts)
+    pattern = (r"[\s\S]{0,%d}?" % MAX_LEFT_OUT).join(r"\s+".join(
+        _BROKEN_WORD.join(map(re.escape, word)) for word in part) for part in parts)
     match = re.search(pattern, text, re.IGNORECASE)
     return match and match.group(0)
 

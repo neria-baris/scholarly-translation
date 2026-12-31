@@ -88,6 +88,7 @@ const SERVER_EN={
 "שלב {1} נכשל בבדיקת התשובה ({2}). התשובה של הספק נשמרה והקוד עודכן מאז: אפשר לבדוק אותה שוב בלי קריאה חדשה, או לשלוח את השלב מחדש.": "Step {1} failed the response check ({2}). The provider's response was saved and the code has been updated since: you can check it again without a new call, or resend the step.",
 "שלב {1} נכשל בבדיקת התשובה ({2}). התשובה השמורה כבר נבדקה בקוד הנוכחי ונדחתה; ניסיון חוזר ישלח קריאה חדשה לספק.": "Step {1} failed the response check ({2}). The saved response was already checked with the current code and rejected; a retry will send a new call to the provider.",
 "התקציב שהוגדר ({1}) אינו מספיק לתכנון העבודה.": "The configured budget ({1}) is not enough to plan the job.",
+"התקציב שהוגדר ({1}) אינו מספיק לתכנון העבודה. נדרשים לפחות {2}.": "The configured budget ({1}) is not enough to plan the job. At least {2} is needed.",
 "להעלות ל־{1} קריאות": "Raise to {1} calls",
 "להגדיל את חלון הפלט של המחברת ל־{1} טוקנים": "Increase the notebook's output window to {1} tokens",
 "לקצר את סיכום הספר ל־{1} מילים לכל היותר": "Shorten the book summary to at most {1} words",
@@ -662,7 +663,7 @@ async function runPreview(){
     const currentFingerprint=previewFingerprint(settings());
     if(fingerprint!==currentFingerprint)return; // input changed mid-flight
     previewState={fingerprint,valid:previews.every(preview=>!preview.scanned||preview.ocr_ready),
-      withinBudget:previews.every(preview=>preview.conservative_total_ceiling_usd<=chosen.budget_usd)};
+      withinBudget:previews.every(preview=>preview.needed_budget_usd<=chosen.budget_usd)};
     if(previews.length>1)renderPreviews(files,previews);else renderPreview(previews[0]);
     updateSettings();
   }catch(error){if(id!==previewCounter)return;$('preview-card').hidden=false;
@@ -683,9 +684,9 @@ function renderPreviews(files,previews){
   previewView=()=>renderPreviews(files,previews);
   $('preview-card').hidden=false;
   const sum=key=>previews.reduce((total,preview)=>total+Number(preview[key]||0),0),usd4=value=>'$'+Number(value).toFixed(4);
-  $('preview-body').innerHTML=`<div class="table-scroll"><table><thead><tr>${t('<th>קובץ</th><th>צפוי</th><th>תקרה לפי ההנחות</th><th>זמן צפוי</th>','<th>File</th><th>Expected</th><th>Ceiling under the assumptions</th><th>Expected time</th>')}</tr></thead>
+  $('preview-body').innerHTML=`<div class="table-scroll"><table><thead><tr>${t('<th>קובץ</th><th>צפוי</th><th>תקציב נדרש</th><th>זמן צפוי</th>','<th>File</th><th>Expected</th><th>Budget needed</th><th>Expected time</th>')}</tr></thead>
     <tbody>${previews.map((preview,i)=>`<tr><td dir="auto">${esc(files[i].name)}${preview.scanned?t(' (סרוק: בלי עלות התרגום עצמו)',' (scanned: without the cost of the translation itself)'):''}${preview.scanned&&!preview.ocr_ready?'<br>'+esc(serverText(preview.ocr_problem)):''}</td>
-      <td dir="ltr">${usd4(preview.expected_total_cost_usd)}</td><td dir="ltr">${usd4(preview.conservative_total_ceiling_usd)}</td><td>${esc(duration(preview.expected_total_seconds))}</td></tr>`).join('')}</tbody></table></div>
+      <td dir="ltr">${usd4(preview.expected_total_cost_usd)}</td><td dir="ltr">${usd4(preview.needed_budget_usd)}</td><td>${esc(duration(preview.expected_total_seconds))}</td></tr>`).join('')}</tbody></table></div>
     <p>${t('סה״כ צפוי: ','Expected total: ')}<bdi>${usd4(sum('expected_total_cost_usd'))}</bdi>${t(', בזה אחר זה כ־',', one after another in about ')}${esc(duration(sum('expected_total_seconds')))}.</p>
     <p class="advanced-note">${t('הקבצים יתורגמו בזה אחר זה, באותן הגדרות. התקציב שהגדרתם חל על כל קובץ בנפרד.','The files are translated one after another, with the same settings. Your budget applies to each file separately.')}</p>`;
 }
@@ -706,16 +707,16 @@ function renderPreview(preview){
     for(const [role,usage] of Object.entries(chapter.role_usage)){
       rows.push(`<tr><td>${esc(role==='notebook_keeper'?t('מחברת הספר',"Book notebook"):role)}</td><td dir="ltr">${esc(usage.provider)}/${esc(usage.model)}</td><td dir="ltr">${esc(usage.calls)}</td>
         <td dir="ltr">${esc(usage.input_tokens_upper_bound)} / ${esc(usage.output_tokens_upper_bound)}<br>${esc(usage.count_method)} · ${usage.exact?t('ספירה לפי קידוד',"counted by encoding"):t('אומדן',"estimate")}</td>
-        <td dir="ltr">$${Number(usage.expected_cost_usd).toFixed(4)}</td><td dir="ltr">$${Number(usage.conservative_cost_usd).toFixed(4)}</td><td>${esc(duration(usage.expected_seconds))}</td>
+        <td dir="ltr">$${Number(usage.expected_cost_usd).toFixed(4)}</td><td>${esc(duration(usage.expected_seconds))}</td>
         <td>${usage.pricing_basis==='unknown_conservative'?t('הנחה שמרנית (לא רשמי)',"Conservative assumption (unofficial)"):esc(usage.pricing_basis)}</td></tr>`);
     }
   }
-  $('preview-body').innerHTML=`<div class="table-scroll"><table><thead><tr>${t(`<th>תפקיד</th><th>מודל</th><th>קריאות מרביות</th><th>טוקנים קלט / פלט — גבול תכנון</th><th>צפוי</th><th>תקרה לפי ההנחות</th><th>זמן צפוי</th><th>בסיס תמחור</th>`,`<th>Role</th><th>Model</th><th>Max calls</th><th>Input / output tokens — planning bound</th><th>Expected</th><th>Ceiling under the assumptions</th><th>Expected time</th><th>Pricing basis</th>`)}</tr></thead>
+  $('preview-body').innerHTML=`<div class="table-scroll"><table><thead><tr>${t(`<th>תפקיד</th><th>מודל</th><th>קריאות מרביות</th><th>טוקנים קלט / פלט — גבול תכנון</th><th>צפוי</th><th>זמן צפוי</th><th>בסיס תמחור</th>`,`<th>Role</th><th>Model</th><th>Max calls</th><th>Input / output tokens — planning bound</th><th>Expected</th><th>Expected time</th><th>Pricing basis</th>`)}</tr></thead>
     <tbody>${rows.join('')}</tbody></table></div>
-    <p>${t(`סה״כ צפוי: `,`Expected total: `)}$${Number(preview.expected_total_cost_usd).toFixed(4)}${t(` · תקרה שמרנית: `,` · Conservative ceiling: `)}$${Number(preview.conservative_total_ceiling_usd).toFixed(4)}
+    <p>${t(`סה״כ צפוי: `,`Expected total: `)}$${Number(preview.expected_total_cost_usd).toFixed(4)}${t(` · תקציב נדרש: `,` · Budget needed: `)}$${Number(preview.needed_budget_usd).toFixed(4)}
     (${esc(preview.chapter_count)}${t(` פרקים) · קטלוג: `,` chapters) · Catalog: `)}${esc(preview.catalog_version||'')}</p>
     <p>${timeRange(preview)}</p>
-    <p class="advanced-note">${t(`האומדן "צפוי" מניח כ-35% ניצול תקרת הפלט, ללא תיקונים וללא הנחת פגיעה במטמון; התקרה לפי ההנחות כוללת תיקון מקומי אחד ובדיקה חוזרת וכתיבת מטמון מלאה. למודל אחר ללא תעריף משתמשים בהנחת $4 קלט / $20 פלט למיליון; זו אינה התחייבות או תקרת חיוב של הספק. הזמן כולל בדיקות חוזרות ותיקונים, ומבוסס על מהירות המודלים ועל משך תרגומים קודמים שנמדדו במחשב הזה (מודל שלא נמדד מוערך כאיטי מבין הנמדדים). קריאות שאינן תלויות זו בזו נשלחות יחד; עיכובים או תקלות אצל הספק יאריכו אותו.`,`The "expected" estimate assumes about 35% use of the output cap, with no corrections and no cache hits; the ceiling under the assumptions includes one local correction, one re-check and a full cache write. For another model with no rate, an assumption of $4 input / $20 output per million is used; this is not a commitment or a provider billing cap. The time includes rechecks and corrections and is based on the models' speed and the duration of earlier translations measured on this computer (an unmeasured model is assumed as slow as the slowest measured one). Calls that do not depend on each other are sent together; provider delays or outages make it longer.`)}</p>`;
+    <p class="advanced-note">${t(`האומדן "צפוי" מניח כ-35% ניצול תקרת הפלט, ללא תיקונים וללא הנחת פגיעה במטמון. התקציב הנדרש הוא פי אחד וחצי מהצפוי, ועוד מקום לקריאה היקרה ביותר; קריאה שעלולה לחרוג מהתקציב שלכם לא נשלחת. למודל אחר ללא תעריף משתמשים בהנחת $4 קלט / $20 פלט למיליון; זו אינה התחייבות או תקרת חיוב של הספק. הזמן כולל בדיקות חוזרות ותיקונים, ומבוסס על מהירות המודלים ועל משך תרגומים קודמים שנמדדו במחשב הזה (מודל שלא נמדד מוערך כאיטי מבין הנמדדים). קריאות שאינן תלויות זו בזו נשלחות יחד; עיכובים או תקלות אצל הספק יאריכו אותו.`,`The "expected" estimate assumes about 35% use of the output cap, with no corrections and no cache hits. The budget needed is one and a half times the expected cost, plus room for the dearest single call; a call that might pass your budget is not sent. For another model with no rate, an assumption of $4 input / $20 output per million is used; this is not a commitment or a provider billing cap. The time includes rechecks and corrections and is based on the models' speed and the duration of earlier translations measured on this computer (an unmeasured model is assumed as slow as the slowest measured one). Calls that do not depend on each other are sent together; provider delays or outages make it longer.`)}</p>`;
 }
 
 function settings(){
@@ -753,7 +754,7 @@ function updateSettings(){
     missing.length?t('יש לשמור מפתח API עבור: ',"Save an API key for: ")+missing.join(', ')+t(' לפני התרגום.'," before translating."):
     !chosen.role_selections&&!isServer()?t('בחרו מודל מתרגם לפני התרגום.',"Choose a translator model before translating."):
     !previewState.valid||previewState.fingerprint!==previewFingerprint(chosen)?t('ממתינים לאומדן עדכני לפני התרגום.',"Waiting for an up-to-date estimate before translating."):
-    !previewState.withinBudget?t('האומדן השמרני חורג מהתקציב שנבחר; הגדילו תקציב או שנו הגדרות.',"The conservative estimate exceeds the chosen budget; raise the budget or change the settings."):
+    !previewState.withinBudget?t('התקציב שנבחר קטן מהתקציב הנדרש; הגדילו תקציב או שנו הגדרות.',"The chosen budget is below the budget needed; raise the budget or change the settings."):
     t('לחיצה על תרגום תבקש אישור לשליחת הטקסט לספקים שנבחרו.',"Clicking Translate will ask you to approve sending the text to the chosen providers.");
   $('budget').disabled=auto;
   window.libraryForm?.sync();
@@ -871,7 +872,7 @@ async function translate(event){
   if(!auto){const missing=missingKeyProviders();if(missing.length){message(t('יש לשמור מפתח API עבור: ',"Save an API key for: ")+missing.join(', ')+'.');return}}
   if(!auto&&!validBudget(chosen.budget_usd)){message(t('יש להגדיר תקציב מרבי למסמך (מספר חיובי) לפני תרגום בתשלום.',"Set a maximum budget per document (a positive number) before a paid translation."));$('translation-options').open=true;$('budget').focus();return}
   if(!auto&&(!previewState.valid||previewState.fingerprint!==previewFingerprint(chosen))){message(t('ממתינים לאומדן עדכני לפני התרגום.',"Waiting for an up-to-date estimate before translating."));return}
-  if(!auto&&!previewState.withinBudget){message(t('האומדן השמרני חורג מהתקציב שנבחר; הגדילו תקציב או שנו הגדרות.',"The conservative estimate exceeds the chosen budget; raise the budget or change the settings."));$('translation-options').open=true;$('budget').focus();return}
+  if(!auto&&!previewState.withinBudget){message(t('התקציב שנבחר קטן מהתקציב הנדרש; הגדילו תקציב או שנו הגדרות.',"The chosen budget is below the budget needed; raise the budget or change the settings."));$('translation-options').open=true;$('budget').focus();return}
   if(!auto&&!await askProviderConsent(chosen))return;
   setBusy(true);
   try{const result=await request('/document-translate',{path:uploaded.path,settings:chosen,paid_confirm:!auto}),first=uploaded,refused=[];

@@ -198,10 +198,10 @@ def _recap(recap, pairs, items, language):
         parts.append('<p>לא נוספו פריטי לימוד חדשים בפרק זה.</p>')
     if recap['warnings']:
         parts.append('<h3>הערות הכנה</h3><ul>')
-        for warning in recap['warnings']:
-            text = _WARNING_LABELS.get(warning['code'], warning['code'])
-            if warning.get('unit_id') is not None:
-                text += ' (' + str(warning['unit_id']) + ')'
+        # Every passage has its own warnings: the same sentence is written once.
+        for text in dict.fromkeys(_WARNING_LABELS.get(warning['code'], warning['code']) + (
+                '' if warning.get('unit_id') is None else ' (' + str(warning['unit_id']) + ')')
+                for warning in recap['warnings']):
             parts.append(f'<li>{_e(text)}</li>')
         parts.append('</ul>')
     parts.append('</section>')

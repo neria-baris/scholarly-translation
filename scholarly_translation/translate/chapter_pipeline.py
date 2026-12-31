@@ -1070,9 +1070,26 @@ def _qa_notebook(job, records, selection, index):
 
 # --- NAMES-CROSSQA: name table before chapter 1, cross-chapter QA windows ------
 
+# The money a job plans for is its expected cost with this margin: twelve finished real jobs cost 0.03
+# to 1.03 of what was expected, corrections and rechecks included, and 6 to 33 times less than every
+# call at its worst. The budget is still never passed: each call is sent only if its own worst case fits.
+PLAN_MARGIN = 1.5
+
+def planned_cost(plan):
+    return PLAN_MARGIN * plan['expected_total_cost_usd']
+
+def needed_budget(plans):
+    """What a job must have to start: its planned cost, and room for its dearest single call at its worst."""
+    calls = [0.0]
+    for plan in plans:
+        calls += [batch['conservative_cost_usd'] for batch in plan['batches']]
+        calls += [row['conservative_cost_usd'] / row['calls'] for row in plan['role_usage'].values() if row['calls']]
+    return sum(map(planned_cost, plans)) + max(calls)
+
 def _remaining_reserve(job):
-    """Conservative ceiling of the chapters not completed yet (protected from table/window calls)."""
-    return sum(plan['conservative_total_ceiling_usd'] for i, plan in enumerate(job.get('chapter_plans', []))
+    """Expected cost of the chapters not completed yet (protected from table/window calls, which may
+    use the margin: at the least budget they would otherwise be skipped)."""
+    return sum(plan['expected_total_cost_usd'] for i, plan in enumerate(job.get('chapter_plans', []))
                if not job.get('chapter_completion', {}).get(str(i)))
 
 def _overlaps(job):
@@ -2350,7 +2367,8 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
         notebook_job = True   # every newly planned automation job uses the book notebook
         plans = [plan_chapter(structure, glossary, [u['unit_id'] for u in group], configuration,
                              quality, profile, keeper=notebook_job) for group in groups]
-        _require(sum(p['conservative_total_ceiling_usd'] for p in plans) <= hard,
+        job['needed_budget_usd'] = needed_budget(plans)     # offered when the budget is too small
+        _require(job['needed_budget_usd'] <= hard,
                  'planned translation, QA, correction and recheck exceed the document budget')
         job['chapter_plans'] = plans
         job['chapter_groups'] = [[u['unit_id'] for u in group] for group in groups]
@@ -2447,7 +2465,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
             in_work[key] = (ids, plan)
             # What the other unfinished chapters may still need.
             def future():
-                return sum(still_needs.get(other, p['conservative_total_ceiling_usd'])
+                return sum(still_needs.get(other, planned_cost(p))
                            for other, p in enumerate(job['chapter_plans'])
                            if other != index and not job['chapter_completion'].get(str(other)))
             job['chapter_progress'] = {'current': index+1, 'total': len(groups)}
@@ -2457,7 +2475,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                     continue
                 job['status'], job['stage_label'] = 'translating', 'תרגום פרק / קבוצת יחידות'
                 persist(job)
-                later_translation = sum(b['conservative_cost_usd'] for b in plan['batches'][batch_index+1:])
+                done_translation = sum(b['expected_cost_usd'] for b in plan['batches'][:batch_index+1])
                 before = ids[:ids.index(batch['unit_ids'][0])]
                 batch_state = _later_batch_context(state, [existing[uid] for uid in before if uid in existing],
                                                    configuration.resolve('translator')[0])
@@ -2467,7 +2485,7 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                     batch_state = state
                 translations, replay = dispatch_batch_translation(job_id, structure, glossary, batch['unit_ids'], profile,
                     configuration, store, journal, hard, max_calls, batch['call_output_cap'], shared_cap,
-                    future() + plan['qa_tail_usd'] + later_translation, batch_state, adapter_factory, batch['source_unit_ids'],
+                    future() + planned_cost(plan) - PLAN_MARGIN * done_translation, batch_state, adapter_factory, batch['source_unit_ids'],
                     format_repaired)
                 job['local_replays'] = job.get('local_replays', 0) + int(replay)
                 by_id = _units_by_id(structure)
@@ -2538,34 +2556,25 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                     cap = _review_cap(qa_selection, len(qa_group))
                     request = _review_request('chapter_qa', qa_group, configuration, profile, cap, book_notebook=qa_notebook)
                     transport = _resolved_review_prompt(request, 'chapter_qa', qa_group, prefix)
-                    pending['qa:'+str(qa_index)] = _quote(qa_selection, qa_definition, transport, cap)['ceiling']
+                    pending['qa:'+str(qa_index)] = PLAN_MARGIN * _quote(qa_selection, qa_definition, transport, cap)['expected']
                 reviewer, reviewer_def = configuration.resolve('semantic_reviewer')
-                translator, translator_def = configuration.resolve('translator')
+                translator, _ = configuration.resolve('translator')
                 def unit_notebook(record):
                     return _unit_notebook(notes, record, reviewer) if notebook_mode else ''
-                stored_plan, _ = _chapter_issue_plan(job, key, records, index+1)
                 for record in records:
-                    uid = record['unit_id']
+                    if record['review'] is not None:
+                        continue        # corrections and rechecks are within the margin of the first reviews
                     cap = _unit_review_cap(reviewer, record)
                     request = _review_request('semantic_reviewer', [record], configuration, profile, cap)
                     prompt = _resolved_review_prompt(request, 'semantic_reviewer', [record], prefix, unit_notebook(record))
-                    review_cost = _quote(reviewer, reviewer_def, prompt, cap)['ceiling']
-                    unsent = bool(stored_plan[uid][0])
-                    if record['review'] is None:
-                        pending['review:'+uid] = review_cost
-                    if not record.get('recheck') or unsent:
-                        pending['recheck:'+uid] = review_cost
-                    if not record.get('correction_done') or unsent:
-                        correction_cap = _translation_cap([_units_by_id(structure)[uid]])
-                        correction_prompt = _correction_prompt(record, []) + _filler('𐀀', _correction_issue_limit(record, translator, correction_cap))
-                        pending['correct:'+uid] = _quote(translator, translator_def, correction_prompt, correction_cap)['ceiling']
+                    pending['review:'+record['unit_id']] = PLAN_MARGIN * _quote(reviewer, reviewer_def, prompt, cap)['expected']
                 for qa_index in range(len(qa_groups)):
                     if key+':'+str(qa_index) in job.get('automation_qa', {}):
                         pending.pop('qa:'+str(qa_index), None)
                 def tail(steps):
                     # The calls that run together reserve their own cost in the store.
-                    still_needs[index] = sum(pending.values()) + ((plan.get('notebook_keeper') or {})
-                                                                  .get('conservative_cost_usd', 0.0))
+                    still_needs[index] = sum(pending.values()) + PLAN_MARGIN * (plan.get('notebook_keeper') or {}).get(
+                        'expected_cost_usd', 0.0)
                     return future() + max(sum(pending.values()) - sum(pending.get(step, 0.0) for step in steps), 0.0)
                 room = store.remaining_list_usd(job_id) + 1e-8 >= future() + sum(pending.values())
                 if not room and _TOGETHER.get():
@@ -2615,8 +2624,6 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                 for record in records:
                     material, sent = issue_plan[record['unit_id']]
                     if not material and not record.get('correction_pending_recheck'):
-                        pending.pop('correct:'+record['unit_id'], None)
-                        pending.pop('recheck:'+record['unit_id'], None)
                         continue
                     if material:
                         # Each issue is sent once: an earlier correction's issues are not repeated.
@@ -2627,8 +2634,6 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                         if len(issue_payload) > _correction_issue_limit(record, selection, cap):
                             record['correction_done'], record['applied_issues'] = True, applied
                             record['unresolved'] = 'correction issue payload exceeds bounded automatic scope'
-                            pending.pop('correct:'+record['unit_id'], None)
-                            pending.pop('recheck:'+record['unit_id'], None)
                             save()
                             continue
                         corrections.append((record, material, applied, cap))
@@ -2641,7 +2646,6 @@ def execute_document_chapters(job, structure, glossary, units, configuration, st
                                 {uid: record['source_text']}, format_repaired),
                             {'unit_id': uid, 'issues': material}, adapter_factory, held)
                     def apply(result):
-                        pending.pop('correct:'+uid, None)
                         record['target_versions'].append(_correction_version(record, 'bounded_model_correction', material))
                         record['target_text'] = _clean(job, record['source_text'], result[0][uid]['translation'])
                         record['findings'] = _unit_findings(record['source_text'], record['target_text'],

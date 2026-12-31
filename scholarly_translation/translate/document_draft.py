@@ -1163,6 +1163,7 @@ class DocumentJobs:
             "chapter_count": len(groups), "chapters": chapters,
             "expected_total_cost_usd": total_expected,
             "conservative_total_ceiling_usd": total_conservative,
+            "needed_budget_usd": chapter_pipeline.needed_budget(chapters),
             **seconds,
         }
 
@@ -1197,6 +1198,7 @@ class DocumentJobs:
             "ocr_ready": ready, "ocr_problem": reason, "vision_review": review,
             "chapter_count": 0, "chapters": [],
             "expected_total_cost_usd": expected, "conservative_total_ceiling_usd": ceiling,
+            "needed_budget_usd": ceiling,
             **{f"{name}_total_seconds": value for name, value in seconds.items()},
         }
 

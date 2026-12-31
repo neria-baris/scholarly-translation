@@ -196,6 +196,14 @@ class UnitReviewTests(unittest.TestCase):
         for absent in ("the proof", "the ... today", "in this case ... The theory", ""):
             self.assertIsNone(ground_span(absent, text), absent)
 
+    def test_a_word_broken_at_the_end_of_a_pdf_line_is_found_as_cited(self):
+        for cited, text in (("l’importance inhabituelle", "de l’impor-\ntance inhabituelle du récit"),
+                            ("ことを、社会から負託", "貢献するこ\nとを、社会から負託されている")):
+            span = ground_span(cited, text)
+            self.assertIn(span, text)
+            self.assertEqual(span.replace("-\n", "").replace("\n", ""), cited)
+        self.assertIsNone(ground_span("important", "impor-\ntance"))
+
     def test_repeating_a_loosely_cited_span_is_no_correction(self):
         request = build_unit_review_request(SOURCE, "התיאוריה\nתקפה במקרה זה.", policy="all")
         issue = ("VERDICT: REVISE\n\nISSUES:\n1. Severity: MAJOR\n   Source span: not valid\n"

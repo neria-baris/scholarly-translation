@@ -171,6 +171,12 @@ class LearningExportTests(unittest.TestCase):
         self.assertEqual(root.attrib['dir'], 'rtl')
         self.assertTrue(all(node.attrib['dir'] == 'rtl' for node in root.findall('.//x:bdi', NS)))
 
+    def test_a_preparation_note_shared_by_passages_is_written_once(self):
+        from scholarly_translation.learning.export import _recap
+        note = {'code': 'coverage_shortfall', 'unit_id': None}
+        page = _recap({'vocabulary': [], 'grammar': [], 'warnings': [note, note, dict(note, unit_id='u-1')]}, [], {}, 'fr')
+        self.assertEqual(page.count('לא כל פריטי הלימוד'), 2)
+
     def test_all_languages_dynamic_definitions_and_actual_examples(self):
         for language in FORMS:
             with self.subTest(language=language):
