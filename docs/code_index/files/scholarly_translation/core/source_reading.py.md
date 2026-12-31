@@ -77,7 +77,7 @@
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 27, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 103, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 382, import)
-- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 16, import)
+- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 17, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 15, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 22, import)
 - [tests/sources/test_scanned_ocr.py](../../tests/sources/test_scanned_ocr.py.md) (line 28, import)

@@ -2,7 +2,7 @@
 
 - Source: [tests/core/test_typography.py](../../../../../tests/core/test_typography.py)
 - Kind: python
-- Lines: 44
+- Lines: 56
 
 ## Module docstring
 
@@ -48,9 +48,11 @@
 
 ## Classes and functions
 
-- **class `TypographyTests(unittest.TestCase)`** [L7-40]
+- **class `TypographyTests(unittest.TestCase)`** [L7-52]
 - **test `TypographyTests.test_one_form_for_each_mark`** [L8-16]: `def test_one_form_for_each_mark(self)`
 - **test `TypographyTests.test_dialogue_of_a_french_novel`** [L18-26]: `def test_dialogue_of_a_french_novel(self)`
-- **test `TypographyTests.test_leaves_what_is_not_a_typing_matter`** [L28-34]: `def test_leaves_what_is_not_a_typing_matter(self)`
-- **test `TypographyTests.test_defects`** [L36-40]: `def test_defects(self)`
+- **test `TypographyTests.test_guillemets_around_a_sign_or_one_word`** [L28-32]: `def test_guillemets_around_a_sign_or_one_word(self)`
+- **test `TypographyTests.test_a_sign_that_opens_a_paragraph_is_not_lost`** [L34-38]: `def test_a_sign_that_opens_a_paragraph_is_not_lost(self)`
+- **test `TypographyTests.test_leaves_what_is_not_a_typing_matter`** [L40-46]: `def test_leaves_what_is_not_a_typing_matter(self)`
+- **test `TypographyTests.test_defects`** [L48-52]: `def test_defects(self)`
 

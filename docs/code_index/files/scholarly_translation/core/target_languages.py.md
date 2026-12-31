@@ -51,7 +51,7 @@
 - [scholarly_translation/comics/typeset.py](../comics/typeset.py.md) (line 19, import)
 - [scholarly_translation/core/formal_checks.py](formal_checks.py.md) (line 13, import)
 - [scholarly_translation/core/typography.py](typography.py.md) (line 7, import)
-- [scholarly_translation/export/epub.py](../export/epub.py.md) (line 56, import)
+- [scholarly_translation/export/epub.py](../export/epub.py.md) (line 57, import)
 - [scholarly_translation/export/html.py](../export/html.py.md) (line 30, import)
 - [scholarly_translation/export/pdf.py](../export/pdf.py.md) (line 36, import)
 - [scholarly_translation/review/cross_chapter_qa.py](../review/cross_chapter_qa.py.md) (line 10, import)

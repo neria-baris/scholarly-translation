@@ -33,13 +33,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 224 lines | Current state - SCANNED-DROP-CAPS, DIALOGUE-MARKS and READING-DIRECTION done, not yet released (Claude Code conductor, 2026-12-31) |
+| `current_state.md` | markdown | 232 lines | Current state - SPEAKER-SIGNS and HELP done, not yet released (Claude Code conductor, 2026-12-31) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 766 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 769 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1356 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1359 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -102,7 +102,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | `library_html_installer.md` | markdown | 63 lines | LIBRARY-HTML-INSTALLER contract |
 | `literary_notebook.md` | markdown | 55 lines | LIT-NOTEBOOK — mandatory budget, rolling book notebook, sharper literary review |
 | `long_documents_chapters.md` | markdown | 47 lines | LONG-DOCS — real chapters, size safety and planner scale |
-| `manga_and_french_article.md` | markdown | 58 lines | MANGA and FRENCH-ARTICLE (2026-12-31) |
+| `manga_and_french_article.md` | markdown | 78 lines | MANGA and FRENCH-ARTICLE (2026-12-31) |
 | `names_cross_qa.md` | markdown | 197 lines | NAMES-CROSSQA — name table, cross-chapter QA, notebook keeper fixes |
 | `openai_account_sign_in.md` | markdown | 173 lines | OPENAI-ACCOUNT: Sign in with ChatGPT, plan usage first, API key on exhaustion |
 | `overlapping_chapters.md` | markdown | 12 lines | OVERLAP-1: several chapters in work together, the user's choice (conductor, 2026-12-30) |
@@ -563,7 +563,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | [source_reading.py](files/scholarly_translation/core/source_reading.py.md) | python | 323 lines | Pure evidence validation and explicit human source selection. |
 | [store.py](files/scholarly_translation/core/store.py.md) | python | 15 lines | Deterministic IDs for source records. |
 | [target_languages.py](files/scholarly_translation/core/target_languages.py.md) | python | 176 lines | Target-language packs (audit/contracts/target_languages.md). |
-| [typography.py](files/scholarly_translation/core/typography.py.md) | python | 72 lines | Mechanical clean-up of a translated unit (audit/contracts/clean_text.md): one form for each mark, |
+| [typography.py](files/scholarly_translation/core/typography.py.md) | python | 94 lines | Mechanical clean-up of a translated unit (audit/contracts/clean_text.md): one form for each mark, |
 | [work_journal.py](files/scholarly_translation/core/work_journal.py.md) | python | 318 lines | Durable per-job step journal for resumable automated chapter processing. |
 
 ## scholarly_translation/core/target_languages/
@@ -579,7 +579,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 |---|---|---|---|
 | [__init__.py](files/scholarly_translation/export/__init__.py.md) | python | 0 lines |  |
 | [common.py](files/scholarly_translation/export/common.py.md) | python | 543 lines | Shared helpers for the Session X format-preserving export path |
-| [epub.py](files/scholarly_translation/export/epub.py.md) | python | 532 lines | Translated EPUB export (Session X). |
+| [epub.py](files/scholarly_translation/export/epub.py.md) | python | 578 lines | Translated EPUB export (Session X). |
 | [html.py](files/scholarly_translation/export/html.py.md) | python | 178 lines | Translated HTML export (LIBRARY-HTML-INSTALLER B1). |
 | [pdf.py](files/scholarly_translation/export/pdf.py.md) | python | 403 lines | Translated PDF export (Session X). |
 
@@ -720,7 +720,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | `comics.css` | css | 19 lines |  |
 | `comics.html` | html | 50 lines |  |
 | `comics.js` | js | 221 lines |  |
-| `help.html` | html | 348 lines |  |
+| `help.html` | html | 356 lines |  |
 | `keys_guide.html` | html | 118 lines |  |
 | `learning-theme.css` | css | 51 lines |  |
 | `learning.css` | css | 136 lines |  |
@@ -863,7 +863,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | [test_structure.py](files/tests/core/test_structure.py.md) | python | 569 lines |  |
 | [test_structure_v2.py](files/tests/core/test_structure_v2.py.md) | python | 419 lines |  |
 | [test_target_languages.py](files/tests/core/test_target_languages.py.md) | python | 358 lines | TARGET-LANGUAGES (audit/contracts/target_languages.md): packs, localized prompts, validators, |
-| [test_typography.py](files/tests/core/test_typography.py.md) | python | 44 lines | CLEAN-TEXT-1: mechanical clean-up of a translated unit. |
+| [test_typography.py](files/tests/core/test_typography.py.md) | python | 56 lines | CLEAN-TEXT-1: mechanical clean-up of a translated unit. |
 | [test_work_journal.py](files/tests/core/test_work_journal.py.md) | python | 133 lines |  |
 
 ## tests/export/
@@ -871,7 +871,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 571 tracked file
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [__init__.py](files/tests/export/__init__.py.md) | python | 0 lines |  |
-| [test_export_epub.py](files/tests/export/test_export_epub.py.md) | python | 566 lines |  |
+| [test_export_epub.py](files/tests/export/test_export_epub.py.md) | python | 583 lines |  |
 | [test_export_pdf.py](files/tests/export/test_export_pdf.py.md) | python | 226 lines |  |
 | [test_library_html.py](files/tests/export/test_library_html.py.md) | python | 305 lines | LIBRARY-HTML-INSTALLER B1: HTML export, html render_download, the |
 | [test_pdf_font_selection.py](files/tests/export/test_pdf_font_selection.py.md) | python | 106 lines | Public export contract: selecting/rerendering fonts never translates text. |

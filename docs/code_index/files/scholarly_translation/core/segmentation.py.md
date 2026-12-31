@@ -60,7 +60,7 @@
 - [tests/core/test_document_state.py](../../tests/core/test_document_state.py.md) (line 20, import)
 - [tests/core/test_structure.py](../../tests/core/test_structure.py.md) (line 11, import)
 - [tests/core/test_structure_v2.py](../../tests/core/test_structure_v2.py.md) (line 12, import)
-- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 15, import)
+- [tests/export/test_export_epub.py](../../tests/export/test_export_epub.py.md) (line 16, import)
 - [tests/export/test_export_pdf.py](../../tests/export/test_export_pdf.py.md) (line 14, import)
 - [tests/sources/test_epub_extract.py](../../tests/sources/test_epub_extract.py.md) (line 21, import)
 - [tests/translate/test_context_strategy.py](../../tests/translate/test_context_strategy.py.md) (line 22, import)

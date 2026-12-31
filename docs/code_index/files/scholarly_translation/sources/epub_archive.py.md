@@ -46,7 +46,7 @@
 
 ## Imported by
 
-- [scholarly_translation/export/epub.py](../export/epub.py.md) (line 37, import)
+- [scholarly_translation/export/epub.py](../export/epub.py.md) (line 38, import)
 - [scholarly_translation/learning/epub_preserve.py](../learning/epub_preserve.py.md) (line 18, import)
 - [scholarly_translation/learning/epub_preserve.py](../learning/epub_preserve.py.md) (line 22, import)
 - [scholarly_translation/sources/epub_extract.py](epub_extract.py.md) (line 26, import)
