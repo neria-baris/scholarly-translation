@@ -33,13 +33,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 576 tracked file
 |---|---|---|---|
 | `attempts.jsonl` | jsonl | 83 lines |  |
 | `claude_integration_conductor.md` | markdown | 1133 lines | Claude Integration Conductor — Scholarly Translation Project |
-| `current_state.md` | markdown | 285 lines | Current state - TWO NOVELS READ IN FULL AND CORRECTED, not yet released (Claude Code conductor, 2026-12-31) |
+| `current_state.md` | markdown | 293 lines | Current state - LA HORDE REVIEWED IN FULL BY SOL THROUGH CODEX, not yet released (Claude Code conductor, 2027-01-01) |
 | `gate_10_corpus_preparation.md` | markdown | 30 lines | Gate 10 public corpus preparation — 2026-10-01 |
 | `gate_10_corpus_summary.json` | json | 197 lines |  |
 | `gate_10_source_candidates.md` | markdown | 18 lines | Gate 10 public source candidates (2026-10-01) |
-| `gate_history.md` | markdown | 814 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `gate_history.md` | markdown | 817 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 | `model_calls.jsonl` | jsonl | 41 lines |  |
-| `run_history.md` | markdown | 1404 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
+| `run_history.md` | markdown | 1407 lines | Gate 0 \| historical 2026-09-29 (time unknown) \| imported 2026-09-29T09:24:51.806127+00:00 |
 
 ## audit/checkpoints/
 
@@ -68,7 +68,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 576 tracked file
 | `data_spine.md` | markdown | 12 lines | Gate 1 data spine — current contract |
 | `edge_cases.md` | markdown | 37 lines | EDGE-CASES - real files through every route of the program |
 | `export_niqqud.md` | markdown | 38 lines | EXPORT-NIQQUD — merged EPUB blocks and niqqud leaking into the prose |
-| `final_reading_lessons_he.md` | markdown | 111 lines | לקחים מהקריאה המלאה של שני הספרים |
+| `final_reading_lessons_he.md` | markdown | 113 lines | לקחים מהקריאה המלאה של שני הספרים |
 | `gate_1.md` | markdown | 20 lines | Gate 1 task contract — offline skeleton |
 | `gate_10.md` | markdown | 10 lines | Gate 10 contract — evidence-based quality pilot |
 | `gate_10_corpus.md` | markdown | 13 lines | Gate 10 continuation: public candidate corpus preparation |
@@ -104,7 +104,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 576 tracked file
 | `literary_notebook.md` | markdown | 55 lines | LIT-NOTEBOOK — mandatory budget, rolling book notebook, sharper literary review |
 | `long_documents_chapters.md` | markdown | 47 lines | LONG-DOCS — real chapters, size safety and planner scale |
 | `manga_and_french_article.md` | markdown | 132 lines | MANGA and FRENCH-ARTICLE (2026-12-31) |
-| `meaning_review.md` | markdown | 91 lines | MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book |
+| `meaning_review.md` | markdown | 97 lines | MEANING-REVIEW: an optional review by a stronger model, and names corrected in the whole book |
 | `names_cross_qa.md` | markdown | 197 lines | NAMES-CROSSQA — name table, cross-chapter QA, notebook keeper fixes |
 | `openai_account_sign_in.md` | markdown | 173 lines | OPENAI-ACCOUNT: Sign in with ChatGPT, plan usage first, API key on exhaustion |
 | `overlapping_chapters.md` | markdown | 12 lines | OVERLAP-1: several chapters in work together, the user's choice (conductor, 2026-12-30) |
