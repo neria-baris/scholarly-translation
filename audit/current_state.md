@@ -1,3 +1,11 @@
+# Current state - LA HORDE REVIEWED IN FULL BY SOL THROUGH CODEX, not yet released (Claude Code conductor, 2027-01-01)
+Contract audit/contracts/meaning_review.md, last section. GPT-6.2 Sol read La Horde du Contrevent on the ChatGPT Plus plan (no API cost); its 4,001 remarks were judged against the French and 2,750 merged, with 28 more by the judges. Reviewed_v4 was updated in place and the saved job is at revision 250; v3 is unchanged. Seven misplaced empty lines were removed. All of it is under outputs/, ignored by Git. No program code was changed.
+Known: 149 changed paragraphs of La Horde could not be matched in the saved job, so only the EPUB has them. Gagner la guerre has had only the sample of Sol; the passages named in the section below are still unread.
+Uncommitted: only the untracked comic PDF (do not commit).
+User decisions: release 1.0.3 only on the user's word; whether Gagner gets the same pass through Codex; which of the eight proposals to build.
+Next action: none pending; on the user's yes, the same pass for Gagner la guerre (outputs/final-reading/sol_codex.py is written for La Horde and needs its book paths changed; never send the chapter VI passages).
+
+---
 # Current state - TWO NOVELS READ IN FULL AND CORRECTED, not yet released (Claude Code conductor, 2026-12-31)
 Contract audit/contracts/meaning_review.md, last section; lessons and proposals for the code: audit/contracts/final_reading_lessons_he.md. Gagner la guerre (complete copy, in place) and La Horde du Contrevent (new file Reviewed_v4; v3 is unchanged) were read against the French by Claude, corrected, and their inline formatting restored. All of it is under outputs/, ignored by Git. No program code was changed.
 Paid: 0.9731 USD (GPT-6.2 Sol, a sample of 3.6% and 5.3% of the books, asked for by the user; own ceiling 1.50).

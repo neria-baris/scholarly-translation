@@ -89,3 +89,9 @@ dialogue marks in Gagner, about 3,430 in La Horde (172 of them tense, parenthese
 Afterwards GPT-6.2 Sol reviewed seven random passages of each book, 0.9731 USD: 241 and 248 remarks, of which 229 (95%) and 214 (86%)
 were accepted, 14 and 23 of them major. A full pass at that rate would cost about 13 and 9.5 USD. Replaces the estimates above.
 What the program should learn from it: final_reading_lessons_he.md.
+
+**La Horde du Contrevent, the whole book by GPT-6.2 Sol through Codex** (user, 2027-01-01: "run La Horde through Codex tonight"): 133
+passages, 1.11 million French characters, on the ChatGPT Plus plan, no API cost. Not sent: the prologue, the word duel 35.115-35.449,
+36.4-36.36 and the 284 paragraphs of the earlier sample. 4,001 remarks (465 major), each judged against the French by Claude: 1,271
+accepted, 1,479 accepted in other words, 1,251 rejected (145 of them major), 28 added by the judges. Judges, not the program, merged
+them, so a third of the remarks at most could have been applied unread. Gagner la guerre has had only the sample.
